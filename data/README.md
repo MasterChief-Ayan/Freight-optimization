@@ -36,3 +36,21 @@ So this dataset can calibrate **money, volume, commodity mix, wagon type and cou
 overloading**. It cannot calibrate **detention hours**. Decoding: `tools/rr_register.py`
 (confidence-graded code tables); analysis: `tools/analyse_rr_register.py`; findings:
 `docs/PROJECT_STORY.md` §6C.
+
+## Second dataset: CostData (firm-level logistics cost survey)
+
+`raw/costdata/CostData.xlsx`, received from the supervisor on 3-Dec-2026 (file creator "SG LAB",
+25-Aug-2026); shared for use in this public repo (confirmed by the owner 13-Dec-2026).
+
+- One sheet, 5 blocks (Cement, Steel, Coal, Textiles, Electronics): 42 rows = 33 unique firms.
+- Per firm: road / rail / other parts of the cost under combined rail + road logistics, cost components
+  (packing, loading, unloading, terminal handling, first mile, last mile, warehousing, insurance, other),
+  road-only total and estimated rail total. No origin, destination, distance, tonnage or date.
+- Clarified by the research scholar (12-Dec-2026): small values are Rs/t/km, large values Rs/t; average
+  last-mile distance 30-50 km; some component values are totals rather than per tonne; "the data
+  contains a lot of errors": use it for ranges of model parameters, not exact values.
+
+Standardised version: `python tools/build_costdata_standardized.py` writes
+`results/costdata/CostData_Standardized.xlsx` (README, Original_As_Received, Firms_Standardized,
+Calc_Helpers, Parameter_Ranges). Derived values are Excel formulas; the committed file was recalculated
+in LibreOffice so the values are stored (1,553 formulas, 0 errors).
