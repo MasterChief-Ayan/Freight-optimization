@@ -1,0 +1,32 @@
+
+==========================================================================================
+Part II - P0 data foundation (tools/od_table.py)
+==========================================================================================
+  [PASS] register totals: 220,395 RRs and 508.5 Mt                        220,395 RRs, 508.55 Mt
+  [PASS] 6,454 OD pairs, 1,192 origins, 231 destinations                  6454 / 1192 / 231
+  [PASS] OD table conserves RRs, tonnes and freight of the register       220,395 RRs, 508.55 Mt, Rs 41,398.4 cr
+  [PASS] concentration = 27-Nov: 67 / 420 / 971 pairs carry 50 / 80 / 90 % [67, 420, 971]
+  [PASS] top 10 / 50 / 100 pairs = 22.6 / 45.1 / 57.0 % of tonnes (27-Nov) [22.6, 45.1, 57.0]
+  [PASS] rail Rs/t-km medians = 27-Nov (coal 3.38, iron ore 2.38, cement 1.82, foodgrains 1.47) {'COAL': 3.38, 'IRON ORE': 2.38, 'CEMENT': 1.82, 'FOODGRAINS': 1.47}
+  [PASS] rate statistics use only RRs with tonnes, freight and distance > 0 307 RRs excluded from rates (kept in volumes)
+  [PASS] cement: 26.9 Mt to 27 destinations, 24 fed by >=2 origins (>=5 % share) 26.9 Mt, 27 dest, 24 multi-origin
+  [PASS] cement goes to goods sheds: >=99 % by back-filled AND by raw siding-type field filled 0.994, raw 0.993 (raw field on 96.5% of RRs)
+  [PASS] cement lead: tonne-weighted median 283 km; 54.2 % < 300 km; 78.7 % < 700 km 283.0 km, 0.542, 0.787
+  [PASS] Nuvoco: 5,853 RRs, 12.79 Mt, 73 ODs = 58 cement goods-shed + 15 clinker siding 5853 RRs, 12.79 Mt, 73 ODs, {'CEMENT|GOODS SHED': [58, 6.3], 'CLINKER|PRIVATE SIDING': [15, 6.49]}
+  [PASS] P1 pair JBCT -> CED: 1,605 RRs, 2.06 Mt, 274 km, Rs 498.7/t, goods shed {'rrs': 1605, 'tonnes_mt': 2.06, 'km': 274.0, 'rs_per_t': 498.7, 'wagons_median': 18.0, 'siding_type_raw': 'GOODS SHED', 'gc_km': 222.6, 'grades': 'B/C'}
+  [PASS] top Nuvoco pair by tonnes is PCPN -> PMLR (clinker), not JBCT -> CED PCPN->PMLR
+  [PASS] every located station lies inside India                          {'A': 684, '-': 624, 'B': 13, 'C': 13, 'X': 2}
+  [PASS] cement cluster located: all 27 destinations; >=80 % of origin tonnes 27/27 destinations; origins 82.7% of tonnes
+  [PASS] after grade-X removal, pairs failing the location check carry < 1 % of located tonnes 14 pairs, 0.29% of tonnes (flagged in P0_od_table)
+  [PASS] every grade-X station has independent evidence (PIN district conflicts with erail district) X ['JSJB', 'RCLM'] vs conflicts ['CED', 'JSJB', 'PSMM', 'RCLM']
+  [PASS] PIN-centroid method: median distance to the serving station <= 10 km n 9, median 5.9 km, max 83.5 km
+  [PASS] threshold 3.0 lies above the A-A circuity 99th percentile in every lead band {'0-60': [194, 2.42], '60-100': [73, 2.04], '100-150': [99, 2.32], '150-max': [1755, 2.07]}
+  [PASS] located pairs: median rail/straight-line ratio in a plausible 1.1-1.4 band median 1.21, p05-p95 [1.07, 1.58], 2626 pairs
+  [PASS] haversine: 1 degree of longitude at the equator = 111.19 km      111.19 km
+  [PASS] location check flags a planted 330 km error and nothing else     clean [], planted ['C']
+  [PASS] every cement consignor code is graded; >= 90 % of cement tonnes graded A/B 24/24 codes; A/B 91.2% of tonnes
+  [PASS] every cement OD carries firm grade and both location grades      427 ODs
+  [PASS] committed P0 outputs carry no coordinates (public station file has no stated licence) 5 files; with lat/lon: []
+  [PASS] rtsim/ is byte-identical to main (Part I model untouched)        no changes
+------------------------------------------------------------------------------------------
+  26/26 passed
