@@ -2,10 +2,9 @@
 
 Companion to `docs/PROJECT_STORY.md`. This file answers four questions:
 which file does what, how they connect, how to run and verify, and where a new feature goes.
-**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p0`: 107/107 Part I checks pass
-(70 model + 37 extension); on branch `feat/part2-p1`: 28/28 Part II P0 checks and 15/15 P1 checks
-(`tools/verify_part2.py`); every result in `results/`
-regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
+**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p1`: 107/107 Part I checks pass
+(70 model + 37 extension), 28/28 Part II P0 checks and 15/15 P1 checks (`tools/verify_part2.py`); every result in
+`results/` regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
 (layers P0-P8). Part II code lives in `part2/` and `tools/`; files under `rtsim/` are never edited by Part II.
 
 ---
