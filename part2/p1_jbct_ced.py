@@ -1,12 +1,13 @@
 """
 part2/p1_jbct_ced.py  -  Part II layer P1: door-to-door cost of Nuvoco cement JBCT (Jojobera siding) -> CED (Cossipore
-Road goods shed, Kolkata) -> customer 30/40/50 km away, rail chain vs road only, and the validation of the same cost
+Road goods shed, Kolkata) -> customer 10/20/30 km away (v9), rail chain vs road only, and the validation of the same cost
 model over all 27 ER cement goods-shed markets.
 
 Question: per tonne, which mode is cheaper door-to-door, which items decide it, and where are the break-evens? Truck
 size is a sensitivity (Ayan, 19-Dec-2026). Each leg is priced from its own source (part2/cost.py; Ayan, 06:47):
-goods-shed transfer from the CWC RWC tariff, city delivery at NCAER's small-truck rate, long haul at NCAER/TERI
-distance-band rates, and the road alternative by market type (Kolkata Police TP/25: metro -> via depot).
+goods-shed transfer from the CWC RWC tariff, city delivery by a mix of NCAER small and medium trucks (v9), long
+haul at NCAER/TERI distance-band rates (NCAER trip-distance classes below 200 km, v9), and the road alternative by
+market type (Kolkata Police TP/25: metro -> via depot).
 
 Validation (must pass before claims C1/C2 are decided; claim ledger V1, V2):
   V1  revealed preference: share of the register's cement rail tonnes the model calls rail-cheaper (>= 0.80).
@@ -20,12 +21,15 @@ Stress test (like Part I Layer 7): omitted factors with sourced magnitudes, or r
 Road km per OD (frozen rerun, claim ledger v7, docs/P1_V1_PREREGISTRATION.md): OSRM driving distance
 (data/part2/road_km_osrm.csv) for non-metro ODs with rail lead 100-500 km whose ends are located; every other OD keeps
 the v6 rule (straight line x road/straight of the pair if located, else rail km x road/rail of the pair).
+Final calibration round v9 (docs/P1B_V9_PREREGISTRATION.md): last mile 10/20/30 km (base 20), city truck mix 80 %
+small / 20 % medium, NCAER short-haul classes; V1 reported for three groups (Kolkata; non-metro >= 300 km;
+non-metro < 300 km); payer view (dealer pays the last mile) and truck-mix bounds reported apart from the pass rule.
 
     python part2/p1_jbct_ced.py          (needs data/raw for the register; ~10 s with the register cache)
 
 Outputs (results/part2/): P1_cost_items.csv, P1_scenarios.csv, P1_oat.csv, P1_breakeven.csv, P1_v1_validation.csv,
   P1_v1_by_lead.csv, P1_v1_by_market.csv, P1_v1_road_km.csv, P1_v2_curve.csv, P1_v2_bands.csv, P1_lomo.csv,
-  P1_stress.csv, P1_summary.json
+  P1_stress.csv, P1_v1_groups.csv, P1_v9_sensitivities.csv, P1_summary.json
 """
 import json
 import os
@@ -38,13 +42,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from part2.cost import (BAND_SCHEDULES, SCHEDULE_BASE, TRUCK_CLASS, CLASS_BASE, CITY_TRUCK_RATE,  # noqa: E402
                         UNLOAD_FREE_H, REMOVAL_FREE_H, UNLOAD_DETENTION_H, Input, handling_levels, long_haul,
-                        long_haul_array, city_truck, unload_demurrage_per_t, crossings)
+                        long_haul_array, city_truck, unload_demurrage_per_t, crossings, city_rate, D0_KM,
+                        SMALL_TRUCK_RATE, MEDIUM_TRUCK_RATE, CITY_SMALL_SHARE)
 
 OUT = os.path.join(ROOT, "results", "part2")
 DATA = os.path.join(ROOT, "data", "part2")
 COSTDATA = os.path.join(ROOT, "results", "costdata", "CostData_Standardized.xlsx")
 ORIGIN, DEST, FIRM_ID = "JBCT", "CED", "F02"
-D_KM = (30.0, 40.0, 50.0)
+D_KM = (10.0, 20.0, 30.0)                                         # v9: E29 Ranit "10-30 km"
+D_BASE = D0_KM                                                    # 20 km
+GROUPS = ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km")    # v9 reporting groups (pre-registered)
+PAYER = ("door-to-door (base)", "dealer pays the last mile")
 LEAD_BANDS = [(0, 100), (100, 300), (300, 500), (500, 700), (700, 5000)]
 V2_BANDS = [(50, 250), (250, 300), (300, 500), (500, 700), (700, 1500)]
 V2_ROAD_BELOW, V2_RAIL_ABOVE, V1_PASS = 250.0, 700.0, 0.80       # data/part2/published_modal_evidence.csv (M1, M3)
@@ -126,22 +134,28 @@ def rtsim_loading_demurrage():
 class Model:
     """One specification of the cost model; f_* are stress multipliers (1 = base)."""
 
-    def __init__(self, W, H, schedule=SCHEDULE_BASE, truck=CLASS_BASE, d=40.0, rule=RULES[0], f_road=1.0,
-                 f_rail=1.0, f_city=None, city_rate_nonmetro=None, T1=0.0):
+    def __init__(self, W, H, schedule=SCHEDULE_BASE, truck=CLASS_BASE, d=D_BASE, rule=RULES[0], f_road=1.0,
+                 f_rail=1.0, f_city=None, city_rate_nonmetro=None, T1=0.0, small_share=None, payer=PAYER[0]):
         self.W, self.H, self.schedule, self.truck, self.d, self.rule = W, H, schedule, truck, d, rule
         self.f_road, self.f_rail = f_road, f_rail
         self.f_city = f_road if f_city is None else f_city
         self.city_rate_nonmetro, self.T1 = city_rate_nonmetro, T1
+        self.small_share = CITY_SMALL_SHARE.value if small_share is None else small_share
+        self.payer = payer
 
     def with_(self, **kw):
         a = dict(W=self.W, H=self.H, schedule=self.schedule, truck=self.truck, d=self.d, rule=self.rule,
                  f_road=self.f_road, f_rail=self.f_rail, f_city=self.f_city,
-                 city_rate_nonmetro=self.city_rate_nonmetro, T1=self.T1)
+                 city_rate_nonmetro=self.city_rate_nonmetro, T1=self.T1, small_share=self.small_share,
+                 payer=self.payer)
         a.update(kw)
         return Model(**a)
 
     def city(self, metro):
-        rate = CITY_TRUCK_RATE.value if (metro or self.city_rate_nonmetro is None) else self.city_rate_nonmetro
+        """City leg (goods shed or depot -> customer), Rs/t; zero for the shipper when the dealer pays it."""
+        if self.payer == PAYER[1]:
+            return 0.0
+        rate = city_rate(self.small_share) if (metro or self.city_rate_nonmetro is None) else self.city_rate_nonmetro
         return rate * self.d * self.f_city
 
     def metro_flag(self, market_type):
@@ -170,7 +184,7 @@ def v1_share(model, c, road_km_col="road_km"):
 
 
 def v2_curve(model, fit, k_rail, ratios, metro=False):
-    """Model rail share at each lead: mean over freight quantiles and last-mile km 30/40/50 of 1[rail < road]."""
+    """Model rail share at each lead: mean over freight quantiles and last-mile km D_KM of 1[rail < road]."""
     out, n = np.zeros(len(GRID)), 0
     typ = np.array(["metro" if metro else "non-metro"] * len(GRID))
     for r in ratios.values():
@@ -223,8 +237,8 @@ def main():
                      f"{UNLOAD_DETENTION_H['mid'].value:.2f} h (E23 midpoint) - free time 9 h (Board Corr. 47), "
                      f"/ {R['t_per_wagon']:.2f} t per wagon (REGISTER)"),
         "wharfage": Input(0.0, "ASSUMED", "goods cleared within the 12 h removal free time (Board Corr. 47)"),
-        "C_city": Input(city_truck(40.0), "CITED+ASSUMED", f"light goods vehicle {CITY_TRUCK_RATE.value} Rs/t-km "
-                        f"(E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)"),
+        "C_city": Input(city_truck(D_BASE), "CITED+ASSUMED", f"city trucks {CITY_TRUCK_RATE.source}: "
+                        f"{CITY_TRUCK_RATE.value:.3f} Rs/t-km x {D_BASE:.0f} km (E29: 10-30 km)"),
     }
     common = {
         "packing": Input(CD["packing"], "COSTDATA", f"{FIRM_ID} packing"),
@@ -251,7 +265,7 @@ def main():
     rows = []
     for sym, name in [("T1", "first-mile truck"), ("W_a", "waiting at loading siding"), ("F", "rail freight"),
                       ("H_gs", "goods-shed transfer (unload, stack, reload)"), ("W_b", "demurrage at goods shed"),
-                      ("wharfage", "wharfage at goods shed"), ("C_city", "city-delivery truck (40 km)")]:
+                      ("wharfage", "wharfage at goods shed"), ("C_city", f"city-delivery truck ({D_BASE:.0f} km)")]:
         rows.append(dict(chain="rail", item=name, symbol=sym, rs_per_t=I[sym].value, tag=I[sym].tag,
                          source=I[sym].source))
     rows.append(dict(chain="rail freight detail", item="basic freight", symbol="F.basic", rs_per_t=R["basic"],
@@ -271,7 +285,8 @@ def main():
              f"{band0.source}; road km OSRM (data/part2/road_km.csv)"),
             ("road.depot", "depot transfer (unload, stack, reload)", HL["base"].value, "CITED+ASSUMED",
              HL["base"].source + "; ASSUMED equal to the goods-shed transfer"),
-            ("road.city", "city-delivery truck (40 km)", city_truck(40.0), "CITED+ASSUMED", I["C_city"].source)]:
+            ("road.city", f"city-delivery truck ({D_BASE:.0f} km)", city_truck(D_BASE), "CITED+ASSUMED",
+             I["C_city"].source)]:
         rows.append(dict(chain=f"road via depot ({pair_type} market, base)", item=name, symbol=sym, rs_per_t=v,
                          tag=tag, source=src))
     rows.append(dict(chain="road direct (alternative)", item=f"long-haul truck to the customer, {D_road:.1f} km",
@@ -282,7 +297,7 @@ def main():
     rows.append(dict(chain="cross-check (not used)", item="CostData F02 handling at railway terminal",
                      symbol="xc.H", rs_per_t=CD["H_b"], tag="COSTDATA", source="survey; the CWC transfer is used"))
     rows.append(dict(chain="cross-check (not used)", item="CostData F02 last mile", symbol="xc.T2",
-                     rs_per_t=CD["T2"], tag="COSTDATA", source="survey; NCAER small truck x 40 km is used"))
+                     rs_per_t=CD["T2"], tag="COSTDATA", source="survey; the NCAER truck mix x 20 km is used"))
     rows.append(dict(chain="information (taxes excluded both sides)", item="GST on rail freight", symbol="GST",
                      rs_per_t=R["gst"], tag="REGISTER", source="GST DETAILS TOTL GST / tonnes"))
     items = pd.DataFrame(rows)
@@ -327,7 +342,9 @@ def main():
     for truck in TRUCK_CLASS:
         add("long-haul truck class", truck, TRUCK_CLASS[truck].tag, base.with_(truck=truck))
     for d in D_KM:
-        add("last-mile km", f"{d:.0f} km", "ASSUMED (TA 30-50 km)", base.with_(d=d))
+        add("last-mile km", f"{d:.0f} km", "EXPERT (E29: 10-30 km)", base.with_(d=d))
+    for sh in (1.0, CITY_SMALL_SHARE.value, 0.6):
+        add("city truck mix (small-truck share)", f"{sh:.1f}", "ASSUMED (E29)", base.with_(small_share=sh))
     add("road alternative", "direct (HGV at night, 22:00-06:00)", "CITED", variant="direct")
     oat = pd.DataFrame(oat)
 
@@ -352,9 +369,9 @@ def main():
                                    base=(sched == SCHEDULE_BASE and truck == CLASS_BASE)))
     be = pd.DataFrame(be)
     C_rail_dir = C_rail0                                    # same rail chain
-    s_star_depot = (C_rail0 - HL["base"].value - city_truck(40)) / lh0      # road factor at which via depot = rail
+    s_star_depot = (C_rail0 - HL["base"].value - city_truck(D_BASE)) / lh0   # road factor at which via depot = rail
     s_star_direct = C_rail_dir / lh0
-    d_star_direct = (lh0 - (C_rail_dir - city_truck(40))) / CITY_TRUCK_RATE.value
+    d_star_direct = (lh0 - (C_rail_dir - city_truck(D_BASE))) / CITY_TRUCK_RATE.value
 
     # ---------------------------------------------------------------- 5. V1 (revealed preference)
     c = cod.dropna(subset=["rs_per_t"]).copy()
@@ -410,7 +427,7 @@ def main():
                                            road_km_basis=basis, ods=len(c), tonnes_mt=T / 1e6,
                                            rail_cheaper_share=s,
                                            base=(sched == SCHEDULE_BASE and truck == CLASS_BASE and hl == "base"
-                                                 and d == 40 and rule == RULES[0] and basis == BASIS_MAIN)))
+                                                 and d == D_BASE and rule == RULES[0] and basis == BASIS_MAIN)))
     v1 = pd.DataFrame(v1)
     s_base, cheap0 = v1_share(base, c)
     c["rail_cheaper"] = cheap0
@@ -463,33 +480,79 @@ def main():
 
     # ---------------------------------------------------------------- 7. leave-one-market-out
     specs = [(s, hl, d) for s in BAND_SCHEDULES for hl in HL for d in D_KM]
-    lomo = []
-    for (basis, col), m_out in [(b_, m_) for b_ in ((BASIS_MAIN, "road_km"), (BASIS_ALT, "road_km_alt"))
-                                for m_ in sorted(c.to.unique())]:
-        train, test = c[c.to != m_out], c[c.to == m_out]
-        fit_tr = cement_freight_fit(train)
-        rat_tr = ratio_quantiles(train, fit_tr)
-        best, best_s, n_ok = None, -1.0, 0
-        for s, hl, d in specs:
-            m = Model(W, HL[hl].value, s, CLASS_BASE, d)
-            if not v2_test(v2_curve(m, fit_tr, k_rail, rat_tr))["passes"]:
-                continue
-            n_ok += 1
-            sh, _ = v1_share(m, train, col)
-            if sh > best_s + 1e-12:
-                best, best_s = (s, hl, d), sh
-        if best is None:                         # no spec passes V2 on this fold: keep the base and flag it
-            best, best_s = (SCHEDULE_BASE, "base", 40.0), v1_share(base, train, col)[0]
-        m = Model(W, HL[best[1]].value, best[0], CLASS_BASE, best[2])
-        sh_out, _ = v1_share(m, test, col)
-        lomo.append(dict(road_km_basis=basis, market_left_out=m_out, market_type=test.market_type.iloc[0],
-                         ods=len(test),
-                         tonnes_mt=test.tonnes.sum() / 1e6, specs_passing_v2=n_ok, chosen_schedule=best[0],
-                         chosen_handling=best[1], chosen_d_km=best[2], v1_train=best_s, v1_left_out=sh_out))
-    lomo = pd.DataFrame(lomo)
+
+    def run_lomo(col, kw):
+        """One LOMO pass; kw = settings held fixed (payer view, truck mix). Returns fold rows and the
+        out-of-sample rail-cheaper flag of every OD (scored with the specification chosen without its market)."""
+        rows, oos_ = [], pd.Series(False, index=c.index)
+        for m_out in sorted(c.to.unique()):
+            train, test = c[c.to != m_out], c[c.to == m_out]
+            fit_tr = cement_freight_fit(train)
+            rat_tr = ratio_quantiles(train, fit_tr)
+            best, best_s, n_ok = None, -1.0, 0
+            for s, hl, d in specs:
+                m = Model(W, HL[hl].value, s, CLASS_BASE, d).with_(**kw)
+                if not v2_test(v2_curve(m, fit_tr, k_rail, rat_tr))["passes"]:
+                    continue
+                n_ok += 1
+                sh, _ = v1_share(m, train, col)
+                if sh > best_s + 1e-12:
+                    best, best_s = (s, hl, d), sh
+            if best is None:                     # no spec passes V2 on this fold: keep the base and flag it
+                best, best_s = (SCHEDULE_BASE, "base", D_BASE), v1_share(base.with_(**kw), train, col)[0]
+            m = Model(W, HL[best[1]].value, best[0], CLASS_BASE, best[2]).with_(**kw)
+            sh_out, ch = v1_share(m, test, col)
+            oos_[test.index] = ch
+            rows.append(dict(market_left_out=m_out, market_type=test.market_type.iloc[0], ods=len(test),
+                             tonnes_mt=test.tonnes.sum() / 1e6, specs_passing_v2=n_ok, chosen_schedule=best[0],
+                             chosen_handling=best[1], chosen_d_km=best[2], v1_train=best_s, v1_left_out=sh_out))
+        return pd.DataFrame(rows), oos_
+
+    lomo, oos = [], {}
+    for basis, col in ((BASIS_MAIN, "road_km"), (BASIS_ALT, "road_km_alt")):
+        f_, oos[basis] = run_lomo(col, {})
+        lomo.append(f_.assign(road_km_basis=basis))
+    lomo = pd.concat(lomo, ignore_index=True)[["road_km_basis"] + list(f_.columns)]
     lomo_oos = {b_: float((g.v1_left_out * g.tonnes_mt).sum() / g.tonnes_mt.sum())
                 for b_, g in lomo.groupby("road_km_basis")}
     v1_lomo = lomo_oos[BASIS_MAIN]
+
+    # ---------------------------------------------------------------- 7b. three groups (v9, pre-registered)
+    c["group"] = np.where(c.market_type == "metro", GROUPS[0], np.where(c.km_median >= 300, GROUPS[1], GROUPS[2]))
+
+    def by_group(ins, out):
+        res = []
+        for gname in GROUPS + ("all",):
+            g = c.index if gname == "all" else c.index[c.group == gname]
+            t = c.tonnes[g]
+            res.append(dict(group=gname, ods=len(g), tonnes_mt=t.sum() / 1e6, tonnes_share=t.sum() / T,
+                            v1_in_sample=float(t[ins[g].values].sum() / t.sum()),
+                            v1_out_of_sample=float(t[out[g].values].sum() / t.sum()),
+                            passes_v1=bool(t[out[g].values].sum() / t.sum() >= V1_PASS)))
+        return pd.DataFrame(res)
+
+    grp = by_group(pd.Series(cheap0, index=c.index), oos[BASIS_MAIN]).assign(setting="base (pass rule)")
+
+    # ---------------------------------------------------------------- 7c. reported apart from the pass rule (v9)
+    sens, grp_x = [], [grp]
+    for label, kw in ((f"payer view: {PAYER[1]}", dict(payer=PAYER[1])),
+                      ("truck mix: small share 1.0", dict(small_share=1.0)),
+                      ("truck mix: small share 0.6", dict(small_share=0.6))):
+        mk = base.with_(**kw)
+        s_in, ch_in = v1_share(mk, c)
+        f_, o_ = run_lomo("road_km", kw)
+        s_out = float((f_.v1_left_out * f_.tonnes_mt).sum() / f_.tonnes_mt.sum())
+        t2 = v2_test(v2_curve(mk, fit, k_rail, ratios))
+        cr, cd = pair(mk)
+        grp_x.append(by_group(pd.Series(ch_in, index=c.index), o_).assign(setting=label))
+        sens.append(dict(setting=label, v1_in_sample=s_in, v1_out_of_sample=s_out, v2_l50_km=t2["l50_km"],
+                         v2_passes=t2["passes"], **{f"v2_share_{k}": v for k, v in t2["bands"].items()},
+                         pair_rail=cr, pair_road=cd, pair_rail_minus_road=cr - cd,
+                         pair_verdict="rail cheaper" if cr < cd else "road cheaper",
+                         would_pass_rule=bool(s_out >= V1_PASS and t2["passes"])))
+    sens = pd.DataFrame(sens)
+    grp_all = pd.concat(grp_x, ignore_index=True)
+    grp_all = grp_all[["setting"] + [k for k in grp_all.columns if k != "setting"]]
 
     # ---------------------------------------------------------------- 8. omitted-factor stress test
     basic_share = R["basic"] / R["F"]
@@ -515,8 +578,9 @@ def main():
          dict(f_rail=1 - 0.12 * basic_share)),
         ("S7", "metro road delivered direct at night", "Kolkata markets: direct instead of via depot",
          "CITED: TP/25 allows HGV/MGV 22:00-06:00", dict(rule="all direct")),
-        ("S8", "non-metro last mile by a medium truck", "city truck in non-metro markets at 3.78 Rs/t-km",
-         "ASSUMED: NCAER fleet average where no LGV-only rule applies", dict(city_rate_nonmetro=3.78)),
+        ("S8", "non-metro last mile all by medium truck", "city truck in non-metro markets at 3.61 Rs/t-km",
+         "CITED: E19 NCAER Fig 4.14 medium truck 3.61 (v9; was the ASSUMED fleet average 3.78)",
+         dict(city_rate_nonmetro=MEDIUM_TRUCK_RATE.value)),
         ("S9", "transit damage of bagged cement in rail's extra handling", "LIMIT",
          "no opened source with a usable loss rate: recorded as a limit (Rs/t margin it must erase is reported)",
          None),
@@ -544,7 +608,7 @@ def main():
     # ---------------------------------------------------------------- 9. summary
     v1m = v1[(v1.rule == RULES[0]) & (v1.road_km_basis == BASIS_MAIN)]
     v1alt = v1[(v1.schedule == SCHEDULE_BASE) & (v1.truck == CLASS_BASE) & (v1.handling == "base")
-               & (v1.d_km == 40) & (v1.rule == RULES[0]) & (v1.road_km_basis == BASIS_ALT)]
+               & (v1.d_km == D_BASE) & (v1.rule == RULES[0]) & (v1.road_km_basis == BASIS_ALT)]
     S = dict(
         pair=f"{ORIGIN}->{DEST}", pair_market_type=pair_type, firm=CD["firm"],
         register=dict(rrs=R["rrs"], rrs_rate_valid=R["rrs_rate_valid"], tonnes_mt=round(R["tonnes"] / 1e6, 3),
@@ -564,14 +628,15 @@ def main():
         inputs={k: dict(value=round(v.value, 3), tag=v.tag, source=v.source) for k, v in I.items()},
         handling_levels={k: v.value for k, v in HL.items()},
         W_b_levels={k: round(v, 3) for k, v in W_b.items()}, W_a=round(RT["per_t"], 3),
-        base=dict(d_km=40, schedule=SCHEDULE_BASE, truck=CLASS_BASE, road_alternative="via depot",
+        base=dict(d_km=D_BASE, city_rate=round(CITY_TRUCK_RATE.value, 4), small_share=CITY_SMALL_SHARE.value,
+                  schedule=SCHEDULE_BASE, truck=CLASS_BASE, road_alternative="via depot",
                   C_rail=round(C_rail0, 2), C_road=round(C_road0, 2), rail_minus_road=round(C_rail0 - C_road0, 2),
                   C_road_direct=round(C_road0_dir, 2), rail_minus_road_direct=round(C_rail0 - C_road0_dir, 2),
                   road_factor_star_via_depot=round(s_star_depot, 3), road_factor_star_direct=round(s_star_direct, 3),
                   last_mile_star_direct_km=round(d_star_direct, 1)),
-        previous_version=dict(commit="955495c", note="one f + r x truck function; base road direct (R1)",
-                              rail_minus_road_R1=173.71, rail_minus_road_R2=-552.29, lead_star_R1_km=480.5,
-                              v1_R1=0.295, v1_R2=0.999),
+        previous_version=dict(commit="decad64", note="v8: frozen v7 rerun (last mile 40 km at 11.03; TERI East "
+                              "4.35 below 250 km)", rail_minus_road=-692.33, rail_minus_road_direct=-69.13,
+                              v1_base=0.619, v1_lomo=0.722, v2_l50_km=260.0, verdict="FAIL"),
         v1=dict(base=round(s_base, 3), passes=bool(s_base >= V1_PASS), threshold=V1_PASS, ods=len(c),
                 tonnes_mt=round(T / 1e6, 3),
                 metro_tonnes_share=round(float(c.tonnes[c.market_type == "metro"].sum() / T), 3),
@@ -611,19 +676,35 @@ def main():
                     change_a_conclusion=st[st.changes_a_conclusion.fillna(False).astype(bool)].id.tolist()),
         removal_free_time_h=REMOVAL_FREE_H.value,
         osrm=osrm_s,
-        frozen_rule_v7=dict(
+        frozen_rule_v9=dict(
             rule="PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one "
-                 "rerun, no other setting searched (docs/P1_V1_PREREGISTRATION.md, commit 50ebeec)",
-            lomo_out_of_sample_v1=round(v1_lomo, 3), v2_base_passes=bool(v2_base.v2_passes),
+                 "run, no other setting searched, last P1 calibration round (docs/P1B_V9_PREREGISTRATION.md, "
+                 "commit dc68cfe)",
+            lomo_out_of_sample_v1=round(v1_lomo, 3), v1_in_sample=round(s_base, 3),
+            v2_base_passes=bool(v2_base.v2_passes), v2_l50_km=v2_base.l50_km,
             verdict="PASS" if (v1_lomo >= V1_PASS and bool(v2_base.v2_passes)) else "FAIL",
+            groups={r_.group: dict(tonnes_mt=round(r_.tonnes_mt, 3), v1_in_sample=round(r_.v1_in_sample, 3),
+                                   v1_out_of_sample=round(r_.v1_out_of_sample, 3), passes_v1=bool(r_.passes_v1))
+                    for r_ in grp.itertuples()},
+            pair=dict(rail_minus_road_via_depot=round(C_rail0 - C_road0, 2),
+                      rail_minus_road_direct=round(C_rail0 - C_road0_dir, 2),
+                      verdict="rail cheaper" if C_rail0 < C_road0 else "road cheaper"),
             market_types=dict(metro=sorted(mt[mt.market_type == "metro"].code),
                               basis="CED and NACC checked against the TP/25 area on 19-Dec-2026 "
                                     "(data/part2/market_type.csv)")),
+        reported_apart={r_.setting: dict(v1_in_sample=round(r_.v1_in_sample, 3),
+                                         v1_out_of_sample=round(r_.v1_out_of_sample, 3), v2_l50_km=r_.v2_l50_km,
+                                         v2_passes=bool(r_.v2_passes),
+                                         pair_rail_minus_road=round(r_.pair_rail_minus_road, 2),
+                                         would_pass_rule=bool(r_.would_pass_rule))
+                        for r_ in sens.itertuples()},
+        city_trucks=dict(small=SMALL_TRUCK_RATE.value, medium=MEDIUM_TRUCK_RATE.value,
+                         small_share=CITY_SMALL_SHARE.value, effective=round(CITY_TRUCK_RATE.value, 4)),
     )
     os.makedirs(OUT, exist_ok=True)
     for name, df in (("P1_cost_items", items), ("P1_scenarios", sc), ("P1_oat", oat), ("P1_breakeven", be),
                      ("P1_v1_validation", v1), ("P1_v1_by_lead", v1_lead), ("P1_v1_by_market", v1_mkt),
-                     ("P1_v1_road_km", v1_od),
+                     ("P1_v1_road_km", v1_od), ("P1_v1_groups", grp_all), ("P1_v9_sensitivities", sens),
                      ("P1_v2_curve", curve), ("P1_v2_bands", bands), ("P1_lomo", lomo), ("P1_stress", st)):
         df.round(6).to_csv(os.path.join(OUT, f"{name}.csv"), index=False)
     json.dump(S, open(os.path.join(OUT, "P1_summary.json"), "w"), indent=1, default=float)
@@ -635,7 +716,9 @@ def main():
     print(be[be.base][["d_km", "market_type", "crossings_km", "first_rail_cheaper_km"]].to_string(index=False))
     print(f"V1: {S['v1']}")
     print(f"OSRM: {json.dumps(osrm_s, indent=1)}")
-    print(f"frozen rule v7: {S['frozen_rule_v7']}")
+    print(f"frozen rule v9: {json.dumps(S['frozen_rule_v9'], indent=1)}")
+    print(grp_all.round(3).to_string(index=False))
+    print(sens.round(3).to_string(index=False))
     print(v1_lead.round(3).to_string(index=False))
     print(f"V2 base: {S['v2']}")
     print(lomo[["road_km_basis", "market_left_out", "specs_passing_v2", "chosen_schedule", "chosen_handling", "chosen_d_km",

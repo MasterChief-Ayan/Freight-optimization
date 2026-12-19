@@ -109,3 +109,24 @@ pairs break these rules is graded X. JSJB and RCLM are X (their PIN lies in Howr
 - `published_modal_evidence.csv`: the published cement modal evidence used by validation test V2 (CMA, NITI Aayog,
   TERI 2019), with what each statement is used for.
 
+## Final P1 round v9 (19-Dec-2026; `docs/P1B_V9_PREREGISTRATION.md`)
+These inputs live in `part2/cost.py`, each with its source.
+
+- **Last mile (goods shed or depot -> customer): 10 / 20 / 30 km, base 20 km, in every market.** Source: E29, Ranit
+  Senapati (research scholar), personal communication by WhatsApp, 19-Dec-2026, relayed by Ayan: "10-30 km is a good
+  estimate; same in less populated areas".
+- **City trucks:**
+  - small truck for dealer deliveries: 11.03 Rs/t-km;
+  - medium truck for large sites: 3.61 Rs/t-km;
+  - both from NCAER/DPIIT 2025 (E19) Fig 4.14, p. 63.
+- **Truck split by tonnes: 80 % small, 20 % medium (ASSUMED).** Basis (E29): delivery usually goes to a dealer by small
+  truck, and direct to a large site by medium truck only for unusually large orders. The effective rate is 9.546
+  Rs/t-km. Big trailers are not used in cities (E29), so the 55-t class applies only to the long haul.
+- **Short-haul road rates:** NCAER Fig 4.13 (p. 61) gives road cost by trip-distance class (national, 2023-24): up to
+  50 km 7.14; 51-100 km 6.77; 101-200 km 4.51; 201-500 km 3.31 Rs/t-km.
+  - East schedule: the NCAER classes are used below 200 km. TERI East 4.35 is extended to 200-250 km (ASSUMED).
+  - No East-specific short-haul rate was found. National rates likely understate the East.
+  - A class rate applies to the whole trip, so trip cost steps down at the class edges (50, 100, 200 km). This shows up
+    as short-lived break-even crossings near 95-96 km (`P1_breakeven.csv`).
+- **Reading the NCAER pages:** both figures were read as page images from the DPIIT copy of the report
+  (master-dpiit.digifootprint.gov.in), because the ncaer.org copy is behind a bot check.

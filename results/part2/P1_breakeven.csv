@@ -1,37 +1,37 @@
 schedule,truck,d_km,market_type,road_alternative,rail_cheaper_at_100km,rail_cheaper_at_1500km,n_crossings,crossings_km,first_rail_cheaper_km,base
-East (TERI 2020),fleet average,30.0,metro,via depot,True,True,1,52 (rail cheaper beyond),51.902962,True
-East (TERI 2020),fleet average,30.0,non-metro,direct,False,True,1,220 (rail cheaper beyond),220.200789,True
-East (TERI 2020),fleet average,40.0,metro,via depot,True,True,1,52 (rail cheaper beyond),51.902962,True
-East (TERI 2020),fleet average,40.0,non-metro,direct,False,True,1,256 (rail cheaper beyond),256.393517,True
-East (TERI 2020),fleet average,50.0,metro,via depot,True,True,1,52 (rail cheaper beyond),51.902962,True
-East (TERI 2020),fleet average,50.0,non-metro,direct,False,True,1,293 (rail cheaper beyond),292.586246,True
-East (TERI 2020),55-t trailer,30.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
-East (TERI 2020),55-t trailer,30.0,non-metro,direct,False,False,0,,,False
-East (TERI 2020),55-t trailer,40.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
-East (TERI 2020),55-t trailer,40.0,non-metro,direct,False,False,0,,,False
-East (TERI 2020),55-t trailer,50.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
-East (TERI 2020),55-t trailer,50.0,non-metro,direct,False,False,0,,,False
-East (TERI 2020),6-t light truck,30.0,metro,via depot,True,True,0,,0.0,False
-East (TERI 2020),6-t light truck,30.0,non-metro,direct,True,True,1,57 (rail cheaper beyond),57.245885,False
-East (TERI 2020),6-t light truck,40.0,metro,via depot,True,True,0,,0.0,False
-East (TERI 2020),6-t light truck,40.0,non-metro,direct,True,True,1,67 (rail cheaper beyond),66.654956,False
-East (TERI 2020),6-t light truck,50.0,metro,via depot,True,True,0,,0.0,False
-East (TERI 2020),6-t light truck,50.0,non-metro,direct,True,True,1,76 (rail cheaper beyond),76.064026,False
-National (NCAER 2025),fleet average,30.0,metro,via depot,True,True,1,64 (rail cheaper beyond),64.433663,False
-National (NCAER 2025),fleet average,30.0,non-metro,direct,False,True,1,273 (rail cheaper beyond),273.362886,False
-National (NCAER 2025),fleet average,40.0,metro,via depot,True,True,1,64 (rail cheaper beyond),64.433663,False
-National (NCAER 2025),fleet average,40.0,non-metro,direct,False,True,3,318 (rail cheaper beyond);481 (road cheaper beyond);491 (rail cheaper beyond),318.293464,False
-National (NCAER 2025),fleet average,50.0,metro,via depot,True,True,1,64 (rail cheaper beyond),64.433663,False
-National (NCAER 2025),fleet average,50.0,non-metro,direct,False,True,3,363 (rail cheaper beyond);481 (road cheaper beyond);560 (rail cheaper beyond),363.224041,False
+East (TERI 2020; NCAER below 200 km),fleet average,10.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,True
+East (TERI 2020; NCAER below 200 km),fleet average,10.0,non-metro,direct,False,True,3,78 (rail cheaper beyond);96 (road cheaper beyond);136 (rail cheaper beyond),78.298048,True
+East (TERI 2020; NCAER below 200 km),fleet average,20.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,True
+East (TERI 2020; NCAER below 200 km),fleet average,20.0,non-metro,direct,False,True,3,95 (rail cheaper beyond);96 (road cheaper beyond);165 (rail cheaper beyond),95.455252,True
+East (TERI 2020; NCAER below 200 km),fleet average,30.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,True
+East (TERI 2020; NCAER below 200 km),fleet average,30.0,non-metro,direct,False,True,1,206 (rail cheaper beyond),205.592446,True
+East (TERI 2020; NCAER below 200 km),55-t trailer,10.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,10.0,non-metro,direct,False,False,0,,,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,20.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,20.0,non-metro,direct,False,False,0,,,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,30.0,metro,via depot,False,False,2,477 (rail cheaper beyond);721 (road cheaper beyond),477.371924,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,30.0,non-metro,direct,False,False,0,,,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,10.0,metro,via depot,True,True,0,,0.0,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,10.0,non-metro,direct,True,True,1,22 (rail cheaper beyond),21.57929,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,20.0,metro,via depot,True,True,0,,0.0,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,20.0,non-metro,direct,True,True,1,26 (rail cheaper beyond),26.307892,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,30.0,metro,via depot,True,True,0,,0.0,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,30.0,non-metro,direct,True,True,1,31 (rail cheaper beyond),31.036494,False
+National (NCAER 2025),fleet average,10.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,False
+National (NCAER 2025),fleet average,10.0,non-metro,direct,False,True,5,78 (rail cheaper beyond);96 (road cheaper beyond);136 (rail cheaper beyond);193 (road cheaper beyond);222 (rail cheaper beyond),78.298048,False
+National (NCAER 2025),fleet average,20.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,False
+National (NCAER 2025),fleet average,20.0,non-metro,direct,False,True,5,95 (rail cheaper beyond);96 (road cheaper beyond);165 (rail cheaper beyond);192 (road cheaper beyond);270 (rail cheaper beyond),95.455252,False
+National (NCAER 2025),fleet average,30.0,metro,via depot,True,True,1,27 (rail cheaper beyond),26.590977,False
+National (NCAER 2025),fleet average,30.0,non-metro,direct,False,True,1,319 (rail cheaper beyond),318.664273,False
+National (NCAER 2025),55-t trailer,10.0,metro,via depot,False,False,0,,,False
+National (NCAER 2025),55-t trailer,10.0,non-metro,direct,False,False,0,,,False
+National (NCAER 2025),55-t trailer,20.0,metro,via depot,False,False,0,,,False
+National (NCAER 2025),55-t trailer,20.0,non-metro,direct,False,False,0,,,False
 National (NCAER 2025),55-t trailer,30.0,metro,via depot,False,False,0,,,False
 National (NCAER 2025),55-t trailer,30.0,non-metro,direct,False,False,0,,,False
-National (NCAER 2025),55-t trailer,40.0,metro,via depot,False,False,0,,,False
-National (NCAER 2025),55-t trailer,40.0,non-metro,direct,False,False,0,,,False
-National (NCAER 2025),55-t trailer,50.0,metro,via depot,False,False,0,,,False
-National (NCAER 2025),55-t trailer,50.0,non-metro,direct,False,False,0,,,False
+National (NCAER 2025),6-t light truck,10.0,metro,via depot,True,True,0,,0.0,False
+National (NCAER 2025),6-t light truck,10.0,non-metro,direct,True,True,1,22 (rail cheaper beyond),21.57929,False
+National (NCAER 2025),6-t light truck,20.0,metro,via depot,True,True,0,,0.0,False
+National (NCAER 2025),6-t light truck,20.0,non-metro,direct,True,True,1,26 (rail cheaper beyond),26.307892,False
 National (NCAER 2025),6-t light truck,30.0,metro,via depot,True,True,0,,0.0,False
-National (NCAER 2025),6-t light truck,30.0,non-metro,direct,True,True,1,67 (rail cheaper beyond),67.152729,False
-National (NCAER 2025),6-t light truck,40.0,metro,via depot,True,True,0,,0.0,False
-National (NCAER 2025),6-t light truck,40.0,non-metro,direct,True,True,1,78 (rail cheaper beyond),78.190113,False
-National (NCAER 2025),6-t light truck,50.0,metro,via depot,True,True,0,,0.0,False
-National (NCAER 2025),6-t light truck,50.0,non-metro,direct,True,True,1,89 (rail cheaper beyond),89.227496,False
+National (NCAER 2025),6-t light truck,30.0,non-metro,direct,True,True,1,31 (rail cheaper beyond),31.036494,False

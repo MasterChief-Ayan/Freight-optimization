@@ -65,9 +65,9 @@
    "source": "goods cleared within the 12 h removal free time (Board Corr. 47)"
   },
   "C_city": {
-   "value": 441.2,
+   "value": 190.92,
    "tag": "CITED+ASSUMED",
-   "source": "light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)"
+   "source": "city trucks mix 80% small (11.03) + 20% medium (3.61), E19 Fig 4.14 and E29: 9.546 Rs/t-km x 20 km (E29: 10-30 km)"
   }
  },
  "handling_levels": {
@@ -82,66 +82,69 @@
  },
  "W_a": 30.795,
  "base": {
-  "d_km": 40,
-  "schedule": "East (TERI 2020)",
+  "d_km": 20.0,
+  "city_rate": 9.546,
+  "small_share": 0.8,
+  "schedule": "East (TERI 2020; NCAER below 200 km)",
   "truck": "fleet average",
   "road_alternative": "via depot",
-  "C_rail": 1170.18,
-  "C_road": 1862.51,
+  "C_rail": 919.9,
+  "C_road": 1612.23,
   "rail_minus_road": -692.33,
   "C_road_direct": 1239.31,
-  "rail_minus_road_direct": -69.13,
+  "rail_minus_road_direct": -319.41,
   "road_factor_star_via_depot": 0.441,
-  "road_factor_star_direct": 0.944,
-  "last_mile_star_direct_km": 46.3
+  "road_factor_star_direct": 0.742,
+  "last_mile_star_direct_km": 53.5
  },
  "previous_version": {
-  "commit": "955495c",
-  "note": "one f + r x truck function; base road direct (R1)",
-  "rail_minus_road_R1": 173.71,
-  "rail_minus_road_R2": -552.29,
-  "lead_star_R1_km": 480.5,
-  "v1_R1": 0.295,
-  "v1_R2": 0.999
+  "commit": "decad64",
+  "note": "v8: frozen v7 rerun (last mile 40 km at 11.03; TERI East 4.35 below 250 km)",
+  "rail_minus_road": -692.33,
+  "rail_minus_road_direct": -69.13,
+  "v1_base": 0.619,
+  "v1_lomo": 0.722,
+  "v2_l50_km": 260.0,
+  "verdict": "FAIL"
  },
  "v1": {
-  "base": 0.619,
-  "passes": false,
+  "base": 0.845,
+  "passes": true,
   "threshold": 0.8,
   "ods": 427,
   "tonnes_mt": 26.905,
   "metro_tonnes_share": 0.263,
-  "all_direct": 0.564,
-  "all_via_depot": 0.991,
+  "all_direct": 0.83,
+  "all_via_depot": 0.998,
   "range_all_specs": [
-   0.0,
-   0.994
+   0.006,
+   1.0
   ],
-  "alt_road_km": 0.696,
-  "metro": 0.972,
-  "non_metro": 0.494,
+  "alt_road_km": 0.93,
+  "metro": 0.995,
+  "non_metro": 0.792,
   "non_metro_100_500km_tonnes_share": 0.474,
   "best_v2_passing_spec": {
-   "OSRM where measured, else straight line (base)": 0.722,
-   "rail km x road/rail (pair)": 0.826
+   "OSRM where measured, else straight line (base)": NaN,
+   "rail km x road/rail (pair)": NaN
   },
   "lomo_out_of_sample": {
-   "OSRM where measured, else straight line (base)": 0.722,
-   "rail km x road/rail (pair)": 0.826
+   "OSRM where measured, else straight line (base)": 0.845,
+   "rail km x road/rail (pair)": 0.93
   }
  },
  "v2": {
   "base_bands": {
-   "50-250": 0.047,
-   "250-300": 0.627,
-   "300-500": 0.997,
+   "50-250": 0.417,
+   "250-300": 1.0,
+   "300-500": 1.0,
    "500-700": 1.0,
-   "700-1500": 0.995
+   "700-1500": 1.0
   },
-  "base_l50_km": 260.0,
-  "passes": true,
+  "base_l50_km": 170.0,
+  "passes": false,
   "metro_bands": {
-   "50-250": 0.96,
+   "50-250": 1.0,
    "250-300": 1.0,
    "300-500": 1.0,
    "500-700": 1.0,
@@ -151,7 +154,7 @@
    "road_dominant_below_km": 250.0,
    "rail_dominant_above_km": 700.0
   },
-  "specs_passing": 6,
+  "specs_passing": 0,
   "specs_total": 18,
   "freight_ratio_quantiles": {
    "0.1": 0.889,
@@ -164,23 +167,23 @@
  "lomo": {
   "folds_per_basis": 27,
   "out_of_sample_v1": {
-   "OSRM where measured, else straight line (base)": 0.722,
-   "rail km x road/rail (pair)": 0.826
+   "OSRM where measured, else straight line (base)": 0.845,
+   "rail km x road/rail (pair)": 0.93
   },
-  "folds_with_no_v2_spec": 0,
+  "folds_with_no_v2_spec": 54,
   "chosen_specs": [
    [
     "OSRM where measured, else straight line (base)",
-    "East (TERI 2020)",
-    "low",
-    "30.0",
+    "East (TERI 2020; NCAER below 200 km)",
+    "base",
+    "20.0",
     "27"
    ],
    [
     "rail km x road/rail (pair)",
-    "East (TERI 2020)",
-    "low",
-    "30.0",
+    "East (TERI 2020; NCAER below 200 km)",
+    "base",
+    "20.0",
     "27"
    ]
   ]
@@ -188,13 +191,7 @@
  "stress": {
   "factors_quantified": 8,
   "limits": 2,
-  "change_a_conclusion": [
-   "S1",
-   "S2",
-   "S3",
-   "S5",
-   "S8"
-  ]
+  "change_a_conclusion": []
  },
  "removal_free_time_h": 12.0,
  "osrm": {
@@ -251,11 +248,44 @@
   },
   "source": "OSRM table, router.project-osrm.org, OpenStreetMap data (c) OpenStreetMap contributors, ODbL"
  },
- "frozen_rule_v7": {
-  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one rerun, no other setting searched (docs/P1_V1_PREREGISTRATION.md, commit 50ebeec)",
-  "lomo_out_of_sample_v1": 0.722,
-  "v2_base_passes": true,
+ "frozen_rule_v9": {
+  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one run, no other setting searched, last P1 calibration round (docs/P1B_V9_PREREGISTRATION.md, commit dc68cfe)",
+  "lomo_out_of_sample_v1": 0.845,
+  "v1_in_sample": 0.845,
+  "v2_base_passes": false,
+  "v2_l50_km": 170.0,
   "verdict": "FAIL",
+  "groups": {
+   "Kolkata": {
+    "tonnes_mt": 7.064,
+    "v1_in_sample": 0.995,
+    "v1_out_of_sample": 0.995,
+    "passes_v1": true
+   },
+   "non-metro >= 300 km": {
+    "tonnes_mt": 9.876,
+    "v1_in_sample": 1.0,
+    "v1_out_of_sample": 1.0,
+    "passes_v1": true
+   },
+   "non-metro < 300 km": {
+    "tonnes_mt": 9.965,
+    "v1_in_sample": 0.586,
+    "v1_out_of_sample": 0.586,
+    "passes_v1": false
+   },
+   "all": {
+    "tonnes_mt": 26.905,
+    "v1_in_sample": 0.845,
+    "v1_out_of_sample": 0.845,
+    "passes_v1": true
+   }
+  },
+  "pair": {
+   "rail_minus_road_via_depot": -692.33,
+   "rail_minus_road_direct": -319.41,
+   "verdict": "rail cheaper"
+  },
   "market_types": {
    "metro": [
     "CED",
@@ -263,5 +293,37 @@
    ],
    "basis": "CED and NACC checked against the TP/25 area on 19-Dec-2026 (data/part2/market_type.csv)"
   }
+ },
+ "reported_apart": {
+  "payer view: dealer pays the last mile": {
+   "v1_in_sample": 0.978,
+   "v1_out_of_sample": 0.978,
+   "v2_l50_km": 70.0,
+   "v2_passes": false,
+   "pair_rail_minus_road": -692.33,
+   "would_pass_rule": false
+  },
+  "truck mix: small share 1.0": {
+   "v1_in_sample": 0.808,
+   "v1_out_of_sample": 0.808,
+   "v2_l50_km": 180.0,
+   "v2_passes": false,
+   "pair_rail_minus_road": -692.33,
+   "would_pass_rule": false
+  },
+  "truck mix: small share 0.6": {
+   "v1_in_sample": 0.886,
+   "v1_out_of_sample": 0.886,
+   "v2_l50_km": 160.0,
+   "v2_passes": false,
+   "pair_rail_minus_road": -692.33,
+   "would_pass_rule": false
+  }
+ },
+ "city_trucks": {
+  "small": 11.03,
+  "medium": 3.61,
+  "small_share": 0.8,
+  "effective": 9.546
  }
 }
