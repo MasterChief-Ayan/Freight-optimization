@@ -1,0 +1,25 @@
+code,firm,grade,basis,costdata_firm
+NVCL,Nuvoco Vistas Corporation Ltd,A,CAG Traffic Audit names siding JBCT as Nuvoco's; all 3549 JBCT RRs carry consignor NVCL,F02
+UTCL,UltraTech Cement Ltd,A,CAG Traffic Audit names siding UCSD (served by Dhutra) as UltraTech's (spelled 'Altra Tech' in the audit); erail names UCLH and UCPD as UltraTech; consignor UTCL on them,F06
+ACC,ACC Ltd (Associated Cement Companies),A,CAG Traffic Audit names siding ACCJ as ACC's; erail names SNFC as ACC; consignor ACC on them,
+AMBC,Ambuja Cements Ltd,A,CAG Traffic Audit names siding ACSY as Ambuja's; erail names MRLB and PACT as Ambuja; consignor AMBC on them,
+DALM,Dalmia Cement,A,CAG Traffic Audit names siding PBJT as Dalmia Cement East's and OCIG as Orissa Cement Rajgangpur; consignor DALM on both,F01
+JSCL,JSW Cement Ltd,A,CAG Traffic Audit names siding JSJB as JSW Cement's; consignor JSCL on JSJB,
+EMAC,Emami Cement Ltd,B,erail names siding PECP as Emami Cement; consignor EMAC on PECP,
+RAMC,The Ramco Cements Ltd,B,erail names sidings RCLM and MRCJ as Ramco; consignor RAMC on them,
+SREE,Shree Cement Ltd,B,erail names siding PSMM as Shree Cement; consignor SREE on PSMM,
+BRLC,Birla Corporation Ltd (code reading only),C,siding DGCW is named Durgapur Cement Works (no firm name in the public name); code resembles Birla Corporation,F05
+SCG,Star Cement (code reading only),C,origin STAR; code only,F07
+PNCL,Penna Cement (code reading only),C,code only,F08
+ICML,unresolved,C,code only,
+SPCV,unresolved,C,code only,
+CCC,unresolved,C,code only,
+RECC,unresolved,C,code only,
+PRC,unresolved,C,code only,
+DCMT,unresolved,C,code only,
+DCNL,unresolved,C,code only,
+JSPL,unresolved,C,code only,
+JKC,unresolved,C,code only,
+MHIL,unresolved,C,code only,
+ACCS,unresolved (ACC family?),C,origin SNFC (ACC siding); code only,
+JSPK,unresolved,C,code only,

@@ -1,0 +1,29 @@
+code,name,zone,division,state,district,pin,serving_code,serving_basis,source,retrieved
+JBCT,M/s Lafarge India Ltd siding (Nuvoco Vistas Corp. Ltd),SER,CKP,Jharkhand,East Singhbhum,831016,SLJR,CAG Traffic Audit: Nuvoco siding served by Salgajhari,https://erail.in/stations/JBCT ; https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+CED,Cossipore Road (goods shed),ER,SDAH,West Bengal,Kolkata,700030,,,https://erail.in/stations/CED,2026-12-19
+DMSJ,Daulatpur siding and mineral siding JMP,ER,MLDT,Bihar,Munger,811214,JMP,name suffix JMP = Jamalpur Jn,https://erail.in/stations/DMSJ,2026-12-19
+SBGG,Sahibganj public siding,ER,MLDT,Jharkhand,Sahebganj,816109,SBG,name: Sahibganj,https://erail.in/stations/SBGG,2026-12-19
+SPGJ,M/s SFA Logistics Park Pvt Ltd Gati Shakti Multi-Modal Cargo Terminal,ER,HWH,West Bengal,Hooghly,712310,,,https://erail.in/stations/SPGJ,2026-12-19
+PCLS,Pirpainti coal loading siding PPT,ER,MLDT,Bihar,Bhagalpur,813209,PPT,name suffix PPT = Pirpainti,https://erail.in/stations/PCLS,2026-12-19
+BNJ,Bangaon Jn,ER,SDAH,West Bengal,North 24 Parganas,743235,,,https://erail.in/stations/BNJ,2026-12-19
+DGCW,Durgapur Cement Works Andal,ER,ASN,West Bengal,Paschim Bardhaman,713321,UDL,name: Andal = Andal Jn,https://erail.in/stations/DGCW,2026-12-19
+PECP,M/s Emami Cement Ltd siding,ER,ASN,West Bengal,Paschim Bardhaman,713148,,,https://erail.in/stations/PECP,2026-12-19
+UCSD,UltraTech Cemco Ltd siding,SER,CKP,Odisha,Jharsuguda,768202,DTV,CAG Traffic Audit: served by Dhutra (DTV),https://erail.in/stations/UCSD ; https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+MCCS,M/s Sonar Bangla Cement siding Gankar,ER,MLDT,West Bengal,Murshidabad,742227,GALE,name: Gankar,https://erail.in/stations/MCCS,2026-12-19
+PSMM,M/s Shree Cement Ltd siding,SER,CKP,Jharkhand,Saraikela Kharsawan,831002,,,https://erail.in/stations/PSMM,2026-12-19
+JCWS,Jamul Cement Works Ltd BIA,SECR,R,Chhattisgarh,Durg,490021,BIA,name suffix BIA = Bhilai,https://erail.in/stations/JCWS,2026-12-19
+ACSY,Ambuja Cement Eastern Ltd siding (Sankrail),SER,KGP,West Bengal,Howrah,711302,SEL,CAG Traffic Audit: Ambuja Cement Sankrail yard,https://erail.in/stations/ACSY ; https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+UCLH,UltraTech Cement Ltd siding,SECR,R,Chhattisgarh,Baloda Bazar,493113,,,https://erail.in/stations/UCLH,2026-12-19
+UCPD,UltraTech Cement Ltd unit Patliputra Cement Works,ECR,DNR,Bihar,Patna,,,,https://erail.in/stations/UCPD,2026-12-19
+RCLM,M/s Ramco Cements Ltd siding,SER,KGP,West Bengal,Medinipur West,711106,,,https://erail.in/stations/RCLM,2026-12-19
+JSJB,M/s JSW Cement Ltd siding,SER,ADRA,West Bengal,Medinipur East,711412,,,https://erail.in/stations/JSJB ; https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+MLTC,L & T Cement siding DGR,ER,ASN,West Bengal,Paschim Bardhaman,713212,DGR,name suffix DGR = Durgapur,https://erail.in/stations/MLTC,2026-12-19
+MGCH,Grasim Cement siding,SECR,R,Chhattisgarh,Baloda Bazar,493113,,,https://erail.in/stations/MGCH,2026-12-19
+SNFC,Associated Cement Co. siding (Sindri),ECR,DHN,Jharkhand,Dhanbad,828124,,,https://erail.in/stations/SNFC,2026-12-19
+MRCJ,M/s Ramco Cements Ltd siding served by Jaggayapet Town,SCR,SC,Andhra Pradesh,Krishna,521457,,,https://erail.in/stations/MRCJ,2026-12-19
+MRLB,Ambuja Cements Ltd siding,SECR,R,Chhattisgarh,Baloda Bazar,493118,,,https://erail.in/stations/MRLB,2026-12-19
+PMLR,M/s Lafarge India Pvt Ltd siding,ER,ASN,West Bengal,Bankura,722183,,,https://erail.in/stations/PMLR,2026-12-19
+PACT,Ambuja Cement siding,ER,MLDT,West Bengal,Murshidabad,742212,,,https://erail.in/stations/PACT,2026-12-19
+PBJT,Private siding of M/s Dalmia Cement East Ltd,,,Jharkhand,,,TKB,CAG Traffic Audit: served by Tupkadih (CAG code TKD; public list code TKB),https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+ACCJ,Assisted siding of M/s ACC Ltd,SER,CKP,Jharkhand,,,JNK,CAG Traffic Audit: served by Jhinkpani (JNK),https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19
+OCIG,Orissa Cement Ltd Rajgangpur,SER,,Odisha,Sundargarh,,GP,CAG Traffic Audit: Rajgangpur,https://www.cag.gov.in/uploads/media/Traffic-Audit-20200703174643.pdf,2026-12-19

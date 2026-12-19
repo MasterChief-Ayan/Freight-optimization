@@ -20,3 +20,6 @@ data/processed/
 *.fdb_latexmk
 *.synctex.gz
 thesis/**/*.log
+
+# external public datasets downloaded by tools/fetch_external.py (pinned commits; see data/part2/README.md)
+data/external/

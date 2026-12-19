@@ -2,6 +2,7 @@
 # Reproduce every result of the project, in dependency order.
 #   bash run_all.sh            full run  (~17 min on a 2-core cloud machine; Layers 5-6 are the slowest)
 #   bash run_all.sh quick      70 integrity checks + calibration report only (~1 min)
+#   bash run_all.sh part2      Part II (MTP-2) layers only, with their checks (~1 min)
 # All outputs (charts, CSVs, logs) are written to results/.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,6 +17,19 @@ python3 -m rtsim.calibration > results/calibration_report.txt
 echo ">>> provenance table -> results/calibration_report.txt"
 
 if [[ "${1:-}" == "quick" ]]; then exit 0; fi
+
+part2() {
+  # Part II (MTP-2): OD table, station master, cement goods-shed markets (layer P0) + checks
+  if [ -d data/raw/RR_base_IN_freight_details ]; then
+    mkdir -p results/part2
+    echo ">>> Part II P0 (data foundation)"
+    python3 tools/fetch_external.py
+    python3 tools/od_table.py > results/part2/p0.log 2>&1
+    python3 part2/figures/gen_fig_p0_pareto.py > /dev/null
+    python3 tools/verify_part2.py | tee results/part2/verify_part2.log
+  fi
+}
+if [[ "${1:-}" == "part2" ]]; then part2; exit 0; fi
 
 for l in 0 1 2 3 4; do
   echo ">>> Layer $l"
@@ -43,4 +57,5 @@ python3 experiments/run_layer9_capacity.py > results/l9.log 2>&1
 echo ">>> extension checks"
 python3 tools/verify_extensions.py | tee results/verify_extensions.log
 python3 tools/make_prof_charts.py > /dev/null
+part2
 echo ">>> done - see results/"

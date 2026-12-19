@@ -113,10 +113,20 @@ config ─► terminal (+admin, +trucks) ─► eventlog ─► accounting ─�
 pip install -r requirements.txt
 bash run_all.sh quick               # 70 model checks + provenance table (~1 min)
 bash run_all.sh                     # regenerate everything in results/ (~15 min, 2 cores)
+bash run_all.sh part2               # Part II only: OD table, station master, cement markets + checks (~1 min)
 python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
-Integrity: **107/107 checks pass** (70 model + 37 extensions).
+Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
+`tools/verify_part2.py` (28 for layer P0).
+
+## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
+
+Which origin -> terminal -> market choices minimise door-to-door cost per tonne (truck first/last mile + terminal +
+rail), how much could be saved against today's flows, and which levers matter most. First case: Eastern Railway
+cement delivered through goods sheds; Part I's simulation enters as the terminal (congestion and capacity) module.
+Layer P0 (done): `tools/od_table.py` builds the OD table of the register (6,454 pairs), a graded station master
+(public sources, see `data/part2/README.md`) and the 27 cement goods-shed markets -> `results/part2/`.
 
 ## Data
 

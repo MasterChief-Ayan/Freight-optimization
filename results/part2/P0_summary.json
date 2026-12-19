@@ -1,0 +1,169 @@
+{
+ "rrs": 220395,
+ "tonnes_mt": 508.55,
+ "freight_rs_cr": 41398.4,
+ "od_pairs": 6454,
+ "origins": 1192,
+ "destinations": 231,
+ "rrs_rate_excluded": 307,
+ "rrs_nominal_freight": 15,
+ "pairs_for_50_80_90": [
+  67,
+  420,
+  971
+ ],
+ "top10_50_100_share": [
+  22.6,
+  45.1,
+  57.0
+ ],
+ "rate_definition": "D1: sum(freight)/sum(tonnes) and sum(freight)/sum(tonne-km) over rate-valid RRs",
+ "rs_per_tkm": {
+  "CEMENT": 1.72,
+  "CLINKER": 1.62,
+  "COAL": 2.81,
+  "CONTAINERS": 1.0,
+  "FERTILISER": 1.52,
+  "FOODGRAINS": 1.43,
+  "GYPSUM": 1.95,
+  "IRON & STEEL": 2.43,
+  "IRON ORE": 2.39,
+  "MANGANESE ORE": 2.0,
+  "OTHER": 1.47,
+  "POL": 2.11,
+  "RAILWAY MATERIAL": 3.95,
+  "SALT": 1.29,
+  "SLAG": 1.9,
+  "STEEL-PLANT FLUX (limestone/dolomite)": 1.76
+ },
+ "rs_tkm_rr_median_27nov": {
+  "CEMENT": 1.82,
+  "CLINKER": 1.65,
+  "COAL": 3.38,
+  "CONTAINERS": 1.17,
+  "FERTILISER": 1.64,
+  "FOODGRAINS": 1.47,
+  "GYPSUM": 1.96,
+  "IRON & STEEL": 2.34,
+  "IRON ORE": 2.38,
+  "MANGANESE ORE": 2.09,
+  "OTHER": 2.06,
+  "POL": 2.22,
+  "RAILWAY MATERIAL": 6.53,
+  "SALT": 1.3,
+  "SLAG": 1.98,
+  "STEEL-PLANT FLUX (limestone/dolomite)": 1.88
+ },
+ "od_conservation": {
+  "rrs": 220395,
+  "tonnes_mt": 508.55,
+  "freight_rs_cr": 41398.4
+ },
+ "stations": {
+  "codes": 1336,
+  "by_grade": {
+   "A": 684,
+   "-": 624,
+   "B": 13,
+   "C": 13,
+   "X": 2
+  },
+  "suspect_X": [
+   "JSJB",
+   "RCLM"
+  ],
+  "origin_tonne_share_located": 0.236,
+  "dest_tonne_share_located": 0.263,
+  "all_inside_india": true,
+  "pin_check_km": [
+   1.8,
+   2.3,
+   3.6,
+   4.9,
+   5.9,
+   7.4,
+   9.9,
+   19.8,
+   83.5
+  ],
+  "circuity_AA_bands_n_p99": {
+   "0-60": [
+    194,
+    2.42
+   ],
+   "60-100": [
+    73,
+    2.04
+   ],
+   "100-150": [
+    99,
+    2.32
+   ],
+   "150-max": [
+    1755,
+    2.07
+   ]
+  },
+  "pin_district_conflicts": [
+   "CED",
+   "JSJB",
+   "PSMM",
+   "RCLM"
+  ]
+ },
+ "geo_check": {
+  "pairs_geocoded": 2626,
+  "tonne_share_geocoded": 0.132,
+  "violations_after_X": 14,
+  "violation_tonne_share": 0.0029,
+  "circuity_median": 1.21,
+  "circuity_p05_p95": [
+   1.07,
+   1.58
+  ]
+ },
+ "cement": {
+  "tonnes_mt": 26.9,
+  "goods_shed_share_filled": 0.994,
+  "goods_shed_share_raw": 0.993,
+  "raw_field_rr_share": 0.965,
+  "destinations": 27,
+  "multi_origin_destinations": 24,
+  "origins": 66,
+  "destinations_located": 27,
+  "origin_tonne_share_located": 0.827,
+  "wagons_per_rr_median": 21.0,
+  "lead_km_tonne_weighted_median": 283.0,
+  "share_below_300km": 0.542,
+  "share_below_700km": 0.787,
+  "consignors": 24,
+  "consignors_graded": 24,
+  "consignor_tonnes_grade_A_or_B": 0.912
+ },
+ "nuvoco": {
+  "rrs": 5853,
+  "tonnes_mt": 12.79,
+  "od_pairs": 73,
+  "od_types": {
+   "CEMENT|GOODS SHED": [
+    58,
+    6.3
+   ],
+   "CLINKER|PRIVATE SIDING": [
+    15,
+    6.49
+   ]
+  },
+  "top_pair_by_tonnes": "PCPN->PMLR",
+  "JBCT_CED": {
+   "rrs": 1605,
+   "tonnes_mt": 2.06,
+   "km": 274.0,
+   "rs_per_t": 498.7,
+   "wagons_median": 18.0,
+   "siding_type_raw": "GOODS SHED",
+   "gc_km": 222.6,
+   "grades": "B/C"
+  }
+ }
+}
