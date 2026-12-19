@@ -29,7 +29,7 @@ part2() {
     echo ">>> Part II P1 (door-to-door cost, JBCT -> CED)"
     python3 part2/p1_jbct_ced.py > results/part2/p1.log 2>&1
     python3 part2/figures/gen_fig_p1_door_to_door.py > /dev/null
-    python3 part2/figures/gen_fig_p1_rp_validation.py > /dev/null
+    python3 part2/figures/gen_fig_p1_validation.py > /dev/null
     python3 tools/verify_part2.py | tee results/part2/verify_part2.log
   fi
 }

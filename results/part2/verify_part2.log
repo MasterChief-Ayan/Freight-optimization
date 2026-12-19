@@ -34,28 +34,31 @@ Part II - P0 data foundation (tools/od_table.py)
   28/28 passed
 
 ==========================================================================================
-Part II - P1 door-to-door cost JBCT -> CED + revealed preference (part2/p1_jbct_ced.py)
+Part II - P1 door-to-door cost JBCT -> CED, validation V1/V2, LOMO, stress (part2/p1_jbct_ced.py)
 ==========================================================================================
-  [PASS] every cost item and truck calibration carries a source and a tag from REGISTER/COSTDATA/RULE/RTSIM/CITED/ASSUMED 27 items, 9 calibrations, 0 without
-  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 1272.98 vs total 1272.98
-  [PASS] truck calibration identity: C(40 km) = survey anchor and C(x_L) = 3.78 x x_L for all 3 x 3 calibrations; f >= 0, r > 0 9 calibrations, base f 444.0, r 2.300
-  [PASS] ONE truck function: every last mile = f + r d, every road leg = (class factor) x (f + r km), and every scenario adds up 648 rows
-  [PASS] same fixed part on both sides: rail - direct road = W + H_b + F - r x (road km - last-mile km) for the reference truck 81 rows, max gap 0.0001 Rs/t
-  [PASS] rail freight = register (D1, Rs 498.65/t) and its charge heads add up to it F 498.65, heads 498.65, basic+other-rebate vs TOTAL FRGT max error Rs 0.99
+  [PASS] every cost item carries a source and a tag from REGISTER/COSTDATA/RULE/RTSIM/CITED/ASSUMED; every stress factor has a source 28 items, 11 stress factors, 0 without
+  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 1170.18 vs total 1170.18
+  [PASS] goods-shed transfer from the CWC tariff: transfer = wagon-to-stack + stack-to-truck for all 16 RWCs; base = Dankuni 91 + 91, low/high = East min/max low 159.5, base 182.0, high 190.0
+  [PASS] long-haul band rates as cited (East 4.35 / 4.35 / 2.62; National 3.78 / 2.95 / 3.06 / 3.04) and the bands cover 0 km to infinity without gaps 7 bands
+  [PASS] each leg from its own source in every scenario row: city truck = 11.03 x d, long haul = class factor x band rate x km, road via depot = long haul + transfer + city truck, direct = long haul 216 rows
+  [PASS] market types: all 27 cement markets classified; metro = the Kolkata Police markets (TP/25), CED among them 27 markets, metro ['CED', 'NACC']
+  [PASS] rail freight = register (D1, Rs 498.65/t, ex-GST) and its charge heads add up to it F 498.65, heads 498.65
   [PASS] rail freight recomputed from the raw register (sum freight / sum tonnes) 498.651 over 1605 RRs
-  [PASS] monotone: rail cost rises with last-mile km; road cost rises with the truck class cost; demurrage rises with detention 432/432 and 108/108 groups
-  [PASS] W_a = Part I Layer 6 bagged-cement demurrage per rake / tonnes per rake (RTSIM, unchanged) 30.795 = 84,929.83 / 2,757.87
-  [PASS] W_b by hand: (150 x 6 h + 165 x 1.62 h) / t per wagon = rtsim graded_demurrage per tonne hand 17.537, model 17.536 Rs/t
-  [PASS] hand check of the base case (truck through Rs 536 at 40 km and 3.78 Rs/t-km at 300 km; direct road 284.9 km) f 444.0, r 2.300; rail 1272.98 vs 1272.98, road 1099.27 vs 1099.27
-  [PASS] break-even lead: rail - road changes sign at every root; 'rail cheaper at every lead' and 'road cheaper at every lead' hold at 0 and 3,000 km 102 roots in 162 rows
-  [PASS] cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register F = 109.8 + 1.475 x km, R2 0.9864, pair 514.1 vs 498.7
+  [PASS] monotone: rail cost rises with last-mile km; direct road cost rises with road km; demurrage rises with detention 144/144 and 54/54 groups
+  [PASS] W_a = Part I Layer 6 bagged-cement demurrage per tonne; W_b by hand = rtsim graded demurrage per tonne W_a 30.795, W_b 17.536
+  [PASS] hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 11.03 x 40; road via depot = 4.35 x 284.9 + 182 + 11.03 x 40; direct = 4.35 x 284.9 rail 1170.18, via depot 1862.51, direct 1239.31
+  [PASS] break-even leads: rail - road changes sign at every listed crossing (+/- 2 km) 28 crossings in 36 rows
+  [PASS] cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register F = 109.8 + 1.475 x km, R2 0.9864
   [PASS] road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2 284.9 km road, ratios 1.28 and 1.04
-  [PASS] every CITED road source appears in the grid; truck-size classes 1.51 / 3.78 / 11.03 Rs/t-km present 6 road sources
-  [PASS] revealed preference: every scenario covers all rate-valid cement ODs and tonnes; shares in [0, 1] 216 scenarios x 427 ODs, 26.90 Mt
-  [PASS] revealed preference recomputed OD by OD (base calibration, average truck, direct road) 175 ODs, 0.295 of tonnes vs 0.295
-  [PASS] committed P1 outputs carry no coordinates                        7 files
+  [PASS] V1 scenarios cover all rate-valid cement ODs and tonnes (2 x 3 x 3 x 3 x 3 rules x 2 road-km bases) 324 scenarios x 427 ODs
+  [PASS] V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule) 0.592 vs 0.592
+  [PASS] V2 is two-sided: a model that always says rail fails, one that always says road fails, a step at 400 km passes unit test of the test
+  [PASS] V2 pass flags follow the published thresholds (road below 250 km, rail above 700 km, crossing inside) 6 of 18 specifications pass
+  [PASS] leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once, all tonnes are scored, and every chosen specification passes V2 on its training markets 54 folds; out-of-sample V1 {'located straight line (base)': 0.712, 'rail km x road/rail (pair)': 0.826}
+  [PASS] stress test: S0 reproduces the base (pair and V1); limits carry no numbers 10 factors, 2 limits
+  [PASS] committed P1 outputs carry no coordinates                        11 files
 ------------------------------------------------------------------------------------------
-  18/18 passed
+  21/21 passed
 
 ==========================================================================================
 Part II - figure files (part2/figures/)

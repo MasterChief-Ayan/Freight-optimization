@@ -2,10 +2,10 @@ chain,item,symbol,rs_per_t,tag,source
 rail,first-mile truck,T1,0.0,COSTDATA,F02 first mile = 0; JBCT is the plant's own siding (REGISTER)
 rail,waiting at loading siding,W_a,30.795431,RTSIM,"Part I Layer 6 CEMENT (bagged, BCN): demurrage Rs 84,930 per rake / 2,758 t (loading siding; manual 350 t/h ASSUMED in Part I)"
 rail,rail freight,F,498.651285,REGISTER,"JBCT->CED TOTAL FRGT / tonnes over 1,605 rate-valid RRs (D1), excl. GST"
-rail,handling at goods shed,H_b,190.0,COSTDATA,F02 handling at railway terminal (grade A)
+rail,"goods-shed transfer (unload, stack, reload)",H_gs,182.0,CITED,"CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); wagon -> stack -> truck at the goods shed"
 rail,demurrage at goods shed,W_b,17.536241,RULE+CITED+ASSUMED,"graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 9 h (Board Corr. 47), / 66.53 t per wagon (REGISTER)"
 rail,wharfage at goods shed,wharfage,0.0,ASSUMED,goods cleared within the 12 h removal free time (Board Corr. 47)
-rail,last-mile truck (40 km),T2,536.0,COSTDATA+CITED+ASSUMED,reference truck at 40 km: f 444.0 + r 2.300 x 40 (one truck function)
+rail,city-delivery truck (40 km),C_city,441.2,CITED+ASSUMED,light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)
 rail freight detail,basic freight,F.basic,403.245027,REGISTER,BASIC FRGT / tonnes
 rail freight detail,surcharge: DS (development surcharge),F.other,22.393226,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
 rail freight detail,"surcharge: DPO (busy season charge (dynamic pricing), general goods)",F.other,42.813271,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
@@ -15,14 +15,15 @@ rail freight detail,"punitive: POL1 (punitive charge, overloading within toleran
 rail freight detail,"punitive: POL2 (punitive charge, overloading band 2)",F.other,0.001539,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
 rail freight detail,"levy: PCLA (congestion levy, originating (per wagon))",F.other,8.072508,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
 rail freight detail,rebates,F.rebate,-0.0,REGISTER,REBATE TOTAL / tonnes
-road R1 direct,truck fixed part f (all-truck average),road.f,444.0,COSTDATA+CITED+ASSUMED,"calibrated: 40 km leg = 536 (COSTDATA Nuvoco F02), 300 km leg = 3.78 Rs/t-km (CITED E19; distance ASSUMED)"
-road R1 direct,truck distance part r x 284.9 km,road.rx,655.27,COSTDATA+CITED+ASSUMED,r = 2.300 Rs/t-km (same calibration); road km OSRM (data/part2/road_km.csv)
-"truck fixed part, plausibility",time-based fixed part (load + unload),f.time,31.294286,CITED+ASSUMED+RTSIM,"2 x 5 h x Rs 109.53/h (E25, 2014-15) / 35 t"
-"truck fixed part, plausibility",residual not explained by time costs,f.residual,412.705714,COSTDATA+CITED+ASSUMED,"f minus the time part: minimum trip charge, city access, empty running on short trips, or survey error"
+"road via depot (metro market, base)","long-haul truck, 284.9 km at 4.35 Rs/t-km",road.lh,1239.315,CITED,"E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020); road km OSRM (data/part2/road_km.csv)"
+"road via depot (metro market, base)","depot transfer (unload, stack, reload)",road.depot,182.0,CITED+ASSUMED,"CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); ASSUMED equal to the goods-shed transfer"
+"road via depot (metro market, base)",city-delivery truck (40 km),road.city,441.2,CITED+ASSUMED,light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)
+road direct (alternative),"long-haul truck to the customer, 284.9 km",road.direct,1239.315,CITED,"E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020)"
 "common (both modes, not compared)",packing,common,40.0,COSTDATA,F02 packing
 "common (both modes, not compared)",loading at plant,common,48.0,COSTDATA,F02 loading at origin
 "common (both modes, not compared)",unloading at customer,common,43.0,COSTDATA,F02 unloading at destination
 "common (both modes, not compared)",insurance,common,8.0,COSTDATA,F02 insurance
 "common (both modes, not compared)",other logistics,common,155.0,COSTDATA,F02 other logistics costs (content not stated)
-sensitivity (not in base),"warehousing in transit, rail only",WH,42.0,COSTDATA+ASSUMED,F02 warehousing; ASSUMED to arise only in the rail chain
+cross-check (not used),CostData F02 handling at railway terminal,xc.H,190.0,COSTDATA,survey; the CWC transfer is used
+cross-check (not used),CostData F02 last mile,xc.T2,536.0,COSTDATA,survey; NCAER small truck x 40 km is used
 information (taxes excluded both sides),GST on rail freight,GST,24.845963,REGISTER,GST DETAILS TOTL GST / tonnes

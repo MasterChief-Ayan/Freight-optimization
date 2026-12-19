@@ -1,7 +1,7 @@
 {
  "pair": "JBCT->CED",
+ "pair_market_type": "metro",
  "firm": "Nuvoco Vintas Corporation Limited",
- "firm_grade": "A",
  "register": {
   "rrs": 1605,
   "rrs_rate_valid": 1605,
@@ -13,8 +13,6 @@
   "rebate": 0.0,
   "gst": 24.85,
   "t_per_wagon": 66.53,
-  "wagons_median": 18.0,
-  "busy_season_share": 0.699,
   "identity_max_err_rs": 0.9899999999906868
  },
  "road_km": 284.9,
@@ -29,25 +27,11 @@
   "max_km": 1698.0,
   "pred_at_pair": 514.1
  },
- "truck": {
-  "function": "C(x) = f + r x, the same for every truck leg",
-  "base_short_anchor": "Nuvoco F02",
-  "base_x_long_km": 300.0,
-  "f": 444.0,
-  "r": 2.3,
-  "f_time_cited": 31.294285714285714,
-  "short_anchor_rs_t": 536.0,
-  "long_rate": 3.78,
-  "calibrations_inside_ncaer_band": [
-   [
-    "grade-A median",
-    250.0
-   ],
-   [
-    "Nuvoco F02",
-    300.0
-   ]
-  ]
+ "gst_basis": {
+  "rail": "TOTAL FRGT, ex-GST (REGISTER)",
+  "road": "NCAER 3.78: GST not stated; its cost breakdown (fuel 42.1 %, annual costs 40.5 %, tolls 6.9 %, driver 4.7 %, misc. 4.6 %, informal 2.4 %) has no GST line, so ex-GST; TERI Table 4 does not say, so treated as ex-GST",
+  "handling": "CWC tariff stated exclusive of tax",
+  "note": "NCAER's own rail 1.96 lists GST (4.8 %) as a component, so it is not used here"
  },
  "inputs": {
   "T1": {
@@ -65,10 +49,10 @@
    "tag": "REGISTER",
    "source": "JBCT->CED TOTAL FRGT / tonnes over 1,605 rate-valid RRs (D1), excl. GST"
   },
-  "H_b": {
-   "value": 190.0,
-   "tag": "COSTDATA",
-   "source": "F02 handling at railway terminal (grade A)"
+  "H_gs": {
+   "value": 182.0,
+   "tag": "CITED",
+   "source": "CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); wagon -> stack -> truck at the goods shed"
   },
   "W_b": {
    "value": 17.536,
@@ -80,11 +64,16 @@
    "tag": "ASSUMED",
    "source": "goods cleared within the 12 h removal free time (Board Corr. 47)"
   },
-  "T2": {
-   "value": 536.0,
-   "tag": "COSTDATA+CITED+ASSUMED",
-   "source": "reference truck at 40 km: f 444.0 + r 2.300 x 40 (one truck function)"
+  "C_city": {
+   "value": 441.2,
+   "tag": "CITED+ASSUMED",
+   "source": "light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)"
   }
+ },
+ "handling_levels": {
+  "low": 159.5,
+  "base": 182.0,
+  "high": 190.0
  },
  "W_b_levels": {
   "low": 12.55,
@@ -94,89 +83,118 @@
  "W_a": 30.795,
  "base": {
   "d_km": 40,
-  "road_class": "all-truck average",
-  "C_rail": 1272.98,
-  "C_road_R1": 1099.27,
-  "rail_minus_road": 173.71,
-  "rail_minus_road_R2": -552.29,
-  "ends": 774.33,
-  "ends_over_F": 1.553,
-  "lead_star_R1_km": 480.53200980242565,
-  "lead_star_R2_km": 0.0,
-  "class_scale_star_R1": 1.158
+  "schedule": "East (TERI 2020)",
+  "truck": "fleet average",
+  "road_alternative": "via depot",
+  "C_rail": 1170.18,
+  "C_road": 1862.51,
+  "rail_minus_road": -692.33,
+  "C_road_direct": 1239.31,
+  "rail_minus_road_direct": -69.13,
+  "road_factor_star_via_depot": 0.441,
+  "road_factor_star_direct": 0.944,
+  "last_mile_star_direct_km": 46.3
  },
  "previous_version": {
-  "commit": "86423d2",
-  "note": "last mile had its own slope; road leg = rate x km, no fixed part",
-  "C_rail": 1272.98,
-  "C_road_R1": 1076.92,
-  "rail_minus_road": 196.06,
-  "lead_star_R1_avg_km": 360.2,
-  "lead_star_R2_avg_km": 64.4
+  "commit": "955495c",
+  "note": "one f + r x truck function; base road direct (R1)",
+  "rail_minus_road_R1": 173.71,
+  "rail_minus_road_R2": -552.29,
+  "lead_star_R1_km": 480.5,
+  "v1_R1": 0.295,
+  "v1_R2": 0.999
  },
- "grid": {
-  "rows": 648,
-  "rail_cheaper_R1": 0.479,
-  "rail_cheaper_R2": 0.667
- },
- "verdict_by_class_d40_R1": {
-  "55-t trailer": 833.9,
-  "TCI-IIM low": 801.9,
-  "all-truck average": 173.7,
-  "TCI-IIM high": 39.9,
-  "East 250-750 km": 8.0,
-  "6-t light truck": -1934.7
- },
- "verdict_by_class_d40_R2": {
-  "55-t trailer": 107.9,
-  "TCI-IIM low": 75.9,
-  "all-truck average": -552.3,
-  "TCI-IIM high": -686.1,
-  "East 250-750 km": -718.0,
-  "6-t light truck": -2660.7
- },
- "rp_validation": {
+ "v1": {
+  "base": 0.592,
+  "passes": false,
+  "threshold": 0.8,
   "ods": 427,
   "tonnes_mt": 26.905,
-  "located_share": 0.823,
-  "base_R1": 0.295,
-  "base_R2": 0.999,
-  "base_R1_alt_road_km": 0.301,
-  "R1_avg_truck_all_calibrations": [
-   0.17,
-   0.645
+  "metro_tonnes_share": 0.263,
+  "all_direct": 0.538,
+  "all_via_depot": 0.991,
+  "range_all_specs": [
+   0.0,
+   0.994
   ],
-  "R2_avg_truck_all_calibrations": [
-   0.998,
-   0.999
-  ],
-  "road_scale_needed_R1": {
-   "50 % of tonnes": 1.211,
-   "80 % of tonnes": 1.386,
-   "90 % of tonnes": 1.495
+  "alt_road_km": 0.696,
+  "metro": 0.972,
+  "non_metro": 0.457,
+  "non_metro_100_500km_tonnes_share": 0.474,
+  "best_v2_passing_spec": {
+   "located straight line (base)": 0.712,
+   "rail km x road/rail (pair)": 0.826
   },
-  "by_class_base_R1": {
-   "55-t trailer": 0.0,
-   "TCI-IIM low": 0.0,
-   "all-truck average": 0.295,
-   "TCI-IIM high": 0.353,
-   "East 250-750 km": 0.361,
-   "6-t light truck": 1.0
-  },
-  "by_class_base_R2": {
-   "55-t trailer": 0.068,
-   "TCI-IIM low": 0.092,
-   "all-truck average": 0.999,
-   "TCI-IIM high": 0.999,
-   "East 250-750 km": 1.0,
-   "6-t light truck": 1.0
+  "lomo_out_of_sample": {
+   "located straight line (base)": 0.712,
+   "rail km x road/rail (pair)": 0.826
   }
  },
- "costdata_crosscheck": {
-  "road_part_combined_stated": 875.0,
-  "road_only_total_stated": 750.0,
-  "rail_estimate_total_stated": 1120.0,
-  "note": "CostData totals are not lead-matched; shown for comparison only"
+ "v2": {
+  "base_bands": {
+   "50-250": 0.047,
+   "250-300": 0.627,
+   "300-500": 0.997,
+   "500-700": 1.0,
+   "700-1500": 0.995
+  },
+  "base_l50_km": 260.0,
+  "passes": true,
+  "metro_bands": {
+   "50-250": 0.96,
+   "250-300": 1.0,
+   "300-500": 1.0,
+   "500-700": 1.0,
+   "700-1500": 1.0
+  },
+  "thresholds": {
+   "road_dominant_below_km": 250.0,
+   "rail_dominant_above_km": 700.0
+  },
+  "specs_passing": 6,
+  "specs_total": 18,
+  "freight_ratio_quantiles": {
+   "0.1": 0.889,
+   "0.25": 0.97,
+   "0.5": 1.004,
+   "0.75": 1.026,
+   "0.9": 1.065
+  }
+ },
+ "lomo": {
+  "folds_per_basis": 27,
+  "out_of_sample_v1": {
+   "located straight line (base)": 0.712,
+   "rail km x road/rail (pair)": 0.826
+  },
+  "folds_with_no_v2_spec": 0,
+  "chosen_specs": [
+   [
+    "located straight line (base)",
+    "East (TERI 2020)",
+    "low",
+    "30.0",
+    "27"
+   ],
+   [
+    "rail km x road/rail (pair)",
+    "East (TERI 2020)",
+    "low",
+    "30.0",
+    "27"
+   ]
+  ]
+ },
+ "stress": {
+  "factors_quantified": 8,
+  "limits": 2,
+  "change_a_conclusion": [
+   "S1",
+   "S2",
+   "S3",
+   "S5",
+   "S8"
+  ]
  },
  "removal_free_time_h": 12.0
 }

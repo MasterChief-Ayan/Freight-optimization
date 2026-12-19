@@ -1,29 +1,33 @@
 """
 part2/cost.py  -  door-to-door cost per tonne: rail chain vs road only (Part II, layers P1 onward).
 
-Rail chain (plant o -> loading terminal a -> unloading terminal b -> customer d km from b):
-    C_rail = T1 + W_a + F + H_b + W_b + T2(d)                                   [Rs/t]
-      T1   first-mile truck (0 when the plant has its own siding)
-      W_a  waiting cost at the loading siding (Part I demurrage per tonne)
-      F    rail freight as charged, definition D1 (see tools/od_table.py)
-      H_b  handling at the unloading goods shed (wagon -> shed -> truck)
-      W_b  demurrage at the goods shed = graded charge (Part I function) for detention above free time
-      T2   last-mile truck = reference truck C_ref(d)
-Road only:
-    R1 direct            C_road = C_k(D_road + delta)
-    R2 via a city depot  C_road = C_k(D_road) + H_depot + C_ref(d)   (same city delivery as rail; H_depot = H_b)
-      C_k = truck of class / source k = C_ref x (its Rs/t-km / 3.78); delta = customer offset (-d, 0, +d)
-Every truck leg uses ONE function C(x) = f + r x (TruckCost below), so rail and road pay the same fixed part.
+Every leg is priced from its own published source (Ayan, 19-Dec-2026 06:47; the single f + r x fit is dropped):
+
+Rail chain (plant o -> loading siding a -> unloading goods shed b -> customer d km from b):
+    C_rail = T1 + W_a + F + H_gs + W_b + C_city(d)                                       [Rs/t]
+      T1      first-mile truck (0 when the plant has its own siding)
+      W_a     waiting cost at the loading siding (Part I demurrage per tonne)
+      F       rail freight as charged, ex-GST, definition D1 (tools/od_table.py)
+      H_gs    goods-shed transfer: unload wagon and stack + take from stack and load truck (CWC RWC tariff)
+      W_b     demurrage at the goods shed = graded charge (Part I function) for detention above free time
+      C_city  city-delivery truck = NCAER small-truck rate x d                         (light goods vehicle)
+Road only, by market type (Kolkata Police TP/25 of 07.08.2023: HGV/MGV may not ply in the city 06:00-22:00):
+    metro (via depot)   C_road = C_lh(D_road) + H_depot + C_city(d)       H_depot = same CWC transfer
+    non-metro (direct)  C_road = C_lh(D_road + delta)
+      C_lh(x) = class factor x band rate(x) x x : long haul at NCAER or TERI distance-band rates (CITED)
 Common to both modes and NOT compared (shown apart): packing, loading at the plant, unloading at the customer,
-insurance, other logistics costs. Taxes are left out on both sides (rail GST is shown for information only).
+insurance, other logistics costs. Taxes are left out on both sides: rail freight is ex-GST, the CWC tariff is
+"exclusive of tax", and NCAER's road cost breakdown (fuel, annual costs, tolls, driver, misc., informal) has no
+GST line. GST parity is a stress factor (part2/p1_jbct_ced.py).
 
-Every input is an Input with a source tag. Inputs tagged COSTDATA or ASSUMED make the results directions and
-rankings, not exact rupees.
-
+Every input is an Input with a source tag. Results resting on ASSUMED inputs are directions and rankings.
 Rule: never edit rtsim/. Part I enters through its result files and its public functions only.
 """
+import math
 import os
 from dataclasses import dataclass
+
+import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,83 +55,66 @@ class Input:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# CITED road and truck costs (evidence IDs: 19December2026/MTP2_EVIDENCE_TABLE.md)
+# Long haul: distance-band rates (Rs/t-km applied to the whole trip of a truck in that band)
 # ---------------------------------------------------------------------------------------------------------
-ROAD_RATES = {   # long-haul road cost, Rs/t-km, by truck class or source
-    "55-t trailer": Input(1.51, "CITED", "E19 NCAER/DPIIT (Sept 2025) s.4.6.6 p.62: 55-ton vehicle", "Rs/t-km"),
-    "TCI-IIM low": Input(1.62, "CITED", "E25 TCI-IIM Calcutta (2016, data 2014-15): long-haul rate, low end", "Rs/t-km"),
-    "all-truck average": Input(3.78, "CITED", "E19 NCAER/DPIIT (Sept 2025) executive summary: road average", "Rs/t-km"),
-    "TCI-IIM high": Input(4.24, "CITED", "E25 TCI-IIM Calcutta (2016, data 2014-15): long-haul rate, high end", "Rs/t-km"),
-    "East 250-750 km": Input(4.35, "CITED", "E24 TERI Vol III (2023), Rivigo index Mar-2020: East, 250-750 km", "Rs/t-km"),
-    "6-t light truck": Input(11.03, "CITED", "E19 NCAER/DPIIT (Sept 2025) s.4.6.6 p.62: 6-ton vehicle", "Rs/t-km"),
+INF = math.inf
+BAND_SCHEDULES = {
+    "East (TERI 2020)": [
+        (0, 250, Input(4.35, "CITED+ASSUMED", "E24 TERI Vol III Table 4 (Rivigo index, Mar 2020) gives no band "
+                       "below 250 km; the East 250-750 km rate is used (understates short-haul road cost)", "Rs/t-km")),
+        (250, 750, Input(4.35, "CITED", "E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020)", "Rs/t-km")),
+        (750, INF, Input(2.62, "CITED", "E24 TERI Vol III Table 4: East, >750 km (Mar 2020)", "Rs/t-km")),
+    ],
+    "National (NCAER 2025)": [
+        (0, 500, Input(3.78, "CITED+ASSUMED", "E19 NCAER s.4.6.2: all-trip average 3.78, used below 500 km where "
+                       "NCAER gives no band value", "Rs/t-km")),
+        (500, 1000, Input(2.95, "CITED", "E19 NCAER Table 4.3 p.61: distance group 500-1,000 km", "Rs/t-km")),
+        (1000, 1500, Input(3.06, "CITED", "E19 NCAER Table 4.3: 1,000-1,500 km", "Rs/t-km")),
+        (1500, INF, Input(3.04, "CITED", "E19 NCAER Table 4.3: 1,500-2,500 km", "Rs/t-km")),
+    ],
 }
-ROAD_BASE = "all-truck average"
-TRUCK_SIZE_CLASSES = ("55-t trailer", "all-truck average", "6-t light truck")   # Ayan, 19-Dec-2026
-
-# ---------------------------------------------------------------------------------------------------------
-# ONE truck-cost function for every truck leg (first mile, last mile, direct road, road trunk to a depot)
-#   C(x) = f + r x  [Rs/t], x = road km;  average rate C(x)/x = r + f/x falls with distance
-#   f = fixed part per tonne: loading, waiting and unloading time, minimum trip charge, city access
-#   r = distance rate per t-km: running cost including empty running
-# The reference truck is calibrated on two anchors: a SHORT leg from the survey (COSTDATA, at 40 km) and a LONG leg
-# from NCAER's all-truck average (CITED, at x_L km). Truck classes and other road sources scale the reference
-# truck by (their Rs/t-km) / 3.78 at every distance (ASSUMED: fixed and distance costs per tonne scale alike).
-# ---------------------------------------------------------------------------------------------------------
-X_S_KM = 40.0
-SHORT_ANCHORS = {   # cost of a 40 km truck leg, Rs/t (COSTDATA; TA: last mile 30-50 km, typical 40)
-    "per-km rows median": Input(240.0, "COSTDATA", "Parameter_Ranges: road part at typical last-mile km "
-                                "(rate x 40 km), median of the 12 per-km rows (all grades)"),
-    "grade-A median": Input(408.0, "COSTDATA", "Parameter_Ranges: last mile (station -> final destination), "
-                            "median of grade-A firms"),
-    "Nuvoco F02": Input(536.0, "COSTDATA", "Firms_Standardized F02 (Nuvoco, grade A): last mile"),
+SCHEDULE_BASE = "East (TERI 2020)"
+TRUCK_CLASS = {   # factor on the band rate (NCAER class cost / NCAER all-truck average 3.78)
+    "fleet average": Input(1.0, "CITED", "band rates are fleet averages", "x"),
+    "55-t trailer": Input(1.51 / 3.78, "CITED+ASSUMED", "E19 NCAER s.4.6.6: 55-ton 1.51 / average 3.78; the ratio "
+                          "is ASSUMED to hold in every band", "x"),
+    "6-t light truck": Input(11.03 / 3.78, "CITED+ASSUMED", "E19 NCAER s.4.6.6: 6-ton 11.03 / average 3.78; the "
+                             "ratio is ASSUMED to hold in every band", "x"),
 }
-SHORT_BASE = "Nuvoco F02"
-LONG_REF = ROAD_RATES[ROAD_BASE]          # 3.78 Rs/t-km, NCAER all-truck average
-X_L_KM = {   # distance at which the NCAER average rate is taken to hold (not stated by NCAER)
-    "250 km": Input(250.0, "ASSUMED", "lower end of TERI's East 250-750 km band (E24)", "km"),
-    "300 km": Input(300.0, "ASSUMED", "inside TERI's 250-750 km band and near this pair's 285 road km; with the "
-                    "Nuvoco anchor it reproduces NCAER's 2.7-3.1 Rs/t-km beyond 500 km", "km"),
-    "500 km": Input(500.0, "ASSUMED", "midpoint of TERI's 250-750 km band; ~average road haul (E26)", "km"),
-}
-X_L_BASE = "300 km"
-NCAER_LONG_BAND = (Input(2.7, "CITED", "E19 NCAER/DPIIT (Sept 2025) s.4.6.4: beyond 500 km rates settle at "
-                         "about 2.7-3.1 Rs/t-km", "Rs/t-km"),
-                   Input(3.1, "CITED", "same", "Rs/t-km"))
-# plausibility of the fixed part from time costs (E25 TCI-IIM, 2014-15 prices)
-TRUCK_DELAY_RS_PER_H = Input(109.53, "CITED", "E25 TCI-IIM (2016, data 2014-15): truck delay cost per hour", "Rs/h")
-TRUCK_TERMINAL_H = Input(5.0, "CITED", "E25 TCI-IIM: loading/documentation 4.5-5 h per trip (upper end); the same "
-                         "again for unloading ASSUMED", "h")
-TRUCK_PAYLOAD_T = Input(35.0, "RTSIM", "Part I rtsim TruckConfig.truck_capacity_t (ASSUMED there)", "t")
+CLASS_BASE = "fleet average"
+
+# City delivery: light goods vehicle (the only goods vehicle allowed in Kolkata in daytime windows)
+CITY_TRUCK_RATE = Input(11.03, "CITED", "E19 NCAER s.4.6.6 p.62: 6-ton vehicle 11.03 Rs/t-km", "Rs/t-km")
+
+# Goods-shed and depot transfer: CWC Railside Warehouse Complex tariff, bagged cement (data/part2/cwc_rwc_handling.csv)
+CWC_FILE = os.path.join(ROOT, "data", "part2", "cwc_rwc_handling.csv")
+CWC_SOURCE = "CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags"
 
 
-@dataclass(frozen=True)
-class TruckCost:
-    f: float          # Rs/t per trip
-    r: float          # Rs/t-km
-    label: str
-
-    def cost(self, x_km):
-        return self.f + self.r * x_km
-
-    def avg_rate(self, x_km):
-        return self.cost(x_km) / x_km
-
-    def scaled(self, k, label):
-        return TruckCost(self.f * k, self.r * k, label)
+def handling_levels():
+    """Transfer = wagon-to-stack + stack-to-truck, Rs/t ex-GST: base Dankuni (WB), low/high over the 4 East RWCs."""
+    c = pd.read_csv(CWC_FILE)
+    east = c[c.region == "East"]
+    dk = c[c.rwc == "Dankuni"].transfer_rs_t.iloc[0]
+    return {"low": Input(float(east.transfer_rs_t.min()), "CITED", f"{CWC_SOURCE}: East minimum (Pahleja)"),
+            "base": Input(float(dk), "CITED", f"{CWC_SOURCE}: Dankuni, West Bengal (91 + 91)"),
+            "high": Input(float(east.transfer_rs_t.max()), "CITED", f"{CWC_SOURCE}: East maximum (Hatia)")}
 
 
-def calibrate_truck(short_cost, long_rate, x_long, x_short=X_S_KM, label="reference truck"):
-    """Two-anchor calibration: C(x_short) = short_cost and C(x_long) = long_rate x x_long."""
-    r = (long_rate * x_long - short_cost) / (x_long - x_short)
-    f = short_cost - r * x_short
-    if r <= 0 or f < 0:
-        raise ValueError(f"anchors give f {f:.1f}, r {r:.3f}: not a valid truck cost")
-    return TruckCost(f, r, label)
+def band_rate(x_km, schedule=SCHEDULE_BASE):
+    for lo, hi, inp in BAND_SCHEDULES[schedule]:
+        if lo <= x_km < hi:
+            return inp.value
+    raise ValueError(x_km)
 
 
-def fixed_part_from_time():
-    """Time-based fixed part per tonne: (loading + unloading hours) x delay cost / payload (CITED + RTSIM)."""
-    return 2 * TRUCK_TERMINAL_H.value * TRUCK_DELAY_RS_PER_H.value / TRUCK_PAYLOAD_T.value
+def long_haul(x_km, schedule=SCHEDULE_BASE, truck=CLASS_BASE, factor=1.0):
+    """Road long haul, Rs/t: class factor x band rate x km (factor = stress multiplier)."""
+    return TRUCK_CLASS[truck].value * band_rate(x_km, schedule) * x_km * factor
+
+
+def city_truck(d_km, factor=1.0):
+    return CITY_TRUCK_RATE.value * d_km * factor
 
 
 # Unloading at a goods shed (RULE + CITED); the charge itself comes from rtsim.accounting.graded_demurrage
@@ -148,24 +135,35 @@ def unload_demurrage_per_t(detention_h, free_h, t_per_wagon):
     return graded_demurrage(max(0.0, detention_h - free_h), Config()) / t_per_wagon
 
 
-def rail_cost(T1, W_a, F, H_b, W_b, T2, warehousing=0.0):
-    return T1 + W_a + F + H_b + W_b + T2 + warehousing
+def rail_cost(T1, W_a, F, H_gs, W_b, C_city, warehousing=0.0):
+    return T1 + W_a + F + H_gs + W_b + C_city + warehousing
 
 
-def road_cost(rate, road_km, variant="R1", delta=0.0, H_depot=0.0, T2=0.0):
-    if variant == "R1":
-        return rate * (road_km + delta)
-    if variant == "R2":
-        return rate * road_km + H_depot + T2
-    raise ValueError(variant)
+def road_cost(market_type, lh, H_depot, C_city):
+    """metro: long haul + depot transfer + city truck; non-metro: long haul only (direct)."""
+    if market_type == "metro":
+        return lh + H_depot + C_city
+    if market_type == "non-metro":
+        return lh
+    raise ValueError(market_type)
 
 
-def breakeven_lead(rail_intercept, rail_slope, road_intercept, road_slope):
-    """Lead L where rail(L) = rail_intercept + rail_slope L equals road(L) = road_intercept + road_slope L.
-    Returns (L, note): rail is cheaper beyond L when road_slope > rail_slope."""
-    num, den = rail_intercept - road_intercept, road_slope - rail_slope
-    if den <= 0:
-        return (None, "road cheaper at every lead" if num > 0 else "rail cheaper at every lead")
-    if num <= 0:
-        return (0.0, "rail cheaper at every lead")
-    return (num / den, "rail cheaper beyond")
+def crossings(lead_km, diff):
+    """Leads where rail - road changes sign (linear interpolation on the grid). diff < 0 means rail cheaper."""
+    out = []
+    for i in range(1, len(lead_km)):
+        a, b = diff[i - 1], diff[i]
+        if (a > 0) != (b > 0):
+            out.append((lead_km[i - 1] + (lead_km[i] - lead_km[i - 1]) * a / (a - b), "rail cheaper beyond"
+                        if b <= 0 else "road cheaper beyond"))
+    return out
+
+
+def long_haul_array(x_km, schedule=SCHEDULE_BASE, truck=CLASS_BASE, factor=1.0):
+    """Vectorised long_haul for an array of road km."""
+    import numpy as np
+    x = np.asarray(x_km, dtype=float)
+    rate = np.full(x.shape, np.nan)
+    for lo, hi, inp in BAND_SCHEDULES[schedule]:
+        rate = np.where((x >= lo) & (x < hi), inp.value, rate)
+    return TRUCK_CLASS[truck].value * rate * x * factor

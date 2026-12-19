@@ -66,3 +66,15 @@ pairs break these rules is graded X. JSJB and RCLM are X (their PIN lies in Howr
   stored, never the coordinates.
 - Plausibility: road / straight line = 1.28; road / charged rail km = 1.04 (a P1 check).
 
+## Layer P1 inputs (19-Dec-2026)
+- `cwc_rwc_handling.csv`: CWC Railside Warehouse Complex handling tariff for cement/fertiliser/salt in jute/HDPE
+  bags, 16 RWCs, Rs/t ex-GST ("rates exclusive of tax"): wagon-to-stack (item A) and stack-to-truck (item B); the
+  goods-shed transfer is A + B. Source: cewacor.nic.in/docs/rwc_Handling_Tariff.pdf, retrieved 19-Dec-2026. Dankuni,
+  Roza and Sanathnagar print three figures per item under unclear headings; the first is used (noted per row).
+- `market_type.csv`: the 27 cement goods-shed markets. Metro = inside the Kolkata Police jurisdiction, where heavy
+  and medium goods vehicles may not ply 06:00-22:00 (Traffic Notification TP/25 of 07.08.2023, upheld by the Calcutta
+  High Court in W.P.A. 433 of 2024 on 06.02.2024; light goods vehicles 12:00-16:00 and 22:00-06:00). The rule is CITED;
+  placing each station inside or outside the jurisdiction is ASSUMED (to confirm with Ranit).
+- `published_modal_evidence.csv`: the published cement modal evidence used by validation test V2 (CMA, NITI Aayog,
+  TERI 2019), with what each statement is used for.
+
