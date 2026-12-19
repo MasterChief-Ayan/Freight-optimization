@@ -133,3 +133,13 @@ Kolkata has only 2 markets, so for it the share of draws that keep the base orde
 - break-even and Kendall tau recomputed;
 - decision labels follow the rules;
 - no coordinates.
+
+## Notes added after the run (19-Dec-2026; nothing above was changed)
+- **Seeds:** the inner range uses seed 20261219 and the full range uses 20261220 (seed + 1), so the two ranges are
+  independent samples. The checks regenerate both samples from these seeds.
+- **Base point:** it reproduces P2 to within 0.0012 Rs/t. The difference arises because P2 reads W_b rounded to 3 dp
+  (17.536), while P3 computes it from the detention hours (17.5372).
+- **Descriptive block:** the summary also gives the Spearman correlation of each input with the main measures
+  (`P3_summary.json`, `drivers_spearman_full`).
+  - This block was added after the run and was not declared above.
+  - It decides nothing; it only shows which inputs move the results.

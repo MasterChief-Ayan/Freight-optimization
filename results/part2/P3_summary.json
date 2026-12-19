@@ -1,0 +1,301 @@
+{
+ "layer": "P3",
+ "design": "docs/P3_DESIGN.md (declared before running; claim ledger v11)",
+ "model": "P2 base = P1 v9 base (P1 tuning closed); inputs moved over declared ranges",
+ "sampling": {
+  "method": "Latin hypercube (scipy.stats.qmc)",
+  "draws_per_range": 2000,
+  "seeds": {
+   "inner": 20261219,
+   "full": 20261220
+  }
+ },
+ "ranges": {
+  "full": {
+   "d_km": [
+    10.0,
+    30.0
+   ],
+   "small_share": [
+    0.6,
+    1.0
+   ],
+   "H": [
+    159.5,
+    190.0
+   ],
+   "detention_h": [
+    14.5667,
+    18.6667
+   ],
+   "lam": [
+    0.0,
+    1.0
+   ],
+   "k_line": [
+    1.19,
+    1.483
+   ],
+   "k_rail": [
+    0.721,
+    1.092
+   ]
+  },
+  "inner": {
+   "d_km": [
+    15.0,
+    25.0
+   ],
+   "small_share": [
+    0.7,
+    0.9
+   ],
+   "H": [
+    167.125,
+    182.375
+   ],
+   "detention_h": [
+    15.5917,
+    17.6417
+   ],
+   "lam": [
+    0.25,
+    0.75
+   ],
+   "k_line": [
+    1.2632,
+    1.4098
+   ],
+   "k_rail": [
+    0.8137,
+    0.9993
+   ]
+  },
+  "base": {
+   "d_km": 20.0,
+   "small_share": 0.8,
+   "H": 182.0,
+   "detention_h": 16.6167,
+   "lam": 1.0,
+   "k_line": 1.2799,
+   "k_rail": 1.0398
+  }
+ },
+ "base_reproduces_p2": {
+  "max_abs_error_rs_t": 0.001201262588665486,
+  "break_even_base": {
+   "be_nonmetro_km": 165.24853362470347,
+   "be_kolkata_km": 26.59106595874846
+  }
+ },
+ "c1": {
+  "decision": "DROPPED",
+  "robust_c1_share": {
+   "inner": 0.15984062851866662,
+   "full": 0.1298792451108687
+  },
+  "flips_inner": false,
+  "inner_c1_share_p5_p95": [
+   0.1303,
+   0.3166
+  ],
+  "rule": "SUPPORTED if robust-C1 share >= 0.50 in both ranges and no flip; DROPPED if < 0.40 in the inner range; else WEAKENED (robust: ends >= F in >= 80 % of draws)",
+  "by_group": {
+   "Kolkata": {
+    "inner": 0.185,
+    "full": 0.1081
+   },
+   "non-metro >= 300 km": {
+    "inner": 0.0,
+    "full": 0.0
+   },
+   "non-metro < 300 km": {
+    "inner": 0.3004,
+    "full": 0.274
+   }
+  }
+ },
+ "c2": {
+  "decision": "SUPPORTED",
+  "nonmetro_break_even_full": {
+   "below_200": 0.193,
+   "in_250_700": 0.5145,
+   "above_1000_or_none": 0.035
+  },
+  "tonnes_below_700_km": 0.7873,
+  "rule": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED"
+ },
+ "groups": {
+  "Kolkata": {
+   "inner": {
+    "status": "finding",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.995,
+     0.995,
+     0.995
+    ],
+    "near_parity_share_p50": 0.027,
+    "verdict_robust_share": 1.0,
+    "interval_crosses_zero_share": 0.0,
+    "ranking": "n/a (2 markets): base order kept in 11% of draws"
+   },
+   "full": {
+    "status": "finding",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.994,
+     0.995,
+     0.995
+    ],
+    "near_parity_share_p50": 0.027,
+    "verdict_robust_share": 1.0,
+    "interval_crosses_zero_share": 0.024,
+    "ranking": "n/a (2 markets): base order kept in 26% of draws"
+   }
+  },
+  "non-metro >= 300 km": {
+   "inner": {
+    "status": "finding",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.926,
+     0.954,
+     0.968
+    ],
+    "near_parity_share_p50": 0.142,
+    "verdict_robust_share": 0.954,
+    "interval_crosses_zero_share": 0.125,
+    "ranking": "moderate"
+   },
+   "full": {
+    "status": "finding",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.854,
+     0.954,
+     1.0
+    ],
+    "near_parity_share_p50": 0.169,
+    "verdict_robust_share": 0.924,
+    "interval_crosses_zero_share": 0.432,
+    "ranking": "moderate"
+   }
+  },
+  "non-metro < 300 km": {
+   "inner": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.182,
+     0.47,
+     0.688
+    ],
+    "near_parity_share_p50": 0.728,
+    "verdict_robust_share": 0.502,
+    "interval_crosses_zero_share": 0.71,
+    "ranking": "stable"
+   },
+   "full": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.036,
+     0.447,
+     0.747
+    ],
+    "near_parity_share_p50": 0.669,
+    "verdict_robust_share": 0.44,
+    "interval_crosses_zero_share": 0.813,
+    "ranking": "stable"
+   }
+  },
+  "all": {
+   "inner": {
+    "status": "mixed",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.669,
+     0.786,
+     0.872
+    ],
+    "near_parity_share_p50": 0.338,
+    "verdict_robust_share": 0.799,
+    "interval_crosses_zero_share": 0.309,
+    "ranking": null
+   },
+   "full": {
+    "status": "mixed",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.587,
+     0.776,
+     0.902
+    ],
+    "near_parity_share_p50": 0.319,
+    "verdict_robust_share": 0.765,
+    "interval_crosses_zero_share": 0.466,
+    "ranking": null
+   }
+  }
+ },
+ "drivers_spearman_full": {
+  "note": "added after the run, not declared in docs/P3_DESIGN.md: Spearman rank correlation of each input with a measure over the full-range draws; descriptive only, no decision uses it",
+  "rho": {
+   "all: be_nonmetro_km": {
+    "d_km": 0.433,
+    "small_share": 0.157,
+    "H": 0.059,
+    "detention_h": 0.047,
+    "lam": -0.427,
+    "k_line": 0.03,
+    "k_rail": -0.756
+   },
+   "all: c1_share": {
+    "d_km": 0.944,
+    "small_share": 0.251,
+    "H": 0.114,
+    "detention_h": 0.048,
+    "lam": -0.006,
+    "k_line": 0.027,
+    "k_rail": -0.074
+   },
+   "non-metro >= 300 km: rail_cheaper_share": {
+    "d_km": -0.524,
+    "small_share": -0.174,
+    "H": -0.083,
+    "detention_h": -0.019,
+    "lam": 0.751,
+    "k_line": -0.028,
+    "k_rail": 0.222
+   },
+   "non-metro < 300 km: rail_cheaper_share": {
+    "d_km": -0.793,
+    "small_share": -0.209,
+    "H": -0.115,
+    "detention_h": -0.038,
+    "lam": 0.487,
+    "k_line": 0.003,
+    "k_rail": 0.152
+   },
+   "non-metro >= 300 km: kendall_tau": {
+    "d_km": -0.05,
+    "small_share": -0.048,
+    "H": -0.012,
+    "detention_h": -0.015,
+    "lam": 0.505,
+    "k_line": -0.268,
+    "k_rail": 0.664
+   },
+   "non-metro < 300 km: kendall_tau": {
+    "d_km": -0.013,
+    "small_share": -0.022,
+    "H": -0.019,
+    "detention_h": 0.007,
+    "lam": 0.911,
+    "k_line": -0.088,
+    "k_rail": 0.224
+   }
+  }
+ },
+ "p2_status": {
+  "rule": "status per group is P2's: groups whose P1 v9 V1 fails stay 'direction only'",
+  "statuses": {
+   "Kolkata": "finding",
+   "non-metro >= 300 km": "finding",
+   "non-metro < 300 km": "direction only"
+  }
+ }
+}
