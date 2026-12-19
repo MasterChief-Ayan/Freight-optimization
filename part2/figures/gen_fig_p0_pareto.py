@@ -10,6 +10,7 @@ gen_fig_p0_pareto.py  -  Figure P0: concentration of ER inward flows and the cem
     P0_cement_markets.csv (REGISTER).
 """
 import os
+import sys
 
 import matplotlib
 
@@ -18,6 +19,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+from part2.figures.common import save  # noqa: E402
 OUT = os.path.join(ROOT, "results", "part2")
 
 plt.rcParams.update({
@@ -74,8 +77,7 @@ def main():
     b.text(0.99, 0.27, "number = origins with \u2265 5 % share", transform=b.transAxes, ha="right",
            fontsize=7, color="#444444")
     fig.tight_layout()
-    for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(OUT, f"fig_p0_pareto.{ext}"), metadata={"CreationDate": None} if ext == "pdf" else None)
+    save(fig, OUT, "fig_p0_pareto")
     print("-> results/part2/fig_p0_pareto.pdf/.png")
 
 
