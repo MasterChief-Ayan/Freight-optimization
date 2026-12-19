@@ -48,13 +48,30 @@ def p0(c):
               S["pairs_for_50_80_90"] == [67, 420, 971], str(S["pairs_for_50_80_90"]))
     c.assert_("top 10 / 50 / 100 pairs = 22.6 / 45.1 / 57.0 % of tonnes (27-Nov)",
               S["top10_50_100_share"] == [22.6, 45.1, 57.0], str(S["top10_50_100_share"]))
-    r = S["rs_tkm_median"]
+    r = S["rs_tkm_rr_median_27nov"]
     ref = {"COAL": 3.38, "IRON ORE": 2.38, "CEMENT": 1.82, "FOODGRAINS": 1.47}
-    c.assert_("rail Rs/t-km medians = 27-Nov (coal 3.38, iron ore 2.38, cement 1.82, foodgrains 1.47)",
+    c.assert_("reproduction: RR-median Rs/t-km = 27-Nov (coal 3.38, iron ore 2.38, cement 1.82, foodgrains 1.47)",
               all(r[k] == v for k, v in ref.items()), str({k: r[k] for k in ref}))
-    c.assert_("rate statistics use only RRs with tonnes, freight and distance > 0",
-              (od.rs_per_t.dropna() > 0).all() and (od.rs_tkm_median.dropna() > 0).all(),
-              f"{S['rrs_rate_excluded']} RRs excluded from rates (kept in volumes)")
+    c.assert_("rates (definition D1) use only rate-valid RRs; nominal-freight RRs stay in volumes",
+              (od.rs_per_t.dropna() > 0).all() and (od.rs_per_tkm.dropna() >= 0.1).all()
+              and S["rrs_nominal_freight"] == 15,
+              f"{S['rrs_rate_excluded']} RRs out of rates, {S['rrs_nominal_freight']} of them nominal freight")
+    if os.path.isdir(os.path.join(ROOT, "data", "raw", "RR_base_IN_freight_details")):
+        from tools.od_table import clean_register
+        d = clean_register()
+        x = d[(d.frm == "JCWS") & (d.to == "CED")]
+        v = x[x.rate_ok]
+        all_rr, d1 = x.freight.sum() / x.tonnes.sum(), v.freight.sum() / v.tonnes.sum()
+        row = od[(od.frm == "JCWS") & (od.to == "CED")].iloc[0]
+        c.assert_("D1 exact: JCWS -> CED Rs/t = 1,401.3 (one nominal RR out); all RRs would give 1,397.4",
+                  round(d1, 1) == 1401.3 and round(all_rr, 1) == 1397.4 and round(row.rs_per_t, 1) == 1401.3
+                  and len(x) - len(v) == 1, f"D1 {d1:.1f}, all-RR {all_rr:.1f}, table {row.rs_per_t:.1f}")
+        cem = d[(d.group == "CEMENT") & d.rate_ok]
+        w = cem.freight.sum() / (cem.tonnes * cem.km).sum()
+        c.assert_("D1 exact: cement Rs/t-km in the summary = sum(freight) / sum(tonne-km)",
+                  round(w, 2) == S["rs_per_tkm"]["CEMENT"], f"{w:.4f} vs {S['rs_per_tkm']['CEMENT']}")
+    else:
+        c.skipped("D1 exact recomputation", "needs data/raw")
 
     # --- cement and Nuvoco facts used by the roadmap
     ce = S["cement"]
@@ -77,7 +94,7 @@ def p0(c):
               and ty.get("CEMENT|GOODS SHED", [0])[0] == 58 and ty.get("CLINKER|PRIVATE SIDING", [0])[0] == 15,
               f"{nv['rrs']} RRs, {nv['tonnes_mt']} Mt, {nv['od_pairs']} ODs, {ty}")
     jc = nv["JBCT_CED"]
-    c.assert_("P1 pair JBCT -> CED: 1,605 RRs, 2.06 Mt, 274 km, Rs 498.7/t, goods shed",
+    c.assert_("P1 pair JBCT -> CED: 1,605 RRs, 2.06 Mt, 274 km, Rs 498.7/t (D1), goods shed",
               jc["rrs"] == 1605 and jc["tonnes_mt"] == 2.06 and jc["km"] == 274 and jc["rs_per_t"] == 498.7
               and jc["siding_type_raw"] == "GOODS SHED", str(jc))
     c.assert_("top Nuvoco pair by tonnes is PCPN -> PMLR (clinker), not JBCT -> CED",

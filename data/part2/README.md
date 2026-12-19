@@ -34,6 +34,17 @@ Note: Nuvoco (NVCL) also ships from the Emami siding PECP, and Emami (EMAC) from
 Because of the first row, committed outputs in `results/part2/` carry **no coordinates**; the station master
 with coordinates is a cache in `data/processed/part2_station_master.csv` (git-ignored, rebuilt by the code).
 
+## Rate definition D1 (one definition for all Part II rail rates)
+- **Rs/t** = sum of TOTAL FRGT / sum of tonnes, and **Rs/t-km** = sum of TOTAL FRGT / sum of (tonnes x charged km),
+  both over the **rate-valid** RRs of the group (OD pair, market or commodity).
+- Rate-valid: tonnes, freight and charged km > 0 (rule P0-C1) and freight >= Rs 0.1 per t-km (rule P0-C2; 15 RRs
+  carry nominal freight, e.g. JCWS -> CED on 14-Apr-2022: 1,610 t for Rs 88,115 over 888 km).
+- Volumes (RRs, tonnes, total freight) count every RR. Example: JCWS -> CED is Rs 1,401.3/t under D1; with the
+  nominal RR included it would be Rs 1,397.4/t.
+- The RR-level **median** Rs/t-km (cement 1.82, coal 3.38: the 27-Nov-2026 figures) is kept only to check that the
+  earlier numbers reproduce; tonne-km weighting gives cement 1.72 and coal 2.81, because short, dearer leads weigh
+  less. Costs in P1+ use D1.
+
 ## Location grades
 | Grade | Meaning | Location error (from the P0 checks) |
 |---|---|---|

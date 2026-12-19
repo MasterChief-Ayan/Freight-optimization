@@ -13,6 +13,13 @@ Inputs (tags as in the roadmap)
   PUBLIC    data/external/datameet_railways/stations.json   station coordinates (datameet, 2016; no licence stated)
   PUBLIC    data/external/pincodes_india/pincode.csv        post-office coordinates (data.gov.in, GODL-India)
 
+Rate definition D1 (used everywhere in Part II)
+  Rs/t    = sum(TOTAL FRGT) / sum(tonnes)            over rate-valid RRs of the group (OD pair, market, commodity)
+  Rs/t-km = sum(TOTAL FRGT) / sum(tonnes x charged km) over the same RRs
+  rate-valid = tonnes, freight and charged km > 0 (P0-C1) and freight >= RATE_MIN Rs/t-km (P0-C2, nominal entries)
+  Volumes (RRs, tonnes, total freight) always count every RR. The RR-level median Rs/t-km is kept only as the
+  reproduction check of the 27-Nov-2026 commodity figures (summary key rs_tkm_rr_median_27nov).
+
 Location grades (one per register station code)
   A  code found in the public station list (datameet)
   B  siding/goods shed placed at its serving station, which is in the public list (supplement row)
@@ -91,16 +98,23 @@ def clean_register():
     return d
 
 
+def rate_sums(d, keys):
+    """Sums over rate-valid RRs for definition D1."""
+    v = d[d.rate_ok].assign(tkm=lambda x: x.tonnes * x.km)
+    return v.groupby(keys).agg(t_ok=("tonnes", "sum"), f_ok=("freight", "sum"), tkm_ok=("tkm", "sum"))
+
+
 def od_table(d):
     g = d.groupby(["frm", "to"])
     t = g.agg(rrs=("tonnes", "size"), tonnes=("tonnes", "sum"), freight_rs=("freight", "sum"),
               km_median=("km", "median"), km_min=("km", "min"), km_max=("km", "max"),
-              wagons_median=("wagons", "median"), rs_tkm_median=("rs_tkm", "median"),
+              wagons_median=("wagons", "median"),
               first_year=("year", "min"), last_year=("year", "max"), years_active=("year", "nunique"),
               n_consignors=("CNSR CODE", "nunique"))
-    ok = d[d.rate_ok].groupby(["frm", "to"]).agg(t_ok=("tonnes", "sum"), f_ok=("freight", "sum"))
+    ok = rate_sums(d, ["frm", "to"])
     t = t.join(ok)
     t["rs_per_t"] = t.f_ok / t.t_ok
+    t["rs_per_tkm"] = t.f_ok / t.tkm_ok
     # dominant commodity group, consignor, consignee by tonnes; siding type (raw field, then back-filled)
     for col, name in (("group", "group"), ("CNSR CODE", "consignor"), ("CNSG CODE", "consignee")):
         w = d.groupby(["frm", "to", col]).tonnes.sum().reset_index()
@@ -109,7 +123,7 @@ def od_table(d):
         t[name + "_share"] = w.tonnes / t.tonnes
     t["siding_type_raw"] = g["SIDING TYPE"].agg(mode_or_none)
     t["siding_type_filled"] = g["siding_type_filled"].agg(mode_or_none)
-    t = t.drop(columns=["t_ok", "f_ok"]).sort_values("tonnes", ascending=False)
+    t = t.drop(columns=["t_ok", "f_ok", "tkm_ok"]).sort_values("tonnes", ascending=False)
     t["rank"] = np.arange(1, len(t) + 1)
     t["cum_share"] = t.tonnes.cumsum() / t.tonnes.sum()
     return t.reset_index()
@@ -255,7 +269,10 @@ def cement_tables(d, od, cmap):
     g = c.groupby("to")
     m = g.agg(rrs=("tonnes", "size"), tonnes=("tonnes", "sum"), n_origins=("frm", "nunique"),
               n_consignors=("CNSR CODE", "nunique"), wagons_median=("wagons", "median"),
-              km_median=("km", "median"), rs_tkm_median=("rs_tkm", "median"))
+              km_median=("km", "median"))
+    r = rate_sums(c, "to")
+    m["rs_per_t"] = r.f_ok / r.t_ok
+    m["rs_per_tkm"] = r.f_ok / r.tkm_ok
     m["siding_type_raw"] = g["SIDING TYPE"].agg(mode_or_none)
     sh = c.groupby(["to", "frm"]).tonnes.sum() / c.groupby("to").tonnes.sum()
     m["n_origins_5pct"] = (sh >= 0.05).groupby(level=0).sum()
@@ -299,7 +316,9 @@ def main():
     loc_codes = set(sm.index[located])
     c = d[d.group == "CEMENT"]
     corig = c.groupby("frm").tonnes.sum()
-    rate = d[d.rate_ok].groupby("group").rs_tkm.median()
+    rate = d[d.rate_ok].groupby("group").rs_tkm.median()          # 27-Nov reproduction check only
+    rg = rate_sums(d, "group")
+    rate_w = rg.f_ok / rg.tkm_ok
     nv = od_table(d[d["CNSR CODE"] == "NVCL"])          # every pair Nuvoco ships on (its RRs only)
     nv_types = nv.groupby(["group", "siding_type_filled"]).agg(n=("tonnes", "size"), t=("tonnes", "sum"))
     jc = od[(od.frm == "JBCT") & (od.to == "CED")].iloc[0]
@@ -313,7 +332,9 @@ def main():
         "rrs_nominal_freight": int(((d.tonnes > 0) & (d.freight > 0) & (d.km > 0) & ~d.rate_ok).sum()),
         "pairs_for_50_80_90": [int((od.cum_share < q).sum() + 1) for q in (0.5, 0.8, 0.9)],
         "top10_50_100_share": [round(float(od.cum_share.iloc[k - 1]) * 100, 1) for k in (10, 50, 100)],
-        "rs_tkm_median": {k: round(float(v), 2) for k, v in rate.items()},
+        "rate_definition": "D1: sum(freight)/sum(tonnes) and sum(freight)/sum(tonne-km) over rate-valid RRs",
+        "rs_per_tkm": {k: round(float(v), 2) for k, v in rate_w.items()},
+        "rs_tkm_rr_median_27nov": {k: round(float(v), 2) for k, v in rate.items()},
         "od_conservation": {"rrs": int(od.rrs.sum()), "tonnes_mt": round(od.tonnes.sum() / 1e6, 2),
                             "freight_rs_cr": round(od.freight_rs.sum() / 1e7, 1)},
         "stations": {"codes": len(codes), "by_grade": sm.grade.value_counts().to_dict(),
@@ -355,12 +376,12 @@ def main():
     }
 
     # ---------------- write outputs
-    keep = ["rank", "frm", "to", "rrs", "tonnes", "cum_share", "freight_rs", "rs_per_t", "rs_tkm_median",
+    keep = ["rank", "frm", "to", "rrs", "tonnes", "cum_share", "freight_rs", "rs_per_t", "rs_per_tkm",
             "km_median", "km_min", "km_max", "wagons_median", "group", "group_share", "consignor", "consignor_share",
             "n_consignors", "consignee", "consignee_share", "siding_type_raw", "siding_type_filled",
             "first_year", "last_year", "years_active", "o_grade", "d_grade", "gc_km", "circuity", "geo_violation"]
     od[keep].to_csv(os.path.join(OUT, "P0_od_table.csv"), index=False, float_format="%.4f")
-    cod_keep = ["frm", "to", "rrs", "tonnes", "rs_per_t", "rs_tkm_median", "km_median", "wagons_median", "consignor",
+    cod_keep = ["frm", "to", "rrs", "tonnes", "rs_per_t", "rs_per_tkm", "km_median", "wagons_median", "consignor",
                 "consignor_share", "firm", "firm_grade", "siding_type_raw", "o_grade", "d_grade", "gc_km", "circuity",
                 "geo_violation", "first_year", "last_year"]
     cod[cod_keep].to_csv(os.path.join(OUT, "P0_cement_ods.csv"), index=False, float_format="%.4f")
@@ -377,7 +398,8 @@ def main():
     print(f"RRs {S['rrs']:,}  tonnes {S['tonnes_mt']} Mt  OD pairs {S['od_pairs']:,} "
           f"({S['origins']:,} origins -> {S['destinations']} destinations)")
     print(f"pairs for 50/80/90 % of tonnes: {S['pairs_for_50_80_90']}; top 10/50/100 share {S['top10_50_100_share']} %")
-    print(f"rail Rs/t-km medians: {S['rs_tkm_median']}")
+    print(f"rail Rs/t-km (D1, weighted): {S['rs_per_tkm']}")
+    print(f"rail Rs/t-km RR medians (27-Nov check): {S['rs_tkm_rr_median_27nov']}")
     st = S["stations"]
     print(f"stations {st['codes']}: grades {st['by_grade']}; suspect {st['suspect_X']}; "
           f"tonnes located: origins {st['origin_tonne_share_located']}, destinations {st['dest_tonne_share_located']}")

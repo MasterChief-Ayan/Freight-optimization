@@ -17,7 +17,26 @@
   45.1,
   57.0
  ],
- "rs_tkm_median": {
+ "rate_definition": "D1: sum(freight)/sum(tonnes) and sum(freight)/sum(tonne-km) over rate-valid RRs",
+ "rs_per_tkm": {
+  "CEMENT": 1.72,
+  "CLINKER": 1.62,
+  "COAL": 2.81,
+  "CONTAINERS": 1.0,
+  "FERTILISER": 1.52,
+  "FOODGRAINS": 1.43,
+  "GYPSUM": 1.95,
+  "IRON & STEEL": 2.43,
+  "IRON ORE": 2.39,
+  "MANGANESE ORE": 2.0,
+  "OTHER": 1.47,
+  "POL": 2.11,
+  "RAILWAY MATERIAL": 3.95,
+  "SALT": 1.29,
+  "SLAG": 1.9,
+  "STEEL-PLANT FLUX (limestone/dolomite)": 1.76
+ },
+ "rs_tkm_rr_median_27nov": {
   "CEMENT": 1.82,
   "CLINKER": 1.65,
   "COAL": 3.38,
