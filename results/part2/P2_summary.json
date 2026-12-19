@@ -1,0 +1,178 @@
+{
+ "layer": "P2",
+ "model": "P1 v9 base (claim ledger v9; docs/P1B_V9_PREREGISTRATION.md)",
+ "p1_verdict": "FAIL",
+ "v1_v2_finding": {
+  "v1": "revealed preference on real ER flows (register): in-sample 0.845; Kolkata 0.995, non-metro >= 300 km 1.000, non-metro < 300 km 0.586",
+  "v2": "general all-India statements (road preferred below 250-300 km; CMA citing EY 2018, NITI Aayog E20), not ER-specific: the model's 50 % crossing is at 170 km",
+  "reading": "a finding, not a defect: below ~300 km in non-metro markets rail and road are near cost parity, so non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode",
+  "near_parity_share": {
+   "Kolkata": 0.028,
+   "non-metro >= 300 km": 0.067,
+   "non-metro < 300 km": 0.552,
+   "all": 0.236
+  },
+  "parity_band": "|rail - road| <= 15 % of the road cost (E13 lower bound; reading aid)"
+ },
+ "p1_note": "P1 tuning is closed (stop rule after v9). Groups whose V1 fails are directions only; the Kolkata V1 pass is close to structural (via depot, rail is cheaper beyond 27 km).",
+ "setting": {
+  "d_km": 20.0,
+  "city_rate": 9.546,
+  "transfer": 182.0,
+  "W_a": 30.795,
+  "W_b": 17.536,
+  "schedule": "East (TERI 2020; NCAER below 200 km)",
+  "truck": "fleet average",
+  "T1": "0 (ASSUMED: plant sidings)"
+ },
+ "population": {
+  "ods": 427,
+  "markets": 27,
+  "tonnes_mt": 26.905,
+  "period": "register Jan 2022 - Aug 2026"
+ },
+ "ends_rs_t": 421.25,
+ "c1": {
+  "share_all": 0.223,
+  "by_group": {
+   "Kolkata": 0.224,
+   "non-metro >= 300 km": 0.0,
+   "non-metro < 300 km": 0.444,
+   "all": 0.223
+  },
+  "threshold_lead_km": 211.0,
+  "note": "ends are the same for every OD in the base setting, so C1 holds where F <= ends, i.e. below the lead given by the register freight fit"
+ },
+ "c2": {
+  "break_even_lead_km": {
+   "Kolkata (via depot)": 27.0,
+   "non-metro (direct)": 165.0
+  },
+  "rail_cheaper_share": {
+   "Kolkata": 0.995,
+   "non-metro >= 300 km": 1.0,
+   "non-metro < 300 km": 0.586,
+   "all": 0.845
+  }
+ },
+ "groups": {
+  "Kolkata": {
+   "status": "finding",
+   "ods": 53,
+   "markets": 2,
+   "tonnes_mt": 7.064,
+   "rail_minus_road_tw": -761.7,
+   "ends_over_line_haul_tw": 0.884
+  },
+  "non-metro >= 300 km": {
+   "status": "finding",
+   "ods": 233,
+   "markets": 23,
+   "tonnes_mt": 9.876,
+   "rail_minus_road_tw": -708.8,
+   "ends_over_line_haul_tw": 0.43
+  },
+  "non-metro < 300 km": {
+   "status": "direction only",
+   "ods": 141,
+   "markets": 23,
+   "tonnes_mt": 9.965,
+   "rail_minus_road_tw": -38.4,
+   "ends_over_line_haul_tw": 1.17
+  },
+  "all": {
+   "status": "mixed",
+   "ods": 427,
+   "markets": 27,
+   "tonnes_mt": 26.905,
+   "rail_minus_road_tw": -474.4,
+   "ends_over_line_haul_tw": 0.823
+  }
+ },
+ "freight_outliers": {
+  "rule": "register freight > 3 x the cement freight fit at the OD's lead (kept as charged, D1)",
+  "ods": [
+   [
+    "SCGR",
+    "NACC",
+    241.0,
+    4,
+    2571.4,
+    2968.2
+   ]
+  ]
+ },
+ "market_group_rows": {
+  "non-metro >= 300 km": 23,
+  "non-metro < 300 km": 23,
+  "Kolkata": 2
+ },
+ "top5_rail_advantage_by_group": {
+  "Kolkata": [
+   [
+    "NACC",
+    -785.89,
+    2.3
+   ],
+   [
+    "CED",
+    -750.01,
+    4.77
+   ]
+  ],
+  "non-metro >= 300 km": [
+   [
+    "BNJ",
+    -1257.01,
+    0.03
+   ],
+   [
+    "SBGG",
+    -1167.93,
+    0.13
+   ],
+   [
+    "BWN",
+    -1067.73,
+    0.19
+   ],
+   [
+    "RNG",
+    -1053.37,
+    0.35
+   ],
+   [
+    "SPGJ",
+    -939.2,
+    0.14
+   ]
+  ],
+  "non-metro < 300 km": [
+   [
+    "BT",
+    -314.18,
+    0.01
+   ],
+   [
+    "BDC",
+    -310.68,
+    0.08
+   ],
+   [
+    "PCLS",
+    -197.16,
+    0.06
+   ],
+   [
+    "MDP",
+    -183.0,
+    0.0
+   ],
+   [
+    "JSME",
+    -161.23,
+    0.3
+   ]
+  ]
+ }
+}
