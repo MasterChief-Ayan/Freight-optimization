@@ -8,7 +8,7 @@ gen_fig_p1_validation.py  -  Figure P1-V: validation of the P1 cost model (V1 an
     rail-cheaper, with the road alternative by market type (base), all direct, and all via depot. A model that is right
     sits near 1; V1 needs >= 0.80 overall.
 (b) V2, two-sided: the model's rail share against lead for non-metro flows (spread of rail freight and last mile
-    30-50 km), with the published cement evidence: road preferred below 250-300 km, rail cost-efficient above 700 km
+    10-30 km), with the published cement evidence: road preferred below 250-300 km, rail cost-efficient above 700 km
     (data/part2/published_modal_evidence.csv, M1 and M3). V2 needs the 50 % crossing inside 250-700 km.
 Data: results/part2/P1_v1_by_lead.csv, P1_v2_curve.csv, P1_v2_bands.csv, P1_summary.json.
 """
@@ -26,6 +26,7 @@ import pandas as pd  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from part2.figures.common import save  # noqa: E402
+from part2.cost import EAST, NATIONAL  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "part2")
 plt.rcParams.update({
@@ -72,10 +73,10 @@ def main():
     # (b) V2 curve, non-metro
     b.axvspan(50, 250, color=BLUE, alpha=0.08, lw=0, label="published: road preferred (< 250-300 km)")
     b.axvspan(700, 1500, color=VERMILLION, alpha=0.08, lw=0, label="published: rail cost-efficient (> 700 km)")
-    for sched, truck, col, ls, lab in (("East (TERI 2020)", "fleet average", BLACK, "-", "East rates (base)"),
-                                       ("National (NCAER 2025)", "fleet average", BLUE, "--", "National rates"),
-                                       ("East (TERI 2020)", "55-t trailer", ORANGE, ":", "55-t trailer, East"),
-                                       ("East (TERI 2020)", "6-t light truck", GREEN, "-.", "6-t truck, East")):
+    for sched, truck, col, ls, lab in ((EAST, "fleet average", BLACK, "-", "East rates (base)"),
+                                       (NATIONAL, "fleet average", BLUE, "--", "National rates"),
+                                       (EAST, "55-t trailer", ORANGE, ":", "55-t trailer, East"),
+                                       (EAST, "6-t light truck", GREEN, "-.", "6-t truck, East")):
         g = cv[(cv.schedule == sched) & (cv.truck == truck) & (cv.handling == "base")
                & (cv.market_type == "non-metro")]
         bb = bd[(bd.schedule == sched) & (bd.truck == truck) & (bd.handling == "base")

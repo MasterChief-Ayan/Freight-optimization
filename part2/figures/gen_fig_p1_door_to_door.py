@@ -26,7 +26,7 @@ import pandas as pd  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from part2.figures.common import save  # noqa: E402
-from part2.cost import long_haul_array, CITY_TRUCK_RATE  # noqa: E402
+from part2.cost import long_haul_array, CITY_TRUCK_RATE, EAST, NATIONAL as NATL  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "part2")
 
@@ -40,7 +40,7 @@ plt.rcParams.update({
 })
 BLUE, ORANGE, VERMILLION, SKY, GREEN, GRAY, BLACK = ("#0072B2", "#E69F00", "#D55E00", "#56B4E9", "#009E73",
                                                      "#9E9E9E", "#000000")
-EAST, NATL = "East (TERI 2020)", "National (NCAER 2025)"
+D_LO, D_MID, D_HI = 10, 20, 30                 # last mile, km (v9, E29)
 
 
 def main():
@@ -52,17 +52,17 @@ def main():
     # (a) stacked bars
     q = sc[(sc.truck == "fleet average") & (sc.handling == "base") & (sc.delta_km == 0)]
     rows = []
-    for d in (30, 40, 50):
+    for d in (D_LO, D_MID, D_HI):
         r = q[(q.d_km == d) & (q.schedule == EAST) & (q.variant == "via depot")].iloc[0]
         rows.append((f"Rail, last mile {d} km", [(r.F, BLUE, None), (r.H, ORANGE, None),
                                                   (r.C_city, SKY, "///"), (r.W_a + r.W_b, GRAY, None)]))
-    r = q[(q.d_km == 40) & (q.schedule == EAST) & (q.variant == "via depot")].iloc[0]
+    r = q[(q.d_km == D_MID) & (q.schedule == EAST) & (q.variant == "via depot")].iloc[0]
     rows.append(("Road via depot (base)", [(r.long_haul, VERMILLION, None), (r.H, ORANGE, None),
                                            (r.C_city, SKY, "///")]))
     for sched, lab in ((EAST, "East"), (NATL, "National")):
-        r = q[(q.d_km == 40) & (q.schedule == sched) & (q.variant == "direct")].iloc[0]
+        r = q[(q.d_km == D_MID) & (q.schedule == sched) & (q.variant == "direct")].iloc[0]
         rows.append((f"Road direct, {lab} rates", [(r.long_haul, VERMILLION, None)]))
-    names = {BLUE: "rail freight", ORANGE: "transfer: unload, stack, reload", SKY: "city truck (light vehicle)",
+    names = {BLUE: "rail freight", ORANGE: "transfer: unload, stack, reload", SKY: "city truck (small/medium mix)",
              GRAY: "waiting / demurrage", VERMILLION: "long-haul truck"}
     y = np.arange(len(rows))[::-1]
     seen = set()
@@ -90,21 +90,23 @@ def main():
     for sched, col, ls, lab in ((EAST, BLACK, "-", "non-metro, road direct, East rates"),
                                 (NATL, BLUE, "--", "non-metro, road direct, National rates")):
         diff = {d: W + fit["a"] + fit["b"] * L + H + CITY_TRUCK_RATE.value * d - long_haul_array(L * k, sched)
-                for d in (30, 40, 50)}
-        b.plot(L, diff[40], color=col, ls=ls, lw=1.3, label=lab)
-        b.fill_between(L, diff[30], diff[50], color=col, alpha=0.12, lw=0)
-        x0 = be[(be.schedule == sched) & (be.truck == "fleet average") & (be.d_km == 40)
-                & (be.market_type == "non-metro")].first_rail_cheaper_km.iloc[0]
-        if pd.notna(x0):
+                for d in (D_LO, D_MID, D_HI)}
+        b.plot(L, diff[D_MID], color=col, ls=ls, lw=1.3, label=lab)
+        b.fill_between(L, diff[D_LO], diff[D_HI], color=col, alpha=0.12, lw=0)
+        cx = be[(be.schedule == sched) & (be.truck == "fleet average") & (be.d_km == D_MID)
+                & (be.market_type == "non-metro")].crossings_km.iloc[0]
+        stable = [float(t.split(" ")[0]) for t in str(cx).split(";") if "rail cheaper beyond" in t]
+        if stable:                                    # last crossing: rail stays cheaper beyond it
+            x0 = stable[-1]
             b.plot([x0], [0], marker="o", color=col, ms=4, zorder=5)
-            b.annotate(f"{x0:.0f} km", (x0, 0), xytext=(6, 8) if sched == EAST else (10, 14), textcoords="offset points",
-                       fontsize=7, color=col)
+            b.annotate(f"{x0:.0f} km", (x0, 0), xytext=(4, -14) if sched == EAST else (6, 10),
+                       textcoords="offset points", fontsize=7, color=col)
     dm = W + fit["a"] + fit["b"] * L - long_haul_array(L * k, EAST)
     b.plot(L, dm, color=VERMILLION, ls="-.", lw=1.3, label="metro (Kolkata), road via depot, East rates")
     b.axhline(0, color=GRAY, lw=0.8)
     b.axvline(S["register"]["rail_km"], color=GREEN, lw=1.0, ls=":")
-    b.text(S["register"]["rail_km"] + 12, b.get_ylim()[1] * 0.85, f"JBCT-CED\n{S['register']['rail_km']:.0f} km",
-           fontsize=7, color=GREEN, va="top")
+    b.text(S["register"]["rail_km"] - 12, b.get_ylim()[0] * 0.62, f"JBCT-CED\n{S['register']['rail_km']:.0f} km",
+           fontsize=7, color=GREEN, va="top", ha="right")
     b.text(1490, b.get_ylim()[0] * 0.9, "below 0: rail cheaper", ha="right", fontsize=7, color="#444444")
     b.set_xlabel("rail lead (km)")
     b.set_ylabel("rail minus road (Rs/t)")

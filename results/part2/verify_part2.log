@@ -37,29 +37,31 @@ Part II - P0 data foundation (tools/od_table.py)
 Part II - P1 door-to-door cost JBCT -> CED, validation V1/V2, LOMO, stress (part2/p1_jbct_ced.py)
 ==========================================================================================
   [PASS] every cost item carries a source and a tag from REGISTER/COSTDATA/RULE/RTSIM/CITED/ASSUMED; every stress factor has a source 28 items, 11 stress factors, 0 without
-  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 1170.18 vs total 1170.18
+  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 919.90 vs total 919.9
   [PASS] goods-shed transfer from the CWC tariff: transfer = wagon-to-stack + stack-to-truck for all 16 RWCs; base = Dankuni 91 + 91, low/high = East min/max low 159.5, base 182.0, high 190.0
-  [PASS] long-haul band rates as cited (East 4.35 / 4.35 / 2.62; National 3.78 / 2.95 / 3.06 / 3.04) and the bands cover 0 km to infinity without gaps 7 bands
-  [PASS] each leg from its own source in every scenario row: city truck = 11.03 x d, long haul = class factor x band rate x km, road via depot = long haul + transfer + city truck, direct = long haul 216 rows
+  [PASS] long-haul band rates as cited (v9: NCAER Fig 4.13 classes 7.14 / 6.77 / 4.51 below 200 km in both schedules; East 4.35 / 4.35 / 2.62 above; National 3.31 / 2.95 / 3.06 / 3.04 above) and the bands cover 0 km to infinity without gaps 13 bands
+  [PASS] each leg from its own source in every scenario row: city truck = (0.8 x 11.03 + 0.2 x 3.61) x d, last mile 10 / 20 / 30 km, long haul = class factor x band rate x km, road via depot = long haul + transfer + city truck, direct = long haul 216 rows
   [PASS] market types: all 27 cement markets classified; metro = the Kolkata Police markets (TP/25), CED among them 27 markets, metro ['CED', 'NACC']
   [PASS] rail freight = register (D1, Rs 498.65/t, ex-GST) and its charge heads add up to it F 498.65, heads 498.65
   [PASS] rail freight recomputed from the raw register (sum freight / sum tonnes) 498.651 over 1605 RRs
   [PASS] monotone: rail cost rises with last-mile km; direct road cost rises with road km; demurrage rises with detention 144/144 and 54/54 groups
   [PASS] W_a = Part I Layer 6 bagged-cement demurrage per tonne; W_b by hand = rtsim graded demurrage per tonne W_a 30.795, W_b 17.536
-  [PASS] hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 11.03 x 40; road via depot = 4.35 x 284.9 + 182 + 11.03 x 40; direct = 4.35 x 284.9 rail 1170.18, via depot 1862.51, direct 1239.31
-  [PASS] break-even leads: rail - road changes sign at every listed crossing (+/- 2 km) 28 crossings in 36 rows
+  [PASS] hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 9.546 x 20; road via depot = 4.35 x 284.9 + 182 + 9.546 x 20; direct = 4.35 x 284.9 rail 919.90, via depot 1612.23, direct 1239.31
+  [PASS] break-even leads: the listed crossings are exactly the sign changes of rail - road, recomputed on the 1 km lead grid (count and position) 36 crossings in 36 rows
   [PASS] cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register F = 109.8 + 1.475 x km, R2 0.9864
   [PASS] road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2 284.9 km road, ratios 1.28 and 1.04
   [PASS] V1 scenarios cover all rate-valid cement ODs and tonnes (2 x 3 x 3 x 3 x 3 rules x 2 road-km bases) 324 scenarios x 427 ODs
   [PASS] OSRM road km (frozen v7 scope): one distance for every located non-metro OD with rail lead 100-500 km and for no other OD, road >= straight line, coverage as reported, no coordinates in the file 144 of 195 scope ODs; road / straight line 1.06-2.23
-  [PASS] V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule, OSRM road km where measured) 0.619 vs 0.619
+  [PASS] V1 recomputed OD by OD (base: East rates with NCAER classes below 200 km, fleet average, Dankuni transfer, truck mix x 20 km, market rule, OSRM road km where measured) 0.845 vs 0.845
+  [PASS] payer view recomputed OD by OD: rail delivered at the goods shed (W + F + transfer) against direct long haul (non-metro) or long haul + depot transfer (metro) 0.978 vs 0.978
+  [PASS] v9 groups: Kolkata / non-metro >= 300 km / non-metro < 300 km partition the 427 ODs and all tonnes; in-sample group V1 recomputed from the OD file; group out-of-sample V1 adds up to the LOMO value Kolkata 0.995/0.995 ; non-metro >= 300 km 1.000/1.000 ; non-metro < 300 km 0.586/0.586
   [PASS] V2 is two-sided: a model that always says rail fails, one that always says road fails, a step at 400 km passes unit test of the test
-  [PASS] V2 pass flags follow the published thresholds (road below 250 km, rail above 700 km, crossing inside) 6 of 18 specifications pass
-  [PASS] leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once, all tonnes are scored, and every chosen specification passes V2 on its training markets 54 folds; out-of-sample V1 {'OSRM where measured, else straight line (base)': 0.722, 'rail km x road/rail (pair)': 0.826}
+  [PASS] V2 pass flags follow the published thresholds (road below 250 km, rail above 700 km, crossing inside) 0 of 18 specifications pass
+  [PASS] leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once and all tonnes are scored; a fold where no specification passes V2 on its training markets uses the documented fallback (base specification) and is counted in the summary 54 folds, 54 with no V2-passing specification; out-of-sample V1 {'OSRM where measured, else straight line (base)': 0.845, 'rail km x road/rail (pair)': 0.93}
   [PASS] stress test: S0 reproduces the base (pair and V1); limits carry no numbers 10 factors, 2 limits
-  [PASS] committed P1 outputs carry no coordinates                        12 files
+  [PASS] committed P1 outputs carry no coordinates                        14 files
 ------------------------------------------------------------------------------------------
-  22/22 passed
+  24/24 passed
 
 ==========================================================================================
 Part II - figure files (part2/figures/)

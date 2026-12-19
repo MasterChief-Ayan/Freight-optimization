@@ -1,0 +1,17 @@
+setting,group,ods,tonnes_mt,tonnes_share,v1_in_sample,v1_out_of_sample,passes_v1
+base (pass rule),Kolkata,53,7.064374,0.262567,0.995363,0.995363,True
+base (pass rule),non-metro >= 300 km,233,9.875528,0.367052,1.0,1.0,True
+base (pass rule),non-metro < 300 km,141,9.965087,0.370381,0.585576,0.585576,False
+base (pass rule),all,427,26.904989,1.0,0.845288,0.845288,True
+payer view: dealer pays the last mile,Kolkata,53,7.064374,0.262567,0.995363,0.995363,True
+payer view: dealer pays the last mile,non-metro >= 300 km,233,9.875528,0.367052,1.0,1.0,True
+payer view: dealer pays the last mile,non-metro < 300 km,141,9.965087,0.370381,0.945012,0.945012,True
+payer view: dealer pays the last mile,all,427,26.904989,1.0,0.978416,0.978416,True
+truck mix: small share 1.0,Kolkata,53,7.064374,0.262567,0.995363,0.995363,True
+truck mix: small share 1.0,non-metro >= 300 km,233,9.875528,0.367052,0.966553,0.966553,True
+truck mix: small share 1.0,non-metro < 300 km,141,9.965087,0.370381,0.518356,0.518356,False
+truck mix: small share 1.0,all,427,26.904989,1.0,0.808114,0.808114,True
+truck mix: small share 0.6,Kolkata,53,7.064374,0.262567,0.995363,0.995363,True
+truck mix: small share 0.6,non-metro >= 300 km,233,9.875528,0.367052,1.0,1.0,True
+truck mix: small share 0.6,non-metro < 300 km,141,9.965087,0.370381,0.695059,0.695059,False
+truck mix: small share 0.6,all,427,26.904989,1.0,0.885838,0.885838,True

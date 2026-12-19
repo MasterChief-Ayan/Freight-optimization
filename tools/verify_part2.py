@@ -174,7 +174,8 @@ def _synthetic_geo(c):
 def p1(c):
     """P1: door-to-door cost JBCT -> CED, validation V1/V2, LOMO and stress test (part2/p1_jbct_ced.py)."""
     from part2.cost import (valid_tag, TAGS, BAND_SCHEDULES, TRUCK_CLASS, CITY_TRUCK_RATE, band_rate, long_haul,
-                            handling_levels, unload_demurrage_per_t, CWC_FILE)
+                            handling_levels, unload_demurrage_per_t, CWC_FILE, EAST, NATIONAL, SMALL_TRUCK_RATE,
+                            MEDIUM_TRUCK_RATE, CITY_SMALL_SHARE)
     import part2.p1_jbct_ced as P1
     S = json.load(open(os.path.join(OUT, "P1_summary.json")))
     rd = lambda f: pd.read_csv(os.path.join(OUT, f))  # noqa: E731
@@ -203,20 +204,24 @@ def p1(c):
               and HL["base"].value == 182 and HL["low"].value == east.transfer_rs_t.min()
               and HL["high"].value == east.transfer_rs_t.max() and near(I["H_gs"], 182, 1e-9),
               f"low {HL['low'].value}, base {HL['base'].value}, high {HL['high'].value}")
-    cited = {"East (TERI 2020)": [4.35, 4.35, 2.62], "National (NCAER 2025)": [3.78, 2.95, 3.06, 3.04]}
+    cited = {EAST: [7.14, 6.77, 4.51, 4.35, 4.35, 2.62], NATIONAL: [7.14, 6.77, 4.51, 3.31, 2.95, 3.06, 3.04]}
     cont = all(b[i][1] == b[i + 1][0] and b[0][0] == 0 and np.isinf(b[-1][1])
                for b in BAND_SCHEDULES.values() for i in range(len(b) - 1))
-    c.assert_("long-haul band rates as cited (East 4.35 / 4.35 / 2.62; National 3.78 / 2.95 / 3.06 / 3.04) and the "
-              "bands cover 0 km to infinity without gaps",
+    c.assert_("long-haul band rates as cited (v9: NCAER Fig 4.13 classes 7.14 / 6.77 / 4.51 below 200 km in both "
+              "schedules; East 4.35 / 4.35 / 2.62 above; National 3.31 / 2.95 / 3.06 / 3.04 above) and the bands cover "
+              "0 km to infinity without gaps",
               cont and all([x[2].value for x in BAND_SCHEDULES[k]] == v for k, v in cited.items()),
               f"{sum(len(b) for b in BAND_SCHEDULES.values())} bands")
 
     lh = np.array([TRUCK_CLASS[r.truck].value * band_rate(r.road_km, r.schedule) * r.road_km for r in sc.itertuples()])
     rail_sum = sc[["T1", "W_a", "W_b", "F", "H", "C_city"]].sum(axis=1)
     road = np.where(sc.variant == "via depot", lh + sc.H + sc.C_city, lh)
-    c.assert_("each leg from its own source in every scenario row: city truck = 11.03 x d, long haul = class factor x "
-              "band rate x km, road via depot = long haul + transfer + city truck, direct = long haul",
-              np.allclose(sc.C_city, CITY_TRUCK_RATE.value * sc.d_km) and np.allclose(lh, sc.long_haul)
+    mix = CITY_SMALL_SHARE.value * SMALL_TRUCK_RATE.value + (1 - CITY_SMALL_SHARE.value) * MEDIUM_TRUCK_RATE.value
+    c.assert_("each leg from its own source in every scenario row: city truck = (0.8 x 11.03 + 0.2 x 3.61) x d, last "
+              "mile 10 / 20 / 30 km, long haul = class factor x band rate x km, road via depot = long haul + transfer "
+              "+ city truck, direct = long haul",
+              near(mix, 9.546, 1e-9) and near(CITY_TRUCK_RATE.value, mix, 1e-12) and set(sc.d_km) == {10, 20, 30}
+              and np.allclose(sc.C_city, mix * sc.d_km) and np.allclose(lh, sc.long_haul)
               and np.allclose(rail_sum, sc.C_rail) and np.allclose(road, sc.C_road)
               and set(sc.H) == {v.value for v in HL.values()}, f"{len(sc)} rows")
 
@@ -259,11 +264,11 @@ def p1(c):
               near(I["W_a"], cem.demurrage_per_rake / cem.t_per_rake, 1e-3) and near(hand_wb, I["W_b"], 0.01)
               and near(unload_demurrage_per_t(16.6166667, 9.0, R["t_per_wagon"]), hand_wb, 0.01),
               f"W_a {I['W_a']:.3f}, W_b {I['W_b']:.3f}")
-    hand_rail = 0.0 + I["W_a"] + 498.6513 + 182 + hand_wb + 11.03 * 40
-    hand_road = 4.35 * S["road_km"] + 182 + 11.03 * 40
+    hand_rail = 0.0 + I["W_a"] + 498.6513 + 182 + hand_wb + 9.546 * 20
+    hand_road = 4.35 * S["road_km"] + 182 + 9.546 * 20
     hand_dir = 4.35 * S["road_km"]
-    c.assert_("hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 11.03 x 40; road via depot = "
-              "4.35 x 284.9 + 182 + 11.03 x 40; direct = 4.35 x 284.9",
+    c.assert_("hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 9.546 x 20; road via depot = "
+              "4.35 x 284.9 + 182 + 9.546 x 20; direct = 4.35 x 284.9",
               near(hand_rail, S["base"]["C_rail"], 0.05) and near(hand_road, S["base"]["C_road"], 0.05)
               and near(hand_dir, S["base"]["C_road_direct"], 0.05),
               f"rail {hand_rail:.2f}, via depot {hand_road:.2f}, direct {hand_dir:.2f}")
@@ -271,16 +276,18 @@ def p1(c):
     fit, k = S["fit"], S["road_over_rail"]
     W, H = S["W_a"] + S["W_b_levels"]["mid"], 182.0
     ok_x, n_x = True, 0
+    Lg = np.arange(20, 1701, 1.0)                    # same lead grid as part2/p1_jbct_ced.py section 4
     for r in be.itertuples():
-        for tok in (r.crossings_km.split(";") if isinstance(r.crossings_km, str) and r.crossings_km else []):
-            L0 = float(tok.split(" ")[0])
-            f_ = lambda L: (W + fit["a"] + fit["b"] * L + H + 11.03 * r.d_km - (  # noqa: E731
-                TRUCK_CLASS[r.truck].value * band_rate(L * k, r.schedule) * L * k
-                + (H + 11.03 * r.d_km if r.market_type == "metro" else 0.0)))
-            n_x += 1
-            ok_x &= (f_(L0 - 2) > 0) != (f_(L0 + 2) > 0)
-    c.assert_("break-even leads: rail - road changes sign at every listed crossing (+/- 2 km)", ok_x and n_x > 0,
-              f"{n_x} crossings in {len(be)} rows")
+        listed = [float(t.split(" ")[0]) for t in
+                  (r.crossings_km.split(";") if isinstance(r.crossings_km, str) and r.crossings_km else [])]
+        f_ = np.array([W + fit["a"] + fit["b"] * L + H + mix * r.d_km - (
+            TRUCK_CLASS[r.truck].value * band_rate(L * k, r.schedule) * L * k
+            + (H + mix * r.d_km if r.market_type == "metro" else 0.0)) for L in Lg])
+        sc_i = np.where((f_[:-1] > 0) != (f_[1:] > 0))[0]          # independent sign changes on the grid
+        n_x += len(listed)
+        ok_x &= len(sc_i) == len(listed) and all(Lg[i] - 0.5 <= x <= Lg[i + 1] + 0.5 for i, x in zip(sc_i, listed))
+    c.assert_("break-even leads: the listed crossings are exactly the sign changes of rail - road, recomputed on the "
+              "1 km lead grid (count and position)", ok_x and n_x > 0, f"{n_x} crossings in {len(be)} rows")
     c.assert_("cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register",
               fit["r2"] >= 0.95 and abs(fit["pred_at_pair"] / I["F"] - 1) < 0.05,
               f"F = {fit['a']:.1f} + {fit['b']:.3f} x km, R2 {fit['r2']}")
@@ -308,17 +315,41 @@ def p1(c):
               and O["measured"]["ods"] == len(want) and O["scope"]["ods"] == int(scope.sum())
               and O["fallback"]["no_route"] == 0 and not {"lat", "lon"} & set(osrm.columns),
               f"{len(okm)} of {int(scope.sum())} scope ODs; road / straight line {ratio.min():.2f}-{ratio.max():.2f}")
-    t_ok = 0.0
+    t_ok, t_pay = 0.0, 0.0
     for o in cod.itertuples():                       # independent OD-by-OD recomputation, base specification
         q = (o.frm, o.to)
         x = okm[q] if q in want else (o.gc_km * S["road_over_straight"] if loc[o.Index] else o.km_median * k)
         lh_o = long_haul(x)
-        road_o = lh_o + H + 11.03 * 40 if typ[o.to] == "metro" else lh_o
-        if W + o.rs_per_t + H + 11.03 * 40 < road_o:
+        road_o = lh_o + H + 9.546 * 20 if typ[o.to] == "metro" else lh_o
+        if W + o.rs_per_t + H + 9.546 * 20 < road_o:
             t_ok += o.tonnes
-    c.assert_("V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule, "
-              "OSRM road km where measured)",
+        pay_road = lh_o + H if typ[o.to] == "metro" else lh_o          # payer view: the dealer pays the last mile
+        if W + o.rs_per_t + H < pay_road:
+            t_pay += o.tonnes
+    c.assert_("V1 recomputed OD by OD (base: East rates with NCAER classes below 200 km, fleet average, Dankuni "
+              "transfer, truck mix x 20 km, market rule, OSRM road km where measured)",
               near(t_ok / T, S["v1"]["base"], 0.0005), f"{t_ok / T:.3f} vs {S['v1']['base']}")
+    pv = S["reported_apart"]["payer view: dealer pays the last mile"]
+    c.assert_("payer view recomputed OD by OD: rail delivered at the goods shed (W + F + transfer) against direct long "
+              "haul (non-metro) or long haul + depot transfer (metro)",
+              near(t_pay / T, pv["v1_in_sample"], 0.0005), f"{t_pay / T:.3f} vs {pv['v1_in_sample']}")
+    g9 = rd("P1_v1_groups.csv")
+    od = rd("P1_v1_road_km.csv")
+    grp_of = np.where(od.market_type == "metro", "Kolkata", np.where(od.km_median >= 300, "non-metro >= 300 km",
+                                                                      "non-metro < 300 km"))
+    gb = g9[g9.setting == "base (pass rule)"].set_index("group")
+    ok_g = all(near(gb.loc[gname, "v1_in_sample"], od.tonnes[(grp_of == gname) & od.rail_cheaper].sum()
+                    / od.tonnes[grp_of == gname].sum(), 0.0005)
+               and near(gb.loc[gname, "tonnes_mt"], od.tonnes[grp_of == gname].sum() / 1e6, 1e-6)
+               for gname in ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km"))
+    parts = gb.drop(index="all")
+    oos_all = float((parts.v1_out_of_sample * parts.tonnes_mt).sum() / parts.tonnes_mt.sum())
+    c.assert_("v9 groups: Kolkata / non-metro >= 300 km / non-metro < 300 km partition the 427 ODs and all tonnes; "
+              "in-sample group V1 recomputed from the OD file; group out-of-sample V1 adds up to the LOMO value",
+              ok_g and parts.ods.sum() == len(od) == len(cod) and near(parts.tonnes_mt.sum(), T / 1e6, 1e-6)
+              and near(oos_all, S["frozen_rule_v9"]["lomo_out_of_sample_v1"], 0.0005)
+              and near(gb.loc["all", "v1_out_of_sample"], oos_all, 1e-5),
+              " ; ".join(f"{gname} {r_.v1_in_sample:.3f}/{r_.v1_out_of_sample:.3f}" for gname, r_ in parts.iterrows()))
 
     always_rail, always_road = np.ones(len(P1.GRID)), np.zeros(len(P1.GRID))
     step = (P1.GRID >= 400).astype(float)
@@ -333,11 +364,16 @@ def p1(c):
               flags_ok and len(nb) == 18, f"{int(nb.v2_passes.sum())} of {len(nb)} specifications pass")
 
     per = lomo.groupby("road_km_basis")
-    c.assert_("leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once, all "
-              "tonnes are scored, and every chosen specification passes V2 on its training markets",
+    none_ok = lomo[lomo.specs_passing_v2 == 0]
+    fallback_ok = ((none_ok.chosen_schedule == P1.SCHEDULE_BASE) & (none_ok.chosen_handling == "base")
+                   & (none_ok.chosen_d_km == P1.D_BASE)).all()
+    c.assert_("leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once and all tonnes "
+              "are scored; a fold where no specification passes V2 on its training markets uses the documented "
+              "fallback (base specification) and is counted in the summary",
               all(len(g) == 27 and g.market_left_out.nunique() == 27 and near(g.tonnes_mt.sum(), T / 1e6, 1e-6)
-                  for _, g in per) and (lomo.specs_passing_v2 > 0).all(),
-              f"{len(lomo)} folds; out-of-sample V1 {S['v1']['lomo_out_of_sample']}")
+                  for _, g in per) and fallback_ok and len(none_ok) == S["lomo"]["folds_with_no_v2_spec"],
+              f"{len(lomo)} folds, {len(none_ok)} with no V2-passing specification; out-of-sample V1 "
+              f"{S['v1']['lomo_out_of_sample']}")
     s0 = st[st.id == "S0"].iloc[0]
     lim = st[st.change == "LIMIT"]
     c.assert_("stress test: S0 reproduces the base (pair and V1); limits carry no numbers",

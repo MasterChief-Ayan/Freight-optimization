@@ -5,7 +5,7 @@ rail,rail freight,F,498.651285,REGISTER,"JBCT->CED TOTAL FRGT / tonnes over 1,60
 rail,"goods-shed transfer (unload, stack, reload)",H_gs,182.0,CITED,"CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); wagon -> stack -> truck at the goods shed"
 rail,demurrage at goods shed,W_b,17.536241,RULE+CITED+ASSUMED,"graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 9 h (Board Corr. 47), / 66.53 t per wagon (REGISTER)"
 rail,wharfage at goods shed,wharfage,0.0,ASSUMED,goods cleared within the 12 h removal free time (Board Corr. 47)
-rail,city-delivery truck (40 km),C_city,441.2,CITED+ASSUMED,light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)
+rail,city-delivery truck (20 km),C_city,190.92,CITED+ASSUMED,"city trucks mix 80% small (11.03) + 20% medium (3.61), E19 Fig 4.14 and E29: 9.546 Rs/t-km x 20 km (E29: 10-30 km)"
 rail freight detail,basic freight,F.basic,403.245027,REGISTER,BASIC FRGT / tonnes
 rail freight detail,surcharge: DS (development surcharge),F.other,22.393226,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
 rail freight detail,"surcharge: DPO (busy season charge (dynamic pricing), general goods)",F.other,42.813271,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
@@ -17,7 +17,7 @@ rail freight detail,"levy: PCLA (congestion levy, originating (per wagon))",F.ot
 rail freight detail,rebates,F.rebate,-0.0,REGISTER,REBATE TOTAL / tonnes
 "road via depot (metro market, base)","long-haul truck, 284.9 km at 4.35 Rs/t-km",road.lh,1239.315,CITED,"E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020); road km OSRM (data/part2/road_km.csv)"
 "road via depot (metro market, base)","depot transfer (unload, stack, reload)",road.depot,182.0,CITED+ASSUMED,"CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); ASSUMED equal to the goods-shed transfer"
-"road via depot (metro market, base)",city-delivery truck (40 km),road.city,441.2,CITED+ASSUMED,light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)
+"road via depot (metro market, base)",city-delivery truck (20 km),road.city,190.92,CITED+ASSUMED,"city trucks mix 80% small (11.03) + 20% medium (3.61), E19 Fig 4.14 and E29: 9.546 Rs/t-km x 20 km (E29: 10-30 km)"
 road direct (alternative),"long-haul truck to the customer, 284.9 km",road.direct,1239.315,CITED,"E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020)"
 "common (both modes, not compared)",packing,common,40.0,COSTDATA,F02 packing
 "common (both modes, not compared)",loading at plant,common,48.0,COSTDATA,F02 loading at origin
@@ -25,5 +25,5 @@ road direct (alternative),"long-haul truck to the customer, 284.9 km",road.direc
 "common (both modes, not compared)",insurance,common,8.0,COSTDATA,F02 insurance
 "common (both modes, not compared)",other logistics,common,155.0,COSTDATA,F02 other logistics costs (content not stated)
 cross-check (not used),CostData F02 handling at railway terminal,xc.H,190.0,COSTDATA,survey; the CWC transfer is used
-cross-check (not used),CostData F02 last mile,xc.T2,536.0,COSTDATA,survey; NCAER small truck x 40 km is used
+cross-check (not used),CostData F02 last mile,xc.T2,536.0,COSTDATA,survey; the NCAER truck mix x 20 km is used
 information (taxes excluded both sides),GST on rail freight,GST,24.845963,REGISTER,GST DETAILS TOTL GST / tonnes
