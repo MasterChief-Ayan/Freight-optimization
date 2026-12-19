@@ -2,7 +2,7 @@
 
 Companion to `docs/PROJECT_STORY.md`. This file answers four questions:
 which file does what, how they connect, how to run and verify, and where a new feature goes.
-**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p1`: 107/107 Part I checks pass
+**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p3`: 107/107 Part I checks pass
 (70 model + 37 extension), 28/28 Part II P0 checks, 24/24 P1 checks, 6/6 P2 checks, 7/7 P3 checks and 1/1 figure check (`tools/verify_part2.py`);
 every result in
 `results/` regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
@@ -78,8 +78,8 @@ Freight-optimization/
 │   │                          validation on 27 cement markets: V1 revealed preference, V2 two-sided vs published
 │   │                          evidence, leave-one-market-out, omitted-factor stress test
 │   ├── p2_cement_markets.py   P2: the 427 cement ODs / 27 markets on the P1 v9 base model; three reporting groups
-│   ├── p3_uncertainty.py      P3: 2 x 2,000 Latin-hypercube draws over declared input ranges; C1 / C2 decisions, Kendall tau
 │   │                          (Kolkata; non-metro >= 300 km; non-metro < 300 km = direction only); C1 and C2 per group
+│   ├── p3_uncertainty.py      P3: 2 x 2,000 Latin-hypercube draws over declared input ranges; C1 / C2 decisions, Kendall tau
 │   ├── __init__.py            package docstring (rule: never edit rtsim/)
 │   └── figures/common.py              save(): PDF + PNG without timestamps or version strings (byte-reproducible)
 │       figures/gen_fig_p0_pareto.py   Fig P0: Pareto of OD pairs + cement goods-shed markets
@@ -95,9 +95,13 @@ Freight-optimization/
 │                              P0_summary.json, fig_p0_pareto.pdf/.png, p0.log, verify_part2.log (no coordinates);
 │                              P1_cost_items/scenarios/oat/breakeven/v1_validation/v1_by_lead/v1_by_market/v2_curve/
 │                              v2_bands/lomo/stress/v1_road_km/v1_groups/v9_sensitivities.csv, P1_summary.json, fig_p1_door_to_door + fig_p1_validation, p1.log;
-│                              P2_od_costs/markets/groups.csv, P2_summary.json, fig_p2_groups, p2.log
+│                              P2_od_costs/markets/groups.csv, P2_summary.json, fig_p2_groups, p2.log;
+│                              P3_draws/groups/markets/od_robustness.csv, P3_summary.json, fig_p3_uncertainty, p3.log
 ├── archive/prototypes/        Phase-1 siding_sim v1/v2/v3 (superseded, kept for the record)
 ├── docs/
+│   ├── P1_V1_PREREGISTRATION.md  P1 frozen specification v7, declared before the OSRM rerun
+│   ├── P1B_V9_PREREGISTRATION.md P1 final round v9, declared before the run
+│   ├── P3_DESIGN.md           P3 design, declared before the run (ranges, sampling, decision rules)
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
 │   ├── CODEBASE.md            this file
 │   ├── WORKFLOW.md            saving, branching, tags, session routine
