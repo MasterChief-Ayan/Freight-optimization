@@ -1,0 +1,25 @@
+chain,item,symbol,rs_per_t,tag,source
+rail,first-mile truck,T1,0.0,COSTDATA,F02 first mile = 0; JBCT is the plant's own siding (REGISTER)
+rail,waiting at loading siding,W_a,30.7954,RTSIM,"Part I Layer 6 CEMENT (bagged, BCN): demurrage Rs 84,930 per rake / 2,758 t (loading siding; manual 350 t/h ASSUMED in Part I)"
+rail,rail freight,F,498.6513,REGISTER,"JBCT->CED TOTAL FRGT / tonnes over 1,605 rate-valid RRs (D1), excl. GST"
+rail,handling at goods shed,H_b,190.0,COSTDATA,F02 handling at railway terminal (grade A)
+rail,demurrage at goods shed,W_b,17.5362,RULE+CITED+ASSUMED,"graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 9 h (Board Corr. 47), / 66.53 t per wagon (REGISTER)"
+rail,wharfage at goods shed,wharfage,0.0,ASSUMED,goods cleared within the 12 h removal free time (Board Corr. 47)
+rail,last-mile truck (40 km),T2,536.0,COSTDATA,F02 last mile at 40 km (TA: last mile 30-50 km)
+rail freight detail,basic freight,F.basic,403.245,REGISTER,BASIC FRGT / tonnes
+rail freight detail,surcharge: DS (development surcharge),F.other,22.3932,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"surcharge: DPO (busy season charge (dynamic pricing), general goods)",F.other,42.8133,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,surcharge: TPRC (two-point rake supplementary charge (combination)),F.other,1.8106,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,terminal: DTC (terminal charge at destination goods shed/PFT),F.other,20.3102,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"punitive: POL1 (punitive charge, overloading within tolerance band 1)",F.other,0.0045,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"punitive: POL2 (punitive charge, overloading band 2)",F.other,0.0015,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"levy: PCLA (congestion levy, originating (per wagon))",F.other,8.0725,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,rebates,F.rebate,-0.0,REGISTER,REBATE TOTAL / tonnes
+road R1 direct,"truck, all-truck average x 284.9 km",C_road,1076.922,CITED+CITED,"E19 NCAER/DPIIT (Sept 2025) executive summary: road average; road km 284.9 (OSRM, data/part2/road_km.csv)"
+"common (both modes, not compared)",packing,common,40.0,COSTDATA,F02 packing
+"common (both modes, not compared)",loading at plant,common,48.0,COSTDATA,F02 loading at origin
+"common (both modes, not compared)",unloading at customer,common,43.0,COSTDATA,F02 unloading at destination
+"common (both modes, not compared)",insurance,common,8.0,COSTDATA,F02 insurance
+"common (both modes, not compared)",other logistics,common,155.0,COSTDATA,F02 other logistics costs (content not stated)
+sensitivity (not in base),"warehousing in transit, rail only",WH,42.0,COSTDATA+ASSUMED,F02 warehousing; ASSUMED to arise only in the rail chain
+information (taxes excluded both sides),GST on rail freight,GST,24.846,REGISTER,GST DETAILS TOTL GST / tonnes

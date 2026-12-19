@@ -1,0 +1,20 @@
+P1 JBCT->CED (Nuvoco Vintas Corporation Limited, grade A): 1,605 RRs, 2.06 Mt, rail 274 km, road 284.9 km (OSRM), straight line 222.6 km
+rail freight D1 Rs 498.65/t = basic 403.25 + other 95.41 - rebate 0.00; GST 24.85 excluded; busy-season charge on 70% of RRs
+  symbol   rs_per_t                tag
+      T1   0.000000           COSTDATA
+     W_a  30.795431              RTSIM
+       F 498.651285           REGISTER
+     H_b 190.000000           COSTDATA
+     W_b  17.536241 RULE+CITED+ASSUMED
+wharfage   0.000000            ASSUMED
+      T2 536.000000           COSTDATA
+base (40 km, all-truck average): rail 1273.0 vs road direct 1076.9 Rs/t -> rail - road +196.1; ends / freight 1.55
+cement freight fit F = 109.8 + 1.475 x km (R2 0.986, 427 ODs)
+       road_class  road_rs_tkm  C_road_R1  road_rate_star_R1  lead_star_R1_km  lead_star_R2_km  last_mile_star_km
+     55-t trailer          1.5      430.2                4.5           9346.9           1672.2                NaN
+      TCI-IIM low          1.6      461.5                4.5           4231.1            756.9                NaN
+all-truck average          3.8     1076.9                4.5            360.2             64.4                7.3
+     TCI-IIM high          4.2     1208.0                4.5            301.4             53.9               29.2
+  East 250-750 km          4.4     1239.3                4.5            290.1             51.9               34.4
+  6-t light truck         11.0     3142.4                4.5             88.5             15.8              351.6
+grid: 288 rows; rail cheaper in 31% of direct-road (R1) rows and 67% of via-depot (R2) rows

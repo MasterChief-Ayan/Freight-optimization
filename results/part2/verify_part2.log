@@ -32,3 +32,24 @@ Part II - P0 data foundation (tools/od_table.py)
   [PASS] rtsim/ is byte-identical to main (Part I model untouched)        no changes
 ------------------------------------------------------------------------------------------
   28/28 passed
+
+==========================================================================================
+Part II - P1 door-to-door cost JBCT -> CED (part2/p1_jbct_ced.py)
+==========================================================================================
+  [PASS] every cost item carries a source and a tag from REGISTER/COSTDATA/RULE/RTSIM/CITED/ASSUMED 24 items, 0 without
+  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 1272.98 vs total 1272.98
+  [PASS] every scenario: rail = T1 + W_a + F + H_b + W_b + T2, road = formula of its variant 288 rows
+  [PASS] rail freight = register (D1, Rs 498.65/t) and its charge heads add up to it F 498.65, heads 498.65, basic+other-rebate vs TOTAL FRGT max error Rs 0.99
+  [PASS] rail freight recomputed from the raw register (sum freight / sum tonnes) 498.651 over 1605 RRs
+  [PASS] calibration identity: last mile at 40 km = Nuvoco's CostData value for every truck slope T2(40) = 536.0 for 4 slopes
+  [PASS] monotone: rail cost rises with last-mile km; road cost rises with road rate; demurrage rises with detention 192/192 and 48/48 groups; W_b [1268.0, 1273.0, 1278.1]
+  [PASS] W_a = Part I Layer 6 bagged-cement demurrage per rake / tonnes per rake (RTSIM, unchanged) 30.795 = 84,929.83 / 2,757.87
+  [PASS] W_b by hand: (150 x 6 h + 165 x 1.62 h) / t per wagon = rtsim graded_demurrage per tonne hand 17.537, model 17.536 Rs/t
+  [PASS] hand check of the base case (40 km, road all-truck average 3.78 Rs/t-km x 284.9 km) rail 1272.98 vs 1272.98, road 1076.92 vs 1076.92
+  [PASS] break-even lead: rail - road changes sign across every root (rail cheaper beyond it); no root only where road's marginal cost is not above rail's 18 roots in 18 rows
+  [PASS] cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register F = 109.8 + 1.475 x km, R2 0.9864, pair 514.1 vs 498.7
+  [PASS] road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2 284.9 km road, ratios 1.28 and 1.04
+  [PASS] every CITED road rate appears in the grid; truck-size classes 1.51 / 3.78 / 11.03 Rs/t-km present 6 road classes
+  [PASS] committed P1 outputs carry no coordinates                        4 files
+------------------------------------------------------------------------------------------
+  15/15 passed

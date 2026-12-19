@@ -1,0 +1,21 @@
+input,level,source,C_rail,C_road,rail_minus_road
+last mile at 40 km (T2 anchor),grade-A min,COSTDATA,1118.983,1076.922,42.061
+last mile at 40 km (T2 anchor),grade-A median,COSTDATA,1144.983,1076.922,68.061
+last mile at 40 km (T2 anchor),F02 (base),COSTDATA,1272.983,1076.922,196.061
+handling at goods shed (H_b),grade-A min,COSTDATA,1212.983,1076.922,136.061
+handling at goods shed (H_b),grade-A median,COSTDATA,1227.983,1076.922,151.061
+handling at goods shed (H_b),F02 (base),COSTDATA,1272.983,1076.922,196.061
+unloading detention (W_b),low 14.57 h,CITED/ASSUMED,1267.9968,1076.922,191.0748
+unloading detention (W_b),mid 16.62 h,CITED/ASSUMED,1272.983,1076.922,196.061
+unloading detention (W_b),high 18.67 h,CITED/ASSUMED,1278.0669,1076.922,201.1449
+waiting at loading siding (W_a),none (loaded within free time),RTSIM/ASSUMED,1242.1875,1076.922,165.2655
+waiting at loading siding (W_a),Part I value (base),RTSIM/ASSUMED,1272.983,1076.922,196.061
+waiting at loading siding (W_a),twice,RTSIM/ASSUMED,1303.7784,1076.922,226.8564
+warehousing in transit (rail only),+42,COSTDATA+ASSUMED,1314.983,1076.922,238.061
+rail freight (F),busy-season charge removed,REGISTER/RULE,1230.1697,1076.922,153.2477
+road cost per t-km (truck class),55-t trailer,CITED,1272.983,430.199,842.784
+road cost per t-km (truck class),TCI-IIM low,CITED,1272.983,461.538,811.445
+road cost per t-km (truck class),all-truck average,CITED,1272.983,1076.922,196.061
+road cost per t-km (truck class),TCI-IIM high,CITED,1272.983,1207.976,65.007
+road cost per t-km (truck class),East 250-750 km,CITED,1272.983,1239.315,33.668
+road cost per t-km (truck class),6-t light truck,CITED,1272.983,3142.447,-1869.464

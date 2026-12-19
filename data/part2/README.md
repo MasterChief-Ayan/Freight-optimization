@@ -58,3 +58,11 @@ with coordinates is a cache in `data/processed/part2_station_master.csv` (git-ig
 reliably placed (A-A) pairs the 99th percentile of the rail/straight-line ratio stays below 2.5 in every lead band, so
 a ratio above 3 marks a wrong point; a station whose
 pairs break these rules is graded X. JSJB and RCLM are X (their PIN lies in Howrah while erail gives Medinipur).
+
+## Road distance (`road_km.csv`, layer P1)
+- JBCT -> CED road distance 284.9 km: OSRM public demo server (`router.project-osrm.org/route/v1/driving`), car
+  profile, OpenStreetMap road data (ODbL), retrieved 19-Dec-2026. The route ran between the P0 station points
+  (JBCT at its serving station SLJR, grade B; CED at the PIN 700030 centroid, grade C). Only the distance is
+  stored, never the coordinates.
+- Plausibility: road / straight line = 1.28; road / charged rail km = 1.04 (a P1 check).
+

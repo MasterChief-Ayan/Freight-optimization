@@ -1,0 +1,129 @@
+{
+ "pair": "JBCT->CED",
+ "firm": "Nuvoco Vintas Corporation Limited",
+ "firm_grade": "A",
+ "register": {
+  "rrs": 1605,
+  "rrs_rate_valid": 1605,
+  "tonnes_mt": 2.063,
+  "rail_km": 274.0,
+  "F": 498.65,
+  "basic": 403.25,
+  "other": 95.41,
+  "rebate": 0.0,
+  "gst": 24.85,
+  "t_per_wagon": 66.53,
+  "wagons_median": 18.0,
+  "busy_season_share": 0.699,
+  "identity_max_err_rs": 0.9899999999906868
+ },
+ "road_km": 284.9,
+ "road_over_rail": 1.03978102189781,
+ "straight_line_km": 222.6,
+ "fit": {
+  "a": 109.84641806627792,
+  "b": 1.4754739387509956,
+  "r2": 0.9864,
+  "n_ods": 427,
+  "max_km": 1698.0,
+  "pred_at_pair": 514.1
+ },
+ "inputs": {
+  "T1": {
+   "value": 0.0,
+   "tag": "COSTDATA",
+   "source": "F02 first mile = 0; JBCT is the plant's own siding (REGISTER)"
+  },
+  "W_a": {
+   "value": 30.795,
+   "tag": "RTSIM",
+   "source": "Part I Layer 6 CEMENT (bagged, BCN): demurrage Rs 84,930 per rake / 2,758 t (loading siding; manual 350 t/h ASSUMED in Part I)"
+  },
+  "F": {
+   "value": 498.651,
+   "tag": "REGISTER",
+   "source": "JBCT->CED TOTAL FRGT / tonnes over 1,605 rate-valid RRs (D1), excl. GST"
+  },
+  "H_b": {
+   "value": 190.0,
+   "tag": "COSTDATA",
+   "source": "F02 handling at railway terminal (grade A)"
+  },
+  "W_b": {
+   "value": 17.536,
+   "tag": "RULE+CITED+ASSUMED",
+   "source": "graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 9 h (Board Corr. 47), / 66.53 t per wagon (REGISTER)"
+  },
+  "wharfage": {
+   "value": 0.0,
+   "tag": "ASSUMED",
+   "source": "goods cleared within the 12 h removal free time (Board Corr. 47)"
+  },
+  "T2": {
+   "value": 536.0,
+   "tag": "COSTDATA",
+   "source": "F02 last mile at 40 km (TA: last mile 30-50 km)"
+  }
+ },
+ "W_b_levels": {
+  "low": 12.55,
+  "mid": 17.536,
+  "high": 22.62
+ },
+ "W_a": 30.795,
+ "base": {
+  "d_km": 40,
+  "road_class": "all-truck average",
+  "C_rail": 1272.98,
+  "C_road_R1": 1076.92,
+  "rail_minus_road": 196.06,
+  "ends": 774.33,
+  "ends_over_F": 1.553
+ },
+ "ends_range": {
+  "low": 474.55,
+  "high": 851.42
+ },
+ "grid": {
+  "rows": 288,
+  "rail_cheaper_share": 0.399,
+  "rail_cheaper_R1": 0.31,
+  "rail_cheaper_R2": 0.667
+ },
+ "verdict_by_class_d40": {
+  "55-t trailer": {
+   "R1": 842.8
+  },
+  "TCI-IIM low": {
+   "R1": 811.4
+  },
+  "all-truck average": {
+   "R1": 196.1
+  },
+  "TCI-IIM high": {
+   "R1": 65.0
+  },
+  "East 250-750 km": {
+   "R1": 33.7
+  },
+  "6-t light truck": {
+   "R1": -1869.5
+  }
+ },
+ "verdict_R2_d40": {
+  "55-t trailer": 116.8,
+  "TCI-IIM low": 85.4,
+  "all-truck average": -529.9,
+  "TCI-IIM high": -661.0,
+  "East 250-750 km": -692.3,
+  "6-t light truck": -2595.5
+ },
+ "costdata_crosscheck": {
+  "road_part_combined_stated": 875.0,
+  "model_H_b_plus_T2": 726.0,
+  "road_only_total_stated": 750.0,
+  "rail_estimate_total_stated": 1120.0,
+  "note": "CostData totals are not lead-matched; shown for comparison only"
+ },
+ "removal_free_time_h": 12.0
+}

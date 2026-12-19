@@ -171,6 +171,106 @@ def _synthetic_geo(c):
               sus0 == [] and sus1 == ["C"], f"clean {sus0}, planted {sus1}")
 
 
+def p1(c):
+    """P1: door-to-door cost of Nuvoco cement JBCT -> CED (part2/p1_jbct_ced.py)."""
+    from part2.cost import valid_tag, TAGS, ROAD_RATES, LAST_MILE_SLOPES, D0_KM, unload_demurrage_per_t
+    S = json.load(open(os.path.join(OUT, "P1_summary.json")))
+    it = pd.read_csv(os.path.join(OUT, "P1_cost_items.csv"))
+    sc = pd.read_csv(os.path.join(OUT, "P1_scenarios.csv"))
+    oat = pd.read_csv(os.path.join(OUT, "P1_oat.csv"))
+    be = pd.read_csv(os.path.join(OUT, "P1_breakeven.csv"))
+    I = {k: v["value"] for k, v in S["inputs"].items()}
+
+    bad = it[~it.tag.map(valid_tag) | it.source.isna() | (it.source.astype(str).str.len() < 5)]
+    c.assert_(f"every cost item carries a source and a tag from {'/'.join(TAGS)}",
+              bad.empty and all(valid_tag(v["tag"]) for v in S["inputs"].values()),
+              f"{len(it)} items, {len(bad)} without")
+
+    rail = it[it.chain == "rail"]
+    c.assert_("base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, "
+              "other) are in neither total",
+              near(rail.rs_per_t.sum(), S["base"]["C_rail"], 0.01)
+              and it[it.chain.str.startswith("common")].shape[0] == 5,
+              f"items {rail.rs_per_t.sum():.2f} vs total {S['base']['C_rail']}")
+    parts = sc[["T1", "W_a", "F", "H_b", "W_b", "T2"]].sum(axis=1)
+    road = np.where(sc.variant == "R1", sc.road_rs_tkm * sc.road_km,
+                    sc.road_rs_tkm * S["road_km"] + sc.H_b + sc.T2)
+    c.assert_("every scenario: rail = T1 + W_a + F + H_b + W_b + T2, road = formula of its variant",
+              (abs(parts - sc.C_rail) < 1e-3).all() and (abs(road - sc.C_road) < 1e-3).all()
+              and (abs(sc.C_rail - sc.C_road - sc.rail_minus_road) < 1e-3).all(), f"{len(sc)} rows")
+
+    det = it[it.chain == "rail freight detail"].rs_per_t.sum()
+    R = S["register"]
+    c.assert_("rail freight = register (D1, Rs 498.65/t) and its charge heads add up to it",
+              near(I["F"], 498.65, 0.01) and near(det, I["F"], 0.01) and R["identity_max_err_rs"] < 1.0,
+              f"F {I['F']:.2f}, heads {det:.2f}, basic+other-rebate vs TOTAL FRGT max error Rs {R['identity_max_err_rs']:.2f}")
+    if os.path.isdir(os.path.join(ROOT, "data", "raw", "RR_base_IN_freight_details")):
+        from tools.od_table import clean_register
+        d = clean_register()
+        x = d[(d.frm == "JBCT") & (d.to == "CED") & d.rate_ok]
+        f_raw = x.freight.sum() / x.tonnes.sum()
+        c.assert_("rail freight recomputed from the raw register (sum freight / sum tonnes)",
+                  near(f_raw, I["F"], 0.005) and len(x) == R["rrs_rate_valid"], f"{f_raw:.3f} over {len(x)} RRs")
+    else:
+        c.skipped("rail freight recomputed from the raw register", "needs data/raw")
+
+    t40 = sc[sc.d_km == D0_KM].groupby("lm_slope").T2.unique()
+    c.assert_(f"calibration identity: last mile at {D0_KM:.0f} km = Nuvoco's CostData value for every truck slope",
+              all(len(v) == 1 and near(v[0], I["T2"], 1e-6) for v in t40) and len(t40) == len(LAST_MILE_SLOPES),
+              f"T2(40) = {I['T2']} for {len(t40)} slopes")
+
+    g = sc.sort_values("d_km").groupby(["lm_slope", "road_class", "variant", "delta_km"]).C_rail
+    up_d = g.apply(lambda s: bool(np.all(np.diff(s.values) > 0)) if len(s) > 1 else True)
+    g2 = sc.sort_values("road_rs_tkm").groupby(["d_km", "lm_slope", "variant", "delta_km"]).C_road
+    up_r = g2.apply(lambda s: bool(np.all(np.diff(s.values) > 0)))
+    wb = oat[oat.input.str.startswith("unloading detention")].C_rail.values
+    c.assert_("monotone: rail cost rises with last-mile km; road cost rises with road rate; demurrage rises "
+              "with detention", up_d.all() and up_r.all() and np.all(np.diff(wb) > 0),
+              f"{up_d.sum()}/{len(up_d)} and {up_r.sum()}/{len(up_r)} groups; W_b {np.round(wb, 1).tolist()}")
+
+    l6 = pd.read_csv(os.path.join(ROOT, "results", "layer6_C1_commodity_baseline.csv"))
+    cem = l6[l6.commodity.str.startswith("CEMENT")].iloc[0]
+    c.assert_("W_a = Part I Layer 6 bagged-cement demurrage per rake / tonnes per rake (RTSIM, unchanged)",
+              near(I["W_a"], cem.demurrage_per_rake / cem.t_per_rake, 1e-3),
+              f"{I['W_a']:.3f} = {cem.demurrage_per_rake:,.2f} / {cem.t_per_rake:,.2f}")
+    e = 16.6166667 - 9.0
+    hand = (150 * min(e, 6) + 165 * max(0.0, e - 6)) / R["t_per_wagon"]
+    c.assert_("W_b by hand: (150 x 6 h + 165 x 1.62 h) / t per wagon = rtsim graded_demurrage per tonne",
+              near(hand, I["W_b"], 0.01) and near(unload_demurrage_per_t(16.6166667, 9.0, R["t_per_wagon"]), hand, 0.01),
+              f"hand {hand:.3f}, model {I['W_b']:.3f} Rs/t")
+
+    hand_rail = 0.0 + I["W_a"] + 498.6513 + 190 + hand + 536
+    hand_road = 3.78 * S["road_km"]
+    c.assert_("hand check of the base case (40 km, road all-truck average 3.78 Rs/t-km x 284.9 km)",
+              near(hand_rail, S["base"]["C_rail"], 0.05) and near(hand_road, S["base"]["C_road_R1"], 0.05),
+              f"rail {hand_rail:.2f} vs {S['base']['C_rail']}, road {hand_road:.2f} vs {S['base']['C_road_R1']}")
+
+    fit, k = S["fit"], S["road_over_rail"]
+    ok_root, n_root = True, 0
+    for r in be.itertuples():
+        E1 = r.C_rail - I["F"]
+        diff = lambda L: E1 + fit["a"] + fit["b"] * L - r.road_rs_tkm * k * L  # noqa: E731
+        if pd.notna(r.lead_star_R1_km):
+            n_root += 1
+            ok_root &= diff(r.lead_star_R1_km - 10) > 0 > diff(r.lead_star_R1_km + 10)
+        else:
+            ok_root &= r.road_rs_tkm * k <= fit["b"]
+    c.assert_("break-even lead: rail - road changes sign across every root (rail cheaper beyond it); no root only "
+              "where road's marginal cost is not above rail's", ok_root, f"{n_root} roots in {len(be)} rows")
+    c.assert_("cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register",
+              fit["r2"] >= 0.95 and abs(fit["pred_at_pair"] / I["F"] - 1) < 0.05,
+              f"F = {fit['a']:.1f} + {fit['b']:.3f} x km, R2 {fit['r2']}, pair {fit['pred_at_pair']} vs {I['F']:.1f}")
+    c.assert_("road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2",
+              1.1 <= S["road_km"] / S["straight_line_km"] <= 1.5 and 0.9 <= k <= 1.2,
+              f"{S['road_km']} km road, ratios {S['road_km'] / S['straight_line_km']:.2f} and {k:.2f}")
+    c.assert_("every CITED road rate appears in the grid; truck-size classes 1.51 / 3.78 / 11.03 Rs/t-km present",
+              set(sc.road_class) == set(ROAD_RATES) and {1.51, 3.78, 11.03} <= set(sc.road_rs_tkm.round(2)),
+              f"{sc.road_class.nunique()} road classes")
+    p1files = [f for f in os.listdir(OUT) if f.startswith("P1_") and f.endswith(".csv")]
+    with_xy = [f for f in p1files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P1 outputs carry no coordinates", not with_xy, f"{len(p1files)} files")
+
+
 def main():
     ok = True
     if not os.path.exists(os.path.join(OUT, "P0_summary.json")):
@@ -179,6 +279,13 @@ def main():
     c = Check("Part II - P0 data foundation (tools/od_table.py)")
     p0(c)
     ok &= c.report()
+    if os.path.exists(os.path.join(OUT, "P1_summary.json")):
+        c = Check("Part II - P1 door-to-door cost JBCT -> CED (part2/p1_jbct_ced.py)")
+        p1(c)
+        ok &= c.report()
+    else:
+        print("results/part2/P1_summary.json missing: run part2/p1_jbct_ced.py")
+        ok = False
     return 0 if ok else 1
 
 

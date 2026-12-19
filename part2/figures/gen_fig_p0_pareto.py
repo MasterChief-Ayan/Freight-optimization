@@ -75,7 +75,7 @@ def main():
            fontsize=7, color="#444444")
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(OUT, f"fig_p0_pareto.{ext}"))
+        fig.savefig(os.path.join(OUT, f"fig_p0_pareto.{ext}"), metadata={"CreationDate": None} if ext == "pdf" else None)
     print("-> results/part2/fig_p0_pareto.pdf/.png")
 
 
