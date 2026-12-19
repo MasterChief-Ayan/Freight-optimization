@@ -432,8 +432,14 @@ def p2(c):
                and near(r.rail_minus_road_tw, np.average(od.rail_minus_road[(od.to == r.to) & (od.group == r.group)],
                                                          weights=od.tonnes[(od.to == r.to) & (od.group == r.group)]),
                         1e-3) for r in mk.itertuples())
-    c.assert_("C1 share and market-group aggregates recomputed from the OD table (tonnes, tonne-weighted rail - road)",
-              near(c1, S["c1"]["share_all"], 0.0005) and ok_m, f"C1 share {c1:.3f}; {len(mk)} rows")
+    par = np.abs(od.C_rail - od.C_road) <= 0.15 * od.C_road
+    ok_p = (par == od.near_parity).all() and all(
+        near(S["v1_v2_finding"]["near_parity_share"][g], od.tonnes[par & (od.group == g)].sum()
+             / od.tonnes[od.group == g].sum(), 0.0005) for g in ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km"))
+    c.assert_("C1 share, near-parity share (|rail - road| <= 15 % of road) and market-group aggregates recomputed from "
+              "the OD table (tonnes, tonne-weighted rail - road)",
+              near(c1, S["c1"]["share_all"], 0.0005) and ok_m and ok_p,
+              f"C1 share {c1:.3f}; near parity {S['v1_v2_finding']['near_parity_share']}; {len(mk)} rows")
     files = [f for f in os.listdir(OUT) if f.startswith("P2_") and f.endswith(".csv")]
     with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
     c.assert_("committed P2 outputs carry no coordinates", not with_xy, f"{len(files)} files")

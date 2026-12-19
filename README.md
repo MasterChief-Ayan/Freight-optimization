@@ -134,8 +134,11 @@ truck-entry rule) and `part2/p1_jbct_ced.py` compares, per tonne, Nuvoco cement 
 validated on all 27 ER cement markets: V1 (revealed preference), V2 (two-sided, against published cement evidence),
 leave-one-market-out, and an omitted-factor stress test -> `results/part2/P1_*`, figures `fig_p1_door_to_door.pdf`,
 `fig_p1_validation.pdf`. Results rest on ASSUMED inputs in places, so they are directions, not exact rupees.
-The final P1 round (v9) failed V2 (the model's 50 % crossing is at 170 km, against a published 250 km); V1 passes for
-the Kolkata and non-metro >= 300 km groups and fails for non-metro < 300 km (claim ledger v9).
+P1 tuning is closed after the final round v9 (stop rule). Its V1-vs-V2 conflict is reported as a finding: V1 (real ER
+flows) passes for the Kolkata and non-metro >= 300 km groups and fails for non-metro < 300 km, while V2 (general
+all-India thresholds, not ER-specific) puts the model's 50 % crossing at 170 km instead of 250 km. Below ~300 km in
+non-metro markets rail and road are near cost parity (55 % of those tonnes within +/- 15 % of the road cost), so
+non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode (claim ledger v9-v11).
 Layer P2 (started): `part2/p2_cement_markets.py` runs the v9 base model over all 427 cement ODs and 27 markets and
 reports three groups separately; the non-metro < 300 km group is directions only -> `results/part2/P2_*`, figure
 `fig_p2_groups.pdf`.

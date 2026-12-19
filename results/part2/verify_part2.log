@@ -70,7 +70,7 @@ Part II - P2 door-to-door cost over the 27 cement markets, three groups (part2/p
   [PASS] P2 costs recomputed per OD: rail = W_a + F + 182 + W_b + 9.546 x 20; road = long haul (direct) or long haul + 182 + city leg (Kolkata, via depot); ends = W_a + 182 + W_b + city leg ends 421.25 Rs/t; city leg 190.92
   [PASS] P2 verdicts equal the P1 v9 base per OD (same road km, same rail-cheaper flag); group shares equal the P1 v9 in-sample group V1 362 ODs rail-cheaper
   [PASS] reporting rule: groups as defined in ledger v9; status = finding where the group's P1 V1 passes, 'direction only' where it fails (non-metro < 300 km); market rows carry their group's status {'Kolkata': 'finding', 'non-metro >= 300 km': 'finding', 'non-metro < 300 km': 'direction only'}
-  [PASS] C1 share and market-group aggregates recomputed from the OD table (tonnes, tonne-weighted rail - road) C1 share 0.223; 48 rows
+  [PASS] C1 share, near-parity share (|rail - road| <= 15 % of road) and market-group aggregates recomputed from the OD table (tonnes, tonne-weighted rail - road) C1 share 0.223; near parity {'Kolkata': 0.028, 'non-metro >= 300 km': 0.067, 'non-metro < 300 km': 0.552, 'all': 0.236}; 48 rows
   [PASS] committed P2 outputs carry no coordinates                        3 files
 ------------------------------------------------------------------------------------------
   6/6 passed

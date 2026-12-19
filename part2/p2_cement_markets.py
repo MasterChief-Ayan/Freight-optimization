@@ -19,8 +19,12 @@ Reporting rule (Ayan, 19-Dec-2026; claim ledger v9). Three groups are reported s
   - non-metro, rail lead < 300 km.
 A group whose V1 fails in P1 v9 (results/part2/P1_summary.json, frozen_rule_v9.groups) is reported as
 "direction only"; the others are "finding" (shares and rankings, never exact rupees, because inputs are partly
-ASSUMED). P1 v9 failed V2: the model's 50 % crossing is at 170 km, against a published 250 km. Every result
-carries that note.
+ASSUMED).
+V1 vs V2 is reported as a finding, not a defect (Ayan, 19-Dec-2026 16:40):
+  - V1 rests on real ER flows; V2 rests on general all-India statements that are not ER-specific.
+  - Below ~300 km in non-metro markets the model puts rail and road near cost parity (+/- 15 % of the road cost,
+    the lower end of the rail discount shippers asked for at equal quality in E13), where non-cost factors (sidings,
+    dealer networks, rake contracts; H8) likely decide the mode.
 
 Claims tested here, first pass (P3 adds the input ranges):
   C1  share of tonnes whose ends (W_a + transfer + W_b + city leg) >= the rail line haul F;
@@ -45,6 +49,8 @@ import part2.p1_jbct_ced as P1  # noqa: E402
 OUT = os.path.join(ROOT, "results", "part2")
 DATA = os.path.join(ROOT, "data", "part2")
 FINDING, DIRECTION = "finding", "direction only"
+PARITY_BAND = 0.15   # |rail - road| <= 15 % of road cost: "near parity" (CITED E13: rail needed a 15-30 % discount at
+                     # road-equal quality, Delhi-Bombay 1998; dated and not ER cement, so a reading aid, not a rule)
 
 
 def wavg(x, w):
@@ -73,6 +79,7 @@ def main():
     od["rail_minus_road"] = rail - road
     od["road_alternative"] = np.where(od.market_type == "metro", "via depot", "direct")
     od["rail_cheaper_p2"] = rail < road
+    od["near_parity"] = np.abs(rail - road) <= PARITY_BAND * road
     od["group"] = np.where(od.market_type == "metro", P1.GROUPS[0],
                            np.where(od.km_median >= 300, P1.GROUPS[1], P1.GROUPS[2]))
     od["status"] = [FINDING if g9[g]["passes_v1"] else DIRECTION for g in od.group]
@@ -98,6 +105,7 @@ def main():
             ends_over_line_haul_tw=wavg(g.ends_over_line_haul, w),
             c1_share_ends_ge_line_haul=float(w[g.c1_ends_ge_line_haul].sum() / w.sum()),
             rail_cheaper_share=float(w[g.rail_cheaper_p2].sum() / w.sum()),
+            near_parity_share=float(w[g.near_parity].sum() / w.sum()),
             rail_minus_road_tw=wavg(g.rail_minus_road, w),
             rail_minus_road_p25=float(np.percentile(g.rail_minus_road, 25)),
             rail_minus_road_p75=float(np.percentile(g.rail_minus_road, 75)),
@@ -116,6 +124,7 @@ def main():
             lead_km_tw=wavg(g.km_median, w), F_tw=wavg(g.rs_per_t, w), C_rail_tw=wavg(g.C_rail, w),
             C_road_tw=wavg(g.C_road, w), rail_minus_road_tw=wavg(g.rail_minus_road, w),
             rail_cheaper_share=float(w[g.rail_cheaper_p2].sum() / w.sum()),
+            near_parity_share=float(w[g.near_parity].sum() / w.sum()),
             c1_share_ends_ge_line_haul=float(w[g.c1_ends_ge_line_haul].sum() / w.sum())))
     markets = pd.DataFrame(mrows)
     markets["group"] = pd.Categorical(markets.group, P1.GROUPS, ordered=True)
@@ -127,10 +136,17 @@ def main():
     S = dict(
         layer="P2", model="P1 v9 base (claim ledger v9; docs/P1B_V9_PREREGISTRATION.md)",
         p1_verdict=S1["frozen_rule_v9"]["verdict"],
-        p1_note="P1 v9 FAILED V2: the model's 50 % crossing is at 170 km, against a published 250 km; no specification "
-                "passed V2, so the leave-one-market-out step used the base in every fold. Groups whose V1 fails are "
-                "directions only; the Kolkata V1 pass is close to structural (via depot, rail is cheaper beyond "
-                f"{stable['metro']:.0f} km).",
+        v1_v2_finding=dict(
+            v1="revealed preference on real ER flows (register): in-sample 0.845; Kolkata 0.995, non-metro >= 300 km "
+               "1.000, non-metro < 300 km 0.586",
+            v2="general all-India statements (road preferred below 250-300 km; CMA citing EY 2018, NITI Aayog E20), not "
+               "ER-specific: the model's 50 % crossing is at 170 km",
+            reading="a finding, not a defect: below ~300 km in non-metro markets rail and road are near cost parity, "
+                    "so non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode",
+            near_parity_share={r.group: round(r.near_parity_share, 3) for r in groups.itertuples()},
+            parity_band="|rail - road| <= 15 % of the road cost (E13 lower bound; reading aid)"),
+        p1_note="P1 tuning is closed (stop rule after v9). Groups whose V1 fails are directions only; the Kolkata V1 "
+                f"pass is close to structural (via depot, rail is cheaper beyond {stable['metro']:.0f} km).",
         setting=dict(d_km=S1["base"]["d_km"], city_rate=S1["base"]["city_rate"], transfer=H, W_a=round(W_a, 3),
                      W_b=round(W_b, 3), schedule=P1.SCHEDULE_BASE, truck=P1.CLASS_BASE, T1="0 (ASSUMED: plant sidings)"),
         population=dict(ods=len(od), markets=od.to.nunique(), tonnes_mt=round(T / 1e6, 3),
@@ -158,7 +174,7 @@ def main():
     cols = ["frm", "to", "market", "consignor", "firm", "group", "status", "market_type", "road_alternative",
             "km_median", "road_km", "road_basis", "rrs", "tonnes", "rs_per_t", "W_a", "transfer", "W_b", "city_leg",
             "ends", "ends_over_line_haul", "c1_ends_ge_line_haul", "C_rail", "C_road", "rail_minus_road",
-            "rail_cheaper_p2"]
+            "rail_cheaper_p2", "near_parity"]
     od[cols].sort_values(["to", "frm"]).round(6).to_csv(os.path.join(OUT, "P2_od_costs.csv"), index=False)
     markets.round(6).to_csv(os.path.join(OUT, "P2_markets.csv"), index=False)
     groups.round(6).to_csv(os.path.join(OUT, "P2_groups.csv"), index=False)

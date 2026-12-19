@@ -2,7 +2,19 @@
  "layer": "P2",
  "model": "P1 v9 base (claim ledger v9; docs/P1B_V9_PREREGISTRATION.md)",
  "p1_verdict": "FAIL",
- "p1_note": "P1 v9 FAILED V2: the model's 50 % crossing is at 170 km, against a published 250 km; no specification passed V2, so the leave-one-market-out step used the base in every fold. Groups whose V1 fails are directions only; the Kolkata V1 pass is close to structural (via depot, rail is cheaper beyond 27 km).",
+ "v1_v2_finding": {
+  "v1": "revealed preference on real ER flows (register): in-sample 0.845; Kolkata 0.995, non-metro >= 300 km 1.000, non-metro < 300 km 0.586",
+  "v2": "general all-India statements (road preferred below 250-300 km; CMA citing EY 2018, NITI Aayog E20), not ER-specific: the model's 50 % crossing is at 170 km",
+  "reading": "a finding, not a defect: below ~300 km in non-metro markets rail and road are near cost parity, so non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode",
+  "near_parity_share": {
+   "Kolkata": 0.028,
+   "non-metro >= 300 km": 0.067,
+   "non-metro < 300 km": 0.552,
+   "all": 0.236
+  },
+  "parity_band": "|rail - road| <= 15 % of the road cost (E13 lower bound; reading aid)"
+ },
+ "p1_note": "P1 tuning is closed (stop rule after v9). Groups whose V1 fails are directions only; the Kolkata V1 pass is close to structural (via depot, rail is cheaper beyond 27 km).",
  "setting": {
   "d_km": 20.0,
   "city_rate": 9.546,
