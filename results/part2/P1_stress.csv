@@ -1,12 +1,12 @@
 id,factor,change,source,pair_rail_minus_road,pair_verdict,v1_share,v1_passes,v2_l50_km,v2_passes,changes_a_conclusion
-S0,base,,-,-692.332043,rail cheaper,0.592496,False,260.0,True,False
-S1,truck load limits enforced (no excess load),every truck leg x 1.10,CITED+ASSUMED: MoRTH notification of 14-Apr-2026 charges no overload fee up to 10 % excess load; ASSUMED that market rates embed that 10 %,-816.263543,rail cheaper,0.689371,False,230.0,False,True
-S2,"truck load limits, upper bound",every truck leg x 1.25,ASSUMED upper bound (no opened source on how often trucks run overloaded),-1002.160793,rail cheaper,0.7955,False,190.0,False,True
-S3,tolls not in the band rates,long haul x 1.069,CITED+ASSUMED: tolls are 6.9 % of road cost (E19 NCAER Fig. 4.12); ASSUMED that TERI rates exclude them,-777.844778,rail cheaper,0.667849,False,240.0,False,True
-S4,"GST not creditable, 5 % on both modes",rail freight x 1.05; truck legs x 1.05,CITED: rail freight 5 %; GTA 5 % under reverse charge (rates as amended from 22-Sep-2025),-729.365229,rail cheaper,0.627966,False,250.0,True,False
-S5,"GST: road under forward charge 18 %, not creditable",rail freight x 1.05; truck legs x 1.18,CITED: GTA forward-charge option 18 % with ITC from 22-Sep-2025 (12 % before),-890.476179,rail cheaper,0.726471,False,210.0,False,True
-S6,rake contract / freight rebate off the RR,rail freight x 0.903,"CITED+ASSUMED: LSFTO rebate 12 % of base freight (Railway Board RC 57(G) of 2025) is given on the RR, so it is already in TOTAL FRGT; LTTC closed to new contracts since 18.12.2020; upper bound if paid off-RR",-740.721446,rail cheaper,0.638086,False,250.0,True,False
-S7,metro road delivered direct at night,Kolkata markets: direct instead of via depot,CITED: TP/25 allows HGV/MGV 22:00-06:00,-69.132043,rail cheaper,0.537706,False,260.0,True,False
-S8,non-metro last mile by a medium truck,city truck in non-metro markets at 3.78 Rs/t-km,ASSUMED: NCAER fleet average where no LGV-only rule applies,-692.332043,rail cheaper,0.823483,True,170.0,False,True
+S0,base,,-,-692.332043,rail cheaper,0.619275,False,260.0,True,False
+S1,truck load limits enforced (no excess load),every truck leg x 1.10,CITED+ASSUMED: MoRTH notification of 14-Apr-2026 charges no overload fee up to 10 % excess load; ASSUMED that market rates embed that 10 %,-816.263543,rail cheaper,0.681656,False,230.0,False,True
+S2,"truck load limits, upper bound",every truck leg x 1.25,ASSUMED upper bound (no opened source on how often trucks run overloaded),-1002.160793,rail cheaper,0.801789,True,190.0,False,True
+S3,tolls not in the band rates,long haul x 1.069,CITED+ASSUMED: tolls are 6.9 % of road cost (E19 NCAER Fig. 4.12); ASSUMED that TERI rates exclude them,-777.844778,rail cheaper,0.670387,False,240.0,False,True
+S4,"GST not creditable, 5 % on both modes",rail freight x 1.05; truck legs x 1.05,CITED: rail freight 5 %; GTA 5 % under reverse charge (rates as amended from 22-Sep-2025),-729.365229,rail cheaper,0.643332,False,250.0,True,False
+S5,"GST: road under forward charge 18 %, not creditable",rail freight x 1.05; truck legs x 1.18,CITED: GTA forward-charge option 18 % with ITC from 22-Sep-2025 (12 % before),-890.476179,rail cheaper,0.759029,False,210.0,False,True
+S6,rake contract / freight rebate off the RR,rail freight x 0.903,"CITED+ASSUMED: LSFTO rebate 12 % of base freight (Railway Board RC 57(G) of 2025) is given on the RR, so it is already in TOTAL FRGT; LTTC closed to new contracts since 18.12.2020; upper bound if paid off-RR",-740.721446,rail cheaper,0.657413,False,250.0,True,False
+S7,metro road delivered direct at night,Kolkata markets: direct instead of via depot,CITED: TP/25 allows HGV/MGV 22:00-06:00,-69.132043,rail cheaper,0.564486,False,260.0,True,False
+S8,non-metro last mile by a medium truck,city truck in non-metro markets at 3.78 Rs/t-km,ASSUMED: NCAER fleet average where no LGV-only rule applies,-692.332043,rail cheaper,0.855638,True,170.0,False,True
 S9,transit damage of bagged cement in rail's extra handling,LIMIT,no opened source with a usable loss rate: recorded as a limit (Rs/t margin it must erase is reported),,,,,,,
 S10,diesel price change since TERI's Mar-2020 rates,LIMIT,"no opened source for the change: recorded as a limit (fuel is 42.1 % of road cost, E19)",,,,,,,

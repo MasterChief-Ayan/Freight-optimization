@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 21 for layer P1, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 22 for layer P1, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 

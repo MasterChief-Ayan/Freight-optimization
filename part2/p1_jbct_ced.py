@@ -17,12 +17,15 @@ Validation (must pass before claims C1/C2 are decided; claim ledger V1, V2):
   LOMO leave-one-market-out over the 27 markets: the specification (band schedule x goods-shed transfer level x
       last-mile km) is chosen on 26 markets among those passing V2, and V1 is scored on the market left out.
 Stress test (like Part I Layer 7): omitted factors with sourced magnitudes, or recorded as limits.
+Road km per OD (frozen rerun, claim ledger v7, docs/P1_V1_PREREGISTRATION.md): OSRM driving distance
+(data/part2/road_km_osrm.csv) for non-metro ODs with rail lead 100-500 km whose ends are located; every other OD keeps
+the v6 rule (straight line x road/straight of the pair if located, else rail km x road/rail of the pair).
 
     python part2/p1_jbct_ced.py          (needs data/raw for the register; ~10 s with the register cache)
 
 Outputs (results/part2/): P1_cost_items.csv, P1_scenarios.csv, P1_oat.csv, P1_breakeven.csv, P1_v1_validation.csv,
-  P1_v1_by_lead.csv, P1_v1_by_market.csv, P1_v2_curve.csv, P1_v2_bands.csv, P1_lomo.csv, P1_stress.csv,
-  P1_summary.json
+  P1_v1_by_lead.csv, P1_v1_by_market.csv, P1_v1_road_km.csv, P1_v2_curve.csv, P1_v2_bands.csv, P1_lomo.csv,
+  P1_stress.csv, P1_summary.json
 """
 import json
 import os
@@ -47,7 +50,9 @@ V2_BANDS = [(50, 250), (250, 300), (300, 500), (500, 700), (700, 1500)]
 V2_ROAD_BELOW, V2_RAIL_ABOVE, V1_PASS = 250.0, 700.0, 0.80       # data/part2/published_modal_evidence.csv (M1, M3)
 GRID = np.arange(50, 1501, 10.0)                                  # V2 lead grid, km
 RATIO_Q = (0.10, 0.25, 0.50, 0.75, 0.90)                          # freight spread at a given lead (register)
-BASIS_MAIN, BASIS_ALT = "located straight line (base)", "rail km x road/rail (pair)"
+BASIS_MAIN, BASIS_ALT = "OSRM where measured, else straight line (base)", "rail km x road/rail (pair)"
+OSRM_FILE = os.path.join(DATA, "road_km_osrm.csv")
+OSRM_LEAD = (100.0, 500.0)                                        # frozen scope (claim ledger v7)
 RULES = ("by market type (base)", "all direct", "all via depot")
 
 
@@ -355,8 +360,43 @@ def main():
     c = cod.dropna(subset=["rs_per_t"]).copy()
     c = c.merge(mt[["code", "market_type"]], left_on="to", right_on="code", how="left")
     located = c.gc_km.notna() & ~c.geo_violation.fillna(False).astype(bool)
-    c["road_km"] = np.where(located, c.gc_km * k_line, c.km_median * k_rail)
+    osrm = pd.read_csv(OSRM_FILE).rename(columns={"from": "frm", "road_km": "osrm_km"})
+    c = c.merge(osrm[["frm", "to", "osrm_km"]], on=["frm", "to"], how="left")
+    in_scope = (c.market_type == "non-metro") & (c.km_median >= OSRM_LEAD[0]) & (c.km_median < OSRM_LEAD[1])
+    measured = in_scope & located & c.osrm_km.notna()
+    c["road_km"] = np.where(measured, c.osrm_km, np.where(located, c.gc_km * k_line, c.km_median * k_rail))
+    c["road_basis"] = np.select([measured, located], ["OSRM", "straight line x road/straight (pair)"],
+                                "rail km x road/rail (pair)")
     c["road_km_alt"] = c.km_median * k_rail
+    mz = c[measured]
+    def wq(x, w, q):                                   # tonne-weighted quantile (mid-point rule)
+        o = np.argsort(x)
+        cw = (np.cumsum(w[o]) - 0.5 * w[o]) / w.sum()
+        return float(np.interp(q, cw, x[o]))
+
+    circ = {}
+    for name, ratio, assumed in (("road_over_straight", mz.osrm_km / mz.gc_km, k_line),
+                                 ("road_over_rail", mz.osrm_km / mz.km_median, k_rail)):
+        x, w = ratio.values, mz.tonnes.values
+        circ[name] = dict(assumed_v6=round(k_line if name == "road_over_straight" else k_rail, 4),
+                          tonne_weighted_quantiles={str(q): round(wq(x, w, q), 3) for q in (0.1, 0.25, 0.5, 0.75, 0.9)},
+                          median_unweighted=round(float(np.median(x)), 3), mean_unweighted=round(float(x.mean()), 3),
+                          min=round(float(x.min()), 3), max=round(float(x.max()), 3),
+                          tonnes_share_above_assumed=round(float(w[x > assumed].sum() / w.sum()), 3))
+    v6_rule = np.where(located, c.gc_km * k_line, c.km_median * k_rail)[measured.values]
+    osrm_s = dict(scope=dict(rule="non-metro market, 100 <= rail km < 500", ods=int(in_scope.sum()),
+                             tonnes_mt=round(float(c.tonnes[in_scope].sum() / 1e6), 3)),
+                  measured=dict(ods=int(measured.sum()), tonnes_mt=round(float(mz.tonnes.sum() / 1e6), 3),
+                                tonnes_share_of_scope=round(float(mz.tonnes.sum() / c.tonnes[in_scope].sum()), 3)),
+                  fallback=dict(unlocated_or_grade_x=int((in_scope & c.gc_km.isna()).sum()),
+                                p0_location_flag=int((in_scope & c.gc_km.notna() & ~located).sum()),
+                                no_route=int((in_scope & located & c.osrm_km.isna()).sum())),
+                  circuity=circ,
+                  road_km_change_vs_v6=dict(
+                      tonne_weighted_mean_km=round(float(np.average(mz.osrm_km.values - v6_rule, weights=mz.tonnes)), 1),
+                      tonne_weighted_mean_pct=round(float(np.average(mz.osrm_km.values / v6_rule - 1,
+                                                                     weights=mz.tonnes) * 100), 1)),
+                  source="OSRM table, router.project-osrm.org, OpenStreetMap data (c) OpenStreetMap contributors, ODbL")
     T = c.tonnes.sum()
     v1 = []
     for sched in BAND_SCHEDULES:
@@ -394,6 +434,8 @@ def main():
                            lead_km_tonne_weighted=float(np.average(g.km_median, weights=g.tonnes)),
                            rail_cheaper_share=float(g.tonnes[g.rail_cheaper].sum() / g.tonnes.sum())))
     v1_mkt = pd.DataFrame(v1_mkt).sort_values("tonnes_mt", ascending=False)
+    v1_od = c[["frm", "to", "market_type", "km_median", "gc_km", "osrm_km", "road_km", "road_basis", "tonnes",
+               "rs_per_t", "rail_cheaper"]].sort_values(["frm", "to"])
 
     # ---------------------------------------------------------------- 6. V2 (two-sided, published evidence)
     ratios = ratio_quantiles(c, fit)
@@ -568,10 +610,20 @@ def main():
         stress=dict(factors_quantified=int(st.v1_share.notna().sum() - 1), limits=int(st.v1_share.isna().sum()),
                     change_a_conclusion=st[st.changes_a_conclusion.fillna(False).astype(bool)].id.tolist()),
         removal_free_time_h=REMOVAL_FREE_H.value,
+        osrm=osrm_s,
+        frozen_rule_v7=dict(
+            rule="PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one "
+                 "rerun, no other setting searched (docs/P1_V1_PREREGISTRATION.md, commit 50ebeec)",
+            lomo_out_of_sample_v1=round(v1_lomo, 3), v2_base_passes=bool(v2_base.v2_passes),
+            verdict="PASS" if (v1_lomo >= V1_PASS and bool(v2_base.v2_passes)) else "FAIL",
+            market_types=dict(metro=sorted(mt[mt.market_type == "metro"].code),
+                              basis="CED and NACC checked against the TP/25 area on 19-Dec-2026 "
+                                    "(data/part2/market_type.csv)")),
     )
     os.makedirs(OUT, exist_ok=True)
     for name, df in (("P1_cost_items", items), ("P1_scenarios", sc), ("P1_oat", oat), ("P1_breakeven", be),
                      ("P1_v1_validation", v1), ("P1_v1_by_lead", v1_lead), ("P1_v1_by_market", v1_mkt),
+                     ("P1_v1_road_km", v1_od),
                      ("P1_v2_curve", curve), ("P1_v2_bands", bands), ("P1_lomo", lomo), ("P1_stress", st)):
         df.round(6).to_csv(os.path.join(OUT, f"{name}.csv"), index=False)
     json.dump(S, open(os.path.join(OUT, "P1_summary.json"), "w"), indent=1, default=float)
@@ -582,6 +634,8 @@ def main():
           f"road direct {C_road0_dir:.1f} -> {C_rail0 - C_road0_dir:+.1f}")
     print(be[be.base][["d_km", "market_type", "crossings_km", "first_rail_cheaper_km"]].to_string(index=False))
     print(f"V1: {S['v1']}")
+    print(f"OSRM: {json.dumps(osrm_s, indent=1)}")
+    print(f"frozen rule v7: {S['frozen_rule_v7']}")
     print(v1_lead.round(3).to_string(index=False))
     print(f"V2 base: {S['v2']}")
     print(lomo[["road_km_basis", "market_left_out", "specs_passing_v2", "chosen_schedule", "chosen_handling", "chosen_d_km",

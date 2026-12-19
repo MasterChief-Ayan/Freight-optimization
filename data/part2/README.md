@@ -65,6 +65,27 @@ pairs break these rules is graded X. JSJB and RCLM are X (their PIN lies in Howr
   (JBCT at its serving station SLJR, grade B; CED at the PIN 700030 centroid, grade C). Only the distance is
   stored, never the coordinates.
 - Plausibility: road / straight line = 1.28; road / charged rail km = 1.04 (a P1 check).
+- The CED point is a PIN centroid (grade C) on Dum Dum Road, about 2-3 km from the goods shed, which lies on the
+  Kolkata Circular Railway between Kolkata (KOAA) and Tala stations. The 284.9 km is kept unchanged under the frozen
+  specification (docs/P1_V1_PREREGISTRATION.md).
+
+## Road distance by OSRM (`road_km_osrm.csv`, P1 frozen rerun, claim ledger v7)
+- **Scope (fixed before measuring):** every rate-valid cement OD in a non-metro market with charged rail lead
+  100-500 km. That is 195 ODs and 12.76 Mt.
+- **Measured:** the 144 ODs (11.23 Mt, 88.0 % of the scope tonnes) whose two ends are located in the P0 station
+  master (not grade X, not flagged by the P0 location check).
+- **Not measured:** the other 51 ODs keep the v6 rule (straight line x 1.28 if located, else rail km x 1.04). For 50
+  of them an end is unlocated or grade X; the other 1 is flagged by the P0 location check.
+- **Method:** one OSRM table request on the public demo server (`router.project-osrm.org/table/v1/driving`), car
+  profile, 20 origins x 24 destinations, retrieved 19-Dec-2026.
+  - Built by `tools/build_road_km_osrm.py` from the raw answer. The raw answer stays in `data/processed/`, not
+    committed, because it carries the snapped points.
+  - Only the road km per OD is committed, never the coordinates.
+  - Largest snap from a station point to the road network: 1.15 km.
+- **Transcription check:** the table was carried from the browser to the file by hand. 12 ODs were re-requested one by
+  one through the OSRM route service, the 6 largest by tonnes and 6 at random, and all 12 agree to 0.1 m.
+- **Licence and credit:** road distances © OpenStreetMap contributors, under the Open Database Licence (ODbL),
+  https://www.openstreetmap.org/copyright. Routing by OSRM (Project OSRM demo server).
 
 ## Layer P1 inputs (19-Dec-2026)
 - `cwc_rwc_handling.csv`: CWC Railside Warehouse Complex handling tariff for cement/fertiliser/salt in jute/HDPE
@@ -73,8 +94,18 @@ pairs break these rules is graded X. JSJB and RCLM are X (their PIN lies in Howr
   Roza and Sanathnagar print three figures per item under unclear headings; the first is used (noted per row).
 - `market_type.csv`: the 27 cement goods-shed markets. Metro = inside the Kolkata Police jurisdiction, where heavy
   and medium goods vehicles may not ply 06:00-22:00 (Traffic Notification TP/25 of 07.08.2023, upheld by the Calcutta
-  High Court in W.P.A. 433 of 2024 on 06.02.2024; light goods vehicles 12:00-16:00 and 22:00-06:00). The rule is CITED;
-  placing each station inside or outside the jurisdiction is ASSUMED (to confirm with Ranit).
+  High Court in W.P.A. 433 of 2024 on 06.02.2024; light goods vehicles 12:00-16:00 and 22:00-06:00). The rule is CITED.
+  - **Boundary check, 19-Dec-2026, before the frozen rerun.** The restricted area is the city, except the Port area
+    (the port area is defined in Traffic Regulation TP/13). The notification PDF on kolkatatrafficpolice.net did not
+    load, so its wording comes from the High Court judgment and from news reports.
+  - **CED:** the goods shed is on the Circular Railway between Kolkata and Tala stations. That ground lies in Tala or
+    Chitpur police station (Kolkata Police, North and North Suburban Division), not in a Port Division station.
+  - **NACC:** the station is east of Diamond Harbour Road, with New Alipore police station to its south. The port-side
+    stations South Port and Taratala end at Diamond Harbour Road.
+  - **Result:** both stay metro; the other 25 markets stay non-metro, as before (ASSUMED).
+  - **Still assumed:** that "Port area" means the Port Division stations (TP/13 was not opened), and the exact point of
+    each goods shed. The basis column gives the sources (kolkatapolice.gov.in police-station limits; Wikipedia station
+    pages).
 - `published_modal_evidence.csv`: the published cement modal evidence used by validation test V2 (CMA, NITI Aayog,
   TERI 2019), with what each statement is used for.
 

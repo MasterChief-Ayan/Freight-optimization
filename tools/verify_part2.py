@@ -295,14 +295,29 @@ def p1(c):
               and v1.rail_cheaper_share.between(0, 1).all(), f"{len(v1)} scenarios x {len(cod)} ODs")
     typ = dict(zip(mt.code, mt.market_type))
     loc = cod.gc_km.notna() & ~cod.geo_violation.fillna(False).astype(bool)
+    osrm = pd.read_csv(os.path.join(ROOT, "data", "part2", "road_km_osrm.csv"))
+    okm = {(a, b): x for a, b, x in zip(osrm["from"], osrm["to"], osrm.road_km)}
+    scope = np.array([typ[o.to] == "non-metro" and 100 <= o.km_median < 500 for o in cod.itertuples()])
+    want = {(a, b) for a, b in zip(cod.frm[scope & loc], cod.to[scope & loc])}
+    gc_m = cod.set_index(["frm", "to"]).gc_km
+    ratio = np.array([okm[q] / gc_m[q] for q in okm])
+    O = S["osrm"]
+    c.assert_("OSRM road km (frozen v7 scope): one distance for every located non-metro OD with rail lead 100-500 km "
+              "and for no other OD, road >= straight line, coverage as reported, no coordinates in the file",
+              set(okm) == want and len(okm) == len(osrm) and ratio.min() >= 1.0
+              and O["measured"]["ods"] == len(want) and O["scope"]["ods"] == int(scope.sum())
+              and O["fallback"]["no_route"] == 0 and not {"lat", "lon"} & set(osrm.columns),
+              f"{len(okm)} of {int(scope.sum())} scope ODs; road / straight line {ratio.min():.2f}-{ratio.max():.2f}")
     t_ok = 0.0
     for o in cod.itertuples():                       # independent OD-by-OD recomputation, base specification
-        x = o.gc_km * S["road_over_straight"] if loc[o.Index] else o.km_median * k
+        q = (o.frm, o.to)
+        x = okm[q] if q in want else (o.gc_km * S["road_over_straight"] if loc[o.Index] else o.km_median * k)
         lh_o = long_haul(x)
         road_o = lh_o + H + 11.03 * 40 if typ[o.to] == "metro" else lh_o
         if W + o.rs_per_t + H + 11.03 * 40 < road_o:
             t_ok += o.tonnes
-    c.assert_("V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule)",
+    c.assert_("V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule, "
+              "OSRM road km where measured)",
               near(t_ok / T, S["v1"]["base"], 0.0005), f"{t_ok / T:.3f} vs {S['v1']['base']}")
 
     always_rail, always_road = np.ones(len(P1.GRID)), np.zeros(len(P1.GRID))

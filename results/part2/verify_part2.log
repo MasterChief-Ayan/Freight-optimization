@@ -51,14 +51,15 @@ Part II - P1 door-to-door cost JBCT -> CED, validation V1/V2, LOMO, stress (part
   [PASS] cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register F = 109.8 + 1.475 x km, R2 0.9864
   [PASS] road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2 284.9 km road, ratios 1.28 and 1.04
   [PASS] V1 scenarios cover all rate-valid cement ODs and tonnes (2 x 3 x 3 x 3 x 3 rules x 2 road-km bases) 324 scenarios x 427 ODs
-  [PASS] V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule) 0.592 vs 0.592
+  [PASS] OSRM road km (frozen v7 scope): one distance for every located non-metro OD with rail lead 100-500 km and for no other OD, road >= straight line, coverage as reported, no coordinates in the file 144 of 195 scope ODs; road / straight line 1.06-2.23
+  [PASS] V1 recomputed OD by OD (base: East rates, fleet average, Dankuni transfer, 40 km, market rule, OSRM road km where measured) 0.619 vs 0.619
   [PASS] V2 is two-sided: a model that always says rail fails, one that always says road fails, a step at 400 km passes unit test of the test
   [PASS] V2 pass flags follow the published thresholds (road below 250 km, rail above 700 km, crossing inside) 6 of 18 specifications pass
-  [PASS] leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once, all tonnes are scored, and every chosen specification passes V2 on its training markets 54 folds; out-of-sample V1 {'located straight line (base)': 0.712, 'rail km x road/rail (pair)': 0.826}
+  [PASS] leave-one-market-out: per road-km basis, each of the 27 markets is left out exactly once, all tonnes are scored, and every chosen specification passes V2 on its training markets 54 folds; out-of-sample V1 {'OSRM where measured, else straight line (base)': 0.722, 'rail km x road/rail (pair)': 0.826}
   [PASS] stress test: S0 reproduces the base (pair and V1); limits carry no numbers 10 factors, 2 limits
-  [PASS] committed P1 outputs carry no coordinates                        11 files
+  [PASS] committed P1 outputs carry no coordinates                        12 files
 ------------------------------------------------------------------------------------------
-  21/21 passed
+  22/22 passed
 
 ==========================================================================================
 Part II - figure files (part2/figures/)

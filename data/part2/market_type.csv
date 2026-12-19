@@ -1,6 +1,6 @@
 code,name,market_type,road_alternative,basis,tag
-CED,Cossipore Road (goods shed),metro,via depot,station in Kolkata city inside Kolkata Police jurisdiction where HGV/MGV may not ply 06:00-22:00 (Kolkata Police TP/25 of 07.08.2023),CITED+ASSUMED
-NACC,New Alipur (Calcutta),metro,via depot,station in Kolkata city inside Kolkata Police jurisdiction where HGV/MGV may not ply 06:00-22:00 (Kolkata Police TP/25 of 07.08.2023),CITED+ASSUMED
+CED,Cossipore Road (goods shed),metro,via depot,"Cossipore Road goods shed lies on the Kolkata Circular Railway between Kolkata (KOAA) and Tala stations (Wikipedia route map of Kolkata railway station); that ground is in Tala or Chitpur police station, Kolkata Police North and North Suburban Division (kolkatapolice.gov.in), not a Port Division station: inside the area of Kolkata Police TP/25 of 07.08.2023 where HGV/MGV may not ply 06:00-22:00 (Port area exempt). Checked 19-Dec-2026",CITED+ASSUMED
+NACC,New Alipur (Calcutta),metro,via depot,"New Alipore station is 1.4 km east of Majerhat on the Budge Budge line (Wikipedia station pages), i.e. east of Diamond Harbour Road; south of the line is New Alipore police station (west limit Diamond Harbour Road, north limit the railway), while the port-side stations South Port (Port Division) and Taratala end at Diamond Harbour Road (kolkatapolice.gov.in): inside the area of Kolkata Police TP/25 of 07.08.2023 (Port area exempt). Checked 19-Dec-2026",CITED+ASSUMED
 DKAE,Dankuni,non-metro,direct,outside Kolkata Police jurisdiction (Hooghly district),ASSUMED
 TKLE,Tikani,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
 MLDT,Malda Town,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
