@@ -1,0 +1,55 @@
+road_km_basis,market_left_out,market_type,ods,tonnes_mt,specs_passing_v2,chosen_schedule,chosen_handling,chosen_d_km,v1_train,v1_left_out
+"OSRM where measured, else straight line (base)",BDC,non-metro,7,0.278326,18,East (TERI 2020),low,30.0,0.719244,0.992735
+"OSRM where measured, else straight line (base)",BNJ,non-metro,5,0.043005,18,East (TERI 2020),low,30.0,0.722033,0.747667
+"OSRM where measured, else straight line (base)",BT,non-metro,2,0.007109,18,East (TERI 2020),low,30.0,0.722,1.0
+"OSRM where measured, else straight line (base)",BWN,non-metro,21,0.96967,18,East (TERI 2020),low,30.0,0.740347,0.233313
+"OSRM where measured, else straight line (base)",CED,metro,30,4.76875,18,East (TERI 2020),low,30.0,0.671122,0.958588
+"OSRM where measured, else straight line (base)",CSZ,non-metro,24,0.954624,18,East (TERI 2020),low,30.0,0.729334,0.5247
+"OSRM where measured, else straight line (base)",DGCW,non-metro,1,0.00398,18,East (TERI 2020),low,30.0,0.722032,1.0
+"OSRM where measured, else straight line (base)",DGLE,non-metro,10,0.146534,18,East (TERI 2020),low,30.0,0.724591,0.262368
+"OSRM where measured, else straight line (base)",DHAE,non-metro,1,0.002725,18,East (TERI 2020),low,30.0,0.722147,0.0
+"OSRM where measured, else straight line (base)",DKAE,non-metro,39,3.677684,18,East (TERI 2020),low,30.0,0.698363,0.871822
+"OSRM where measured, else straight line (base)",DMSJ,non-metro,14,0.655222,18,East (TERI 2020),low,30.0,0.717972,0.886406
+"OSRM where measured, else straight line (base)",GZM,non-metro,2,0.007536,18,East (TERI 2020),low,30.0,0.722174,0.364466
+"OSRM where measured, else straight line (base)",JSME,non-metro,20,0.63483,18,East (TERI 2020),low,30.0,0.720889,0.771087
+"OSRM where measured, else straight line (base)",KNJ,non-metro,30,1.766318,18,East (TERI 2020),low,30.0,0.743392,0.418667
+"OSRM where measured, else straight line (base)",MDP,non-metro,4,0.026203,18,East (TERI 2020),low,30.0,0.721803,1.0
+"OSRM where measured, else straight line (base)",MHUR,non-metro,5,0.105897,18,East (TERI 2020),low,30.0,0.722164,0.69911
+"OSRM where measured, else straight line (base)",MLDT,non-metro,35,2.773627,18,East (TERI 2020),low,30.0,0.710918,0.819131
+"OSRM where measured, else straight line (base)",MUG,non-metro,11,0.304477,18,East (TERI 2020),low,30.0,0.7253,0.440235
+"OSRM where measured, else straight line (base)",NACC,metro,23,2.295624,18,East (TERI 2020),low,30.0,0.696252,0.99888
+"OSRM where measured, else straight line (base)",PCLS,non-metro,6,0.064678,18,East (TERI 2020),low,30.0,0.722059,0.727943
+"OSRM where measured, else straight line (base)",RNG,non-metro,22,0.825142,18,East (TERI 2020),low,30.0,0.727443,0.552359
+"OSRM where measured, else straight line (base)",SBGG,non-metro,14,0.30082,18,East (TERI 2020),low,30.0,0.72455,0.503048
+"OSRM where measured, else straight line (base)",SGV,non-metro,30,2.056967,18,East (TERI 2020),low,30.0,0.754753,0.327308
+"OSRM where measured, else straight line (base)",SNT,non-metro,23,1.055627,18,East (TERI 2020),low,30.0,0.733598,0.439877
+"OSRM where measured, else straight line (base)",SPGJ,non-metro,6,0.166941,18,East (TERI 2020),low,30.0,0.721163,0.867901
+"OSRM where measured, else straight line (base)",TAK,non-metro,1,0.009831,18,East (TERI 2020),low,30.0,0.721972,1.0
+"OSRM where measured, else straight line (base)",TKLE,non-metro,41,3.002843,18,East (TERI 2020),low,30.0,0.728848,0.668152
+rail km x road/rail (pair),BDC,non-metro,7,0.278326,18,East (TERI 2020),low,30.0,0.824235,0.992735
+rail km x road/rail (pair),BNJ,non-metro,5,0.043005,18,East (TERI 2020),low,30.0,0.826104,0.747667
+rail km x road/rail (pair),BT,non-metro,2,0.007109,18,East (TERI 2020),low,30.0,0.825932,1.0
+rail km x road/rail (pair),BWN,non-metro,21,0.96967,18,East (TERI 2020),low,30.0,0.82161,0.942819
+rail km x road/rail (pair),CED,metro,30,4.76875,18,East (TERI 2020),low,30.0,0.79035,0.99136
+rail km x road/rail (pair),CSZ,non-metro,24,0.954624,18,East (TERI 2020),low,30.0,0.831352,0.679887
+rail km x road/rail (pair),DGCW,non-metro,1,0.00398,18,East (TERI 2020),low,30.0,0.825952,1.0
+rail km x road/rail (pair),DGLE,non-metro,10,0.146534,18,East (TERI 2020),low,30.0,0.826994,0.640554
+rail km x road/rail (pair),DHAE,non-metro,1,0.002725,18,East (TERI 2020),low,30.0,0.826062,0.0
+rail km x road/rail (pair),DKAE,non-metro,39,3.677684,18,East (TERI 2020),low,30.0,0.81826,0.874725
+rail km x road/rail (pair),DMSJ,non-metro,14,0.655222,18,East (TERI 2020),low,30.0,0.824523,0.884294
+rail km x road/rail (pair),GZM,non-metro,2,0.007536,18,East (TERI 2020),low,30.0,0.826108,0.364466
+rail km x road/rail (pair),JSME,non-metro,20,0.63483,18,East (TERI 2020),low,30.0,0.826218,0.816071
+rail km x road/rail (pair),KNJ,non-metro,30,1.766318,18,East (TERI 2020),low,30.0,0.8396,0.632109
+rail km x road/rail (pair),MDP,non-metro,4,0.026203,18,East (TERI 2020),low,30.0,0.825809,1.0
+rail km x road/rail (pair),MHUR,non-metro,5,0.105897,18,East (TERI 2020),low,30.0,0.82648,0.69911
+rail km x road/rail (pair),MLDT,non-metro,35,2.773627,18,East (TERI 2020),low,30.0,0.826765,0.819131
+rail km x road/rail (pair),MUG,non-metro,11,0.304477,18,East (TERI 2020),low,30.0,0.830394,0.440235
+rail km x road/rail (pair),NACC,metro,23,2.295624,18,East (TERI 2020),low,30.0,0.80985,0.99888
+rail km x road/rail (pair),PCLS,non-metro,6,0.064678,18,East (TERI 2020),low,30.0,0.826214,0.727943
+rail km x road/rail (pair),RNG,non-metro,22,0.825142,18,East (TERI 2020),low,30.0,0.837519,0.461215
+rail km x road/rail (pair),SBGG,non-metro,14,0.30082,18,East (TERI 2020),low,30.0,0.82963,0.503048
+rail km x road/rail (pair),SGV,non-metro,30,2.056967,18,East (TERI 2020),low,30.0,0.848655,0.552039
+rail km x road/rail (pair),SNT,non-metro,23,1.055627,18,East (TERI 2020),low,30.0,0.841746,0.439877
+rail km x road/rail (pair),SPGJ,non-metro,6,0.166941,18,East (TERI 2020),low,30.0,0.825716,0.867901
+rail km x road/rail (pair),TAK,non-metro,1,0.009831,18,East (TERI 2020),low,30.0,0.825915,1.0
+rail km x road/rail (pair),TKLE,non-metro,41,3.002843,18,East (TERI 2020),low,30.0,0.806236,0.983123

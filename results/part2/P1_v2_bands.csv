@@ -1,0 +1,37 @@
+schedule,truck,handling,market_type,share_50-250,share_250-300,share_300-500,share_500-700,share_700-1500,l50_km,road_dominant_below_250,rail_dominant_above_700,crossing_in_250_700,v2_passes,base
+East (TERI 2020),fleet average,low,non-metro,0.06,0.72,1.0,1.0,0.996708,250.0,True,True,True,True,False
+East (TERI 2020),fleet average,low,metro,0.96,1.0,1.0,1.0,1.0,60.0,False,True,False,False,False
+East (TERI 2020),fleet average,base,non-metro,0.046667,0.626667,0.996667,1.0,0.995062,260.0,True,True,True,True,True
+East (TERI 2020),fleet average,base,metro,0.96,1.0,1.0,1.0,1.0,60.0,False,True,False,False,True
+East (TERI 2020),fleet average,high,non-metro,0.04,0.626667,0.996667,1.0,0.993416,260.0,True,True,True,True,False
+East (TERI 2020),fleet average,high,metro,0.96,1.0,1.0,1.0,1.0,60.0,False,True,False,False,False
+East (TERI 2020),55-t trailer,low,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+East (TERI 2020),55-t trailer,low,metro,0.0,0.0,0.29,0.75,0.034568,490.0,True,False,True,False,False
+East (TERI 2020),55-t trailer,base,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+East (TERI 2020),55-t trailer,base,metro,0.0,0.0,0.29,0.75,0.034568,490.0,True,False,True,False,False
+East (TERI 2020),55-t trailer,high,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+East (TERI 2020),55-t trailer,high,metro,0.0,0.0,0.29,0.75,0.034568,490.0,True,False,True,False,False
+East (TERI 2020),6-t light truck,low,non-metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+East (TERI 2020),6-t light truck,low,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False
+East (TERI 2020),6-t light truck,base,non-metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+East (TERI 2020),6-t light truck,base,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False
+East (TERI 2020),6-t light truck,high,non-metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+East (TERI 2020),6-t light truck,high,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False
+National (NCAER 2025),fleet average,low,non-metro,0.0,0.24,0.856667,0.913333,1.0,320.0,True,True,True,True,False
+National (NCAER 2025),fleet average,low,metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+National (NCAER 2025),fleet average,base,non-metro,0.0,0.16,0.823333,0.88,1.0,320.0,True,True,True,True,False
+National (NCAER 2025),fleet average,base,metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+National (NCAER 2025),fleet average,high,non-metro,0.0,0.12,0.82,0.873333,1.0,330.0,True,True,True,True,False
+National (NCAER 2025),fleet average,high,metro,0.9,1.0,1.0,1.0,1.0,70.0,False,True,False,False,False
+National (NCAER 2025),55-t trailer,low,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),55-t trailer,low,metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),55-t trailer,base,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),55-t trailer,base,metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),55-t trailer,high,non-metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),55-t trailer,high,metro,0.0,0.0,0.0,0.0,0.0,,True,False,False,False,False
+National (NCAER 2025),6-t light truck,low,non-metro,0.85,1.0,1.0,1.0,1.0,80.0,False,True,False,False,False
+National (NCAER 2025),6-t light truck,low,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False
+National (NCAER 2025),6-t light truck,base,non-metro,0.846667,1.0,1.0,1.0,1.0,80.0,False,True,False,False,False
+National (NCAER 2025),6-t light truck,base,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False
+National (NCAER 2025),6-t light truck,high,non-metro,0.836667,1.0,1.0,1.0,1.0,80.0,False,True,False,False,False
+National (NCAER 2025),6-t light truck,high,metro,1.0,1.0,1.0,1.0,1.0,50.0,False,True,False,False,False

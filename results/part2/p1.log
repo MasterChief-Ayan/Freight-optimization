@@ -1,0 +1,147 @@
+P1 JBCT->CED (metro): rail 274 km, road 284.9 km; F 498.65 Rs/t ex-GST
+  symbol  rs_per_t                tag
+      T1      0.00           COSTDATA
+     W_a     30.80              RTSIM
+       F    498.65           REGISTER
+    H_gs    182.00              CITED
+     W_b     17.54 RULE+CITED+ASSUMED
+wharfage      0.00            ASSUMED
+  C_city    441.20      CITED+ASSUMED
+base: rail 1170.2 vs road via depot 1862.5 -> -692.3; road direct 1239.3 -> -69.1
+ d_km market_type              crossings_km  first_rail_cheaper_km
+ 30.0       metro  52 (rail cheaper beyond)              51.902962
+ 30.0   non-metro 220 (rail cheaper beyond)             220.200789
+ 40.0       metro  52 (rail cheaper beyond)              51.902962
+ 40.0   non-metro 256 (rail cheaper beyond)             256.393517
+ 50.0       metro  52 (rail cheaper beyond)              51.902962
+ 50.0   non-metro 293 (rail cheaper beyond)             292.586246
+V1: {'base': 0.619, 'passes': False, 'threshold': 0.8, 'ods': 427, 'tonnes_mt': np.float64(26.905), 'metro_tonnes_share': 0.263, 'all_direct': 0.564, 'all_via_depot': 0.991, 'range_all_specs': [0.0, 0.994], 'alt_road_km': 0.696, 'metro': 0.972, 'non_metro': 0.494, 'non_metro_100_500km_tonnes_share': 0.474, 'best_v2_passing_spec': {'OSRM where measured, else straight line (base)': 0.722, 'rail km x road/rail (pair)': 0.826}, 'lomo_out_of_sample': {'OSRM where measured, else straight line (base)': 0.722, 'rail km x road/rail (pair)': 0.826}}
+OSRM: {
+ "scope": {
+  "rule": "non-metro market, 100 <= rail km < 500",
+  "ods": 195,
+  "tonnes_mt": 12.76
+ },
+ "measured": {
+  "ods": 144,
+  "tonnes_mt": 11.231,
+  "tonnes_share_of_scope": 0.88
+ },
+ "fallback": {
+  "unlocated_or_grade_x": 50,
+  "p0_location_flag": 1,
+  "no_route": 0
+ },
+ "circuity": {
+  "road_over_straight": {
+   "assumed_v6": 1.2799,
+   "tonne_weighted_quantiles": {
+    "0.1": 1.19,
+    "0.25": 1.278,
+    "0.5": 1.339,
+    "0.75": 1.387,
+    "0.9": 1.483
+   },
+   "median_unweighted": 1.339,
+   "mean_unweighted": 1.342,
+   "min": 1.065,
+   "max": 2.227,
+   "tonnes_share_above_assumed": 0.724
+  },
+  "road_over_rail": {
+   "assumed_v6": 1.0398,
+   "tonne_weighted_quantiles": {
+    "0.1": 0.721,
+    "0.25": 0.847,
+    "0.5": 0.956,
+    "0.75": 1.017,
+    "0.9": 1.092
+   },
+   "median_unweighted": 0.971,
+   "mean_unweighted": 0.952,
+   "min": 0.568,
+   "max": 1.338,
+   "tonnes_share_above_assumed": 0.171
+  }
+ },
+ "road_km_change_vs_v6": {
+  "tonne_weighted_mean_km": 10.8,
+  "tonne_weighted_mean_pct": 5.0
+ },
+ "source": "OSRM table, router.project-osrm.org, OpenStreetMap data (c) OpenStreetMap contributors, ODbL"
+}
+frozen rule v7: {'rule': 'PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one rerun, no other setting searched (docs/P1_V1_PREREGISTRATION.md, commit 50ebeec)', 'lomo_out_of_sample_v1': 0.722, 'v2_base_passes': True, 'verdict': 'FAIL', 'market_types': {'metro': ['CED', 'NACC'], 'basis': 'CED and NACC checked against the TP/25 area on 19-Dec-2026 (data/part2/market_type.csv)'}}
+lead_band_km  ods  tonnes_mt  tonnes_share  metro_tonnes_share  rail_cheaper_share  rail_cheaper_share_all_direct  rail_cheaper_share_all_via_depot
+       0-100   26      1.458         0.054               0.389               0.271                          0.000                             0.859
+     100-300  139     13.130         0.488               0.309               0.358                          0.278                             0.998
+     300-500   84      4.314         0.160               0.146               0.832                          0.823                             1.000
+     500-700   46      2.280         0.085               0.342               1.000                          1.000                             1.000
+       >=700  132      5.723         0.213               0.181               0.996                          0.996                             1.000
+V2 base: {'base_bands': {'50-250': 0.047, '250-300': 0.627, '300-500': 0.997, '500-700': 1.0, '700-1500': 0.995}, 'base_l50_km': np.float64(260.0), 'passes': True, 'metro_bands': {'50-250': 0.96, '250-300': 1.0, '300-500': 1.0, '500-700': 1.0, '700-1500': 1.0}, 'thresholds': {'road_dominant_below_km': 250.0, 'rail_dominant_above_km': 700.0}, 'specs_passing': 6, 'specs_total': 18, 'freight_ratio_quantiles': {'0.1': 0.889, '0.25': 0.97, '0.5': 1.004, '0.75': 1.026, '0.9': 1.065}}
+                                 road_km_basis market_left_out  specs_passing_v2  chosen_schedule chosen_handling  chosen_d_km  v1_left_out
+OSRM where measured, else straight line (base)             BDC                18 East (TERI 2020)             low         30.0        0.993
+OSRM where measured, else straight line (base)             BNJ                18 East (TERI 2020)             low         30.0        0.748
+OSRM where measured, else straight line (base)              BT                18 East (TERI 2020)             low         30.0        1.000
+OSRM where measured, else straight line (base)             BWN                18 East (TERI 2020)             low         30.0        0.233
+OSRM where measured, else straight line (base)             CED                18 East (TERI 2020)             low         30.0        0.959
+OSRM where measured, else straight line (base)             CSZ                18 East (TERI 2020)             low         30.0        0.525
+OSRM where measured, else straight line (base)            DGCW                18 East (TERI 2020)             low         30.0        1.000
+OSRM where measured, else straight line (base)            DGLE                18 East (TERI 2020)             low         30.0        0.262
+OSRM where measured, else straight line (base)            DHAE                18 East (TERI 2020)             low         30.0        0.000
+OSRM where measured, else straight line (base)            DKAE                18 East (TERI 2020)             low         30.0        0.872
+OSRM where measured, else straight line (base)            DMSJ                18 East (TERI 2020)             low         30.0        0.886
+OSRM where measured, else straight line (base)             GZM                18 East (TERI 2020)             low         30.0        0.364
+OSRM where measured, else straight line (base)            JSME                18 East (TERI 2020)             low         30.0        0.771
+OSRM where measured, else straight line (base)             KNJ                18 East (TERI 2020)             low         30.0        0.419
+OSRM where measured, else straight line (base)             MDP                18 East (TERI 2020)             low         30.0        1.000
+OSRM where measured, else straight line (base)            MHUR                18 East (TERI 2020)             low         30.0        0.699
+OSRM where measured, else straight line (base)            MLDT                18 East (TERI 2020)             low         30.0        0.819
+OSRM where measured, else straight line (base)             MUG                18 East (TERI 2020)             low         30.0        0.440
+OSRM where measured, else straight line (base)            NACC                18 East (TERI 2020)             low         30.0        0.999
+OSRM where measured, else straight line (base)            PCLS                18 East (TERI 2020)             low         30.0        0.728
+OSRM where measured, else straight line (base)             RNG                18 East (TERI 2020)             low         30.0        0.552
+OSRM where measured, else straight line (base)            SBGG                18 East (TERI 2020)             low         30.0        0.503
+OSRM where measured, else straight line (base)             SGV                18 East (TERI 2020)             low         30.0        0.327
+OSRM where measured, else straight line (base)             SNT                18 East (TERI 2020)             low         30.0        0.440
+OSRM where measured, else straight line (base)            SPGJ                18 East (TERI 2020)             low         30.0        0.868
+OSRM where measured, else straight line (base)             TAK                18 East (TERI 2020)             low         30.0        1.000
+OSRM where measured, else straight line (base)            TKLE                18 East (TERI 2020)             low         30.0        0.668
+                    rail km x road/rail (pair)             BDC                18 East (TERI 2020)             low         30.0        0.993
+                    rail km x road/rail (pair)             BNJ                18 East (TERI 2020)             low         30.0        0.748
+                    rail km x road/rail (pair)              BT                18 East (TERI 2020)             low         30.0        1.000
+                    rail km x road/rail (pair)             BWN                18 East (TERI 2020)             low         30.0        0.943
+                    rail km x road/rail (pair)             CED                18 East (TERI 2020)             low         30.0        0.991
+                    rail km x road/rail (pair)             CSZ                18 East (TERI 2020)             low         30.0        0.680
+                    rail km x road/rail (pair)            DGCW                18 East (TERI 2020)             low         30.0        1.000
+                    rail km x road/rail (pair)            DGLE                18 East (TERI 2020)             low         30.0        0.641
+                    rail km x road/rail (pair)            DHAE                18 East (TERI 2020)             low         30.0        0.000
+                    rail km x road/rail (pair)            DKAE                18 East (TERI 2020)             low         30.0        0.875
+                    rail km x road/rail (pair)            DMSJ                18 East (TERI 2020)             low         30.0        0.884
+                    rail km x road/rail (pair)             GZM                18 East (TERI 2020)             low         30.0        0.364
+                    rail km x road/rail (pair)            JSME                18 East (TERI 2020)             low         30.0        0.816
+                    rail km x road/rail (pair)             KNJ                18 East (TERI 2020)             low         30.0        0.632
+                    rail km x road/rail (pair)             MDP                18 East (TERI 2020)             low         30.0        1.000
+                    rail km x road/rail (pair)            MHUR                18 East (TERI 2020)             low         30.0        0.699
+                    rail km x road/rail (pair)            MLDT                18 East (TERI 2020)             low         30.0        0.819
+                    rail km x road/rail (pair)             MUG                18 East (TERI 2020)             low         30.0        0.440
+                    rail km x road/rail (pair)            NACC                18 East (TERI 2020)             low         30.0        0.999
+                    rail km x road/rail (pair)            PCLS                18 East (TERI 2020)             low         30.0        0.728
+                    rail km x road/rail (pair)             RNG                18 East (TERI 2020)             low         30.0        0.461
+                    rail km x road/rail (pair)            SBGG                18 East (TERI 2020)             low         30.0        0.503
+                    rail km x road/rail (pair)             SGV                18 East (TERI 2020)             low         30.0        0.552
+                    rail km x road/rail (pair)             SNT                18 East (TERI 2020)             low         30.0        0.440
+                    rail km x road/rail (pair)            SPGJ                18 East (TERI 2020)             low         30.0        0.868
+                    rail km x road/rail (pair)             TAK                18 East (TERI 2020)             low         30.0        1.000
+                    rail km x road/rail (pair)            TKLE                18 East (TERI 2020)             low         30.0        0.983
+ id                                                   factor  pair_rail_minus_road  v1_share  v2_l50_km v2_passes changes_a_conclusion
+ S0                                                     base              -692.332     0.619      260.0      True                False
+ S1              truck load limits enforced (no excess load)              -816.264     0.682      230.0     False                 True
+ S2                           truck load limits, upper bound             -1002.161     0.802      190.0     False                 True
+ S3                              tolls not in the band rates              -777.845     0.670      240.0     False                 True
+ S4                    GST not creditable, 5 % on both modes              -729.365     0.643      250.0      True                False
+ S5      GST: road under forward charge 18 %, not creditable              -890.476     0.759      210.0     False                 True
+ S6                rake contract / freight rebate off the RR              -740.721     0.657      250.0      True                False
+ S7                     metro road delivered direct at night               -69.132     0.564      260.0      True                False
+ S8                    non-metro last mile by a medium truck              -692.332     0.856      170.0     False                 True
+ S9 transit damage of bagged cement in rail's extra handling                   NaN       NaN        NaN       NaN                 None
+S10          diesel price change since TERI's Mar-2020 rates                   NaN       NaN        NaN       NaN                 None

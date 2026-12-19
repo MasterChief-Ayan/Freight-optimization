@@ -1,0 +1,28 @@
+code,name,market_type,road_alternative,basis,tag
+CED,Cossipore Road (goods shed),metro,via depot,"Cossipore Road goods shed lies on the Kolkata Circular Railway between Kolkata (KOAA) and Tala stations (Wikipedia route map of Kolkata railway station); that ground is in Tala or Chitpur police station, Kolkata Police North and North Suburban Division (kolkatapolice.gov.in), not a Port Division station: inside the area of Kolkata Police TP/25 of 07.08.2023 where HGV/MGV may not ply 06:00-22:00 (Port area exempt). Checked 19-Dec-2026",CITED+ASSUMED
+NACC,New Alipur (Calcutta),metro,via depot,"New Alipore station is 1.4 km east of Majerhat on the Budge Budge line (Wikipedia station pages), i.e. east of Diamond Harbour Road; south of the line is New Alipore police station (west limit Diamond Harbour Road, north limit the railway), while the port-side stations South Port (Port Division) and Taratala end at Diamond Harbour Road (kolkatapolice.gov.in): inside the area of Kolkata Police TP/25 of 07.08.2023 (Port area exempt). Checked 19-Dec-2026",CITED+ASSUMED
+DKAE,Dankuni,non-metro,direct,outside Kolkata Police jurisdiction (Hooghly district),ASSUMED
+TKLE,Tikani,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+MLDT,Malda Town,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+SGV,Sargachhi,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+KNJ,Krishnanagar City Junction,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+SNT,Sainthia,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+BWN,Barddhaman Jn,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+CSZ,Cossimbazar,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+RNG,Raniganj,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+DMSJ,Daulatpur siding (Jamalpur),non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+JSME,Jasidih Jn,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+MUG,Magra,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+SBGG,Sahibganj public siding,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+BDC,Bandel Jn,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+SPGJ,SFA Logistics Park Gati Shakti terminal,non-metro,direct,outside Kolkata Police jurisdiction (Hooghly district),ASSUMED
+DGLE,Dhulian Ganga,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+MHUR,Mohanpur,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+PCLS,Pirpainti siding,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+BNJ,Bangaon Jn,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+MDP,Madhupur Jn,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+TAK,Tarakeswar,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+GZM,Gour Malda,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+BT,Barasat,non-metro,direct,outside Kolkata Police jurisdiction (Barasat is in North 24 Parganas),ASSUMED
+DGCW,Durgapur Cement Works Andal,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED
+DHAE,Dainhat,non-metro,direct,outside Kolkata Police jurisdiction,ASSUMED

@@ -2,9 +2,10 @@
 
 Companion to `docs/PROJECT_STORY.md`. This file answers four questions:
 which file does what, how they connect, how to run and verify, and where a new feature goes.
-**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p0`: 107/107 Part I checks pass
-(70 model + 37 extension) and 28/28 Part II P0 checks (`tools/verify_part2.py`); every result in `results/`
-regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
+**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p1`: 107/107 Part I checks pass
+(70 model + 37 extension), 28/28 Part II P0 checks, 22/22 P1 checks and 1/1 figure check (`tools/verify_part2.py`);
+every result in
+`results/` regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
 (layers P0-P8). Part II code lives in `part2/` and `tools/`; files under `rtsim/` are never edited by Part II.
 
 ---
@@ -61,20 +62,34 @@ Freight-optimization/
 │   ├── rr_register.py         FIELD DATA: load + clean + DECODE the FOIS RR register (code tables, confidence grades)
 │   ├── analyse_rr_register.py FIELD DATA: commodity profiles, charge structure, terminals, arrivals -> results/field/
 │   ├── build_costdata_standardized.py  COSTDATA: data/raw/costdata/CostData.xlsx -> results/costdata/CostData_Standardized.xlsx
+│   ├── build_road_km_osrm.py  P1 frozen rerun: OSRM table answer (data/processed/, not committed) -> data/part2/road_km_osrm.csv
 │   ├── verify_extensions.py   37 integrity checks for Layers 5-9 and the decoding
 │   ├── fetch_external.py      PART II: downloads two public datasets at pinned commits (SHA-256 checked) -> data/external/
 │   ├── od_table.py            PART II P0: OD table, station master (graded locations), cement goods-shed markets -> results/part2/
-│   └── verify_part2.py        PART II integrity checks (P0: 28)
+│   └── verify_part2.py        PART II integrity checks (P0: 28, P1: 22, figure files: 1)
 │
-├── part2/                     PART II (MTP-2) code; P1+ modules go here (cost model, assignment, goods-shed profile)
+├── part2/                     PART II (MTP-2) code (never edits rtsim/)
+│   ├── cost.py                P1+: cost items as Input(value, source tag, source); each leg from its own source:
+│   │                          goods-shed/depot transfer = CWC RWC tariff (handling_levels), city truck = NCAER
+│   │                          small-truck rate (city_truck), long haul = NCAER/TERI distance bands (long_haul,
+│   │                          BAND_SCHEDULES) x truck class; road by market type (metro via depot, non-metro direct);
+│   │                          goods-shed demurrage via rtsim.accounting.graded_demurrage; crossings()
+│   ├── p1_jbct_ced.py         P1: Nuvoco JBCT -> CED door-to-door (216-row grid, one-at-a-time, break-evens) and the
+│   │                          validation on 27 cement markets: V1 revealed preference, V2 two-sided vs published
+│   │                          evidence, leave-one-market-out, omitted-factor stress test
 │   ├── __init__.py            package docstring (rule: never edit rtsim/)
-│   └── figures/gen_fig_p0_pareto.py   Fig P0: Pareto of OD pairs + cement goods-shed markets
+│   └── figures/common.py              save(): PDF + PNG without timestamps or version strings (byte-reproducible)
+│       figures/gen_fig_p0_pareto.py   Fig P0: Pareto of OD pairs + cement goods-shed markets
+│       figures/gen_fig_p1_door_to_door.py   Fig P1: cost per tonne by item + break-even lead
+│       figures/gen_fig_p1_validation.py     Fig P1-V: V1 by lead band + V2 model rail share vs lead
 │
 ├── results/                   GENERATED - charts (layer*_results.png), CSVs (layer*_E*.csv), logs (l*.log)
 │   ├── field/                 GENERATED from field data - commodity-level aggregates only (F0-F5, field_results.png)
 │   ├── costdata/              GENERATED CostData_Standardized.xlsx (recalculated in LibreOffice before commit)
 │   └── part2/                 GENERATED Part II: P0_od_table/cement_ods/cement_markets/station_grades/concentration.csv,
-│                              P0_summary.json, fig_p0_pareto.pdf/.png, p0.log, verify_part2.log (no coordinates)
+│                              P0_summary.json, fig_p0_pareto.pdf/.png, p0.log, verify_part2.log (no coordinates);
+│                              P1_cost_items/scenarios/oat/breakeven/v1_validation/v1_by_lead/v1_by_market/v2_curve/
+│                              v2_bands/lomo/stress/v1_road_km.csv, P1_summary.json, fig_p1_door_to_door + fig_p1_validation, p1.log
 ├── archive/prototypes/        Phase-1 siding_sim v1/v2/v3 (superseded, kept for the record)
 ├── docs/
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
@@ -96,7 +111,8 @@ Freight-optimization/
 └── data/
     ├── README.md              dataset description (RR register + CostData); raw/ committed, processed/ is a git-ignored cache
     ├── raw/                   RR_base_IN_freight_details/2022..2026/ (56 FOIS exports), costdata/CostData.xlsx
-    ├── part2/                 Part II inputs with sources: station_supplement.csv, consignor_map.csv, README.md
+    ├── part2/                 Part II inputs with sources: station_supplement.csv, consignor_map.csv, road_km.csv, road_km_osrm.csv,
+    │                          cwc_rwc_handling.csv, market_type.csv, published_modal_evidence.csv, README.md
     └── external/              (git-ignored) public station list + PIN directory, downloaded by tools/fetch_external.py
 ```
 
@@ -106,7 +122,7 @@ policies, experiment` · L1 administrative = `admin` · L2 road side = `trucks` 
 no new model code) · L5 sensitivity and L6 commodities = experiment scripts only (no model change) ·
 L7 sufficiency, L8 breakdown, L9 capacity = experiment scripts (+ optional `damage` module for L8) · field data = `tools/rr_register.py`, `tools/analyse_rr_register.py` · cross-cutting = `calibration`,
 `verify_*`, `tools/verify_extensions.py` · **Part II** P0 = `tools/od_table.py` (+ `fetch_external.py`, `data/part2/`),
-checks `tools/verify_part2.py`.
+P1 = `part2/cost.py` + `part2/p1_jbct_ced.py`; checks `tools/verify_part2.py`.
 
 ---
 
@@ -203,7 +219,7 @@ python tools/verify_extensions.py                      # 37 extension checks
 python experiments/run_layer1.py   # any single layer (works from any folder)
 python tools/dry_run_two_rakes.py  # see one replication event by event
 python -m rtsim.calibration        # parameter provenance
-bash run_all.sh part2              # Part II only: fetch public data, P0 tables + figure, 28 checks (~1 min)
+bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 tables and figures, 51 checks (~1 min)
 ```
 
 | Suite | Checks | Guards (examples) |
@@ -214,6 +230,7 @@ bash run_all.sh part2              # Part II only: fetch public data, P0 tables 
 | `tools/verify_extensions.py` | 37 | Layer 5 base = Layer 1 baseline; every parameter at base reproduces base; commercial parameters never move time; demurrage linear in rate; M7 never touches detention; terminal hours monotone; envelope brackets base; Morris top-3 = OAT top-3; Layer 6 free time per IR rule; free-time cut moves bill not time; precise loading helps most where overload is highest; loading-rate gain correlates with loading hours; silo lever only for mechanised bulk and beats +50 % rate; C5 consistent with C4; hour sweep reproduces Layer 5 levels; every extra terminal hour strictly shortens detention; Layer 7 base = Layer 5 base; Layer 8 base = Layer 6 coal base; billed hours split exactly; IR bands sum to demurrage; Shapley shares sum to each package saving; returning a rake ties up more wagon time than detaching; every omitted factor slows the base; Layer 9: line hold at 292 within 3 % of Layer 8, queue never shrinks with more traffic, ceiling Today < A < B < C, 2nd line gives 1.8–2.1× ceiling, same-service capacity < ceiling, throughput within 5 % of offered when line utilisation < 0.8, PK ratio 0.85–1.15 with offices open and utilisation < 0.8; field: no sub-totals, tonnage conserved, OTC/DTC = ₹20/t, DPO = 15 %, coal exempt, groups cover ≥ 95 % (field checks SKIP without data/raw) |
 | `verify_optimiser.py` | 14 | CP-SAT returns a valid permutation; no placement before arrival; no line overlap; reproduces SPT when all jobs are at t = 0; offline optimum ≤ every online rule (checks 1–12 run on the physical model, no admin); CNP < FCFS on waiting; CNP bid uses only rake + clock; ageing reduces worst wait; heavy ageing collapses onto FCFS; captured-gain scale anchored; identical rakes/revenue across policies; 60-rake solve within 20 s; **13: lower bound never violated by any policy**; **14: executing the relaxed plan (89.48 h) is worse than the bound (37.59 h), so the bound must be read, not simulated** |
 | `tools/verify_part2.py` (Part II) | 28 (P0) | register totals, 6,454 ODs, conservation of RRs/tonnes/freight; concentration and RR-median Rs/t-km = 27-Nov; rate definition D1 recomputed exactly (JCWS -> CED 1,401.3 vs all-RR 1,397.4; cement Rs/t-km); nominal-freight RRs out of rates only; cement 26.9 Mt / 27 destinations / 24 multi-origin, goods-shed share by raw and back-filled field; cement lead shares; Nuvoco 73 = 58 + 15 ODs; P1 pair JBCT -> CED facts; locations inside India; cement cluster located (27/27 destinations, >= 80 % origin tonnes); location-check violations < 1 % of tonnes; grade-X stations independently corroborated; PIN method median error <= 10 km; threshold above A-A circuity p99 in every band; haversine unit test; planted-error test; consignors graded; no coordinates in committed outputs; `rtsim/` identical to main |
+| `tools/verify_part2.py` (Part II) | 22 (P1) + 1 | every cost item and stress factor sourced and tagged; rail total = sum of items, common items in neither total; CWC transfer = wagon-to-stack + stack-to-truck (16 RWCs), base Dankuni 182, East low/high; band rates as cited and gap-free; each leg from its own source in every scenario row; 27 markets typed, metro = Kolkata Police markets (TP/25); rail freight = register D1 (498.65, ex-GST) and its heads add up, recomputed from raw; monotone in last-mile km, road km, detention; W_a = Part I Layer 6, W_b by hand = rtsim graded demurrage; hand check of the base case; sign change at every break-even crossing; cement freight fit; road km plausible; OSRM road km cover exactly the frozen scope (144 located non-metro 100-500 km ODs), road >= straight line, no coordinates; V1 coverage (324 scenarios x 427 ODs) and OD-by-OD recomputation with the OSRM basis; V2 two-sided (always-rail and always-road models fail, a 400 km step passes); V2 flags follow the published thresholds; leave-one-market-out covers 27 markets per basis with V2-passing specifications; stress S0 = base and limits carry no numbers; no coordinates; **figure files**: no timestamp or version string |
 | `verify_damage.py` | 13 | enabled with p = 0 reproduces L0 and L1 exactly; repairs raise detention and the pre-loading gap; repairs run in parallel with M4; detach removes every unfit wagon, inside the billed window; return-rake: wait rises by at least the lead time, free-time clock starts after the rejected visit; event chain in order; line never over capacity incl. rejected visits; loading damage repaired between loading end and release; detention rises with damage rate; every damage event has an owner |
 
 **Regression rule.** Before trusting any change, run the experiments into a fresh folder and run
@@ -241,6 +258,7 @@ cd presentation/mtp1 && node build_deck.js         # needs pptxgenjs; PPTX_SKILL
 | `run_layer4.py` | E12 nine interventions; E13 terminal type; E14 free time × penal; E15 break-even | `layer4_results.png`, `layer4_E12_interventions.csv`, `layer4_E13_terminal_type.csv`, `layer4_E14_pricing.csv`, `l4.log` |
 | `run_layer5_sensitivity.py` | S1 OAT bounds (39 params x 5 levels); S2 27 conditions; S3 Morris (20 trajectories); S4 envelope | `layer5_results.png`, `layer5_tornado_cost.png`, `layer5_S1_oat_levels.csv`, `layer5_S1_bounds.csv`, `layer5_S2_conditions.csv`, `layer5_S3_morris.csv`, `layer5_S4_envelope.csv`, `l5.log` |
 | `tools/od_table.py` (Part II P0) | OD table, station master, cement markets | `results/part2/P0_*.csv`, `P0_summary.json`, `p0.log`; cache `data/processed/part2_station_master.csv` |
+| `part2/p1_jbct_ced.py` (Part II P1) | door-to-door cost JBCT -> CED, rail vs road; V1, V2, LOMO, stress test | `results/part2/P1_cost_items.csv`, `P1_scenarios.csv`, `P1_oat.csv`, `P1_breakeven.csv`, `P1_v1_validation.csv`, `P1_v1_by_lead.csv`, `P1_v1_by_market.csv`, `P1_v1_road_km.csv`, `P1_v2_curve.csv`, `P1_v2_bands.csv`, `P1_lomo.csv`, `P1_stress.csv`, `P1_summary.json`, `p1.log`; figures `fig_p1_door_to_door`, `fig_p1_validation` (.pdf/.png) |
 | `tools/analyse_rr_register.py` | F0 code tables; F1 commodity profiles; F2 charges; F3 monthly tonnes; F4 model parameters; F5 coal by wagon type | `results/field/*` + `data/processed/terminal_*.csv` (git-ignored) |
 | `run_layer5b_hours_sweep.py` | detention, demurrage, breach for 8, 9, …, 24 terminal hours a day | `layer5b_hours_sweep.csv`, `layer5b_hours_sweep.png`, `l5b.log` |
 | `run_layer6_commodities.py` | C1 baseline per commodity; C2 8 levers x 10 commodities + classes (S3 silo for bulk only); C3 per-commodity tornado; C4 labour break-even; C5 labour cost vs demurrage (published handling rates, two pay models) | `layer6_results.png`, `layer6_C1_..C5_*.csv`, `l6.log` |

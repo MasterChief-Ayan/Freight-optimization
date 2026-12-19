@@ -1,0 +1,2 @@
+from,to,road_km,straight_line_km,rail_charged_km,method,points,source,licence,retrieved
+JBCT,CED,284.9,222.6,274,"shortest-time car route, one route returned","JBCT at serving station SLJR (grade B); CED at PIN 700030 centroid (grade C); both from the P0 station master","OSRM public demo server router.project-osrm.org (route/v1/driving), OpenStreetMap road data","road data (c) OpenStreetMap contributors, ODbL; only the derived distance is stored",2026-12-19

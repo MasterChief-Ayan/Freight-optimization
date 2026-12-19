@@ -1,0 +1,267 @@
+{
+ "pair": "JBCT->CED",
+ "pair_market_type": "metro",
+ "firm": "Nuvoco Vintas Corporation Limited",
+ "register": {
+  "rrs": 1605,
+  "rrs_rate_valid": 1605,
+  "tonnes_mt": 2.063,
+  "rail_km": 274.0,
+  "F": 498.65,
+  "basic": 403.25,
+  "other": 95.41,
+  "rebate": 0.0,
+  "gst": 24.85,
+  "t_per_wagon": 66.53,
+  "identity_max_err_rs": 0.9899999999906868
+ },
+ "road_km": 284.9,
+ "road_over_rail": 1.03978102189781,
+ "road_over_straight": 1.2798742138364778,
+ "straight_line_km": 222.6,
+ "fit": {
+  "a": 109.84641806627792,
+  "b": 1.4754739387509956,
+  "r2": 0.9864,
+  "n_ods": 427,
+  "max_km": 1698.0,
+  "pred_at_pair": 514.1
+ },
+ "gst_basis": {
+  "rail": "TOTAL FRGT, ex-GST (REGISTER)",
+  "road": "NCAER 3.78: GST not stated; its cost breakdown (fuel 42.1 %, annual costs 40.5 %, tolls 6.9 %, driver 4.7 %, misc. 4.6 %, informal 2.4 %) has no GST line, so ex-GST; TERI Table 4 does not say, so treated as ex-GST",
+  "handling": "CWC tariff stated exclusive of tax",
+  "note": "NCAER's own rail 1.96 lists GST (4.8 %) as a component, so it is not used here"
+ },
+ "inputs": {
+  "T1": {
+   "value": 0.0,
+   "tag": "COSTDATA",
+   "source": "F02 first mile = 0; JBCT is the plant's own siding (REGISTER)"
+  },
+  "W_a": {
+   "value": 30.795,
+   "tag": "RTSIM",
+   "source": "Part I Layer 6 CEMENT (bagged, BCN): demurrage Rs 84,930 per rake / 2,758 t (loading siding; manual 350 t/h ASSUMED in Part I)"
+  },
+  "F": {
+   "value": 498.651,
+   "tag": "REGISTER",
+   "source": "JBCT->CED TOTAL FRGT / tonnes over 1,605 rate-valid RRs (D1), excl. GST"
+  },
+  "H_gs": {
+   "value": 182.0,
+   "tag": "CITED",
+   "source": "CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags: Dankuni, West Bengal (91 + 91); wagon -> stack -> truck at the goods shed"
+  },
+  "W_b": {
+   "value": 17.536,
+   "tag": "RULE+CITED+ASSUMED",
+   "source": "graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 9 h (Board Corr. 47), / 66.53 t per wagon (REGISTER)"
+  },
+  "wharfage": {
+   "value": 0.0,
+   "tag": "ASSUMED",
+   "source": "goods cleared within the 12 h removal free time (Board Corr. 47)"
+  },
+  "C_city": {
+   "value": 441.2,
+   "tag": "CITED+ASSUMED",
+   "source": "light goods vehicle 11.03 Rs/t-km (E19) x 40 km (TA: 30-50 km; ASSUMED until Ranit's figure)"
+  }
+ },
+ "handling_levels": {
+  "low": 159.5,
+  "base": 182.0,
+  "high": 190.0
+ },
+ "W_b_levels": {
+  "low": 12.55,
+  "mid": 17.536,
+  "high": 22.62
+ },
+ "W_a": 30.795,
+ "base": {
+  "d_km": 40,
+  "schedule": "East (TERI 2020)",
+  "truck": "fleet average",
+  "road_alternative": "via depot",
+  "C_rail": 1170.18,
+  "C_road": 1862.51,
+  "rail_minus_road": -692.33,
+  "C_road_direct": 1239.31,
+  "rail_minus_road_direct": -69.13,
+  "road_factor_star_via_depot": 0.441,
+  "road_factor_star_direct": 0.944,
+  "last_mile_star_direct_km": 46.3
+ },
+ "previous_version": {
+  "commit": "955495c",
+  "note": "one f + r x truck function; base road direct (R1)",
+  "rail_minus_road_R1": 173.71,
+  "rail_minus_road_R2": -552.29,
+  "lead_star_R1_km": 480.5,
+  "v1_R1": 0.295,
+  "v1_R2": 0.999
+ },
+ "v1": {
+  "base": 0.619,
+  "passes": false,
+  "threshold": 0.8,
+  "ods": 427,
+  "tonnes_mt": 26.905,
+  "metro_tonnes_share": 0.263,
+  "all_direct": 0.564,
+  "all_via_depot": 0.991,
+  "range_all_specs": [
+   0.0,
+   0.994
+  ],
+  "alt_road_km": 0.696,
+  "metro": 0.972,
+  "non_metro": 0.494,
+  "non_metro_100_500km_tonnes_share": 0.474,
+  "best_v2_passing_spec": {
+   "OSRM where measured, else straight line (base)": 0.722,
+   "rail km x road/rail (pair)": 0.826
+  },
+  "lomo_out_of_sample": {
+   "OSRM where measured, else straight line (base)": 0.722,
+   "rail km x road/rail (pair)": 0.826
+  }
+ },
+ "v2": {
+  "base_bands": {
+   "50-250": 0.047,
+   "250-300": 0.627,
+   "300-500": 0.997,
+   "500-700": 1.0,
+   "700-1500": 0.995
+  },
+  "base_l50_km": 260.0,
+  "passes": true,
+  "metro_bands": {
+   "50-250": 0.96,
+   "250-300": 1.0,
+   "300-500": 1.0,
+   "500-700": 1.0,
+   "700-1500": 1.0
+  },
+  "thresholds": {
+   "road_dominant_below_km": 250.0,
+   "rail_dominant_above_km": 700.0
+  },
+  "specs_passing": 6,
+  "specs_total": 18,
+  "freight_ratio_quantiles": {
+   "0.1": 0.889,
+   "0.25": 0.97,
+   "0.5": 1.004,
+   "0.75": 1.026,
+   "0.9": 1.065
+  }
+ },
+ "lomo": {
+  "folds_per_basis": 27,
+  "out_of_sample_v1": {
+   "OSRM where measured, else straight line (base)": 0.722,
+   "rail km x road/rail (pair)": 0.826
+  },
+  "folds_with_no_v2_spec": 0,
+  "chosen_specs": [
+   [
+    "OSRM where measured, else straight line (base)",
+    "East (TERI 2020)",
+    "low",
+    "30.0",
+    "27"
+   ],
+   [
+    "rail km x road/rail (pair)",
+    "East (TERI 2020)",
+    "low",
+    "30.0",
+    "27"
+   ]
+  ]
+ },
+ "stress": {
+  "factors_quantified": 8,
+  "limits": 2,
+  "change_a_conclusion": [
+   "S1",
+   "S2",
+   "S3",
+   "S5",
+   "S8"
+  ]
+ },
+ "removal_free_time_h": 12.0,
+ "osrm": {
+  "scope": {
+   "rule": "non-metro market, 100 <= rail km < 500",
+   "ods": 195,
+   "tonnes_mt": 12.76
+  },
+  "measured": {
+   "ods": 144,
+   "tonnes_mt": 11.231,
+   "tonnes_share_of_scope": 0.88
+  },
+  "fallback": {
+   "unlocated_or_grade_x": 50,
+   "p0_location_flag": 1,
+   "no_route": 0
+  },
+  "circuity": {
+   "road_over_straight": {
+    "assumed_v6": 1.2799,
+    "tonne_weighted_quantiles": {
+     "0.1": 1.19,
+     "0.25": 1.278,
+     "0.5": 1.339,
+     "0.75": 1.387,
+     "0.9": 1.483
+    },
+    "median_unweighted": 1.339,
+    "mean_unweighted": 1.342,
+    "min": 1.065,
+    "max": 2.227,
+    "tonnes_share_above_assumed": 0.724
+   },
+   "road_over_rail": {
+    "assumed_v6": 1.0398,
+    "tonne_weighted_quantiles": {
+     "0.1": 0.721,
+     "0.25": 0.847,
+     "0.5": 0.956,
+     "0.75": 1.017,
+     "0.9": 1.092
+    },
+    "median_unweighted": 0.971,
+    "mean_unweighted": 0.952,
+    "min": 0.568,
+    "max": 1.338,
+    "tonnes_share_above_assumed": 0.171
+   }
+  },
+  "road_km_change_vs_v6": {
+   "tonne_weighted_mean_km": 10.8,
+   "tonne_weighted_mean_pct": 5.0
+  },
+  "source": "OSRM table, router.project-osrm.org, OpenStreetMap data (c) OpenStreetMap contributors, ODbL"
+ },
+ "frozen_rule_v7": {
+  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one rerun, no other setting searched (docs/P1_V1_PREREGISTRATION.md, commit 50ebeec)",
+  "lomo_out_of_sample_v1": 0.722,
+  "v2_base_passes": true,
+  "verdict": "FAIL",
+  "market_types": {
+   "metro": [
+    "CED",
+    "NACC"
+   ],
+   "basis": "CED and NACC checked against the TP/25 area on 19-Dec-2026 (data/part2/market_type.csv)"
+  }
+ }
+}

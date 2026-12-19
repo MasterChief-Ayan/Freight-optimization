@@ -1,0 +1,20 @@
+input,level,source,C_rail,C_road,rail_minus_road
+goods-shed and depot transfer,low 159.5,CITED,1147.682957,1840.015,-692.332043
+goods-shed and depot transfer,base 182.0,CITED,1170.182957,1862.515,-692.332043
+goods-shed and depot transfer,high 190.0,CITED,1178.182957,1870.515,-692.332043
+unloading detention (W_b),low 14.57 h,CITED/ASSUMED,1165.196758,1862.515,-697.318242
+unloading detention (W_b),mid 16.62 h,CITED/ASSUMED,1170.182957,1862.515,-692.332043
+unloading detention (W_b),high 18.67 h,CITED/ASSUMED,1175.266851,1862.515,-687.248149
+waiting at loading siding (W_a),none (loaded within free time),RTSIM/ASSUMED,1139.387526,1862.515,-723.127474
+waiting at loading siding (W_a),Part I value (base),RTSIM/ASSUMED,1170.182957,1862.515,-692.332043
+waiting at loading siding (W_a),twice,RTSIM/ASSUMED,1200.978388,1862.515,-661.536612
+rail freight (F),busy-season charge removed,REGISTER/RULE,1127.369686,1862.515,-735.145314
+long-haul band schedule,East (TERI 2020),CITED,1170.182957,1862.515,-692.332043
+long-haul band schedule,National (NCAER 2025),CITED,1170.182957,1700.122,-529.939043
+long-haul truck class,fleet average,CITED,1170.182957,1862.515,-692.332043
+long-haul truck class,55-t trailer,CITED+ASSUMED,1170.182957,1118.270278,51.912679
+long-haul truck class,6-t light truck,CITED+ASSUMED,1170.182957,4239.508056,-3069.325099
+last-mile km,30 km,ASSUMED (TA 30-50 km),1059.882957,1752.215,-692.332043
+last-mile km,40 km,ASSUMED (TA 30-50 km),1170.182957,1862.515,-692.332043
+last-mile km,50 km,ASSUMED (TA 30-50 km),1280.482957,1972.815,-692.332043
+road alternative,"direct (HGV at night, 22:00-06:00)",CITED,1170.182957,1239.315,-69.132043
