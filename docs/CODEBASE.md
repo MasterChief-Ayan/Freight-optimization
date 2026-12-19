@@ -89,7 +89,7 @@ Freight-optimization/
 │   └── part2/                 GENERATED Part II: P0_od_table/cement_ods/cement_markets/station_grades/concentration.csv,
 │                              P0_summary.json, fig_p0_pareto.pdf/.png, p0.log, verify_part2.log (no coordinates);
 │                              P1_cost_items/scenarios/oat/breakeven/v1_validation/v1_by_lead/v1_by_market/v2_curve/
-│                              v2_bands/lomo/stress.csv, P1_summary.json, fig_p1_door_to_door + fig_p1_validation, p1.log
+│                              v2_bands/lomo/stress/v1_road_km.csv, P1_summary.json, fig_p1_door_to_door + fig_p1_validation, p1.log
 ├── archive/prototypes/        Phase-1 siding_sim v1/v2/v3 (superseded, kept for the record)
 ├── docs/
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
@@ -219,7 +219,7 @@ python tools/verify_extensions.py                      # 37 extension checks
 python experiments/run_layer1.py   # any single layer (works from any folder)
 python tools/dry_run_two_rakes.py  # see one replication event by event
 python -m rtsim.calibration        # parameter provenance
-bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 tables and figures, 50 checks (~1 min)
+bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 tables and figures, 51 checks (~1 min)
 ```
 
 | Suite | Checks | Guards (examples) |
