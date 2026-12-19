@@ -1,19 +1,163 @@
-d_km,road_class,road_rs_tkm,C_rail,C_road_R1,road_rate_star_R1,road_rate_star_R2,lead_star_R1_km,lead_star_R1_note,lead_star_R2_km,lead_star_R2_note,last_mile_star_km,last_mile_star_note
-30.0,55-t trailer,1.51,1212.983,430.199,4.2576,1.9199,8712.6652,beyond the longest ER cement lead,1672.1541,within ER cement leads,,no positive root
-30.0,TCI-IIM low,1.62,1212.983,461.538,4.2576,1.9199,3943.9771,beyond the longest ER cement lead,756.9369,within ER cement leads,,no positive root
-30.0,all-truck average,3.78,1212.983,1076.922,4.2576,1.9199,335.728,within ER cement leads,64.4337,within ER cement leads,7.3232,outside 30-50 km: extrapolated
-30.0,TCI-IIM high,4.24,1212.983,1207.976,4.2576,1.9199,280.9828,within ER cement leads,53.9268,within ER cement leads,29.1655,outside 30-50 km: extrapolated
-30.0,East 250-750 km,4.35,1212.983,1239.315,4.2576,1.9199,270.4375,within ER cement leads,51.903,within ER cement leads,34.3887,inside 30-50 km
-30.0,6-t light truck,11.03,1212.983,3142.447,4.2576,1.9199,82.473,within ER cement leads,15.8284,within ER cement leads,351.5773,outside 30-50 km: extrapolated
-40.0,55-t trailer,1.51,1272.983,430.199,4.4682,1.9199,9346.9455,beyond the longest ER cement lead,1672.1541,within ER cement leads,,no positive root
-40.0,TCI-IIM low,1.62,1272.983,461.538,4.4682,1.9199,4231.0979,beyond the longest ER cement lead,756.9369,within ER cement leads,,no positive root
-40.0,all-truck average,3.78,1272.983,1076.922,4.4682,1.9199,360.1689,within ER cement leads,64.4337,within ER cement leads,7.3232,outside 30-50 km: extrapolated
-40.0,TCI-IIM high,4.24,1272.983,1207.976,4.4682,1.9199,301.4383,within ER cement leads,53.9268,within ER cement leads,29.1655,outside 30-50 km: extrapolated
-40.0,East 250-750 km,4.35,1272.983,1239.315,4.4682,1.9199,290.1253,within ER cement leads,51.903,within ER cement leads,34.3887,inside 30-50 km
-40.0,6-t light truck,11.03,1272.983,3142.447,4.4682,1.9199,88.477,within ER cement leads,15.8284,within ER cement leads,351.5773,outside 30-50 km: extrapolated
-50.0,55-t trailer,1.51,1332.983,430.199,4.6788,1.9199,9981.2258,beyond the longest ER cement lead,1672.1541,within ER cement leads,,no positive root
-50.0,TCI-IIM low,1.62,1332.983,461.538,4.6788,1.9199,4518.2186,beyond the longest ER cement lead,756.9369,within ER cement leads,,no positive root
-50.0,all-truck average,3.78,1332.983,1076.922,4.6788,1.9199,384.6099,within ER cement leads,64.4337,within ER cement leads,7.3232,outside 30-50 km: extrapolated
-50.0,TCI-IIM high,4.24,1332.983,1207.976,4.6788,1.9199,321.8938,within ER cement leads,53.9268,within ER cement leads,29.1655,outside 30-50 km: extrapolated
-50.0,East 250-750 km,4.35,1332.983,1239.315,4.6788,1.9199,309.8131,within ER cement leads,51.903,within ER cement leads,34.3887,inside 30-50 km
-50.0,6-t light truck,11.03,1332.983,3142.447,4.6788,1.9199,94.481,within ER cement leads,15.8284,within ER cement leads,351.5773,outside 30-50 km: extrapolated
+short_anchor,x_long_km,d_km,road_class,road_rs_tkm,C_rail,C_road_R1,class_scale_star_R1,lead_star_R1_km,lead_star_R1_note,lead_star_R2_km,lead_star_R2_note,last_mile_star_km,last_mile_star_note,base_calibration
+per-km rows median,250.0,30.0,55-t trailer,1.51,943.411528,424.303723,0.888197,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,250.0,30.0,TCI-IIM low,1.62,943.411528,455.213265,0.888197,24798.527452,beyond the longest ER cement lead,5495.887754,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,250.0,30.0,all-truck average,3.78,943.411528,1062.164286,0.888197,222.751109,rail cheaper beyond,26.033792,rail cheaper beyond,65.373162,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,30.0,TCI-IIM high,4.24,943.411528,1191.422373,0.888197,178.698924,rail cheaper beyond,16.229055,rail cheaper beyond,103.875571,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,30.0,East 250-750 km,4.35,943.411528,1222.331916,0.888197,170.346385,rail cheaper beyond,14.370023,rail cheaper beyond,113.082669,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,30.0,6-t light truck,11.03,943.411528,3099.384146,0.888197,28.257646,rail cheaper beyond,0.0,rail cheaper at every lead,672.204609,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,40.0,55-t trailer,1.51,976.982957,424.303723,0.919804,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,250.0,40.0,TCI-IIM low,1.62,976.982957,455.213265,0.919804,26433.165408,beyond the longest ER cement lead,5495.887754,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,250.0,40.0,all-truck average,3.78,976.982957,1062.164286,0.919804,239.410053,rail cheaper beyond,26.033792,rail cheaper beyond,65.373162,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,40.0,TCI-IIM high,4.24,976.982957,1191.422373,0.919804,192.457634,rail cheaper beyond,16.229055,rail cheaper beyond,103.875571,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,40.0,East 250-750 km,4.35,976.982957,1222.331916,0.919804,183.555194,rail cheaper beyond,14.370023,rail cheaper beyond,113.082669,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,40.0,6-t light truck,11.03,976.982957,3099.384146,0.919804,32.111854,rail cheaper beyond,0.0,rail cheaper at every lead,672.204609,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,50.0,55-t trailer,1.51,1010.554386,424.303723,0.951411,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,250.0,50.0,TCI-IIM low,1.62,1010.554386,455.213265,0.951411,28067.803365,beyond the longest ER cement lead,5495.887754,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,250.0,50.0,all-truck average,3.78,1010.554386,1062.164286,0.951411,256.068997,rail cheaper beyond,26.033792,rail cheaper beyond,65.373162,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,50.0,TCI-IIM high,4.24,1010.554386,1191.422373,0.951411,206.216343,rail cheaper beyond,16.229055,rail cheaper beyond,103.875571,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,50.0,East 250-750 km,4.35,1010.554386,1222.331916,0.951411,196.764003,rail cheaper beyond,14.370023,rail cheaper beyond,113.082669,outside 30-50 km: extrapolated,False
+per-km rows median,250.0,50.0,6-t light truck,11.03,1010.554386,3099.384146,0.951411,35.966061,rail cheaper beyond,0.0,rail cheaper at every lead,672.204609,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,30.0,55-t trailer,1.51,942.598342,432.259164,0.871099,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,300.0,30.0,TCI-IIM low,1.62,942.598342,463.748242,0.871099,8980.769741,beyond the longest ER cement lead,2012.618393,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,300.0,30.0,all-truck average,3.78,942.598342,1082.079231,0.871099,214.943193,rail cheaper beyond,26.534558,rail cheaper beyond,70.564912,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,30.0,TCI-IIM high,4.24,942.598342,1213.76083,0.871099,173.131356,rail cheaper beyond,17.0612,rail cheaper beyond,108.861574,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,30.0,East 250-750 km,4.35,942.598342,1245.249908,0.871099,165.175555,rail cheaper beyond,15.258645,rail cheaper beyond,118.019471,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,30.0,6-t light truck,11.03,942.598342,3157.495745,0.871099,28.448153,rail cheaper beyond,0.0,rail cheaper at every lead,674.153607,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,40.0,55-t trailer,1.51,976.982957,432.259164,0.902876,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,300.0,40.0,TCI-IIM low,1.62,976.982957,463.748242,0.902876,9586.401406,beyond the longest ER cement lead,2012.618393,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,300.0,40.0,all-truck average,3.78,976.982957,1082.079231,0.902876,231.318588,rail cheaper beyond,26.534558,rail cheaper beyond,70.564912,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,40.0,TCI-IIM high,4.24,976.982957,1213.76083,0.902876,186.696077,rail cheaper beyond,17.0612,rail cheaper beyond,108.861574,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,40.0,East 250-750 km,4.35,976.982957,1245.249908,0.902876,178.205471,rail cheaper beyond,15.258645,rail cheaper beyond,118.019471,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,40.0,6-t light truck,11.03,976.982957,3157.495745,0.902876,32.286982,rail cheaper beyond,0.0,rail cheaper at every lead,674.153607,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,50.0,55-t trailer,1.51,1011.367572,432.259164,0.934652,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+per-km rows median,300.0,50.0,TCI-IIM low,1.62,1011.367572,463.748242,0.934652,10192.033071,beyond the longest ER cement lead,2012.618393,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,300.0,50.0,all-truck average,3.78,1011.367572,1082.079231,0.934652,247.693984,rail cheaper beyond,26.534558,rail cheaper beyond,70.564912,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,50.0,TCI-IIM high,4.24,1011.367572,1213.76083,0.934652,200.260798,rail cheaper beyond,17.0612,rail cheaper beyond,108.861574,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,50.0,East 250-750 km,4.35,1011.367572,1245.249908,0.934652,191.235387,rail cheaper beyond,15.258645,rail cheaper beyond,118.019471,outside 30-50 km: extrapolated,False
+per-km rows median,300.0,50.0,6-t light truck,11.03,1011.367572,3157.495745,0.934652,36.125811,rail cheaper beyond,0.0,rail cheaper at every lead,674.153607,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,30.0,55-t trailer,1.51,941.113392,446.786491,0.841448,35646.378771,beyond the longest ER cement lead,8299.812989,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,500.0,30.0,TCI-IIM low,1.62,941.113392,479.333851,0.841448,4155.784568,beyond the longest ER cement lead,950.095922,rail cheaper beyond,,no positive root,False
+per-km rows median,500.0,30.0,all-truck average,3.78,941.113392,1118.445652,0.841448,202.196684,rail cheaper beyond,27.352065,rail cheaper beyond,79.438085,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,30.0,TCI-IIM high,4.24,941.113392,1254.552795,0.841448,163.970781,rail cheaper beyond,18.430367,rail cheaper beyond,117.383106,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,30.0,East 250-750 km,4.35,941.113392,1287.100155,0.841448,156.65505,rail cheaper beyond,16.722919,rail cheaper beyond,126.456916,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,30.0,6-t light truck,11.03,941.113392,3263.612578,0.841448,28.770251,rail cheaper beyond,0.0,rail cheaper at every lead,677.484622,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,40.0,55-t trailer,1.51,976.982957,446.786491,0.873518,38135.172678,beyond the longest ER cement lead,8299.812989,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,500.0,40.0,TCI-IIM low,1.62,976.982957,479.333851,0.873518,4447.532294,beyond the longest ER cement lead,950.095922,rail cheaper beyond,,no positive root,False
+per-km rows median,500.0,40.0,all-truck average,3.78,976.982957,1118.445652,0.873518,218.109183,rail cheaper beyond,27.352065,rail cheaper beyond,79.438085,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,40.0,TCI-IIM high,4.24,976.982957,1254.552795,0.873518,177.216324,rail cheaper beyond,18.430367,rail cheaper beyond,117.383106,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,40.0,East 250-750 km,4.35,976.982957,1287.100155,0.873518,169.390186,rail cheaper beyond,16.722919,rail cheaper beyond,126.456916,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,40.0,6-t light truck,11.03,976.982957,3263.612578,0.873518,32.583079,rail cheaper beyond,0.0,rail cheaper at every lead,677.484622,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,50.0,55-t trailer,1.51,1012.852522,446.786491,0.905589,40623.966586,beyond the longest ER cement lead,8299.812989,beyond the longest ER cement lead,,no positive root,False
+per-km rows median,500.0,50.0,TCI-IIM low,1.62,1012.852522,479.333851,0.905589,4739.280019,beyond the longest ER cement lead,950.095922,rail cheaper beyond,,no positive root,False
+per-km rows median,500.0,50.0,all-truck average,3.78,1012.852522,1118.445652,0.905589,234.021683,rail cheaper beyond,27.352065,rail cheaper beyond,79.438085,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,50.0,TCI-IIM high,4.24,1012.852522,1254.552795,0.905589,190.461866,rail cheaper beyond,18.430367,rail cheaper beyond,117.383106,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,50.0,East 250-750 km,4.35,1012.852522,1287.100155,0.905589,182.125322,rail cheaper beyond,16.722919,rail cheaper beyond,126.456916,outside 30-50 km: extrapolated,False
+per-km rows median,500.0,50.0,6-t light truck,11.03,1012.852522,3263.612578,0.905589,36.395906,rail cheaper beyond,0.0,rail cheaper at every lead,677.484622,outside 30-50 km: extrapolated,False
+grade-A median,250.0,30.0,55-t trailer,1.51,1119.411528,413.150495,1.082347,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,30.0,TCI-IIM low,1.62,1119.411528,443.247551,1.082347,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,30.0,all-truck average,3.78,1119.411528,1034.244286,1.082347,359.045368,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+grade-A median,250.0,30.0,TCI-IIM high,4.24,1119.411528,1160.104701,1.082347,257.265535,rail cheaper beyond,0.0,rail cheaper at every lead,45.913531,inside 30-50 km,False
+grade-A median,250.0,30.0,East 250-750 km,4.35,1119.411528,1190.201757,1.082347,239.086153,rail cheaper beyond,0.0,rail cheaper at every lead,57.68333,outside 30-50 km: extrapolated,False
+grade-A median,250.0,30.0,6-t light truck,11.03,1119.411528,3017.913881,1.082347,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,772.431088,outside 30-50 km: extrapolated,False
+grade-A median,250.0,40.0,55-t trailer,1.51,1144.982957,413.150495,1.107072,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,40.0,TCI-IIM low,1.62,1144.982957,443.247551,1.107072,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,40.0,all-truck average,3.78,1144.982957,1034.244286,1.107072,380.653906,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+grade-A median,250.0,40.0,TCI-IIM high,4.24,1144.982957,1160.104701,1.107072,274.234411,rail cheaper beyond,0.0,rail cheaper at every lead,45.913531,inside 30-50 km,False
+grade-A median,250.0,40.0,East 250-750 km,4.35,1144.982957,1190.201757,1.107072,255.226316,rail cheaper beyond,0.0,rail cheaper at every lead,57.68333,outside 30-50 km: extrapolated,False
+grade-A median,250.0,40.0,6-t light truck,11.03,1144.982957,3017.913881,1.107072,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,772.431088,outside 30-50 km: extrapolated,False
+grade-A median,250.0,50.0,55-t trailer,1.51,1170.554386,413.150495,1.131797,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,50.0,TCI-IIM low,1.62,1170.554386,443.247551,1.131797,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,250.0,50.0,all-truck average,3.78,1170.554386,1034.244286,1.131797,402.262443,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+grade-A median,250.0,50.0,TCI-IIM high,4.24,1170.554386,1160.104701,1.131797,291.203287,rail cheaper beyond,0.0,rail cheaper at every lead,45.913531,inside 30-50 km,False
+grade-A median,250.0,50.0,East 250-750 km,4.35,1170.554386,1190.201757,1.131797,271.36648,rail cheaper beyond,0.0,rail cheaper at every lead,57.68333,outside 30-50 km: extrapolated,False
+grade-A median,250.0,50.0,6-t light truck,11.03,1170.554386,3017.913881,1.131797,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,772.431088,outside 30-50 km: extrapolated,False
+grade-A median,300.0,30.0,55-t trailer,1.51,1117.05988,436.15677,1.023102,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,30.0,TCI-IIM low,1.62,1117.05988,467.92978,1.023102,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,30.0,all-truck average,3.78,1117.05988,1091.836154,1.023102,302.502208,rail cheaper beyond,0.0,rail cheaper at every lead,20.96671,outside 30-50 km: extrapolated,False
+grade-A median,300.0,30.0,TCI-IIM high,4.24,1117.05988,1224.705104,1.023102,222.254932,rail cheaper beyond,0.0,rail cheaper at every lead,68.550631,outside 30-50 km: extrapolated,False
+grade-A median,300.0,30.0,East 250-750 km,4.35,1117.05988,1256.478114,1.023102,207.5684,rail cheaper beyond,0.0,rail cheaper at every lead,79.929395,outside 30-50 km: extrapolated,False
+grade-A median,300.0,30.0,6-t light truck,11.03,1117.05988,3185.966343,1.023102,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,770.930689,outside 30-50 km: extrapolated,False
+grade-A median,300.0,40.0,55-t trailer,1.51,1144.982957,436.15677,1.048677,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,40.0,TCI-IIM low,1.62,1144.982957,467.92978,1.048677,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,40.0,all-truck average,3.78,1144.982957,1091.836154,1.048677,322.057353,rail cheaper beyond,0.0,rail cheaper at every lead,20.96671,outside 30-50 km: extrapolated,False
+grade-A median,300.0,40.0,TCI-IIM high,4.24,1144.982957,1224.705104,1.048677,237.931159,rail cheaper beyond,0.0,rail cheaper at every lead,68.550631,outside 30-50 km: extrapolated,False
+grade-A median,300.0,40.0,East 250-750 km,4.35,1144.982957,1256.478114,1.048677,222.534724,rail cheaper beyond,0.0,rail cheaper at every lead,79.929395,outside 30-50 km: extrapolated,False
+grade-A median,300.0,40.0,6-t light truck,11.03,1144.982957,3185.966343,1.048677,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,770.930689,outside 30-50 km: extrapolated,False
+grade-A median,300.0,50.0,55-t trailer,1.51,1172.906034,436.15677,1.074251,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,50.0,TCI-IIM low,1.62,1172.906034,467.92978,1.074251,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,300.0,50.0,all-truck average,3.78,1172.906034,1091.836154,1.074251,341.612497,rail cheaper beyond,0.0,rail cheaper at every lead,20.96671,outside 30-50 km: extrapolated,False
+grade-A median,300.0,50.0,TCI-IIM high,4.24,1172.906034,1224.705104,1.074251,253.607387,rail cheaper beyond,0.0,rail cheaper at every lead,68.550631,outside 30-50 km: extrapolated,False
+grade-A median,300.0,50.0,East 250-750 km,4.35,1172.906034,1256.478114,1.074251,237.501048,rail cheaper beyond,0.0,rail cheaper at every lead,79.929395,outside 30-50 km: extrapolated,False
+grade-A median,300.0,50.0,6-t light truck,11.03,1172.906034,3185.966343,1.074251,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,770.930689,outside 30-50 km: extrapolated,False
+grade-A median,500.0,30.0,55-t trailer,1.51,1112.765566,478.16823,0.929626,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,30.0,TCI-IIM low,1.62,1112.765566,513.001677,0.929626,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,30.0,all-truck average,3.78,1112.765566,1197.003913,0.929626,237.315044,rail cheaper beyond,0.0,rail cheaper at every lead,56.146855,outside 30-50 km: extrapolated,False
+grade-A median,500.0,30.0,TCI-IIM high,4.24,1112.765566,1342.671056,0.929626,180.037645,rail cheaper beyond,0.0,rail cheaper at every lead,101.360678,outside 30-50 km: extrapolated,False
+grade-A median,500.0,30.0,East 250-750 km,4.35,1112.765566,1377.504503,0.929626,169.248474,rail cheaper beyond,0.0,rail cheaper at every lead,112.17268,outside 30-50 km: extrapolated,False
+grade-A median,500.0,30.0,6-t light truck,11.03,1112.765566,3492.844752,0.929626,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,768.756023,outside 30-50 km: extrapolated,False
+grade-A median,500.0,40.0,55-t trailer,1.51,1144.982957,478.16823,0.956541,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,40.0,TCI-IIM low,1.62,1144.982957,513.001677,0.956541,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,40.0,all-truck average,3.78,1144.982957,1197.003913,0.956541,254.502885,rail cheaper beyond,0.0,rail cheaper at every lead,56.146855,outside 30-50 km: extrapolated,False
+grade-A median,500.0,40.0,TCI-IIM high,4.24,1144.982957,1342.671056,0.956541,194.155143,rail cheaper beyond,0.0,rail cheaper at every lead,101.360678,outside 30-50 km: extrapolated,False
+grade-A median,500.0,40.0,East 250-750 km,4.35,1144.982957,1377.504503,0.956541,182.78762,rail cheaper beyond,0.0,rail cheaper at every lead,112.17268,outside 30-50 km: extrapolated,False
+grade-A median,500.0,40.0,6-t light truck,11.03,1144.982957,3492.844752,0.956541,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,768.756023,outside 30-50 km: extrapolated,False
+grade-A median,500.0,50.0,55-t trailer,1.51,1177.200348,478.16823,0.983456,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,50.0,TCI-IIM low,1.62,1177.200348,513.001677,0.983456,,road cheaper at every lead,,road cheaper at every lead,,no positive root,False
+grade-A median,500.0,50.0,all-truck average,3.78,1177.200348,1197.003913,0.983456,271.690725,rail cheaper beyond,0.0,rail cheaper at every lead,56.146855,outside 30-50 km: extrapolated,False
+grade-A median,500.0,50.0,TCI-IIM high,4.24,1177.200348,1342.671056,0.983456,208.27264,rail cheaper beyond,0.0,rail cheaper at every lead,101.360678,outside 30-50 km: extrapolated,False
+grade-A median,500.0,50.0,East 250-750 km,4.35,1177.200348,1377.504503,0.983456,196.326766,rail cheaper beyond,0.0,rail cheaper at every lead,112.17268,outside 30-50 km: extrapolated,False
+grade-A median,500.0,50.0,6-t light truck,11.03,1177.200348,3492.844752,0.983456,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,768.756023,outside 30-50 km: extrapolated,False
+Nuvoco F02,250.0,30.0,55-t trailer,1.51,1253.506766,404.652798,1.237455,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,30.0,TCI-IIM low,1.62,1253.506766,434.130816,1.237455,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,30.0,all-truck average,3.78,1253.506766,1012.971905,1.237455,739.791416,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,30.0,TCI-IIM high,4.24,1253.506766,1136.243618,1.237455,440.743094,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,30.0,East 250-750 km,4.35,1253.506766,1165.721636,1.237455,394.772751,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,30.0,6-t light truck,11.03,1253.506766,2955.841299,1.237455,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,904.059295,outside 30-50 km: extrapolated,False
+Nuvoco F02,250.0,40.0,55-t trailer,1.51,1272.982957,404.652798,1.256681,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,40.0,TCI-IIM low,1.62,1272.982957,434.130816,1.256681,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,40.0,all-truck average,3.78,1272.982957,1012.971905,1.256681,775.226936,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,40.0,TCI-IIM high,4.24,1272.982957,1136.243618,1.256681,465.208709,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,40.0,East 250-750 km,4.35,1272.982957,1165.721636,1.256681,417.552049,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,40.0,6-t light truck,11.03,1272.982957,2955.841299,1.256681,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,904.059295,outside 30-50 km: extrapolated,False
+Nuvoco F02,250.0,50.0,55-t trailer,1.51,1292.459147,404.652798,1.275908,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,50.0,TCI-IIM low,1.62,1292.459147,434.130816,1.275908,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,50.0,all-truck average,3.78,1292.459147,1012.971905,1.275908,810.662456,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,50.0,TCI-IIM high,4.24,1292.459147,1136.243618,1.275908,489.674324,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,50.0,East 250-750 km,4.35,1292.459147,1165.721636,1.275908,440.331347,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,250.0,50.0,6-t light truck,11.03,1292.459147,2955.841299,1.275908,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,904.059295,outside 30-50 km: extrapolated,False
+Nuvoco F02,300.0,30.0,55-t trailer,1.51,1249.982957,439.126376,1.137103,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,30.0,TCI-IIM low,1.62,1249.982957,471.115714,1.137103,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,30.0,all-truck average,3.78,1249.982957,1099.27,1.137103,455.423454,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,30.0,TCI-IIM high,4.24,1249.982957,1233.043598,1.137103,300.854168,rail cheaper beyond,0.0,rail cheaper at every lead,22.635061,outside 30-50 km: extrapolated,True
+Nuvoco F02,300.0,30.0,East 250-750 km,4.35,1249.982957,1265.032937,1.137103,274.332914,rail cheaper beyond,0.0,rail cheaper at every lead,36.543469,inside 30-50 km,True
+Nuvoco F02,300.0,30.0,6-t light truck,11.03,1249.982957,3207.658228,1.137103,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,881.163161,outside 30-50 km: extrapolated,True
+Nuvoco F02,300.0,40.0,55-t trailer,1.51,1272.982957,439.126376,1.158026,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,40.0,TCI-IIM low,1.62,1272.982957,471.115714,1.158026,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,40.0,all-truck average,3.78,1272.982957,1099.27,1.158026,480.53201,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,40.0,TCI-IIM high,4.24,1272.982957,1233.043598,1.158026,319.908871,rail cheaper beyond,0.0,rail cheaper at every lead,22.635061,outside 30-50 km: extrapolated,True
+Nuvoco F02,300.0,40.0,East 250-750 km,4.35,1272.982957,1265.032937,1.158026,292.348887,rail cheaper beyond,0.0,rail cheaper at every lead,36.543469,inside 30-50 km,True
+Nuvoco F02,300.0,40.0,6-t light truck,11.03,1272.982957,3207.658228,1.158026,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,881.163161,outside 30-50 km: extrapolated,True
+Nuvoco F02,300.0,50.0,55-t trailer,1.51,1295.982957,439.126376,1.178949,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,50.0,TCI-IIM low,1.62,1295.982957,471.115714,1.178949,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,50.0,all-truck average,3.78,1295.982957,1099.27,1.178949,505.640566,rail cheaper beyond,0.0,rail cheaper at every lead,,no positive root,True
+Nuvoco F02,300.0,50.0,TCI-IIM high,4.24,1295.982957,1233.043598,1.178949,338.963574,rail cheaper beyond,0.0,rail cheaper at every lead,22.635061,outside 30-50 km: extrapolated,True
+Nuvoco F02,300.0,50.0,East 250-750 km,4.35,1295.982957,1265.032937,1.178949,310.364861,rail cheaper beyond,0.0,rail cheaper at every lead,36.543469,inside 30-50 km,True
+Nuvoco F02,300.0,50.0,6-t light truck,11.03,1295.982957,3207.658228,1.178949,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,881.163161,outside 30-50 km: extrapolated,True
+Nuvoco F02,500.0,30.0,55-t trailer,1.51,1243.548174,502.078126,0.98941,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,30.0,TCI-IIM low,1.62,1243.548174,538.653354,0.98941,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,30.0,all-truck average,3.78,1243.548174,1256.857826,0.98941,275.366061,rail cheaper beyond,0.0,rail cheaper at every lead,34.521743,inside 30-50 km,False
+Nuvoco F02,500.0,30.0,TCI-IIM high,4.24,1243.548174,1409.808778,0.98941,196.972264,rail cheaper beyond,0.0,rail cheaper at every lead,86.4844,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,30.0,East 250-750 km,4.35,1243.548174,1446.384006,0.98941,182.453253,rail cheaper beyond,0.0,rail cheaper at every lead,98.910253,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,30.0,6-t light truck,11.03,1243.548174,3667.497836,0.98941,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,853.498408,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,40.0,55-t trailer,1.51,1272.982957,502.078126,1.01283,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,40.0,TCI-IIM low,1.62,1272.982957,538.653354,1.01283,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,40.0,all-truck average,3.78,1272.982957,1256.857826,1.01283,293.935743,rail cheaper beyond,0.0,rail cheaper at every lead,34.521743,inside 30-50 km,False
+Nuvoco F02,500.0,40.0,TCI-IIM high,4.24,1272.982957,1409.808778,1.01283,212.008809,rail cheaper beyond,0.0,rail cheaper at every lead,86.4844,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,40.0,East 250-750 km,4.35,1272.982957,1446.384006,1.01283,196.83544,rail cheaper beyond,0.0,rail cheaper at every lead,98.910253,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,40.0,6-t light truck,11.03,1272.982957,3667.497836,1.01283,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,853.498408,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,50.0,55-t trailer,1.51,1302.41774,502.078126,1.036249,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,50.0,TCI-IIM low,1.62,1302.41774,538.653354,1.036249,,road cheaper at every lead,,rail cheaper at every lead,,no positive root,False
+Nuvoco F02,500.0,50.0,all-truck average,3.78,1302.41774,1256.857826,1.036249,312.505425,rail cheaper beyond,0.0,rail cheaper at every lead,34.521743,inside 30-50 km,False
+Nuvoco F02,500.0,50.0,TCI-IIM high,4.24,1302.41774,1409.808778,1.036249,227.045354,rail cheaper beyond,0.0,rail cheaper at every lead,86.4844,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,50.0,East 250-750 km,4.35,1302.41774,1446.384006,1.036249,211.217627,rail cheaper beyond,0.0,rail cheaper at every lead,98.910253,outside 30-50 km: extrapolated,False
+Nuvoco F02,500.0,50.0,6-t light truck,11.03,1302.41774,3667.497836,1.036249,0.0,rail cheaper at every lead,0.0,rail cheaper at every lead,853.498408,outside 30-50 km: extrapolated,False

@@ -19,6 +19,7 @@
  },
  "road_km": 284.9,
  "road_over_rail": 1.03978102189781,
+ "road_over_straight": 1.2798742138364778,
  "straight_line_km": 222.6,
  "fit": {
   "a": 109.84641806627792,
@@ -27,6 +28,26 @@
   "n_ods": 427,
   "max_km": 1698.0,
   "pred_at_pair": 514.1
+ },
+ "truck": {
+  "function": "C(x) = f + r x, the same for every truck leg",
+  "base_short_anchor": "Nuvoco F02",
+  "base_x_long_km": 300.0,
+  "f": 444.0,
+  "r": 2.3,
+  "f_time_cited": 31.294285714285714,
+  "short_anchor_rs_t": 536.0,
+  "long_rate": 3.78,
+  "calibrations_inside_ncaer_band": [
+   [
+    "grade-A median",
+    250.0
+   ],
+   [
+    "Nuvoco F02",
+    300.0
+   ]
+  ]
  },
  "inputs": {
   "T1": {
@@ -61,8 +82,8 @@
   },
   "T2": {
    "value": 536.0,
-   "tag": "COSTDATA",
-   "source": "F02 last mile at 40 km (TA: last mile 30-50 km)"
+   "tag": "COSTDATA+CITED+ASSUMED",
+   "source": "reference truck at 40 km: f 444.0 + r 2.300 x 40 (one truck function)"
   }
  },
  "W_b_levels": {
@@ -75,52 +96,84 @@
   "d_km": 40,
   "road_class": "all-truck average",
   "C_rail": 1272.98,
+  "C_road_R1": 1099.27,
+  "rail_minus_road": 173.71,
+  "rail_minus_road_R2": -552.29,
+  "ends": 774.33,
+  "ends_over_F": 1.553,
+  "lead_star_R1_km": 480.53200980242565,
+  "lead_star_R2_km": 0.0,
+  "class_scale_star_R1": 1.158
+ },
+ "previous_version": {
+  "commit": "86423d2",
+  "note": "last mile had its own slope; road leg = rate x km, no fixed part",
+  "C_rail": 1272.98,
   "C_road_R1": 1076.92,
   "rail_minus_road": 196.06,
-  "ends": 774.33,
-  "ends_over_F": 1.553
- },
- "ends_range": {
-  "low": 474.55,
-  "high": 851.42
+  "lead_star_R1_avg_km": 360.2,
+  "lead_star_R2_avg_km": 64.4
  },
  "grid": {
-  "rows": 288,
-  "rail_cheaper_share": 0.399,
-  "rail_cheaper_R1": 0.31,
+  "rows": 648,
+  "rail_cheaper_R1": 0.479,
   "rail_cheaper_R2": 0.667
  },
- "verdict_by_class_d40": {
-  "55-t trailer": {
-   "R1": 842.8
-  },
-  "TCI-IIM low": {
-   "R1": 811.4
-  },
-  "all-truck average": {
-   "R1": 196.1
-  },
-  "TCI-IIM high": {
-   "R1": 65.0
-  },
-  "East 250-750 km": {
-   "R1": 33.7
-  },
-  "6-t light truck": {
-   "R1": -1869.5
-  }
+ "verdict_by_class_d40_R1": {
+  "55-t trailer": 833.9,
+  "TCI-IIM low": 801.9,
+  "all-truck average": 173.7,
+  "TCI-IIM high": 39.9,
+  "East 250-750 km": 8.0,
+  "6-t light truck": -1934.7
  },
- "verdict_R2_d40": {
-  "55-t trailer": 116.8,
-  "TCI-IIM low": 85.4,
-  "all-truck average": -529.9,
-  "TCI-IIM high": -661.0,
-  "East 250-750 km": -692.3,
-  "6-t light truck": -2595.5
+ "verdict_by_class_d40_R2": {
+  "55-t trailer": 107.9,
+  "TCI-IIM low": 75.9,
+  "all-truck average": -552.3,
+  "TCI-IIM high": -686.1,
+  "East 250-750 km": -718.0,
+  "6-t light truck": -2660.7
+ },
+ "rp_validation": {
+  "ods": 427,
+  "tonnes_mt": 26.905,
+  "located_share": 0.823,
+  "base_R1": 0.295,
+  "base_R2": 0.999,
+  "base_R1_alt_road_km": 0.301,
+  "R1_avg_truck_all_calibrations": [
+   0.17,
+   0.645
+  ],
+  "R2_avg_truck_all_calibrations": [
+   0.998,
+   0.999
+  ],
+  "road_scale_needed_R1": {
+   "50 % of tonnes": 1.211,
+   "80 % of tonnes": 1.386,
+   "90 % of tonnes": 1.495
+  },
+  "by_class_base_R1": {
+   "55-t trailer": 0.0,
+   "TCI-IIM low": 0.0,
+   "all-truck average": 0.295,
+   "TCI-IIM high": 0.353,
+   "East 250-750 km": 0.361,
+   "6-t light truck": 1.0
+  },
+  "by_class_base_R2": {
+   "55-t trailer": 0.068,
+   "TCI-IIM low": 0.092,
+   "all-truck average": 0.999,
+   "TCI-IIM high": 0.999,
+   "East 250-750 km": 1.0,
+   "6-t light truck": 1.0
+  }
  },
  "costdata_crosscheck": {
   "road_part_combined_stated": 875.0,
-  "model_H_b_plus_T2": 726.0,
   "road_only_total_stated": 750.0,
   "rail_estimate_total_stated": 1120.0,
   "note": "CostData totals are not lead-matched; shown for comparison only"

@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 15 for layer P1).
+`tools/verify_part2.py` (28 for layer P0, 18 for layer P1, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -127,10 +127,12 @@ rail), how much could be saved against today's flows, and which levers matter mo
 cement delivered through goods sheds; Part I's simulation enters as the terminal (congestion and capacity) module.
 Layer P0 (done): `tools/od_table.py` builds the OD table of the register (6,454 pairs), a graded station master
 (public sources, see `data/part2/README.md`) and the 27 cement goods-shed markets -> `results/part2/`.
-Layer P1 (done): `part2/cost.py` (cost items with source tags) and `part2/p1_jbct_ced.py` compare, per tonne, Nuvoco
-cement JBCT -> CED (Kolkata goods shed) -> customer 30/40/50 km away by rail with the same trip by road, for six
-road-cost sources including truck size (55-t trailer, all-truck average, 6-t light truck) -> `results/part2/P1_*`,
-figure `fig_p1_door_to_door.pdf`. Results rest on indicative survey costs, so they are directions, not exact rupees.
+Layer P1 (done): `part2/cost.py` (cost items with source tags; one truck-cost function C(x) = f + r x for every truck
+leg) and `part2/p1_jbct_ced.py` compare, per tonne, Nuvoco cement JBCT -> CED (Kolkata goods shed) -> customer
+30/40/50 km away by rail with the same trip by road, for six road-cost sources including truck size (55-t trailer,
+all-truck average, 6-t light truck), and test the model against revealed preference: the share of all ER cement
+rail tonnes for which it calls rail cheaper -> `results/part2/P1_*`, figures `fig_p1_door_to_door.pdf`,
+`fig_p1_rp_validation.pdf`. Results rest on indicative survey costs, so they are directions, not exact rupees.
 
 ## Data
 
