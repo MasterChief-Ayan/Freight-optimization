@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -134,6 +134,11 @@ truck-entry rule) and `part2/p1_jbct_ced.py` compares, per tonne, Nuvoco cement 
 validated on all 27 ER cement markets: V1 (revealed preference), V2 (two-sided, against published cement evidence),
 leave-one-market-out, and an omitted-factor stress test -> `results/part2/P1_*`, figures `fig_p1_door_to_door.pdf`,
 `fig_p1_validation.pdf`. Results rest on ASSUMED inputs in places, so they are directions, not exact rupees.
+The final P1 round (v9) failed V2 (the model's 50 % crossing is at 170 km, against a published 250 km); V1 passes for
+the Kolkata and non-metro >= 300 km groups and fails for non-metro < 300 km (claim ledger v9).
+Layer P2 (started): `part2/p2_cement_markets.py` runs the v9 base model over all 427 cement ODs and 27 markets and
+reports three groups separately; the non-metro < 300 km group is directions only -> `results/part2/P2_*`, figure
+`fig_p2_groups.pdf`.
 
 ## Data
 

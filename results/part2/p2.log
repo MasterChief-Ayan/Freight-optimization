@@ -1,0 +1,55 @@
+P2: 427 ODs, 27 markets, 26.90 Mt; ends 421.25 Rs/t
+              group  ods  markets  tonnes_mt  tonnes_share         status  v1_in_sample  v1_out_of_sample  lead_km_tw     F_tw    ends  ends_over_line_haul_tw  c1_share_ends_ge_line_haul  rail_cheaper_share  rail_minus_road_tw  rail_minus_road_p25  rail_minus_road_p75  break_even_lead_km
+            Kolkata   53        2      7.064         0.263        finding         0.995             0.995     369.691  650.880 421.251                   0.884                       0.224               0.995            -761.668            -1032.195             -428.920                27.0
+non-metro >= 300 km  233       23      9.876         0.367        finding         1.000             1.000     710.726 1166.532 421.251                   0.430                       0.000               1.000            -708.775            -1075.575             -444.029               165.0
+ non-metro < 300 km  141       23      9.965         0.370 direction only         0.586             0.586     202.611  403.983 421.251                   1.170                       0.444               0.586             -38.420             -166.353               93.532               165.0
+                all  427       27     26.905         1.000          mixed         0.845             0.845     432.985  748.705 421.251                   0.823                       0.223               0.845            -474.376             -811.343             -132.320                 NaN
+              group  rank_in_group   to         status  tonnes_mt  lead_km_tw  rail_minus_road_tw  rail_cheaper_share  c1_share_ends_ge_line_haul
+            Kolkata              1 NACC        finding      2.296     362.551            -785.886               0.999                       0.235
+            Kolkata              2  CED        finding      4.769     373.128            -750.010               0.994                       0.218
+non-metro >= 300 km              1  BNJ        finding      0.032     641.066           -1257.006               1.000                       0.000
+non-metro >= 300 km              2 SBGG        finding      0.127    1207.110           -1167.927               1.000                       0.000
+non-metro >= 300 km              3  BWN        finding      0.188     780.861           -1067.730               1.000                       0.000
+non-metro >= 300 km              4  RNG        finding      0.353     941.094           -1053.368               1.000                       0.000
+non-metro >= 300 km              5 SPGJ        finding      0.145     611.154            -939.196               1.000                       0.000
+non-metro >= 300 km              6 JSME        finding      0.333     916.748            -879.852               1.000                       0.000
+non-metro >= 300 km              7 MLDT        finding      1.322     497.993            -865.221               1.000                       0.000
+non-metro >= 300 km              8 DKAE        finding      2.684     973.318            -864.294               1.000                       0.000
+non-metro >= 300 km              9  SNT        finding      0.316     718.885            -814.887               1.000                       0.000
+non-metro >= 300 km             10  KNJ        finding      0.608     570.551            -719.909               1.000                       0.000
+non-metro >= 300 km             11   BT        finding      0.001     400.000            -671.863               1.000                       0.000
+non-metro >= 300 km             12 PCLS        finding      0.003     453.390            -599.546               1.000                       0.000
+non-metro >= 300 km             13 DGCW        finding      0.004     812.000            -594.179               1.000                       0.000
+non-metro >= 300 km             14  BDC        finding      0.196     782.936            -580.319               1.000                       0.000
+non-metro >= 300 km             15  SGV        finding      0.651     524.663            -573.122               1.000                       0.000
+non-metro >= 300 km             16  CSZ        finding      0.395     466.451            -542.083               1.000                       0.000
+non-metro >= 300 km             17 DGLE        finding      0.023     414.616            -520.058               1.000                       0.000
+non-metro >= 300 km             18  MDP        finding      0.024     758.412            -455.740               1.000                       0.000
+non-metro >= 300 km             19  MUG        finding      0.109     407.241            -390.446               1.000                       0.000
+non-metro >= 300 km             20 MHUR        finding      0.074     776.603            -387.504               1.000                       0.000
+non-metro >= 300 km             21 TKLE        finding      1.718     602.533            -385.164               1.000                       0.000
+non-metro >= 300 km             22 DMSJ        finding      0.559     490.538            -333.579               1.000                       0.000
+non-metro >= 300 km             23  TAK        finding      0.010     330.000            -130.616               1.000                       0.000
+ non-metro < 300 km              1   BT direction only      0.006     282.000            -314.175               1.000                       0.000
+ non-metro < 300 km              2  BDC direction only      0.082     279.988            -310.680               0.975                       0.122
+ non-metro < 300 km              3 PCLS direction only      0.062     231.879            -197.163               1.000                       0.284
+ non-metro < 300 km              4  MDP direction only      0.003     252.000            -182.999               1.000                       0.000
+ non-metro < 300 km              5 JSME direction only      0.302     228.043            -161.231               0.845                       0.482
+ non-metro < 300 km              6 DKAE direction only      0.994     207.936            -132.390               0.887                       0.451
+ non-metro < 300 km              7  BWN direction only      0.781     259.799            -101.778               0.921                       0.127
+ non-metro < 300 km              8 MLDT direction only      1.451     189.584            -100.701               0.654                       0.346
+ non-metro < 300 km              9 TKLE direction only      1.285     226.745             -90.891               0.961                       0.334
+ non-metro < 300 km             10  MUG direction only      0.196     206.283             -80.402               0.857                       0.190
+ non-metro < 300 km             11 DMSJ direction only      0.096     181.041             -35.998               0.223                       0.792
+ non-metro < 300 km             12  BNJ direction only      0.011     165.567             -31.559               1.000                       0.383
+ non-metro < 300 km             13  RNG direction only      0.472     184.881             -23.106               0.223                       0.985
+ non-metro < 300 km             14  CSZ direction only      0.560     192.911             -17.699               0.485                       0.446
+ non-metro < 300 km             15 DGLE direction only      0.123     208.961              -9.290               0.459                       0.098
+ non-metro < 300 km             16 SBGG direction only      0.173     140.068              -5.139               0.138                       0.862
+ non-metro < 300 km             17  GZM direction only      0.008     139.679              -5.050               0.364                       1.000
+ non-metro < 300 km             18 SPGJ direction only      0.022     146.000               4.537               0.000                       1.000
+ non-metro < 300 km             19  SNT direction only      0.739     142.624              15.095               0.293                       0.800
+ non-metro < 300 km             20 MHUR direction only      0.032     191.997              57.432               0.383                       0.383
+ non-metro < 300 km             21  SGV direction only      1.406     204.180              60.321               0.377                       0.404
+ non-metro < 300 km             22  KNJ direction only      1.159     195.245             107.031               0.194                       0.500
+ non-metro < 300 km             23 DHAE direction only      0.003     128.000             184.533               0.000                       1.000
