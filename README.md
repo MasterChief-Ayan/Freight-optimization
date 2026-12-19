@@ -145,8 +145,9 @@ reports three groups separately; the non-metro < 300 km group is directions only
 Layer P3 (uncertainty; design declared before running in `docs/P3_DESIGN.md`): `part2/p3_uncertainty.py` moves seven
 inputs over their declared ranges (2 x 2,000 Latin-hypercube draws) and decides C1 and C2 by the declared rules:
 C1 (ends >= line haul for most tonnes) is dropped, C2 (break-even lead in the 250-700 km band) is supported in 51 % of
-the full-range draws, just over the 50 % rule. Verdicts hold for Kolkata and non-metro >= 300 km; for non-metro
-< 300 km they hold for only 44 % of the tonnes -> `results/part2/P3_*`, figure `fig_p3_uncertainty.pdf`.
+the full-range draws, just over the 50 % rule. The base verdict holds in >= 80 % of full-range draws for 100 % of the
+Kolkata tonnes, 92 % of the non-metro >= 300 km tonnes and only 44 % of the non-metro < 300 km tonnes
+-> `results/part2/P3_*`, figure `fig_p3_uncertainty.pdf`.
 
 ## Data
 
