@@ -110,6 +110,19 @@ Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)
   14/14 passed
 
 ==========================================================================================
+Part II - P4b corporate groups and the class 140A tariff (part2/p4b_groups_tariff.py)
+==========================================================================================
+  [PASS] P4b group map covers all 24 cement consignor codes; only ACC/AMBC/ACCS, NVCL/EMAC and DALM/DCNL are merged, each with a recorded source 24 codes; {'Ambuja-ACC (Holcim; Adani from 2022-09-16)': 3, 'Dalmia': 2, 'Nuvoco (Nirma group)': 2}
+  [PASS] date-aware rule: a synthetic code that changes group mid-window gives two periods; in this window no merged code changes group between its first and last RR, so one period window 2022-01-01 to 2026-08-31
+  [PASS] W-firm <= W-group <= S for R, M-East and M-National; W-firm and S equal P4; within-group + inter-firm = G R: G 25.45 = 2.64 + 22.81 Rs cr/yr
+  [PASS] W-group (R, observed arcs, no headroom) recomputed with an LP built here from the register and the group map Rs 15.128 cr/yr
+  [PASS] tariff: the class-140A rate applied in the register depends on distance only (2022-26); the 31 FOIS slabs (1-1,400 km) equal the applied rates; V-T1, weight and surcharge ratios and both MAPEs recomputed; reliability label follows the rule V-T1 1.0000; MAPE fit 0.0596, tariff 0.0535
+  [PASS] tariff re-run: Kendall taus (OBS vs OBS + tariff-priced EST at k_r p10/p50/p90) and the C3 label recomputed with the frozen P4 thresholds min tau 0.670; C3 WEAKENED
+  [PASS] committed P4b outputs carry no coordinates                       6 files
+------------------------------------------------------------------------------------------
+  7/7 passed
+
+==========================================================================================
 Part II - figure files (part2/figures/)
 ==========================================================================================
   [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 12 files; with metadata: []

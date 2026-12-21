@@ -1,0 +1,12 @@
+P4b groups: 24 codes -> 20 groups; merged {'Ambuja-ACC (Holcim; Adani from 2022-09-16)': ['ACC', 'ACCS', 'AMBC'], 'Dalmia': ['DALM', 'DCNL'], 'Nuvoco (Nirma group)': ['EMAC', 'NVCL']}; periods [['2022-01-01', '2026-08-31']]
+  M-East: W-firm 28.13, W-group 36.06, S 74.07 Rs cr/yr; G 45.94 = within-group 7.94 (17.3%) + inter-firm 38.01
+  M-National: W-firm 38.44, W-group 45.47, S 80.73 Rs cr/yr; G 42.29 = within-group 7.03 (16.6%) + inter-firm 35.26
+  R: W-firm 12.49, W-group 15.13, S 37.94 Rs cr/yr; G 25.45 = within-group 2.64 (10.4%) + inter-firm 22.81
+  within-group part by group (Rs cr/yr): {'M-East': {'Ambuja-ACC (Holcim; Adani from 2022-09-16)': 5.8845, 'Dalmia': 0.3168, 'Nuvoco (Nirma group)': 1.7348}, 'M-National': {'Ambuja-ACC (Holcim; Adani from 2022-09-16)': 5.2805, 'Dalmia': 0.3225, 'Nuvoco (Nirma group)': 1.4312}, 'R': {'Ambuja-ACC (Holcim; Adani from 2022-09-16)': 1.6384, 'Dalmia': 0.3168, 'Nuvoco (Nirma group)': 0.6836}}
+P4b tariff: V-T1 1.00000; FOIS vs register 1.0000; m_w 1.0034, s_o 0.2133; fit {'mape': 0.05955253790231681, 'within_5pct': 0.7146296950952513, 'median_abs_err_rs_t': 36.778221154301946}; tariff {'mape': 0.053521315255926405, 'within_5pct': 0.7254075994001603, 'median_abs_err_rs_t': 27.854664673314062}; reliable True
+   arcs  est_arcs  est_beyond_table  saving_cr_per_yr  saving_pct_of_bill  saving_rs_per_t  top5_share
+    OBS         0                 0            12.489               2.893           21.663       2.446
+EST-p10       592                 6            16.867               3.907           29.256       2.814
+EST-p50       592                 6            14.028               3.250           24.332       3.191
+EST-p90       592                28            12.642               2.929           21.927       2.367
+taus {'EST-p10': 0.6697375345723368, 'EST-p50': 0.797861236838349, 'EST-p90': 0.969247643169082}; C3 (tariff) WEAKENED; C3 (P4 fit) WEAKENED

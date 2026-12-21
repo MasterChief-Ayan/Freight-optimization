@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -160,6 +160,13 @@ flows are unique in practice (no arc can vary by more than 194 t across optimal 
 allowing road raises the within-firm saving to Rs 28-38 cr/yr (East / National), mostly from road below 300 km,
 which is direction only. C3 is WEAKENED: the market ranking of the saving is not stable once estimated arcs are added
 (min Kendall tau 0.63 < 0.7) -> `results/part2/P4_*`, figure `fig_p4_reassignment.pdf`.
+Layer P4b (corporate groups and the IR tariff; pre-registered in `docs/P4B_PREREGISTRATION.md` before any code):
+`part2/p4b_groups_tariff.py` merges consignor codes into corporate groups only where an opened source shows common
+ownership (Ambuja-ACC, Nuvoco, Dalmia; date-aware, one period in 2022-26). Of the Rs 25.5 cr/yr cooperation gap,
+Rs 2.6 cr/yr (10 %) lies within one group and Rs 22.8 cr/yr is truly inter-firm (the upper bound for C5). The class
+140A slab rates (FOIS, cross-checked with the register) reproduce every charged cement rate and predict OD freight
+better than the P1 fit (MAPE 5.35 % vs 5.96 %); re-pricing estimated arcs with the tariff raises the Kendall taus
+(min 0.67), so C3 stays WEAKENED -> `results/part2/P4B_*`.
 
 ## Data
 
