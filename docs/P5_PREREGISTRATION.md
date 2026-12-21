@@ -1,7 +1,7 @@
 # P5 pre-registration: goods-shed congestion and shed switching (claim C4)
 
-**Status: DRAFT, 21-Dec-2026.** Not frozen; no P5 code and no run. Ayan settles the open decisions in section 7,
-then this file is frozen before any code, as for P4.
+**Status: FROZEN, 21-Dec-2026**, after Ayan's decisions D1-D4 (section 7) and before any P5 code or run. Section 8
+fixes the details. One run; results are reported as they come.
 
 **Claim C4 (H5, H10):** receiving-terminal waiting, convex in rakes/day and taken from an rtsim goods-shed unloading
 profile, spreads the cost-optimal flow across goods sheds; Part I's procedural package raises the throughput at which
@@ -37,7 +37,7 @@ this happens.
 - **Admin chain and labour calendar:** Part I defaults (`rtsim/admin.py`), labour in daylight shifts (ASSUMED).
 - **Evacuation by truck (H10):** rtsim's L2 pickup trucks after unloading; truck arrival rate ASSUMED, swept as a
   sensitivity.
-- **Sweep (Layer 9 method):** rakes/day on a grid from 0.1 to the saturation point, per line count and per package
+- **Sweep (Layer 9 method; grid fixed in section 8):** rakes/day up to the saturation point, per line count and per package
   (today; Part I package A = paperwork 24/7 + digital release). 30 replications, 200 rakes, 20 warm-up, as Layer 9.
 - **W(lambda):** mean hours from arrival to removal, split into queue, placement-to-release and removal. Fitted as a
   convex piecewise-linear curve (lower convex envelope of the sweep means).
@@ -62,7 +62,7 @@ this happens.
 - **Validation:** one rtsim run per shed at the main optimum's lambda_s; the simulated W must lie within the
   replication 95 % interval of the fitted curve.
 
-## 5. C4 decision rule (draft; same pattern as C3)
+## 5. C4 decision rule (frozen; same pattern as C3)
 - **Measures (main vs run 2):**
   - share of tonnes whose shed changes when congestion is added;
   - concentration of shed tonnes (Herfindahl index) with and without congestion;
@@ -86,8 +86,62 @@ this happens.
 - **D2 rate basis for lambda: DECIDED.** Whole-window average (main); the busiest month as a range.
 - **D3 shed capacity: DECIDED.** Per shed, the fewest unloading lines that keep its busiest month stable in the
   profile; the same labour profile everywhere; calibrated to E23 unloading detention (14:34-18:40 h).
-- **D4 rupee value of waiting: decided as "payer's view (demurrage + stabling), wagon time as a range", then
-  REOPENED** by the stabling finding in section 2: stabling does not apply to railway-owned BCN wagons, so the payer's
-  view prices only demurrage after placement, and the queue before placement (where congestion shows) gets no
-  rupee value. Asked again before freezing.
+- **D4 rupee value of waiting: DECIDED (second answer).** First answer "payer's view, wagon time as a range"; reopened
+  by the stabling finding in section 2 (stabling does not apply to railway-owned BCN wagons, so the payer's view
+  would leave the queue before placement unpriced). **Final: system view main** = demurrage + every hour from
+  arrival to removal at rtsim's rake idle cost; payer's view (demurrage only) as a range. Results resting on the idle
+  cost are directions and rankings.
+
+## 8. Fixed details (frozen)
+- **Profile inputs** (one per line count L and package; all via rtsim's public API, `rtsim/` unchanged):
+  - rake: 42 wagons, 65.66 t/wagon (Part I Layer 6 bagged-cement BCN profile, REGISTER-refreshed there);
+  - unloading: manual, lognormal, mean = the calibration value below, coefficient of variation as Part I's
+    loading rate (250 / 900); floor 300 t/h is replaced by 0.8 x mean;
+  - free time 9 h (RULE, Corrigendum 47), no siding or tarpaulin extra; graded demurrage at Rs 150/wagon-hour
+    (RULE, rtsim `ChargeConfig`); penal multiplier 1;
+  - admin chain: Part I `default_steps()` with the loading-only steps switched off: M1 (allotment; the arrival process
+    replaces it), M2 (stacking permission), M3 (forwarding note), M5 (weighment). M4 placement advice and M6 release
+    reporting stay; M7 (RR and payment) stays, joined before removal;
+  - arrivals Poisson at rate lambda (rakes/day); one labour gang per line (crews = L, same labour profile everywhere);
+    shunting, transit and locos as Part I defaults; FCFS;
+  - Layer 9 run sizes: 200 rakes, 20 warm-up, 30 replications; seeds from rtsim's `RunConfig`.
+- **Calibration (not validation):** one parameter, the mean unloading rate, is set within its ASSUMED 300-350 t/h
+  range (5 t/h grid) so that a shed with L = 1 at 0.5 rakes/day (ASSUMED calibration point) gives mean detention (placement to
+  release) closest to the E23 midpoint 16:37 h. If no value in the range lands inside 14:34-18:40 h, the nearest end
+  is used and the gap is reported.
+- **Lines per shed (D3):** the smallest L in 1..6 whose profile is stable at the shed's busiest-month rate: mean
+  queue wait < 24 h and simulated throughput within 5 % of the offered rate (the Layer 9 stability test).
+- **Package A** (Part I): M4 and M6 on 24/7 calendars + M6 digitalised (`experiments/run_layer8_breakdown.apply`,
+  levers "HD").
+- **Sweep grid:** lambda (rakes/day at the shed) from 0.05 in steps of 0.05 up to the first unstable point, for
+  L = 1..max needed and both packages.
+- **Truck evacuation (H10):** a range only if rtsim's public L2 API can represent pickup trucks after unloading
+  without edits to `rtsim/`; otherwise dropped, and recorded as a limit.
+- **Cost per rake c(lambda)** = mean graded demurrage + idle cost x mean hours from arrival to removal. Idle cost =
+  rtsim `ChargeConfig.idle_cost_per_hr` = Rs 3,000 per rake-hour (ASSUMED in Part I). Ranges: 0 (payer's view) and
+  Rs 6,000.
+- **Shed cost per day F_s(lambda) = lambda x c(lambda)**, fitted as the lower convex envelope of the sweep points
+  (piecewise linear, through the origin), defined up to the last stable sweep point; above it the shed is closed
+  (capacity constraint).
+- **From tonnes to lambda:** lambda_s = tonnes into shed s / (t per rake-equivalent) / 1,704 days, with t per
+  rake-equivalent = all cement tonnes / all rake-equivalents (REGISTER, DERIVED).
+- **Switching cost (D1):** extra Rs/t = city-truck rate (`part2/cost.py`, CITED) x straight-line km(s, m) x road
+  factor; road factor = median of OSRM road km / straight-line km over the 144 measured ODs of P1 (DERIVED).
+  The base city leg (20 km) is common to every shed and cancels.
+- **Arcs:** P4 main arcs (each firm's own origins and markets, observed freight). With switching, a firm's demand
+  at market m may arrive at any shed within the radius from any of the firm's origins; freight = register (D1) where
+  the origin-shed pair was used by any firm, else the P4b tariff (class 140A slab x weight ratio x surcharge ratio)
+  at straight-line km x k_r p50 (RULE at DERIVED distance). Observed-only switching is a range.
+- **Baseline:** today's flows, with today's lambda_s and F_s(lambda_s) added to P4's baseline cost. Savings are
+  against that baseline, in Rs cr/yr, Rs/t and % of the freight bill (Rs 431.7 cr/yr).
+- **Runs (all W within-firm, rail only, h = 0):** run 1 (no switching, no congestion) must equal P4 main; run 3
+  (congestion, no switching) changes no shed's lambda, so it equals P4 main's saving (check); runs 2, 4 and 5 as in
+  section 4. Context: S (system-wide) for run 4. Ranges: 50 km radius; busiest-month lambda (F_s evaluated at the
+  busiest-month rate scaled to the plan); idle cost 0 and Rs 6,000; observed-only switching.
+- **C4 measures:** as in section 5. "Tonnes whose shed changes" = tonnes delivered to a shed other than run 2's for
+  the same firm and market, from one optimal solution, with flow ranges over all optima (P4 method) to say which
+  moves are forced.
+- **Validation:** for each shed with lambda_s > 0 in run 4, one fresh 30-replication rtsim run at lambda_s; pass if
+  the fitted F_s(lambda_s) / lambda_s lies within the replications' 95 % interval of c(lambda_s). Reported shed by
+  shed; a failure is reported, not tuned.
 - **Cost of the sweep:** about 2 line counts x 2 packages x 15 rates x 30 replications; minutes on this machine.
