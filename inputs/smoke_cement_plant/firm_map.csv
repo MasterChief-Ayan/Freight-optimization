@@ -1,0 +1,24 @@
+TRFC TYPE,CNSR CODE,firm,basis
+GG,AMBC,GG:AMBC,smoke test
+GG,ICML,GG:ICML,smoke test
+GG,NVCL,GG:NVCL,smoke test
+GG,ACC,GG:ACC,smoke test
+GG,JSCL,GG:JSCL,smoke test
+GG,UTCL,GG:UTCL,smoke test
+GG,PNCL,GG:PNCL,smoke test
+GG,RAMC,GG:RAMC,smoke test
+GG,DALM,GG:DALM,smoke test
+GG,SREE,GG:SREE,smoke test
+GG,BRLC,GG:BRLC,smoke test
+GG,EMAC,GG:EMAC,smoke test
+GG,DCMT,GG:DCMT,smoke test
+GG,MHIL,GG:MHIL,smoke test
+GG,RECC,GG:RECC,smoke test
+GC,NVCL,GC:NVCL,smoke test
+GG,SPCV,GG:SPCV,smoke test
+GC,BRLC,GC:BRLC,smoke test
+GG,CCC,GG:CCC,smoke test
+GG,JSPL,GG:JSPL,smoke test
+GG,JSPK,GG:JSPK,smoke test
+GG,DCNL,GG:DCNL,smoke test
+GC,SREE,GC:SREE,smoke test

@@ -23,3 +23,6 @@ thesis/**/*.log
 
 # external public datasets downloaded by tools/fetch_external.py (pinned commits; see data/part2/README.md)
 data/external/
+
+# P7 branch smoke test output (not a result; inputs/smoke_cement_plant.json)
+results/part2_smoke/

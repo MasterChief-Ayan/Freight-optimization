@@ -100,3 +100,29 @@ and terminal type **with no code change beyond inputs**.
 - **Pass rule (D4):** step A byte-identical; step B with an empty `git diff --stat <refactor commit> -- part2/ tools/`
   and every generic check passing. Any code change after the refactor = "one pair -> any pair: NOT MET", with the
   change, its reason and its effect logged.
+
+## 8. Step A record (refactor; 21-Dec-2026, Ayan 13:59: "start P7 step A")
+- **What moved.** `part2/case.py` loads `inputs/<case>.json` (selected by `PART2_CASE`, default `cement_er`). The
+  cement file holds every case value listed in section 7: commodity group, destinations, firm definition, file names
+  (consignor, market-type and group maps), focus firm and pair, road schedules and truck classes, city leg, road-only
+  end handling, transfer leg, free times and detention, P1 groups, V2 evidence, road-km rule, stress list, P2-P6
+  parameters, the notes written into the summaries, and the checker's case facts (`facts`) and case wording
+  (`check_names`, `check_titles`). New generic branches, all off for cement: fixed transfer levels, no city leg,
+  road-only end handling, road km = rail km x k, no V2 evidence (bands reported, not tested), firm = map of several
+  register columns, register-built tariff table, no terminal switching, no F2 pair. Output folder per case
+  (`out_dir`); `bash run_all.sh part2-case <case>` runs the layers the case lists.
+- **Checks split.** `tools/verify_part2.py` reads every parameter from the case and the layer outputs. Case facts
+  (expected totals and counts) come from the input file's `facts`; a case without `facts` gets them computed and
+  printed in the check line, marked "[case facts recorded]", not asserted.
+- **Acceptance (pass rule A): MET.** Full `bash run_all.sh part2` after the refactor: all 85 committed cement files
+  in `results/part2/` byte-identical (md5 before / after; `verify_part2.log` included). Part II 107/107; Part I 70/70
+  and 37/37.
+- **Branch smoke test (no coal data).** `inputs/smoke_cement_plant.json` runs 10 cement markets with every new branch
+  on. It found, and step A fixed before its commit: P4b crashed when no group merges codes, and its log line failed
+  without a FOIS table; a register-built tariff table had no rate between charged distances (now each applied rate
+  holds to the next charged distance); in the checker, Mt sums of 6-decimal rows needed a per-row tolerance, draw
+  numbers 999/1234 assumed 2,000 draws, duplicate scenario rows at a 0 km last mile broke a monotonicity test,
+  Kendall taus recomputed from 6-decimal CSVs can split near-zero ties (now: agree within 0.02), and two cement
+  properties were moved to case facts ("the optimum is unique in practice"; "the class rate depends on distance
+  only"). Its results (`results/part2_smoke/`) are not committed and are not results.
+- **Refactor commit:** recorded in section 9 when step B is frozen.

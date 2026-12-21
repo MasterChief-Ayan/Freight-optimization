@@ -39,13 +39,14 @@ sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
 from part2.cost import NATIONAL  # noqa: E402
 from tools.od_table import clean_register, haversine_km  # noqa: E402
+from part2.case import CASE, TAG, out, rows, firm_of  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
+P4C = CASE["p4"]
 SM_CACHE = os.path.join(ROOT, "data", "processed", "part2_station_master.csv")
-YEARS = 56 / 12
-HEADROOM = (0.0, 0.10, 0.25)
-ARCSETS = ("OBS", "EST-p10", "EST-p50", "EST-p90")
-COSTS = ("R", "M-East", "M-National")
+YEARS = CASE["months"] / 12
+HEADROOM = tuple(P4C["headroom"])
+ARCSETS = tuple(P4C["arcsets"])
+COSTS = tuple(P4C["costs"])
 CR = 1e7
 
 
@@ -116,16 +117,18 @@ def tiny_case():
 
 
 def load(S1):
-    """Cement cells from the register, the OD table, the station master; arc universe with costs."""
+    """Case cells from the register, the OD table, the station master; arc universe with costs.
+    Firm = the input file's firm definition (cement: consignor code)."""
     d = clean_register()
-    c = d[d.group == "CEMENT"]
-    od = pd.read_csv(os.path.join(OUT, "P1_v1_road_km.csv"))
-    p0 = pd.read_csv(os.path.join(OUT, "P0_cement_ods.csv"))
+    c = rows(d)
+    od = pd.read_csv(out("P1_v1_road_km.csv"))
+    p0 = pd.read_csv(out("P0_{tag}_ods.csv"))
     c = c[c.to.isin(od.to.unique())]
+    c = c.assign(firm_=firm_of(c))
     month = c.rr_date.dt.to_period("M")
     peak = c.groupby([c.to, month]).tonnes.sum().groupby(level=0).max()
     n_months = int(month.nunique())
-    x0 = c.groupby(["CNSR CODE", "frm", "to"]).tonnes.sum().rename("x0").reset_index()
+    x0 = c.groupby(["firm_", "frm", "to"]).tonnes.sum().rename("x0").reset_index()
     x0.columns = ["firm", "o", "m", "x0"]
     sm = pd.read_csv(SM_CACHE)
     sm = sm[sm.grade.isin(["A", "B", "C"]) & sm.lat.notna()].set_index("code")
@@ -165,8 +168,7 @@ def arc_table(pairs, obs, sm, k_r, mtype, S1, arcset):
     a["freight_basis"] = np.where(a.basis == "OBS", "REGISTER", "DERIVED")
     a["rail_km_basis"] = np.where(a.basis == "OBS", "REGISTER (median charged km)", "DERIVED (straight line x k_r)")
     a["market_type"] = a.m.map(mtype).values
-    a["group"] = np.where(a.market_type == "metro", P1.GROUPS[0],
-                          np.where(a.rail_km >= 300, P1.GROUPS[1], P1.GROUPS[2]))
+    a["group"] = P1.assign_groups(a.market_type, a.rail_km)
     return a.reset_index(drop=True)
 
 
@@ -261,7 +263,7 @@ def decide_c3(main_pct, est50_pct, top5, min_tau, gap_pct):
 
 
 def main():
-    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
+    S1 = json.load(open(out("P1_summary.json")))
     x0, obs, sm, k_r, mtype, od, peak, n_months = load(S1)
     bill = float((od.tonnes * od.rs_per_t).sum())
     model = P1.Model(S1["W_a"] + S1["W_b_levels"]["mid"], S1["handling_levels"]["base"])   # P2 base (v9)
@@ -276,7 +278,7 @@ def main():
         a["road_E"], a["road_N"] = road_e, road_n
         A[s] = a
     # P2 reproduction on the observed arcs
-    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv")).merge(A["OBS"], left_on=["frm", "to"], right_on=["o", "m"])
+    p2 = pd.read_csv(out("P2_od_costs.csv")).merge(A["OBS"], left_on=["frm", "to"], right_on=["o", "m"])
     p2_err = float(max(np.abs(p2.C_rail - p2.c_R).max(), np.abs(p2.C_road - p2.road_E).max()))
 
     rows, keep, mks, duals = [], {}, {}, {}
@@ -408,9 +410,10 @@ def main():
                     rail_tkm_change_pct=round(x.rail_tkm_change_pct, 2),
                     top5_share=None if pd.isna(x.top5_share) else round(x.top5_share, 3))
     me, mn = r("W", "M-East", "OBS"), r("W", "M-National", "OBS")
+    NT = P4C["notes"]
     S = dict(
-        layer="P4", preregistration="docs/P4_PREREGISTRATION.md (draft af2a3ab, frozen 6f4d051; claim ledger v14)",
-        data=dict(cement_mt=round(float(x0.x0.sum()) / 1e6, 3), firms=int(x0.firm.nunique()),
+        layer="P4", preregistration=NT["preregistration"],
+        data=dict(**{f"{TAG}_mt": round(float(x0.x0.sum()) / 1e6, 3)}, firms=int(x0.firm.nunique()),
                   origins=int(x0.o.nunique()), markets=int(x0.m.nunique()),
                   cells=int(x0.groupby(["firm", "m"]).ngroups), today_bill_cr=round(bill / CR, 1),
                   today_bill_cr_per_yr=round(bill / CR / YEARS, 1), years=round(YEARS, 4),
@@ -435,7 +438,7 @@ def main():
         R_schedule_free=dict(note="rail cost on every arc computed with the East and with the National model",
                              max_abs_diff_rs_t=sched_diff),
         mode_choice=dict(
-            note="M: rail or road on each arc; road shifts in the non-metro < 300 km group are directions only",
+            note=NT["mode_choice"],
             W_OBS_h0={"East": brief(me), "National": brief(mn)},
             headline_saving_range_cr_per_yr=[round(min(me.saving_cr_per_yr, mn.saving_cr_per_yr), 2),
                                              round(max(me.saving_cr_per_yr, mn.saving_cr_per_yr), 2)],
@@ -452,16 +455,13 @@ def main():
                                 rob_df.groupby("group").robust_t.sum().items()}),
         tiny_case=dict(x=list(map(float, tiny_case()[0])), optimum=float(tiny_case()[1])),
         post_run_additions=dict(
-            note="Ayan, 21-Dec-2026 07:30, after the run; the frozen objective, constraints and C3 rule are unchanged "
-                 "(docs/P4_PREREGISTRATION.md section 12)",
+            note=NT["post_run"],
             door_to_door_baseline_cr_per_yr=round(float(main_.today_cost_cr) / YEARS, 1),
             robust_moves=dict(
                 definition=f"a move counts only if the arc's flow differs from today's by >= {TOL_T:.0f} t in EVERY "
                            "optimal solution (min and max of the flow over the optimal face, c x <= z (1 + 1e-9))",
                 by_run={f"{sc} {cv} OBS h=0": rsum(g) for (sc, cv), g in robust_runs.items()},
-                reading="no arc's flow can vary by more than max_range_width_t across optimal solutions (a width "
-                        "this small comes from the 1e-9 cost tolerance, about Rs 31 in total), so the optimum is "
-                        "unique in practice and every reported move appears in all optimal solutions",
+                reading=NT["robust_reading"],
                 one_solution_moved_mt={f"{sc} {cv} OBS h=0": round(float(r(sc, cv, "OBS").tonnes_moved_mt), 3)
                                        for (sc, cv) in robust_runs}),
             freight_basis=dict(
@@ -471,9 +471,7 @@ def main():
                 rule_tariff="not used: the IR freight rate table was not opened",
                 arcs={s_: A[s_].freight_basis.value_counts().to_dict() for s_ in ARCSETS}),
             origin_capacity=dict(
-                base="cap[f,o] = tonnes firm f actually loaded at origin o for the 27 ER cement goods-shed markets, "
-                     "Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for these markets: plant "
-                     "capacity and shipments to other regions are not in the register",
+                base=NT["origin_capacity_base"],
                 consequence="with h = 0 total supply equals total demand, so every cap binds and the saving comes "
                             "only from swaps",
                 range_h=list(HEADROOM), range_tag="ASSUMED"),
@@ -483,43 +481,25 @@ def main():
                 runs=len(dcaps), max_abs_saving_change_cr=float(dcaps.diff_cr.abs().max()),
                 max_cap_use=round(float(dcaps.max_cap_use.max()), 4),
                 markets_binding=int(dcaps.markets_binding.max()),
-                reading="non-binding by construction: each market's demand is fixed at today's tonnes, which never "
-                        "exceed peak monthly tonnes x months; a goods-shed cap can bind only if customers can be "
-                        "served from another goods shed (terminal choice, P5) or in a model with time periods"),
-            limits=["brand and cement grade: a firm's origins are treated as interchangeable for its markets; across "
-                    "firms (S) brands are pooled",
-                    "dealer contracts and market shares: demand per firm and market is fixed at today's tonnes",
-                    "plant capacity: unknown; caps are today's ER-bound tonnes (ASSUMED), spare capacity a range",
-                    "time: one 56-month period; no monthly or seasonal capacity",
-                    "rake lots and two-point rakes: not modelled (P6, C5)"],
+                reading=NT["dest_cap_reading"]),
+            limits=NT["limits"],
             framing=dict(
-                finding="The within-firm gain is small: Rs %.1f/t, %.1f %% of the rail freight bill and %.1f %% of "
-                        "door-to-door cost, so firms are near-optimal in their own origin choice. Two-thirds of the "
-                        "system-wide saving (G/S %.2f) needs origin swaps between firms: this goes to C5." % (
-                            main_.saving_rs_per_t, main_.saving_pct_of_bill, main_.saving_pct_of_door_to_door,
-                            1 - main_.saving_cr / r("S", "R", "OBS").saving_cr),
-                evidence=["E31 (opened): ACC and Ambuja (then both controlled by LafargeHolcim) agreed to supply "
-                          "cement and clinker to each other at a discount; the 2013 merger plan expected Rs 360-420 "
-                          "cr/yr from supply-chain optimisation, and a broker note said realised swap synergies may "
-                          "be much smaller (BQ Prime, undated)",
-                          "E32 (opened): Holcim's 2013 India restructuring aimed at more ACC-Ambuja coordination, "
-                          "including logistics (Business Standard / Reuters, 24-Jul-2013)",
-                          "No source found (opened) for supply swaps or rake sharing between independent Indian "
-                          "cement firms; one lead (East Coast Railway CC No. 373(G) of 2024, said to list JSW Cement "
-                          "and NU Vista as authorised users of one rake) could not be opened (site timed out)"],
-                implication="the evidence documents swaps only inside one corporate group (ACC and Ambuja are two "
-                            "consignor codes in this register, so part of G is intra-group); a firm = corporate "
-                            "group sensitivity is possible for this pair now that ownership is cited")),
+                finding=NT["finding"] % (
+                    main_.saving_rs_per_t, main_.saving_pct_of_bill, main_.saving_pct_of_door_to_door,
+                    (1 - main_.saving_cr / r("S", "R", "OBS").saving_cr) if r("S", "R", "OBS").saving_cr > 0
+                    else float("nan")),
+                evidence=NT["evidence"],
+                implication=NT["implication"])),
     )
-    runs.round(6).to_csv(os.path.join(OUT, "P4_runs.csv"), index=False)
-    markets.round(6).to_csv(os.path.join(OUT, "P4_markets.csv"), index=False)
-    flows.sort_values(["run", "firm", "m", "o"]).round(6).to_csv(os.path.join(OUT, "P4_flows.csv"), index=False)
-    du.round(6).to_csv(os.path.join(OUT, "P4_duals.csv"), index=False)
-    ranges.sort_values(["run", "firm", "m", "o", "mode"]).round(6).to_csv(os.path.join(OUT, "P4_flow_ranges.csv"),
+    runs.round(6).to_csv(out("P4_runs.csv"), index=False)
+    markets.round(6).to_csv(out("P4_markets.csv"), index=False)
+    flows.sort_values(["run", "firm", "m", "o"]).round(6).to_csv(out("P4_flows.csv"), index=False)
+    du.round(6).to_csv(out("P4_duals.csv"), index=False)
+    ranges.sort_values(["run", "firm", "m", "o", "mode"]).round(6).to_csv(out("P4_flow_ranges.csv"),
                                                                            index=False)
-    dcaps.round(6).to_csv(os.path.join(OUT, "P4_dest_cap.csv"), index=False)
-    A["EST-p50"].drop(columns=["c_ME", "c_MN"]).round(6).to_csv(os.path.join(OUT, "P4_arcs.csv"), index=False)
-    json.dump(S, open(os.path.join(OUT, "P4_summary.json"), "w"), indent=1, default=float)
+    dcaps.round(6).to_csv(out("P4_dest_cap.csv"), index=False)
+    A["EST-p50"].drop(columns=["c_ME", "c_MN"]).round(6).to_csv(out("P4_arcs.csv"), index=False)
+    json.dump(S, open(out("P4_summary.json"), "w"), indent=1, default=float)
 
     print(f"P4: {S['data']['firms']} firms, {S['data']['origins']} origins, {S['data']['markets']} markets, "
           f"{S['data']['cells']} cells; bill Rs {S['data']['today_bill_cr_per_yr']} cr/yr; k_r {S['data']['k_r']}; "

@@ -1,0 +1,11 @@
+code,name,market_type,road_alternative,basis,tag
+BDC,BDC,non-metro,direct,smoke,ASSUMED
+BNJ,BNJ,non-metro,direct,smoke,ASSUMED
+BT,BT,non-metro,direct,smoke,ASSUMED
+BWN,BWN,non-metro,direct,smoke,ASSUMED
+CED,CED,non-metro,direct,smoke,ASSUMED
+CSZ,CSZ,non-metro,direct,smoke,ASSUMED
+DGCW,DGCW,non-metro,direct,smoke,ASSUMED
+DGLE,DGLE,non-metro,direct,smoke,ASSUMED
+DHAE,DHAE,non-metro,direct,smoke,ASSUMED
+DKAE,DKAE,non-metro,direct,smoke,ASSUMED
