@@ -58,6 +58,33 @@ def wavg(x, w):
     return float(np.average(x, weights=w))
 
 
+def rail_cheaper_intervals(cx, rail_cheaper_at_start):
+    """P7R R3: lead intervals [from, to] (km) where rail is cheaper than road, from the ordered crossings
+    [(km, "rail cheaper beyond" | "road cheaper beyond"), ...]. from None = from the start of the lead grid;
+    to None = rail still cheaper at the end of the grid. Used where the curves cross more than once (coal)."""
+    iv, lo, cheaper = [], None, rail_cheaper_at_start
+    for km, kind in cx:
+        if kind == "rail cheaper beyond":
+            lo, cheaper = km, True
+        else:
+            iv.append([lo, km])
+            lo, cheaper = None, False
+    if cheaper:
+        iv.append([lo, None])
+    return iv
+
+
+def fmt_intervals(iv):
+    """Readable form of rail_cheaper_intervals(): '285-721 km', 'beyond 165 km', 'up to 96 km'."""
+    if not iv:
+        return "no lead"
+    part = []
+    for a, b in iv:
+        part.append("every lead" if a is None and b is None else f"up to {b:.0f} km" if a is None
+                    else f"beyond {a:.0f} km" if b is None else f"{a:.0f}-{b:.0f} km")
+    return " and ".join(part)
+
+
 def main():
     S1 = json.load(open(out("P1_summary.json")))
     g9 = S1["frozen_rule_v9"]["groups"]
@@ -87,12 +114,17 @@ def main():
     T = od.tonnes.sum()
 
     # ---------------------------------------------------------------- groups
-    stable = {}
+    stable, ivs = {}, {}
     for typ in MTYPES:
         r = be[(be.schedule == P1.SCHEDULE_BASE) & (be.truck == P1.CLASS_BASE) & (be.d_km == P1.D_BASE)
                & (be.market_type == typ)].iloc[0]
-        rc = [float(t.split(" ")[0]) for t in str(r.crossings_km).split(";") if "rail cheaper beyond" in t]
-        stable[typ] = rc[-1] if rc else None                    # last crossing: rail stays cheaper beyond it
+        cx = [(float(t.split(" ")[0]), t[t.index("(") + 1:t.rindex(")")]) for t in str(r.crossings_km).split(";")
+              if "cheaper beyond" in t]
+        # P7R R3: a single break-even only where the LAST crossing is to rail (rail stays cheaper beyond it);
+        # where road becomes cheaper again (coal), there is none and the rail-cheaper intervals are reported
+        stable[typ] = cx[-1][0] if cx and cx[-1][1] == "rail cheaper beyond" else None
+        start = cx[0][1] == "road cheaper beyond" if cx else bool(r.first_rail_cheaper_km == 0)
+        ivs[typ] = rail_cheaper_intervals(cx, start)
     grows = []
     gtype = {g[0]: g[1] for g in P1.GROUP_RULES}
     for gname in P1.GROUPS + ("all",):
@@ -143,7 +175,7 @@ def main():
             **(NT["v1_v2_finding"] or {}),
             near_parity_share={r.group: round(r.near_parity_share, 3) for r in groups.itertuples()},
             parity_band=NT["parity_band"]),
-        p1_note=NT["p1_note"].format(be=stable),
+        p1_note=NT["p1_note"].format(be=stable, iv={t: fmt_intervals(v) for t, v in ivs.items()}),
         setting=dict(d_km=S1["base"]["d_km"], city_rate=S1["base"]["city_rate"], transfer=H, W_a=round(W_a, 3),
                      W_b=round(W_b, 3), schedule=P1.SCHEDULE_BASE, truck=P1.CLASS_BASE, T1=NT["T1"]),
         population=dict(ods=len(od), markets=od.to.nunique(), tonnes_mt=round(T / 1e6, 3),
@@ -155,7 +187,8 @@ def main():
                 note="ends are the same for every OD in the base setting, so C1 holds where F <= ends, i.e. below the "
                      "lead given by the register freight fit"),
         c2=dict(break_even_lead_km={P2C["break_even_labels"][t]: stable[t] for t in MTYPES},
-                rail_cheaper_share={r.group: round(r.rail_cheaper_share, 3) for r in groups.itertuples()}),
+                rail_cheaper_share={r.group: round(r.rail_cheaper_share, 3) for r in groups.itertuples()},
+                rail_cheaper_intervals_km={P2C["break_even_labels"][t]: ivs[t] for t in MTYPES}),
         groups={r.group: dict(status=r.status, ods=r.ods, markets=r.markets, tonnes_mt=round(r.tonnes_mt, 3),
                               rail_minus_road_tw=round(r.rail_minus_road_tw, 1),
                               ends_over_line_haul_tw=round(r.ends_over_line_haul_tw, 3))

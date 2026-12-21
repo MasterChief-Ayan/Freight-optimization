@@ -257,7 +257,7 @@
     "note": "NCAER's own rail 1.96 lists GST (4.8 %) as a component, so it is not used here"
    },
    "previous_version": null,
-   "frozen_rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8)",
+   "frozen_rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8); V1 is NOT APPLICABLE for the power-station destinations (rail is not chosen against road on cost there: receiving infrastructure and volume, docs/P7R_PREREGISTRATION.md section 3); reported as context",
    "market_types_basis": "14 plants: a road delivery goes direct to the plant (inputs/coal_mtps14/market_type.csv, ASSUMED)"
   },
   "firm_name": "Damodar Valley Corporation (DVC), consignor of the largest MTPS pair"
@@ -271,7 +271,7 @@
    "model": "P1 base of the coal case (inputs/coal_mtps14.json; P7 step B)",
    "v1_v2_finding": null,
    "parity_band": "|rail - road| <= 15 % of the road cost (cement reading aid E13, kept for comparison)",
-   "p1_note": "Coal case: groups whose V1 fails are directions only; direct road break-even (last crossing, rail cheaper beyond) {be[non-metro]} km",
+   "p1_note": "Coal case: road and V1 are NOT APPLICABLE for the power-station destinations (consignee DVC or NTPC: rakes unloaded by track hoppers / wagon tipplers, no road receipt in CEA's design criteria, several rakes a day; docs/P7R_PREREGISTRATION.md section 3); elsewhere road is context only (direction). Rail cheaper than direct road only at {iv[non-metro]}; single break-even (last crossing to rail): {be[non-metro]}",
    "T1": "0 (ASSUMED: mine-to-siding first mile common to both modes)"
   }
  },
@@ -370,7 +370,7 @@
   "notes": {
    "preregistration": "docs/P7_PREREGISTRATION.md section 8 (P7 step B, coal)",
    "post_run": "none (P7 coal run; P4 post-run additions of cement run as part of the method)",
-   "mode_choice": "M: rail or road on each arc; road shifts are directions only (road-only end handling ASSUMED)",
+   "mode_choice": "M: rail or road on each arc: CONTEXT ONLY. Road is NOT APPLICABLE for the power-station destinations (docs/P7R_PREREGISTRATION.md section 3); the main coal result is rail only (R); road-only end handling ASSUMED",
    "robust_reading": "flow ranges over all optimal solutions as reported (max_range_width_t per run); a wide range means the optimum is not unique",
    "origin_capacity_base": "cap[f,o] = tonnes firm f loaded at origin o for the 14 plants, Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for them: mine capacity and coal for other consumers are not in the cluster",
    "dest_cap_reading": "non-binding by construction: each plant's demand is fixed at today's tonnes, which never exceed peak monthly tonnes x months",
@@ -416,6 +416,7 @@
   "cal_lambda": 0.5,
   "step": 0.5,
   "l_max": 12,
+  "shunting_locos": 2,
   "idle_range": [
    0.0,
    6000.0
@@ -430,7 +431,8 @@
   ],
   "f2_pair": null,
   "notes": {
-   "preregistration": "docs/P7_PREREGISTRATION.md section 8 (P7 step B: plant-siding profile, mechanised 900 t/h, no switching)"
+   "preregistration": "docs/P7_PREREGISTRATION.md section 8 (P7 step B: plant-siding profile, mechanised 900 t/h, no switching)",
+   "shunting_locos": "2 (ASSUMED): the smallest count that the P7 post-stop diagnostic (results/part2_coal_mtps14/P7_diag_p5_capacity.csv) showed to keep 12 lines stable at 14.0 rakes/day, above MTPS's busiest month (13.67); chosen knowing that diagnostic; no source on loco counts opened (docs/P7R_PREREGISTRATION.md section 1)"
   }
  },
  "layers": [

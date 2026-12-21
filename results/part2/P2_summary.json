@@ -53,6 +53,24 @@
    "non-metro >= 300 km": 1.0,
    "non-metro < 300 km": 0.586,
    "all": 0.845
+  },
+  "rail_cheaper_intervals_km": {
+   "Kolkata (via depot)": [
+    [
+     27.0,
+     null
+    ]
+   ],
+   "non-metro (direct)": [
+    [
+     95.0,
+     96.0
+    ],
+    [
+     165.0,
+     null
+    ]
+   ]
   }
  },
  "groups": {

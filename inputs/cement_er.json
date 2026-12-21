@@ -460,6 +460,7 @@
   "cal_lambda": 0.5,
   "step": 0.05,
   "l_max": 6,
+  "shunting_locos": 1,
   "idle_range": [
    0.0,
    6000.0
@@ -477,7 +478,8 @@
    "SPGJ"
   ],
   "notes": {
-   "preregistration": "docs/P5_PREREGISTRATION.md (frozen 1dbea9f; notes c9f2eb6)"
+   "preregistration": "docs/P5_PREREGISTRATION.md (frozen 1dbea9f; notes c9f2eb6)",
+   "shunting_locos": "1: the rtsim default (ResourceConfig.shunting_locos) used in every cement run so far (RTSIM); P7R R1 made it an input"
   }
  },
  "p6": {
@@ -920,7 +922,7 @@
   "p4b.dates": "date-aware rule: a synthetic code that changes group mid-window gives two periods; in this window no merged code changes group between its first and last RR, so one period",
   "p4b.tariff": "tariff: the class-140A rate applied in the register depends on distance only (2022-26); the 31 FOIS slabs (1-1,400 km) equal the applied rates; V-T1, weight and surcharge ratios and both MAPEs recomputed; reliability label follows the rule",
   "p5.calibration": "calibration: the unloading rate in 300-350 t/h closest to E23's 16:37 h midpoint is the one used; its detention lies in E23's 14:34-18:40 h band (calibration, not validation)",
-  "p4.ranges": "addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs < Rs 100 (tolerance): the optimum is unique in practice"
+  "p4.ranges": "addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs no more than the LP tolerance (1e-9 x optimum, + 0.1 %): the optimum is unique in practice"
  },
  "check_titles": {
   "P1": "Part II - P1 door-to-door cost JBCT -> CED, validation V1/V2, LOMO, stress (part2/p1_jbct_ced.py)",

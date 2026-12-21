@@ -441,6 +441,7 @@
   "cal_lambda": 0.5,
   "step": 0.25,
   "l_max": 8,
+  "shunting_locos": 1,
   "idle_range": [
    0.0,
    6000.0
@@ -455,7 +456,8 @@
   ],
   "f2_pair": null,
   "notes": {
-   "preregistration": "docs/P5_PREREGISTRATION.md (frozen 1dbea9f; notes c9f2eb6)"
+   "preregistration": "docs/P5_PREREGISTRATION.md (frozen 1dbea9f; notes c9f2eb6)",
+   "shunting_locos": "1: as cement (smoke test only)"
   }
  },
  "p6": {
