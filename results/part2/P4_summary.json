@@ -1,0 +1,166 @@
+{
+ "layer": "P4",
+ "preregistration": "docs/P4_PREREGISTRATION.md (draft af2a3ab, frozen 6f4d051; claim ledger v14)",
+ "data": {
+  "cement_mt": 26.905,
+  "firms": 24,
+  "origins": 66,
+  "markets": 27,
+  "cells": 195,
+  "today_bill_cr": 2014.4,
+  "today_bill_cr_per_yr": 431.7,
+  "years": 4.6667,
+  "k_r": {
+   "p10": 1.1507,
+   "p50": 1.2817,
+   "p90": 1.6868
+  },
+  "arcs": {
+   "OBS": {
+    "system": 427,
+    "within_firm": 505,
+    "within_firm_est": 0
+   },
+   "EST-p10": {
+    "system": 1019,
+    "within_firm": 814,
+    "within_firm_est": 309
+   },
+   "EST-p50": {
+    "system": 1019,
+    "within_firm": 814,
+    "within_firm_est": 309
+   },
+   "EST-p90": {
+    "system": 1019,
+    "within_firm": 814,
+    "within_firm_est": 309
+   }
+  },
+  "p2_reproduction_max_error_rs_t": 5.000001692678779e-07
+ },
+ "main": {
+  "run": "W, R, OBS, h = 0",
+  "saving_cr": 58.28,
+  "saving_cr_per_yr": 12.49,
+  "saving_pct_of_bill": 2.893,
+  "saving_rs_per_t": 21.66,
+  "tonnes_moved_mt": 8.849,
+  "road_mt": 0.0,
+  "rail_tkm_change_pct": -1.51,
+  "top5_share": 2.446
+ },
+ "benchmark": {
+  "run": "S, R, OBS, h = 0",
+  "saving_cr": 177.06,
+  "saving_cr_per_yr": 37.94,
+  "saving_pct_of_bill": 8.79,
+  "saving_rs_per_t": 65.81,
+  "tonnes_moved_mt": 20.275,
+  "road_mt": 0.0,
+  "rail_tkm_change_pct": -2.68,
+  "top5_share": 2.475
+ },
+ "gap": {
+  "G_cr_per_yr": 25.45,
+  "G_pct_of_bill": 5.897,
+  "G_over_S": 0.671
+ },
+ "c3": {
+  "decision": "WEAKENED",
+  "kendall_tau_vs_obs": {
+   "EST-p10": 0.6347947066816062,
+   "EST-p50": 0.6998542122237651,
+   "EST-p90": 0.9592119553362485
+  },
+  "min_tau": 0.6348,
+  "est_p50_saving_pct": 3.409,
+  "rule": "SUPPORTED if saving_W >= 1 % of the bill, top-5 markets >= 50 % of it and min tau >= 0.7; DROPPED if < 0.25 % in OBS and EST-p50, or min tau < 0.5; WEAKENED otherwise; if W < 1 % but G >= 1 % of the bill, WEAKENED and the finding moves to C5"
+ },
+ "ranges": {
+  "W_R": {
+   "OBS h=0%": 2.893,
+   "OBS h=10%": 9.995,
+   "OBS h=25%": 17.33,
+   "EST-p10 h=0%": 4.264,
+   "EST-p10 h=10%": 11.155,
+   "EST-p10 h=25%": 18.111,
+   "EST-p50 h=0%": 3.409,
+   "EST-p50 h=10%": 10.41,
+   "EST-p50 h=25%": 17.567,
+   "EST-p90 h=0%": 2.925,
+   "EST-p90 h=10%": 10.046,
+   "EST-p90 h=25%": 17.379
+  },
+  "S_R": {
+   "OBS h=0%": 8.79,
+   "OBS h=10%": 24.457,
+   "OBS h=25%": 37.516,
+   "EST-p10 h=0%": 11.408,
+   "EST-p10 h=10%": 25.922,
+   "EST-p10 h=25%": 38.697,
+   "EST-p50 h=0%": 9.497,
+   "EST-p50 h=10%": 24.996,
+   "EST-p50 h=25%": 38.017,
+   "EST-p90 h=0%": 8.854,
+   "EST-p90 h=10%": 24.509,
+   "EST-p90 h=25%": 37.583
+  }
+ },
+ "R_schedule_free": {
+  "note": "rail cost on every arc computed with the East and with the National model",
+  "max_abs_diff_rs_t": 0.0
+ },
+ "mode_choice": {
+  "note": "M: rail or road on each arc; road shifts in the non-metro < 300 km group are directions only",
+  "W_OBS_h0": {
+   "East": {
+    "saving_cr": 131.26,
+    "saving_cr_per_yr": 28.13,
+    "saving_pct_of_bill": 6.516,
+    "saving_rs_per_t": 48.79,
+    "tonnes_moved_mt": 11.454,
+    "road_mt": 5.629,
+    "rail_tkm_change_pct": -7.86,
+    "top5_share": 1.233
+   },
+   "National": {
+    "saving_cr": 179.37,
+    "saving_cr_per_yr": 38.44,
+    "saving_pct_of_bill": 8.904,
+    "saving_rs_per_t": 66.67,
+    "tonnes_moved_mt": 15.591,
+    "road_mt": 10.116,
+    "rail_tkm_change_pct": -18.36,
+    "top5_share": 0.942
+   }
+  },
+  "headline_saving_range_cr_per_yr": [
+   28.13,
+   38.44
+  ],
+  "extra_over_R_cr_per_yr": {
+   "East": 15.64,
+   "National": 25.95
+  },
+  "robust_reassigned_mt": 10.292,
+  "robust_by_mode_mt": {
+   "rail": 5.132,
+   "road": 5.16
+  },
+  "robust_by_group_mt": {
+   "Kolkata": 1.361,
+   "non-metro < 300 km": 5.272,
+   "non-metro >= 300 km": 3.659
+  }
+ },
+ "tiny_case": {
+  "x": [
+   10.0,
+   0.0,
+   -0.0,
+   10.0
+  ],
+  "optimum": 40.0
+ }
+}

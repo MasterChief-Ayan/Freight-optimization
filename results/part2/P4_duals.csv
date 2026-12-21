@@ -1,0 +1,365 @@
+scope,constraint,key,rhs_t,dual_rs_per_t
+W,demand,"('ACC', 'BDC')",198025.7,1843.4317
+W,demand,"('ACC', 'CED')",720810.9,1822.5921
+W,demand,"('ACC', 'CSZ')",35299.0,2001.8942
+W,demand,"('ACC', 'DKAE')",477348.7,1832.281
+W,demand,"('ACC', 'DMSJ')",312081.3,2005.6799
+W,demand,"('ACC', 'JSME')",43972.4,1790.2659
+W,demand,"('ACC', 'KNJ')",134483.6,1946.3064
+W,demand,"('ACC', 'MLDT')",62916.9,2008.508
+W,demand,"('ACC', 'MUG')",16206.1,1915.7919
+W,demand,"('ACC', 'NACC')",177138.9,1826.3719
+W,demand,"('ACC', 'SBGG')",4191.0,2074.5196
+W,demand,"('ACC', 'SGV')",39736.0,2087.7917
+W,demand,"('ACC', 'SPGJ')",8301.4,1880.8959
+W,demand,"('ACC', 'TKLE')",430681.3,1964.4268
+W,demand,"('ACCS', 'DMSJ')",390.8,988.8017
+W,demand,"('ACCS', 'TKLE')",195.4,947.5486
+W,demand,"('AMBC', 'BWN')",37354.4,1726.0919
+W,demand,"('AMBC', 'CED')",241979.7,1606.687
+W,demand,"('AMBC', 'CSZ')",234645.9,1860.3904
+W,demand,"('AMBC', 'DKAE')",31643.3,1611.7423
+W,demand,"('AMBC', 'DMSJ')",69276.9,1917.8451
+W,demand,"('AMBC', 'JSME')",35577.2,1700.4322
+W,demand,"('AMBC', 'KNJ')",234422.2,1813.5829
+W,demand,"('AMBC', 'MDP')",11934.0,1507.1153
+W,demand,"('AMBC', 'MLDT')",87343.2,1764.1263
+W,demand,"('AMBC', 'MUG')",1383.9,2364.5183
+W,demand,"('AMBC', 'NACC')",147373.2,1653.0077
+W,demand,"('AMBC', 'RNG')",137441.8,1526.4282
+W,demand,"('AMBC', 'SGV')",593065.8,1905.9939
+W,demand,"('AMBC', 'SNT')",81664.7,1771.8114
+W,demand,"('AMBC', 'TKLE')",219550.5,1869.2386
+W,demand,"('BRLC', 'BWN')",5388.8,1690.9885
+W,demand,"('BRLC', 'CED')",262861.9,1882.3001
+W,demand,"('BRLC', 'CSZ')",85032.1,1960.1461
+W,demand,"('BRLC', 'DGCW')",3979.9,1617.8924
+W,demand,"('BRLC', 'DGLE')",40558.3,1931.5071
+W,demand,"('BRLC', 'DKAE')",258067.8,1783.5797
+W,demand,"('BRLC', 'KNJ')",294517.1,1918.4661
+W,demand,"('BRLC', 'MLDT')",382380.6,1958.0641
+W,demand,"('BRLC', 'MUG')",20135.4,1777.8633
+W,demand,"('BRLC', 'SGV')",107978.7,1950.331
+W,demand,"('BRLC', 'SNT')",80425.6,1689.7483
+W,demand,"('BRLC', 'TKLE')",22934.7,1721.3367
+W,demand,"('CCC', 'BWN')",1054.4,2868.329
+W,demand,"('CCC', 'DKAE')",108227.8,2561.0903
+W,demand,"('DALM', 'BWN')",32431.4,1950.0043
+W,demand,"('DALM', 'CED')",64511.4,2055.3136
+W,demand,"('DALM', 'CSZ')",15132.8,2143.9216
+W,demand,"('DALM', 'DGLE')",771.0,2195.2471
+W,demand,"('DALM', 'DKAE')",23728.5,2017.0628
+W,demand,"('DALM', 'JSME')",2743.8,1894.2313
+W,demand,"('DALM', 'KNJ')",105540.2,2159.2358
+W,demand,"('DALM', 'MHUR')",1381.3,1995.5316
+W,demand,"('DALM', 'MLDT')",417526.6,2247.0929
+W,demand,"('DALM', 'MUG')",28165.2,1994.4779
+W,demand,"('DALM', 'NACC')",58028.9,2061.5963
+W,demand,"('DALM', 'RNG')",6668.5,1806.7664
+W,demand,"('DALM', 'SBGG')",10314.3,2231.5097
+W,demand,"('DALM', 'SGV')",170601.5,2169.6396
+W,demand,"('DALM', 'SNT')",8226.3,2198.5596
+W,demand,"('DALM', 'TAK')",9831.1,2190.3903
+W,demand,"('DALM', 'TKLE')",132900.0,2156.0734
+W,demand,"('DCMT', 'CSZ')",5487.6,960.228
+W,demand,"('DCMT', 'KNJ')",3990.0,858.0011
+W,demand,"('DCMT', 'MLDT')",23892.6,895.673
+W,demand,"('DCMT', 'SGV')",8187.0,984.011
+W,demand,"('DCNL', 'DKAE')",10677.6,1978.5211
+W,demand,"('DCNL', 'MLDT')",1984.0,1403.7313
+W,demand,"('DCNL', 'RNG')",5376.0,1906.4962
+W,demand,"('DCNL', 'TKLE')",2688.0,1729.9511
+W,demand,"('EMAC', 'BT')",790.8,1725.8209
+W,demand,"('EMAC', 'BWN')",2740.0,1635.8436
+W,demand,"('EMAC', 'CED')",114036.2,1675.6897
+W,demand,"('EMAC', 'CSZ')",54461.4,1865.4755
+W,demand,"('EMAC', 'DGLE')",43266.5,1878.8095
+W,demand,"('EMAC', 'DKAE')",181263.3,1630.0485
+W,demand,"('EMAC', 'DMSJ')",61358.3,1978.2889
+W,demand,"('EMAC', 'JSME')",21557.7,1702.9826
+W,demand,"('EMAC', 'KNJ')",108401.1,1785.4457
+W,demand,"('EMAC', 'MLDT')",288253.3,1866.2694
+W,demand,"('EMAC', 'NACC')",48651.8,1668.9524
+W,demand,"('EMAC', 'PCLS')",722.3,1896.9741
+W,demand,"('EMAC', 'RNG')",123813.2,1528.9143
+W,demand,"('EMAC', 'SGV')",437630.8,1846.9562
+W,demand,"('EMAC', 'SNT')",167971.6,1621.1667
+W,demand,"('EMAC', 'TKLE')",88781.0,1897.4741
+W,demand,"('ICML', 'BWN')",34879.3,2536.1593
+W,demand,"('ICML', 'DKAE')",261901.7,2350.0885
+W,demand,"('ICML', 'JSME')",4458.0,2586.6113
+W,demand,"('ICML', 'RNG')",2764.2,2612.3234
+W,demand,"('ICML', 'TKLE')",5515.0,3235.8927
+W,demand,"('JKC', 'TKLE')",7866.4,2440.6764
+W,demand,"('JSCL', 'BDC')",7985.4,791.5946
+W,demand,"('JSCL', 'CED')",259064.8,805.6333
+W,demand,"('JSCL', 'CSZ')",44755.4,1059.8131
+W,demand,"('JSCL', 'DKAE')",22794.7,727.7637
+W,demand,"('JSCL', 'DMSJ')",5330.1,1201.6979
+W,demand,"('JSCL', 'KNJ')",87057.4,917.8641
+W,demand,"('JSCL', 'MLDT')",78994.9,1171.69
+W,demand,"('JSCL', 'MUG')",142382.9,875.0268
+W,demand,"('JSCL', 'NACC')",115639.8,800.7827
+W,demand,"('JSCL', 'SGV')",8084.6,968.5753
+W,demand,"('JSCL', 'TKLE')",1383.9,1177.4769
+W,demand,"('JSPK', 'CED')",2761.6,1337.3413
+W,demand,"('JSPL', 'CED')",11064.0,1456.0443
+W,demand,"('MHIL', 'DKAE')",8189.6,2521.8923
+W,demand,"('NVCL', 'BDC')",72314.5,1532.6805
+W,demand,"('NVCL', 'BT')",6318.6,1582.9687
+W,demand,"('NVCL', 'BWN')",626404.1,1537.1944
+W,demand,"('NVCL', 'CED')",2062676.0,1529.4461
+W,demand,"('NVCL', 'CSZ')",51671.9,1724.3232
+W,demand,"('NVCL', 'DGLE')",16369.4,1733.1888
+W,demand,"('NVCL', 'DKAE')",480140.7,1569.6237
+W,demand,"('NVCL', 'DMSJ')",107062.8,1787.4631
+W,demand,"('NVCL', 'GZM')",2746.8,1713.7695
+W,demand,"('NVCL', 'JSME')",182384.3,1551.4577
+W,demand,"('NVCL', 'KNJ')",312770.2,1671.1819
+W,demand,"('NVCL', 'MDP')",2549.2,1554.9345
+W,demand,"('NVCL', 'MLDT')",313166.6,1746.7021
+W,demand,"('NVCL', 'MUG')",18390.8,1616.7855
+W,demand,"('NVCL', 'NACC')",921090.0,1570.7868
+W,demand,"('NVCL', 'PCLS')",1054.4,1763.8961
+W,demand,"('NVCL', 'RNG')",313669.5,1427.9141
+W,demand,"('NVCL', 'SBGG')",8156.5,1697.4675
+W,demand,"('NVCL', 'SGV')",488862.5,1749.7555
+W,demand,"('NVCL', 'SNT')",137471.9,1512.751
+W,demand,"('NVCL', 'TKLE')",176792.3,1755.9829
+W,demand,"('PNCL', 'DKAE')",19136.0,2185.211
+W,demand,"('PRC', 'JSME')",5316.6,1551.8348
+W,demand,"('PRC', 'TKLE')",40453.6,1699.9537
+W,demand,"('RAMC', 'BWN')",21540.0,2718.6683
+W,demand,"('RAMC', 'CED')",179527.2,2595.1018
+W,demand,"('RAMC', 'CSZ')",126210.9,2909.8382
+W,demand,"('RAMC', 'DKAE')",691478.2,2564.466
+W,demand,"('RAMC', 'JSME')",49065.7,2763.641
+W,demand,"('RAMC', 'KNJ')",87303.5,2752.7481
+W,demand,"('RAMC', 'MLDT')",226193.9,3014.7344
+W,demand,"('RAMC', 'NACC')",93023.0,2617.8203
+W,demand,"('RAMC', 'RNG')",131458.6,2567.7654
+W,demand,"('RAMC', 'SGV')",25217.7,2895.2888
+W,demand,"('RAMC', 'SNT')",39435.9,2777.9149
+W,demand,"('RAMC', 'TKLE')",5187.0,2751.6716
+W,demand,"('RECC', 'DKAE')",17264.0,2197.1153
+W,demand,"('RECC', 'MDP')",4338.1,1717.0114
+W,demand,"('RECC', 'MLDT')",10052.3,2036.3629
+W,demand,"('RECC', 'RNG')",1383.9,1852.0993
+W,demand,"('RECC', 'TKLE')",24250.5,1759.4407
+W,demand,"('SCG', 'MLDT')",636.0,1254.6928
+W,demand,"('SPCV', 'CED')",28514.3,960.0646
+W,demand,"('SPCV', 'CSZ')",20184.8,952.6568
+W,demand,"('SPCV', 'DGLE')",15022.6,973.1943
+W,demand,"('SPCV', 'DKAE')",9366.8,916.9787
+W,demand,"('SPCV', 'KNJ')",7516.2,956.012
+W,demand,"('SPCV', 'MLDT')",45691.2,998.9257
+W,demand,"('SPCV', 'MUG')",7917.4,942.1988
+W,demand,"('SPCV', 'NACC')",2571.4,3389.4955
+W,demand,"('SPCV', 'SGV')",31007.1,961.1627
+W,demand,"('SPCV', 'TKLE')",9619.6,953.3323
+W,demand,"('SREE', 'BWN')",61202.5,1653.2989
+W,demand,"('SREE', 'CED')",181334.7,1745.3341
+W,demand,"('SREE', 'CSZ')",186685.4,1895.847
+W,demand,"('SREE', 'DGLE')",17511.8,1867.0786
+W,demand,"('SREE', 'DKAE')",94294.0,1697.4262
+W,demand,"('SREE', 'JSME')",15177.9,1726.1912
+W,demand,"('SREE', 'KNJ')",34452.0,1859.7291
+W,demand,"('SREE', 'MLDT')",219150.3,1886.7522
+W,demand,"('SREE', 'MUG')",69895.7,1779.8468
+W,demand,"('SREE', 'NACC')",37646.9,1739.9395
+W,demand,"('SREE', 'PCLS')",1650.0,1894.5784
+W,demand,"('SREE', 'RNG')",51243.0,1548.17
+W,demand,"('SREE', 'SGV')",62568.6,1937.032
+W,demand,"('SREE', 'SNT')",33924.8,1649.6666
+W,demand,"('SREE', 'TKLE')",301446.0,1888.0877
+W,demand,"('UTCL', 'BNJ')",43005.0,2689.475
+W,demand,"('UTCL', 'BWN')",146674.8,2452.8301
+W,demand,"('UTCL', 'CED')",639607.2,2594.4744
+W,demand,"('UTCL', 'CSZ')",95056.7,2455.8899
+W,demand,"('UTCL', 'DGLE')",13034.0,2459.1854
+W,demand,"('UTCL', 'DHAE')",2724.8,2594.125
+W,demand,"('UTCL', 'DKAE')",982161.1,2565.9373
+W,demand,"('UTCL', 'DMSJ')",99722.0,2611.2706
+W,demand,"('UTCL', 'GZM')",4789.7,2530.9784
+W,demand,"('UTCL', 'JSME')",274576.1,2473.3734
+W,demand,"('UTCL', 'KNJ')",355864.3,2721.5572
+W,demand,"('UTCL', 'MDP')",7382.1,2535.2724
+W,demand,"('UTCL', 'MHUR')",104516.0,2602.0519
+W,demand,"('UTCL', 'MLDT')",615445.0,2523.7532
+W,demand,"('UTCL', 'NACC')",694459.8,2599.6007
+W,demand,"('UTCL', 'PCLS')",61251.0,2650.7648
+W,demand,"('UTCL', 'RNG')",51323.1,2296.6473
+W,demand,"('UTCL', 'SBGG')",278157.8,2595.1377
+W,demand,"('UTCL', 'SGV')",84026.3,2640.353
+W,demand,"('UTCL', 'SNT')",506506.3,2513.8651
+W,demand,"('UTCL', 'SPGJ')",158639.9,2590.0197
+W,demand,"('UTCL', 'TKLE')",1532597.9,2727.1247
+W,origin cap,"('ACC', 'ACCJ')",499653.0,-760.931
+W,origin cap,"('ACC', 'ACSY')",1368.9,-1287.9486
+W,origin cap,"('ACC', 'CFDS')",227553.2,-383.98
+W,origin cap,"('ACC', 'JCWS')",1300210.5,-0.0
+W,origin cap,"('ACC', 'JQSG')",12673.3,-113.037
+W,origin cap,"('ACC', 'KMK')",6107.1,-219.1654
+W,origin cap,"('ACC', 'NACC')",4060.0,-1264.5699
+W,origin cap,"('ACC', 'SNFC')",609567.2,-1016.8782
+W,origin cap,"('ACCS', 'SNFC')",586.2,-0.0
+W,origin cap,"('AMBC', 'ACSY')",1146530.6,-1067.4099
+W,origin cap,"('AMBC', 'MRLB')",565642.7,-0.0
+W,origin cap,"('AMBC', 'PACT')",452483.4,-1227.6791
+W,origin cap,"('BRLC', 'BCSW')",28175.5,-0.0
+W,origin cap,"('BRLC', 'DGCW')",1534713.5,-1075.881
+W,origin cap,"('BRLC', 'DKAE')",1371.9,-1273.5267
+W,origin cap,"('CCC', 'CCTC')",109282.2,-0.0
+W,origin cap,"('DALM', 'CDGR')",1962.0,-1148.1438
+W,origin cap,"('DALM', 'JRCT')",2740.8,-0.0
+W,origin cap,"('DALM', 'MOCL')",179377.6,-1254.7334
+W,origin cap,"('DALM', 'OCIG')",533682.6,-841.0895
+W,origin cap,"('DALM', 'PBJT')",351563.8,-1133.8918
+W,origin cap,"('DALM', 'PKU')",19176.0,-1427.0128
+W,origin cap,"('DCMT', 'DCSM')",41557.2,-0.0
+W,origin cap,"('DCNL', 'LKA')",20725.6,-0.0
+W,origin cap,"('EMAC', 'BYT')",109980.7,-0.0
+W,origin cap,"('EMAC', 'JJKR')",13230.5,-529.2334
+W,origin cap,"('EMAC', 'LIPL')",13757.5,-260.1275
+W,origin cap,"('EMAC', 'NVGJ')",198216.0,-588.4647
+W,origin cap,"('EMAC', 'PCPN')",192123.9,-119.5673
+W,origin cap,"('EMAC', 'PECP')",1099821.2,-982.662
+W,origin cap,"('EMAC', 'PMLR')",116569.5,-987.3007
+W,origin cap,"('ICML', 'ICLV')",309518.2,-0.0
+W,origin cap,"('JKC', 'JKCG')",7866.4,-0.0
+W,origin cap,"('JSCL', 'JSJB')",773473.9,-0.0
+W,origin cap,"('JSPK', 'JSPK')",2761.6,-0.0
+W,origin cap,"('JSPL', 'JSLK')",11064.0,-0.0
+W,origin cap,"('MHIL', 'MMHM')",8189.6,-0.0
+W,origin cap,"('NVCL', 'CED')",1898.1,-988.7736
+W,origin cap,"('NVCL', 'DGLE')",659.0,-1214.7834
+W,origin cap,"('NVCL', 'JBCT')",5385488.6,-609.5438
+W,origin cap,"('NVCL', 'LIPL')",57356.9,-108.6026
+W,origin cap,"('NVCL', 'PCPN')",38988.5,-0.0
+W,origin cap,"('NVCL', 'PECP')",384970.1,-922.2372
+W,origin cap,"('NVCL', 'PMLR')",431326.9,-888.6515
+W,origin cap,"('NVCL', 'SBGG')",1374.9,-1061.1897
+W,origin cap,"('PNCL', 'MPJP')",19136.0,-0.0
+W,origin cap,"('PRC', 'PCIH')",45770.2,-0.0
+W,origin cap,"('RAMC', 'MRCJ')",575384.3,-0.0
+W,origin cap,"('RAMC', 'MRCN')",35632.3,-819.424
+W,origin cap,"('RAMC', 'RCLH')",265188.3,-1511.7522
+W,origin cap,"('RAMC', 'RCLM')",799436.7,-1978.5042
+W,origin cap,"('RECC', 'RCPB')",57288.8,-0.0
+W,origin cap,"('SCG', 'STAR')",636.0,-0.0
+W,origin cap,"('SPCV', 'SCGR')",177411.4,-0.0
+W,origin cap,"('SREE', 'AUBR')",9023.8,-862.6869
+W,origin cap,"('SREE', 'BYT')",12042.8,-19.2557
+W,origin cap,"('SREE', 'PSMM')",1321104.2,-741.3371
+W,origin cap,"('SREE', 'RHIH')",24673.5,-0.0
+W,origin cap,"('SREE', 'SCGR')",1339.3,-975.8693
+W,origin cap,"('UTCL', 'ICLV')",16608.6,-215.8488
+W,origin cap,"('UTCL', 'MCCS')",1343947.8,-1912.7451
+W,origin cap,"('UTCL', 'MGCH')",664855.7,-835.4327
+W,origin cap,"('UTCL', 'MLTC')",669309.2,-1891.3935
+W,origin cap,"('UTCL', 'MUCL')",171159.7,-2056.3183
+W,origin cap,"('UTCL', 'PKU')",2961.0,-1966.1736
+W,origin cap,"('UTCL', 'PVIT')",2746.8,-14.9552
+W,origin cap,"('UTCL', 'UCLB')",29527.7,-1276.4843
+W,origin cap,"('UTCL', 'UCLG')",2730.0,-234.8962
+W,origin cap,"('UTCL', 'UCLH')",845989.2,-828.966
+W,origin cap,"('UTCL', 'UCLM')",328278.2,-954.7774
+W,origin cap,"('UTCL', 'UCLT')",13845.4,-1030.7824
+W,origin cap,"('UTCL', 'UCPD')",845019.0,-1848.5718
+W,origin cap,"('UTCL', 'UCSD')",1370150.9,-1257.3512
+W,origin cap,"('UTCL', 'UTCB')",23433.4,-798.7784
+W,origin cap,"('UTCL', 'UTCG')",325631.9,-200.3047
+W,origin cap,"('UTCL', 'UTCR')",95326.4,-0.0
+S,demand,BDC,278325.6,2528.9941
+S,demand,BNJ,43005.0,2703.5975
+S,demand,BT,7109.4,2617.0231
+S,demand,BWN,969669.7,2545.7104
+S,demand,CED,4768749.9,2563.5005
+S,demand,CSZ,954623.9,2712.4654
+S,demand,DGCW,3979.9,2679.447
+S,demand,DGLE,146533.6,2715.7609
+S,demand,DHAE,2724.8,2615.8237
+S,demand,DKAE,3677683.8,2565.9373
+S,demand,DMSJ,655222.2,2677.2041
+S,demand,GZM,7536.5,2726.478
+S,demand,JSME,634829.7,2585.5121
+S,demand,KNJ,1766317.8,2705.2363
+S,demand,MDP,26203.4,2446.5464
+S,demand,MHUR,105897.3,2660.4637
+S,demand,MLDT,2773627.4,2780.3287
+S,demand,MUG,304477.4,2630.6851
+S,demand,NACC,2295623.7,2604.8412
+S,demand,PCLS,64677.7,2789.382
+S,demand,RNG,825141.8,2442.9736
+S,demand,SBGG,300819.6,2731.5219
+S,demand,SGV,2056966.6,2782.845
+S,demand,SNT,1055627.1,2544.4702
+S,demand,SPGJ,166941.3,2611.7184
+S,demand,TAK,9831.1,2881.6711
+S,demand,TKLE,3002843.1,2782.8913
+S,origin cap,ACCJ,499653.0,-1539.4003
+S,origin cap,ACSY,1147899.5,-2024.2234
+S,origin cap,AUBR,9023.8,-1757.4905
+S,origin cap,BCSW,28175.5,-1061.5546
+S,origin cap,BYT,122023.5,-914.0593
+S,origin cap,CCTC,109282.2,-4.847
+S,origin cap,CDGR,1962.0,-1694.1443
+S,origin cap,CED,1898.1,-1985.0872
+S,origin cap,CFDS,227553.2,-1162.4493
+S,origin cap,DCSM,41557.2,-1884.6557
+S,origin cap,DGCW,1534713.5,-1930.6029
+S,origin cap,DGLE,659.0,-2248.41
+S,origin cap,DKAE,1371.9,-1954.7271
+S,origin cap,ICLV,326126.8,-215.8488
+S,origin cap,JBCT,5385488.6,-1643.5982
+S,origin cap,JCWS,1300210.5,-758.7665
+S,origin cap,JJKR,13230.5,-1449.024
+S,origin cap,JKCG,7866.4,-342.2149
+S,origin cap,JQSG,12673.3,-931.5015
+S,origin cap,JRCT,2740.8,-548.8745
+S,origin cap,JSJB,773473.9,-1838.1736
+S,origin cap,JSLK,11064.0,-1107.4562
+S,origin cap,JSPK,2761.6,-1226.1592
+S,origin cap,KMK,6107.1,-960.0738
+S,origin cap,LIPL,71114.4,-1142.657
+S,origin cap,LKA,20725.6,-1376.5974
+S,origin cap,MCCS,1343947.8,-2169.3206
+S,origin cap,MGCH,664855.7,-971.4579
+S,origin cap,MLTC,669309.2,-1913.0922
+S,origin cap,MMHM,8189.6,-44.045
+S,origin cap,MOCL,179377.6,-1831.7606
+S,origin cap,MPJP,19136.0,-380.7263
+S,origin cap,MRCJ,575384.3,-31.2197
+S,origin cap,MRCN,35632.3,-820.8953
+S,origin cap,MRLB,565642.7,-939.4311
+S,origin cap,MUCL,171159.7,-2061.5588
+S,origin cap,NACC,4060.0,-2005.4783
+S,origin cap,NVGJ,198216.0,-1524.3535
+S,origin cap,OCIG,533682.6,-1477.2967
+S,origin cap,PACT,452483.4,-2243.8815
+S,origin cap,PBJT,351563.8,-1825.1726
+S,origin cap,PCIH,45770.2,-1082.9376
+S,origin cap,PCPN,231112.4,-1033.6266
+S,origin cap,PECP,1484791.3,-1918.5508
+S,origin cap,PKU,22137.0,-1935.1997
+S,origin cap,PMLR,547896.4,-1901.36
+S,origin cap,PSMM,1321104.2,-1636.1407
+S,origin cap,PVIT,2746.8,-151.3394
+S,origin cap,RCLH,265188.3,-1498.7731
+S,origin cap,RCLM,799436.7,-1979.9755
+S,origin cap,RCPB,57288.8,-1023.4506
+S,origin cap,RHIH,24673.5,-894.8036
+S,origin cap,SBGG,1374.9,-2094.8163
+S,origin cap,SCGR,178750.7,-1829.559
+S,origin cap,SNFC,610153.4,-1835.3427
+S,origin cap,STAR,636.0,-1525.6359
+S,origin cap,UCLB,29527.7,-1332.2509
+S,origin cap,UCLG,2730.0,-234.8962
+S,origin cap,UCLH,845989.2,-987.9091
+S,origin cap,UCLM,328278.2,-1020.7109
+S,origin cap,UCLT,13845.4,-1086.549
+S,origin cap,UCPD,845019.0,-1904.3384
+S,origin cap,UCSD,1370150.9,-1315.763
+S,origin cap,UTCB,23433.4,-869.1409
+S,origin cap,UTCG,325631.9,-200.3047
+S,origin cap,UTCR,95326.4,-0.0

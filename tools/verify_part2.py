@@ -637,6 +637,146 @@ def p3(c):
     c.assert_("committed P3 outputs carry no coordinates", not with_xy, f"{len(files)} files")
 
 
+def p4(c):
+    """P4: re-assignment LPs (part2/p4_reassignment.py; docs/P4_PREREGISTRATION.md). Recomputed here from the output
+    tables, the P2 costs and the station master, without the P4 code (except the hand-solved case, which runs its
+    solver on a 2 x 2 problem whose answer is known)."""
+    from scipy.stats import kendalltau
+    from part2.p4_reassignment import tiny_case
+    import part2.p1_jbct_ced as P1
+    from part2.cost import NATIONAL
+    from tools.od_table import haversine_km
+    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
+    S = json.load(open(os.path.join(OUT, "P4_summary.json")))
+    runs = pd.read_csv(os.path.join(OUT, "P4_runs.csv"))
+    mk = pd.read_csv(os.path.join(OUT, "P4_markets.csv"))
+    fl = pd.read_csv(os.path.join(OUT, "P4_flows.csv"))
+    arcs = pd.read_csv(os.path.join(OUT, "P4_arcs.csv"))
+    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    p0 = pd.read_csv(os.path.join(OUT, "P0_cement_ods.csv"))
+    YRS = 56 / 12
+
+    # 1 arc counts and k_r as pre-registered
+    v = p0.dropna(subset=["circuity"])
+    v = v[~v.geo_violation.astype(bool)]
+    i = np.argsort(v.circuity.values)
+    cw = np.cumsum(v.tonnes.values[i]) / v.tonnes.sum()
+    kr = {q: float(v.circuity.values[i][np.searchsorted(cw, p)]) for q, p in (("p10", .1), ("p50", .5), ("p90", .9))}
+    a = S["data"]["arcs"]
+    ok = (a["OBS"]["within_firm"] == 505 and a["OBS"]["system"] == 427 and a["EST-p50"]["within_firm_est"] == 309
+          and a["EST-p50"]["system"] - a["OBS"]["system"] == 592 and len(runs) == 72
+          and all(near(S["data"]["k_r"][q], kr[q], 1e-4) for q in kr)
+          and S["data"]["firms"] == 24 and S["data"]["origins"] == 66 and S["data"]["cells"] == 195)
+    c.assert_("P4 arcs and runs as pre-registered: within-firm 505 OBS + 309 EST, system 427 + 592; 72 LPs; k_r "
+              "recomputed from the P0 cement ODs; 24 firms, 66 origins, 195 cells", ok,
+              f"k_r {', '.join(f'{k} {v:.3f}' for k, v in kr.items())}")
+
+    # 2 hand-solved case
+    x, fun = tiny_case()
+    c.assert_("hand-solved 2 x 2 transport case: the LP returns the swap o1->m1, o2->m2 at cost 40 (today 60)",
+              near(fun, 40.0, 1e-9) and np.allclose(x, [10, 0, 0, 10]), f"optimum {fun:.1f}")
+
+    # 3 baseline = today's flows at P2 rail cost
+    base = float((p2.tonnes * p2.C_rail).sum()) / 1e7
+    bill = float((p2.tonnes * p2.rs_per_t).sum()) / 1e7
+    c.assert_("baseline = today's tonnes x P2 rail cost per OD, the same in all 72 runs; today's freight bill "
+              "recomputed", np.allclose(runs.today_cost_cr, base, atol=1e-3)
+              and near(S["data"]["today_bill_cr"], round(bill, 1), 0.051),
+              f"baseline Rs {base:,.1f} cr; bill Rs {bill:,.1f} cr ({bill / YRS:.1f} cr/yr)")
+
+    # 4 orderings that hold by construction
+    k = ["cost", "arcs", "headroom"]
+    w = runs[runs.scope == "W"].set_index(k).saving_cr
+    s_ = runs[runs.scope == "S"].set_index(k).saving_cr
+    r_ = runs.set_index(["scope", "arcs", "headroom", "cost"]).saving_cr
+    ok = ((runs.saving_cr >= -1e-6).all() and (s_ - w >= -1e-6).all()
+          and all(r_[(sc, ar, h, m)] >= r_[(sc, ar, h, "R")] - 1e-6 for sc, ar, h, m in r_.index if m != "R")
+          and all((g.sort_values("headroom").saving_cr.diff().dropna() >= -1e-6).all()
+                  for _, g in runs.groupby(["scope", "cost", "arcs"]))
+          and (runs.dual_gap_rs < 1e-3 * runs.optimal_cost_cr * 1e7 * 1e-6).all() and (runs.lp_status == 0).all())
+    c.assert_("every LP optimal; saving >= 0; S >= W; M >= R; saving non-decreasing in headroom; strong duality "
+              "(primal = dual objective)", ok, f"max dual gap Rs {runs.dual_gap_rs.max():.2e}")
+
+    # 5 main flows: demand met, caps respected, objective and arc costs recomputed from P2
+    m0 = fl[fl.run == "W R OBS h=0"]
+    today = fl.groupby(["firm", "o", "m"]).tonnes_today.max().reset_index()
+    dem = today.groupby(["firm", "m"]).tonnes_today.sum()
+    cap = today.groupby(["firm", "o"]).tonnes_today.sum()
+    got_d = m0.groupby(["firm", "m"]).tonnes_opt.sum().reindex(dem.index, fill_value=0)
+    got_c = m0.groupby(["firm", "o"]).tonnes_opt.sum().reindex(cap.index, fill_value=0)
+    cr = p2.set_index(["frm", "to"]).C_rail
+    arc_c = np.array([cr[(o, m)] for o, m in zip(m0.o, m0.m)])
+    obj = float((m0.tonnes_opt * arc_c).sum()) / 1e7
+    main = runs[(runs.scope == "W") & (runs.cost == "R") & (runs.arcs == "OBS") & (runs.headroom == 0)].iloc[0]
+    ok = (np.allclose(got_d, dem, atol=1e-3) and (got_c <= cap + 1e-3).all() and np.allclose(m0.cost_rs_t, arc_c,
+                                                                                               atol=1e-4)
+          and near(obj, main.optimal_cost_cr, 1e-4) and near(S["main"]["saving_cr"], round(base - obj, 2), 0.006))
+    c.assert_("main run (W, R, OBS, h = 0): every cell's demand met, every firm-origin cap respected, arc costs = P2 "
+              "rail cost, objective and saving recomputed from the flows", ok,
+              f"saving Rs {base - obj:,.2f} cr = Rs {(base - obj) / YRS:.2f} cr/yr = {100 * (base - obj) / bill:.2f} % "
+              f"of the bill")
+
+    # 6 R is schedule-free; M arc costs = min(rail, road) from P2 / P1 models
+    mE = P1.Model(S1["W_a"] + S1["W_b_levels"]["mid"], S1["handling_levels"]["base"])
+    railN, roadN = mE.with_(schedule=NATIONAL).costs(arcs.F.values, arcs.road_km.values, arcs.market_type.values)
+    railE, roadE = mE.costs(arcs.F.values, arcs.road_km.values, arcs.market_type.values)
+    obs = arcs[arcs.basis == "OBS"].merge(p2[["frm", "to", "C_rail", "C_road"]], left_on=["o", "m"],
+                                          right_on=["frm", "to"])
+    me = fl[fl.run == "W M-East OBS h=0"]
+    me_c = np.array([min(cr[(o, m)], p2.set_index(["frm", "to"]).C_road[(o, m)]) for o, m in zip(me.o, me.m)])
+    ok = (np.abs(railE - railN).max() == 0 and np.allclose(arcs.c_R, railE, atol=1e-4)
+          and np.allclose(arcs.road_N, roadN, atol=1e-4) and np.allclose(obs.c_R, obs.C_rail, atol=1e-4)
+          and np.allclose(obs.road_E, obs.C_road, atol=1e-4) and np.allclose(me.cost_rs_t, me_c, atol=1e-4))
+    c.assert_("R does not depend on the truck schedule (rail cost identical under East and National on all 1,019 "
+              "arcs); M arc cost = min(rail, road) with P2's rail and road costs on observed arcs", ok,
+              f"max rail difference {np.abs(railE - railN).max():.1e} Rs/t")
+
+    # 7 one EST arc recomputed from the station master
+    sm = pd.read_csv(os.path.join(ROOT, "data", "processed", "part2_station_master.csv")).set_index("code")
+    e = arcs[arcs.basis == "EST"].iloc[[0, len(arcs[arcs.basis == "EST"]) // 2, -1]]
+    ok = True
+    for _, r in e.iterrows():
+        gc = float(haversine_km(sm.lat[r.o], sm.lon[r.o], sm.lat[r.m], sm.lon[r.m]))
+        ok &= near(r.gc_km, gc, 1e-3) and near(r.F, S1["fit"]["a"] + S1["fit"]["b"] * gc * kr["p50"], 1e-2) \
+            and near(r.road_km, gc * S1["road_over_straight"], 1e-3)
+    c.assert_("three EST arcs recomputed from the station master: straight-line km, freight from the register fit at "
+              "k_r p50, road km = straight line x 1.28", ok, "EST-p50")
+
+    # 8 C3 decision, gap, and robust re-assignment recomputed
+    def msav(sc, cv, ar):
+        return mk[(mk.scope == sc) & (mk.cost == cv) & (mk.arcs == ar)].set_index("market").saving_cr
+    mains = msav("W", "R", "OBS")
+    taus = {ar: kendalltau(mains.sort_index().values, msav("W", "R", ar).reindex(mains.sort_index().index).values)
+            .statistic for ar in ("EST-p10", "EST-p50", "EST-p90")}
+    pct = 100 * (base - obj) / bill
+    pct50 = runs[(runs.scope == "W") & (runs.cost == "R") & (runs.arcs == "EST-p50") & (runs.headroom == 0)
+                 ].saving_pct_of_bill.iloc[0]
+    top5 = mains.sort_values(ascending=False).head(5).sum() / mains.sum()
+    sS = runs[(runs.scope == "S") & (runs.cost == "R") & (runs.arcs == "OBS") & (runs.headroom == 0)].iloc[0]
+    gap = sS.saving_pct_of_bill - pct
+    lab = ("WEAKENED (the saving lies in cooperation; the finding moves to C5)" if pct < 1 and gap >= 1 else
+           "DROPPED" if (pct < .25 and pct50 < .25) or min(taus.values()) < .5 else
+           "SUPPORTED" if pct >= 1 and top5 >= .5 and min(taus.values()) >= .7 else "WEAKENED")
+    key = ["firm", "o", "m", "mode"]
+    t0 = today.assign(mode="rail").set_index(key).tonnes_today
+    xs = {r: fl[fl.run == f"W M-{r} OBS h=0"].groupby(key).tonnes_opt.sum() for r in ("East", "National")}
+    allk = xs["East"].index.union(xs["National"].index).union(t0.index)
+    inc = {r: (x.reindex(allk, fill_value=0) - t0.reindex(allk, fill_value=0)).clip(lower=0) for r, x in xs.items()}
+    both = (inc["East"] > 1e-6) & (inc["National"] > 1e-6)
+    rob = float(np.minimum(inc["East"], inc["National"])[both].sum()) / 1e6
+    ok = (lab == S["c3"]["decision"] and all(near(S["c3"]["kendall_tau_vs_obs"][k_], t, 1e-9) for k_, t in taus.items())
+          and near(S["gap"]["G_pct_of_bill"], round(gap, 3), 1e-3)
+          and near(S["mode_choice"]["robust_reassigned_mt"], round(rob, 3), 1e-3))
+    c.assert_("C3 decision recomputed with the pre-registered rule (saving % of bill, top-5 share, min Kendall tau "
+              "over EST p10/p50/p90, gap); robust M re-assignment (wins under East and National) recomputed from the "
+              "flows", ok, f"C3 {lab}; saving {pct:.2f} %, top-5 {top5:.2f}, min tau {min(taus.values()):.3f}; "
+              f"G {gap:.2f} %; robust {rob:.3f} Mt")
+
+    files = [f for f in os.listdir(OUT) if f.startswith("P4_") and f.endswith(".csv")]
+    with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P4 outputs carry no coordinates", not with_xy, f"{len(files)} files")
+
+
 def figures(c):
     """Every committed Part II figure is byte-reproducible: no timestamp, no software version."""
     import re
@@ -685,6 +825,10 @@ def main():
     if os.path.exists(os.path.join(OUT, "P3_summary.json")):
         c = Check("Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.py)")
         p3(c)
+        ok &= c.report()
+    if os.path.exists(os.path.join(OUT, "P4_summary.json")):
+        c = Check("Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)")
+        p4(c)
         ok &= c.report()
     c = Check("Part II - figure files (part2/figures/)")
     figures(c)
