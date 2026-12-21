@@ -115,6 +115,7 @@ Freight-optimization/
 │   ├── P4_PREREGISTRATION.md  P4 re-assignment LPs (C3), frozen before any code (decisions D1-D4 by Ayan)
 │   ├── P4B_PREREGISTRATION.md P4b corporate groups and the IR tariff (C3, C5), frozen before any code; results in section D
 │   ├── P5_PREREGISTRATION.md  P5 goods-shed congestion and shed switching (C4), frozen before any code (D1-D4 by Ayan); results in section 10, deviation 11, F2 12
+│   ├── PROCEDURE.md           DRAFT procedure for shippers / terminal operators, built from Part II P0-P5
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
 │   ├── CODEBASE.md            this file
 │   ├── WORKFLOW.md            saving, branching, tags, session routine
