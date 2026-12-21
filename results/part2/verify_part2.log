@@ -76,8 +76,22 @@ Part II - P2 door-to-door cost over the 27 cement markets, three groups (part2/p
   6/6 passed
 
 ==========================================================================================
+Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.py)
+==========================================================================================
+  [PASS] P3 design as declared (docs/P3_DESIGN.md): 2 ranges x 2,000 draws; each input inside its range (full = CWC East, E23, OSRM p10-p90 ...; inner = middle half); draws regenerated from the declared seeds; Latin hypercube: one draw per 1/2,000 stratum of every input 7 inputs x 2 ranges
+  [PASS] P3 base point reproduces P2 OD by OD (difference only from W_b rounded to 3 dp in P2, < 0.005 Rs/t) max 0.0012 Rs/t
+  [PASS] three draws recomputed OD by OD (inner 17, full 1234, full 2000): C1, rail-cheaper and near-parity shares and tonne-weighted rail - road per group; Kendall tau of each non-metro group's market ranking against P2 recomputed with scipy worst share difference 4.88e-06; tau ok
+  [PASS] break-even leads recomputed for four draws with cost.crossings (last crossing beyond which rail stays cheaper; road km = k_rail x lead; F from the register fit) non-metro and Kolkata
+  [PASS] per-OD share of draws with ends >= F recomputed from the draws' ends; group robust-C1, verdict-robust and interval-crosses-0 shares and draw quantiles recomputed from the OD and draw tables 427 ODs
+  [PASS] decision labels follow the rules: C1 from the robust-C1 shares and the inner-range flip test; C2 from the full-range non-metro break-evens under both seeds, with the Monte Carlo 95 % interval rule (Ayan, 21-Dec-2026); ranking labels from the median tau; groups keep P2 status C1 DROPPED; C2 BORDERLINE/UNDECIDED; 250-700 km share by seed {'20261220': '0.5145 (0.4926-0.5364)', '20261219': '0.5380 (0.5161-0.5599)'}; ranking {'non-metro >= 300 km': 'moderate', 'non-metro < 300 km': 'stable'}
+  [PASS] C2 seed check: full-range draws regenerated from the declared seed 20261219, and three of their non-metro break-evens recomputed with cost.crossings P3_c2_seed_check.csv
+  [PASS] committed P3 outputs carry no coordinates                        5 files
+------------------------------------------------------------------------------------------
+  8/8 passed
+
+==========================================================================================
 Part II - figure files (part2/figures/)
 ==========================================================================================
-  [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 8 files; with metadata: []
+  [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 10 files; with metadata: []
 ------------------------------------------------------------------------------------------
   1/1 passed
