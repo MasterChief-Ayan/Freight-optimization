@@ -1,6 +1,6 @@
 # P8 pre-registration: validation and synthesis
 
-**Status: FROZEN, 22-Dec-2026**, after Ayan's message of 21-Dec-2026 23:33 and before any P8 work. P8 runs no new
+**Status: FROZEN, 21-Dec-2026**, after Ayan's message of 21-Dec-2026 23:33 and before any P8 work. P8 runs no new
 model and changes no result: it checks what is reported against `results/` and writes the synthesis.
 **Snapshot under review:** `main` at 31a2b38 (PRs #12-#14 merged). The LaTeX thesis is **not** started in P8.
 
@@ -81,5 +81,56 @@ Written to `docs/CLAIM_LEDGER.md` and as v24 of the project ledger.
 `docs/RESULTS_AND_LIMITS.md`: at most one A4 page (about 550 words and one table). What was asked; the method in
 three lines; results, each marked **[FINDING]** or **[DIRECTION]**; limits; next step. Every number passes R2.
 
-## 6. Results and fix log
-(filled after the tasks)
+## 6. Results and fix log (21-Dec-2026)
+**R1, independent review** (`docs/P8_REVIEW.md`; values and scripts in `results/p8/review/`): the agent derived all 15
+quantity groups (65 entries, 144 numbers) from per-OD, per-flow, per-draw and per-sweep files before opening any
+document. Every headline number matches: cement bill Rs 431.66 cr/yr, main-run saving 12.49 (2.893 %), system-wide
+8.790 %, inter-firm share of the gap 0.8963, package A cut 11.50; coal bill 2,216.4, within-owner 51.94 (2.344 %),
+system-wide 7.909 %, inter-owner share 0.8274, package A cut 56.87. It listed 5 mismatches and some wording notes,
+answered below.
+
+**R2, audit** (`tools/audit_part2_docs.py` -> `results/p8/AUDIT.md`): 488 number tokens in the four documents; 110
+structural (sections, steps, years, layer numbers, small integers each given a verdict); 378 matched to a fact from
+`results/` or a declared input or rule; **0 unexplained**. 114 count words, each with a verdict. Of the reviewer's 144
+values, 130 equal a registry fact at the reviewer's precision; the other 14 are not quoted in the documents (e.g. the
+inner-range ends, the cut as a %) or are finer forms of a quoted value (base intervals 95.46 / 96.01 km, coal V1
+0.6875).
+
+**R3, R4:** `docs/CLAIM_LEDGER.md` (claims: 1 PROVEN, 2 WEAKENED, 3 DROPPED, 1 BORDERLINE; findings: FINDING T1,
+S1; DIRECTION K1, K2, F1; ARTEFACT F2; split F3 (transfer FINDING, real effects DIRECTION) and R1 (scope FINDING,
+window DIRECTION)) and `docs/RESULTS_AND_LIMITS.md` (one page; [FINDING] / [DIRECTION]).
+
+**Checks at the end:** Part I 70/70 + 37/37; Part II cement 109/109; coal 96/96 + 4 skipped (no OSRM km, no V2
+evidence, no F2 pair); `results/` unchanged.
+
+**Fix log** (results unchanged; documents fixed to match them):
+
+| # | Found by | Document, place | Wrong -> right | Source |
+|---|---|---|---|---|
+| 1 | R1 | `docs/PROCEDURE.md` step 4 | "rail cheaper robustly for 100 / 92 / 44 %" -> the base verdict (rail or road) holds in >= 80 % of draws for 100 / 92 / 44 %; rail is cheaper in >= 80 % of draws for 99.5 / 92.4 / 17.1 % | `P3_od_robustness.csv` |
+| 2 | R1 | `docs/PROCEDURE.md` step 9, item 1 | package A "the largest and surest saving found so far" -> "saves about as much as within-firm re-assignment" (11.5 vs 12.49 cr/yr) | `P5_summary.json`, `P4_summary.json` |
+| 3 | R1 | `docs/P3_DESIGN.md`, post-run note | robust-C1 band 14.4-17.6 % -> 14.4-17.5 % (0.17547 rounded twice) | recomputed from `P3_od_robustness.csv` |
+| 4 | R1 | `docs/PROCEDURE.md` step 8 | "about Rs 3.9 cr/yr of real stock cost" -> 3.8 (stock 3.847; 3.86 is stock plus traffic won) | `P6_summary.json` -> `transfers_vs_real` |
+| 5 | R1, R2 | `README.md`, run section | Part II checks "6 for P2, 8 for P3" -> 7 and 9 (109 in all); the `part2` line described P0-P1 only | `results/part2/verify_part2.log` |
+| 6 | R2 | `README.md`, Part II | stale status ("in progress", "merged, PR #4", "started"); P7 step B, P7R and P8 were missing | P7 section 10, P7R section 6 |
+| 7 | R2 | `README.md`, P7; `docs/PROCEDURE.md`, P7 section | "every case value" in the input file -> "the case values"; two were still in code until P7R | P7 section 10 |
+| 8 | R2 | `README.md`, P4b; `docs/PROCEDURE.md`, step 6 | "every charged cement rate", "every cement 140A tonne" -> every rate-valid one (V-T1 is over rate-valid tonnes) | `P4B_summary.json` -> `tariff` |
+| 9 | R2 | `docs/PROCEDURE.md`, introduction | "each step says ... the tool" (steps 3, 6, 9, 10 name none) -> reworded | the document |
+| 10 | R2 | `docs/CLAIM_LEDGER.md` | "one line per claim, each with its pre-registered test" (findings have none); "limits that apply to every result" -> reworded | the document |
+| 11 | R1 note | all four documents | "14 (coal) plants" -> 14 coal destinations (one is the DGR goods shed) | `P7R_receivers.csv` |
+| 12 | R1 note | `README.md`, P4 | "two-thirds" defined: with firm = consignor code; 60 % with firm = corporate group | `P4B_summary.json` |
+| 13 | R1 note | `docs/PROCEDURE.md` step 2; `docs/CLAIM_LEDGER.md` R1 | the coal interval list also has a touch at 96 km (a seam between truck-rate bands): now said | `P2_summary.json` |
+| 14 | R1 note | `docs/CLAIM_LEDGER.md` C3 | top-5 share 2.45: "above 1 because some markets lose" added | `P4_markets.csv` |
+| 15 | R1 note | `docs/CLAIM_LEDGER.md` K2; `docs/RESULTS_AND_LIMITS.md` | coal P5 limits added: calibration outside the published band, 9 of 14 destinations validated | coal `P5_summary.json` |
+| 16 | P8 | this file and the P8 documents | dated 22-Dec-2026 -> 21-Dec-2026 (the freeze was committed on 21-Dec at about 23:40 IST) | commit times |
+
+**Recorded, not changed:**
+- `docs/P7R_PREREGISTRATION.md` section 3 gives MTPS "about 33,400 t a day" by its stated method (9.08 rake-equivalents
+  x 3,674.7 t); MTPS's own register tonnes give about 32,600 t a day. P7R is a frozen record; the reporting documents
+  do not quote the figure.
+- The share of P3 draws with more than one rail-cheaper interval includes slivers at the 100 km truck-band step
+  (cement non-metro 0.759; 0.671 ignoring intervals under 5 km). Not quoted in the reporting documents.
+- Coal: Kendall tau 1.0 is structural (no estimated within-owner arcs) and the rail-or-road optima are not unique (flow
+  ranges up to about 4 Mt). Neither is claimed in the reporting documents; "unique in practice" is said of cement only.
+- The project ledger's dated history keeps what was written then (v13: 14.4-17.6 %; F3: "about Rs 3.9 cr/yr" of
+  inventory); its v24 final summary (= `docs/CLAIM_LEDGER.md`) supersedes them.
