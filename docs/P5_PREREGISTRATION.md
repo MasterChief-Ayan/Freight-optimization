@@ -145,3 +145,14 @@ this happens.
   the fitted F_s(lambda_s) / lambda_s lies within the replications' 95 % interval of c(lambda_s). Reported shed by
   shed; a failure is reported, not tuned.
 - **Cost of the sweep:** about 2 line counts x 2 packages x 15 rates x 30 replications; minutes on this machine.
+
+## 9. Implementation notes (written with the code, before the run; no rule changed)
+- Labour "in daylight shifts" (section 2) = rtsim's crew shift window (`crew_shifts_enabled`, 06:00-22:00, Part I
+  default window). M4 and M6 keep their Part I calendars (terminal shift); package A moves them to 24/7.
+- A shed's line count L comes from the today-package sweep; package A uses the same L (lines are physical).
+- Evaluating the run-2 plan with congestion (C4 cost gap): if a shed's rate under run 2 exceeds its last stable
+  sweep point, F_s is extended linearly with its last segment's slope. That understates the true cost (the queue
+  grows without bound), so the gap is then a lower bound, and it is flagged.
+- Part I link: besides the frozen measure (the rate at which mean hours from arrival to removal reach free time
+  + 1 h = 10 h; "none" if they exceed 10 h at every rate), the Layer 9 measures are reported for the record: the
+  ceiling L x 24 / mean line hold at the lowest swept rate, and the last stable swept rate, today vs package A.
