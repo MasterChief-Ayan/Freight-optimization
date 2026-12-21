@@ -194,3 +194,73 @@ finding moves to C5 (as in the ledger).
   - LP optima can be degenerate, so flows and duals need not be unique. The optimal cost is unique.
   - HiGHS is run with default settings. Flows are reported as one optimal solution.
 - **Firms:** all 24 consignor codes, including those whose firm name is unresolved.
+
+## 12. Post-run additions (Ayan, 21-Dec-2026 07:30): reporting only; the objective, constraints and C3 rule are unchanged
+These were added after the one run, at Ayan's request, before the P4 pull request. They change no LP of
+sections 3-8 and no C3 decision: **C3 stays WEAKENED.** Numbers are from `results/part2/P4_summary.json`, block
+`post_run_additions`.
+
+1. **Every saving in Rs/t and as % of door-to-door cost.**
+   - Door-to-door cost = today's tonnes x the P2 rail door-to-door cost (Rs 674.5 cr/yr).
+   - New column `saving_pct_of_door_to_door` in `P4_runs.csv`.
+
+   | Run (OBS, h = 0) | Rs/t | % of freight bill | % of door-to-door |
+   |---|---|---|---|
+   | W, rail only (main) | 21.7 | 2.9 % | 1.9 % |
+   | S, rail only | 65.8 | 8.8 % | 5.6 % |
+   | W, rail or road, East | 48.8 | 6.5 % | 4.2 % |
+   | W, rail or road, National | 66.7 | 8.9 % | 5.7 % |
+
+2. **LP degeneracy (flows over all optimal solutions).**
+   - Method: for each arc of the four OBS, h = 0 runs (W R, S R, W M-East, W M-National), the min and max of its flow
+     over the optimal face (c x <= z (1 + 1e-9), about Rs 31 in total).
+   - A move counts as **robust** only if it differs from today by >= 1 t in every optimal solution.
+   - **Result:** no arc's flow can vary by more than 194 t (W R; 78-190 t in the other runs). That width comes from the
+     cost tolerance. **So the optimum is unique in practice, and every reported move appears in all optimal
+     solutions.**
+     - W R: 8.85 Mt moved onto 121 arcs and off 239 arcs.
+     - S R: 20.27 Mt.
+     - Moves forced under both schedules (M): 10.29 Mt (rail 5.13, road 5.16).
+   - Output: `P4_flow_ranges.csv`. The "LP optima can be degenerate" caution of section 11 is therefore resolved for
+     these runs.
+3. **Freight basis tag.** Column `freight_basis` in `P4_arcs.csv`.
+   - REGISTER: D1 freight as charged; 427 observed arcs.
+   - DERIVED: the register fit F = a + b x km (R2 0.986) at rail km = straight line x k_r, both DERIVED; 592 estimated
+     arcs.
+   - **RULE (IR freight tariff) is not used:** the IR rate table was not opened.
+4. **Base origin-capacity assumption, stated.**
+   - cap[f,o] = the tonnes firm f actually loaded at origin o for the 27 ER cement goods-shed markets, Jan-2022 to
+     Aug-2026 (REGISTER).
+   - This is ASSUMED to be the most it can load for these markets. Plant capacity and shipments to other regions are
+     not in the register.
+   - With h = 0 every cap binds, so the saving comes only from swaps.
+   - h = 10 % and 25 % (ASSUMED) remain a range.
+5. **Destination goods-shed caps.**
+   - Rail inflow to each market <= peak observed monthly tonnes x 56 months (REGISTER).
+   - Tested on the 18 OBS runs (W/S x R/M-East/M-National x h 0/10/25 %), with results in `P4_dest_cap.csv`. **The
+     caps bind nowhere and change no saving.**
+     - The smallest cap is 1.51 x its market's demand.
+     - The highest use is 0.66.
+   - **Why (by construction):** each market's demand is fixed at today's tonnes. A goods-shed cap can bind only if
+     customers can be served from another goods shed (terminal choice, P5) or in a model with time periods.
+   - **Limits recorded:**
+     - brand and cement grade: one firm's origins are treated as interchangeable; S pools brands;
+     - dealer contracts and market shares: demand per firm and market is fixed;
+     - plant capacity unknown;
+     - one 56-month period;
+     - rake lots and two-point rakes not modelled.
+6. **Evidence on inter-firm swaps and rake sharing, and framing.** Details in
+   `21December2026/MTP2_EVIDENCE_ADDENDUM.md` (project doc).
+   - **E31 (opened):** ACC and Ambuja, then both controlled by LafargeHolcim, agreed to supply cement and clinker to
+     each other at a discount.
+     - When a merger was planned in 2013, Rs 360-420 cr/yr was expected from supply-chain optimisation.
+     - A broker note said realised swap synergies may be much smaller.
+   - **E32 (opened):** Holcim's 2013 restructuring aimed at more ACC-Ambuja coordination, including logistics.
+   - **No source found** that was opened for swaps or rake sharing between independent cement firms. One lead (an
+     East Coast Railway circular) could not be opened.
+   - **Framing:**
+     - The within-firm gain is small: Rs 21.7/t, 2.9 % of the freight bill and 1.9 % of door-to-door cost. Firms are
+       near-optimal in their own origin choice.
+     - Two-thirds of the system-wide saving (G/S 0.67) needs swaps between firms: this goes to C5.
+     - The documented swaps are inside one corporate group. ACC and Ambuja are two consignor codes in this register,
+       so part of G is intra-group.

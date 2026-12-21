@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 9 for layer P4, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -153,8 +153,10 @@ Kolkata tonnes, 92 % of the non-metro >= 300 km tonnes and only 44 % of the non-
 -> `results/part2/P3_*`, figure `fig_p3_uncertainty.pdf`.
 Layer P4 (re-assignment LPs for claim C3; pre-registered in `docs/P4_PREREGISTRATION.md` before any code):
 `part2/p4_reassignment.py` solves 72 transport LPs on today's cement demand and origin tonnes. Re-assigning each firm's
-own origins (rail only, observed arcs, no spare capacity) saves Rs 12.5 cr/yr, 2.9 % of today's Rs 431.7 cr/yr rail
-freight bill; pooling origins across firms saves 8.8 %. Rail-only results do not depend on the truck schedule;
+own origins (rail only, observed arcs, no spare capacity) saves Rs 12.5 cr/yr = Rs 21.7/t, 2.9 % of today's
+Rs 431.7 cr/yr rail freight bill and 1.9 % of door-to-door cost: firms are near-optimal in their own origin choice.
+Pooling origins across firms saves 8.8 % (Rs 65.8/t); two-thirds of that needs inter-firm swaps (to C5). The optimal
+flows are unique in practice (no arc can vary by more than 194 t across optimal solutions). Rail-only results do not depend on the truck schedule;
 allowing road raises the within-firm saving to Rs 28-38 cr/yr (East / National), mostly from road below 300 km,
 which is direction only. C3 is WEAKENED: the market ranking of the saving is not stable once estimated arcs are added
 (min Kendall tau 0.63 < 0.7) -> `results/part2/P4_*`, figure `fig_p4_reassignment.pdf`.

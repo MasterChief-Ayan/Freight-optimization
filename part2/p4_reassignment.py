@@ -21,7 +21,8 @@ Main result: W, R, OBS, h = 0. Decision rule for C3: docs/P4_PREREGISTRATION.md 
     python part2/p4_reassignment.py        (needs P0 and P1 outputs and the git-ignored station master; ~20 s)
 
 Outputs (results/part2/): P4_runs.csv, P4_markets.csv (h = 0, every arc set), P4_flows.csv (W, OBS, h = 0),
-P4_duals.csv (R, OBS, h = 0), P4_arcs.csv (arc universe, EST-p50), P4_summary.json, p4.log
+P4_duals.csv (R, OBS, h = 0), P4_arcs.csv (arc universe, EST-p50), P4_flow_ranges.csv and P4_dest_cap.csv
+(post-run additions of 21-Dec-2026, section 12 of the pre-registration), P4_summary.json, p4.log
 """
 import json
 import os
@@ -30,7 +31,7 @@ import sys
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, vstack
 from scipy.stats import kendalltau
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,9 +56,9 @@ def wq(x, w, q):
     return float(x[i][np.searchsorted(np.cumsum(w[i]) / w.sum(), q)])
 
 
-def solve_transport(arcs, demand, caps, cost_col="c"):
-    """min sum c x  s.t.  sum over arcs of a demand key = demand[key];  sum over arcs of a supply key <= caps[key].
-    arcs: DataFrame with columns dkey, skey and cost_col. Returns (x, objective, duals_eq, duals_ub, result)."""
+def lp_matrices(arcs, demand, caps, cost_col="c", dcap=None):
+    """Matrices of the transport LP. Rows: demand keys (=), supply keys (<=) and, if dcap is given, the rail inflow to
+    each market in dcap (<=; post-run addition 5: destination goods-shed caps)."""
     dk = {k: i for i, k in enumerate(demand.index)}
     sk = {k: i for i, k in enumerate(caps.index)}
     n = len(arcs)
@@ -66,10 +67,43 @@ def solve_transport(arcs, demand, caps, cost_col="c"):
     assert not np.isnan(rows_d.astype(float)).any() and not np.isnan(rows_s.astype(float)).any()
     A_eq = coo_matrix((np.ones(n), (rows_d, np.arange(n))), shape=(len(dk), n)).tocsr()
     A_ub = coo_matrix((np.ones(n), (rows_s, np.arange(n))), shape=(len(sk), n)).tocsr()
-    res = linprog(arcs[cost_col].values, A_ub=A_ub, b_ub=caps.values, A_eq=A_eq, b_eq=demand.values,
-                  bounds=(0, None), method="highs")
+    b_ub = caps.values.astype(float)
+    if dcap is not None:
+        mkey = {k: i for i, k in enumerate(dcap.index)}
+        rail = (arcs["mode"].values == "rail") & arcs.m.isin(dcap.index).values
+        j = np.nonzero(rail)[0]
+        rows = pd.Series(arcs.m.values[j]).map(mkey).values.astype(int)
+        D = coo_matrix((np.ones(len(j)), (rows, j)), shape=(len(mkey), n))
+        A_ub = vstack([A_ub, D]).tocsr()
+        b_ub = np.concatenate([b_ub, dcap.values.astype(float)])
+    return arcs[cost_col].values.astype(float), A_ub, b_ub, A_eq, demand.values.astype(float)
+
+
+def solve_transport(arcs, demand, caps, cost_col="c", dcap=None):
+    """min sum c x  s.t.  sum over arcs of a demand key = demand[key];  sum over arcs of a supply key <= caps[key]
+    (and rail inflow per market <= dcap if given). Returns (x, objective, duals_eq, duals_ub, result)."""
+    c, A_ub, b_ub, A_eq, b_eq = lp_matrices(arcs, demand, caps, cost_col, dcap)
+    res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method="highs")
     assert res.status == 0, res.message
     return res.x, res.fun, res.eqlin.marginals, res.ineqlin.marginals, res
+
+
+def flow_ranges(arcs, demand, caps, z, rel_eps=1e-9):
+    """Post-run addition 2 (LP degeneracy): the range of each arc's flow over ALL optimal solutions, i.e. min and max
+    of x_j subject to the constraints and c x <= z (1 + rel_eps). Two LPs per arc."""
+    c, A_ub, b_ub, A_eq, b_eq = lp_matrices(arcs, demand, caps)
+    A = vstack([A_ub, coo_matrix(c.reshape(1, -1))]).tocsr()
+    b = np.concatenate([b_ub, [z * (1 + rel_eps)]])
+    n = len(c)
+    lo, hi = np.empty(n), np.empty(n)
+    for j in range(n):
+        e = np.zeros(n)
+        e[j] = 1.0
+        for sign, store in ((1.0, lo), (-1.0, hi)):
+            r = linprog(sign * e, A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method="highs")
+            assert r.status == 0, r.message
+            store[j] = sign * r.fun
+    return lo, hi
 
 
 def tiny_case():
@@ -88,6 +122,9 @@ def load(S1):
     od = pd.read_csv(os.path.join(OUT, "P1_v1_road_km.csv"))
     p0 = pd.read_csv(os.path.join(OUT, "P0_cement_ods.csv"))
     c = c[c.to.isin(od.to.unique())]
+    month = c.rr_date.dt.to_period("M")
+    peak = c.groupby([c.to, month]).tonnes.sum().groupby(level=0).max()
+    n_months = int(month.nunique())
     x0 = c.groupby(["CNSR CODE", "frm", "to"]).tonnes.sum().rename("x0").reset_index()
     x0.columns = ["firm", "o", "m", "x0"]
     sm = pd.read_csv(SM_CACHE)
@@ -97,7 +134,7 @@ def load(S1):
     k_r = {q: wq(v.circuity, v.tonnes, p) for q, p in (("p10", 0.1), ("p50", 0.5), ("p90", 0.9))}
     mtype = od.drop_duplicates("to").set_index("to").market_type
     obs = od.set_index(["frm", "to"])[["rs_per_t", "km_median", "road_km"]]
-    return x0, obs, sm, k_r, mtype, od
+    return x0, obs, sm, k_r, mtype, od, peak, n_months
 
 
 def arc_table(pairs, obs, sm, k_r, mtype, S1, arcset):
@@ -123,6 +160,10 @@ def arc_table(pairs, obs, sm, k_r, mtype, S1, arcset):
         a.loc[e, "rail_km"] = gc * kr
         a.loc[e, "F"] = S1["fit"]["a"] + S1["fit"]["b"] * gc * kr
         a.loc[e, "road_km"] = gc * S1["road_over_straight"]
+    # post-run addition 3: how the freight is set (REGISTER = D1 as charged; DERIVED = register fit at estimated km;
+    # RULE (IR tariff) is not used: the rate table was not opened)
+    a["freight_basis"] = np.where(a.basis == "OBS", "REGISTER", "DERIVED")
+    a["rail_km_basis"] = np.where(a.basis == "OBS", "REGISTER (median charged km)", "DERIVED (straight line x k_r)")
     a["market_type"] = a.m.map(mtype).values
     a["group"] = np.where(a.market_type == "metro", P1.GROUPS[0],
                           np.where(a.rail_km >= 300, P1.GROUPS[1], P1.GROUPS[2]))
@@ -170,10 +211,12 @@ def build(scope, cost_var, a_all, x0, h):
     return arcs, demand, caps, today
 
 
-def run_one(scope, cost_var, arcset, h, A, x0, bill):
+def run_one(scope, cost_var, arcset, h, A, x0, bill, dcap=None):
     arcs, demand, caps, today = build(scope, cost_var, A[arcset], x0, h)
-    x, fun, y_eq, y_ub, res = solve_transport(arcs, demand, caps)
-    dual_obj = float(demand.values @ y_eq + caps.values @ y_ub)
+    x, fun, y_eq, y_ub, res = solve_transport(arcs, demand, caps, dcap=dcap)
+    b_ub = caps.values if dcap is None else np.concatenate([caps.values, dcap.values])
+    dual_obj = float(demand.values @ y_eq + b_ub @ y_ub)
+    y_ub = y_ub[:len(caps)]
     # today's cost: all tonnes on rail on their observed arcs
     t = today.merge(A["OBS"][["o", "m", "c_R", "rail_km", "group"]], on=["o", "m"], how="left", validate="many_to_one")
     assert t.c_R.notna().all(), "a today's flow is not an OBS arc"
@@ -193,11 +236,16 @@ def run_one(scope, cost_var, arcset, h, A, x0, bill):
     row = dict(scope=scope, cost=cost_var, arcs=arcset, headroom=h, n_vars=len(arcs),
                n_est_arcs=int((arcs.basis == "EST").sum()), today_cost_cr=base / CR, optimal_cost_cr=fun / CR,
                saving_cr=saving / CR, saving_cr_per_yr=saving / CR / YEARS, saving_pct_of_bill=100 * saving / bill,
+               saving_pct_of_door_to_door=100 * saving / base,
                saving_rs_per_t=saving / float(x0.x0.sum()), tonnes_moved_mt=moved / 1e6,
                tonnes_moved_share=moved / float(x0.x0.sum()), road_mt=float(arcs.x[arcs["mode"] == "road"].sum()) / 1e6,
                rail_tkm_change_pct=100 * (rail_tkm - rail_tkm0) / rail_tkm0,
                top5_share=float(mk_sav.head(5).sum() / saving) if saving > 1e-6 else np.nan,
                dual_gap_rs=abs(fun - dual_obj), lp_status=res.status)
+    if dcap is not None:
+        rail_in = arcs[arcs["mode"] == "rail"].groupby("m").x.sum().reindex(dcap.index, fill_value=0.0)
+        row["dest_cap_max_use"] = float((rail_in / dcap).max())
+        row["dest_cap_binding"] = int((rail_in >= dcap * (1 - 1e-9)).sum())
     return row, arcs, mk_sav, (demand, y_eq, caps, y_ub)
 
 
@@ -214,7 +262,7 @@ def decide_c3(main_pct, est50_pct, top5, min_tau, gap_pct):
 
 def main():
     S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
-    x0, obs, sm, k_r, mtype, od = load(S1)
+    x0, obs, sm, k_r, mtype, od, peak, n_months = load(S1)
     bill = float((od.tonnes * od.rs_per_t).sum())
     model = P1.Model(S1["W_a"] + S1["W_b_levels"]["mid"], S1["handling_levels"]["base"])   # P2 base (v9)
     # arc universe per arc set: every origin x every market (S); W filters to each firm's own origins and markets
@@ -271,6 +319,59 @@ def main():
     grp = A["OBS"].set_index(["o", "m"]).group
     rob_df["group"] = [grp.get((o, m)) for o, m in zip(rob_df.o, rob_df.m)]
 
+    # ---------------------------------------------------------------- post-run addition 2: flows over ALL optima
+    TOL_T = 1.0                                   # a move counts if it is at least 1 t in every optimal solution
+    rng_rows, robust_runs = [], {}
+    for scope, cv in (("W", "R"), ("S", "R"), ("W", "M-East"), ("W", "M-National")):
+        arcs_ = keep[(scope, cv)]
+        _, demand, caps, today = build(scope, cv, A["OBS"], x0, 0.0)
+        z = float((arcs_.x * arcs_.c).sum())
+        lo, hi = flow_ranges(arcs_, demand, caps, z)
+        g = arcs_[key[:3] + ["mode", "basis", "freight_basis", "group"]].assign(x_opt=arcs_.x.values, x_min=lo,
+                                                                                x_max=hi)
+        tday = today.assign(mode="rail").groupby(key).x0.sum().reset_index()
+        g = g.merge(tday, on=key, how="outer").fillna({"x0": 0.0, "x_opt": 0.0, "x_min": 0.0, "x_max": 0.0})
+        inc = (g.x_min - g.x0).clip(lower=0)
+        dec = (g.x0 - g.x_max).clip(lower=0)
+        g["robust"] = np.where(inc > TOL_T, "increase", np.where(dec > TOL_T, "decrease", "none"))
+        g["robust_change_t"] = np.where(g.robust == "increase", inc, np.where(g.robust == "decrease", -dec, 0.0))
+        g["run"] = f"{scope} {cv} OBS h=0"
+        rng_rows.append(g)
+        robust_runs[(scope, cv)] = g
+    ranges = pd.concat(rng_rows, ignore_index=True)
+
+    def rsum(g):
+        return dict(robust_increase_mt=round(float(g.robust_change_t[g.robust == "increase"].sum()) / 1e6, 3),
+                    robust_decrease_mt=round(float(-g.robust_change_t[g.robust == "decrease"].sum()) / 1e6, 3),
+                    arcs_robust_increase=int((g.robust == "increase").sum()),
+                    arcs_robust_decrease=int((g.robust == "decrease").sum()),
+                    arcs_free_over_1kt=int(((g.x_max - g.x_min) > 1e3).sum()),
+                    max_range_width_t=round(float((g.x_max - g.x_min).max()), 1))
+    ge = robust_runs[("W", "M-East")].set_index(key)
+    gn = robust_runs[("W", "M-National")].set_index(key)
+    ie = ge.robust_change_t.where(ge.robust == "increase", 0.0)
+    i_n = gn.robust_change_t.where(gn.robust == "increase", 0.0)
+    kk = ie.index.union(i_n.index)
+    ie, i_n = ie.reindex(kk, fill_value=0.0), i_n.reindex(kk, fill_value=0.0)
+    both_all = (ie > TOL_T) & (i_n > TOL_T)
+    rob_all = np.minimum(ie, i_n)[both_all].rename("t").reset_index()
+    rob_all["group"] = [grp.get((o, m)) for o, m in zip(rob_all.o, rob_all.m)]
+
+    # ---------------------------------------------------------------- post-run addition 5: destination goods-shed caps
+    dcap = peak * n_months                       # peak observed monthly tonnes x months, per market (REGISTER)
+    dem_m = x0.groupby("m").x0.sum()
+    dc_rows = []
+    for scope in ("W", "S"):
+        for cv in COSTS:
+            for h in HEADROOM:
+                rowc, _, _, _ = run_one(scope, cv, "OBS", h, A, x0, bill, dcap=dcap)
+                b0 = r(scope, cv, "OBS", h)
+                dc_rows.append(dict(scope=scope, cost=cv, arcs="OBS", headroom=h, saving_cr_no_cap=b0.saving_cr,
+                                    saving_cr_with_cap=rowc["saving_cr"],
+                                    diff_cr=rowc["saving_cr"] - b0.saving_cr,
+                                    max_cap_use=rowc["dest_cap_max_use"], markets_binding=rowc["dest_cap_binding"]))
+    dcaps = pd.DataFrame(dc_rows)
+
     # ---------------------------------------------------------------- outputs
     flows = []
     for (scope, cv), arcs in keep.items():
@@ -302,6 +403,7 @@ def main():
     def brief(x):
         return dict(saving_cr=round(x.saving_cr, 2), saving_cr_per_yr=round(x.saving_cr_per_yr, 2),
                     saving_pct_of_bill=round(x.saving_pct_of_bill, 3), saving_rs_per_t=round(x.saving_rs_per_t, 2),
+                    saving_pct_of_door_to_door=round(x.saving_pct_of_door_to_door, 3),
                     tonnes_moved_mt=round(x.tonnes_moved_mt, 3), road_mt=round(x.road_mt, 3),
                     rail_tkm_change_pct=round(x.rail_tkm_change_pct, 2),
                     top5_share=None if pd.isna(x.top5_share) else round(x.top5_share, 3))
@@ -339,16 +441,83 @@ def main():
                                              round(max(me.saving_cr_per_yr, mn.saving_cr_per_yr), 2)],
             extra_over_R_cr_per_yr={"East": round(me.saving_cr_per_yr - main_.saving_cr_per_yr, 2),
                                     "National": round(mn.saving_cr_per_yr - main_.saving_cr_per_yr, 2)},
-            robust_reassigned_mt=round(float(robust.sum()) / 1e6, 3),
+            robust_reassigned_mt_one_solution=round(float(robust.sum()) / 1e6, 3),
+            robust_moves_all_optima_mt=round(float(rob_all.t.sum()) / 1e6, 3),
+            robust_moves_all_optima_by_mode_mt={k: round(float(v) / 1e6, 3) for k, v in
+                                                rob_all.groupby("mode").t.sum().items()},
+            robust_moves_all_optima_by_group_mt={k: round(float(v) / 1e6, 3) for k, v in
+                                                 rob_all.groupby("group").t.sum().items()},
             robust_by_mode_mt={k: round(float(v) / 1e6, 3) for k, v in rob_df.groupby("mode").robust_t.sum().items()},
             robust_by_group_mt={k: round(float(v) / 1e6, 3) for k, v in
                                 rob_df.groupby("group").robust_t.sum().items()}),
         tiny_case=dict(x=list(map(float, tiny_case()[0])), optimum=float(tiny_case()[1])),
+        post_run_additions=dict(
+            note="Ayan, 21-Dec-2026 07:30, after the run; the frozen objective, constraints and C3 rule are unchanged "
+                 "(docs/P4_PREREGISTRATION.md section 12)",
+            door_to_door_baseline_cr_per_yr=round(float(main_.today_cost_cr) / YEARS, 1),
+            robust_moves=dict(
+                definition=f"a move counts only if the arc's flow differs from today's by >= {TOL_T:.0f} t in EVERY "
+                           "optimal solution (min and max of the flow over the optimal face, c x <= z (1 + 1e-9))",
+                by_run={f"{sc} {cv} OBS h=0": rsum(g) for (sc, cv), g in robust_runs.items()},
+                reading="no arc's flow can vary by more than max_range_width_t across optimal solutions (a width "
+                        "this small comes from the 1e-9 cost tolerance, about Rs 31 in total), so the optimum is "
+                        "unique in practice and every reported move appears in all optimal solutions",
+                one_solution_moved_mt={f"{sc} {cv} OBS h=0": round(float(r(sc, cv, "OBS").tonnes_moved_mt), 3)
+                                       for (sc, cv) in robust_runs}),
+            freight_basis=dict(
+                observed_arcs="REGISTER: D1 freight as charged on that station pair",
+                estimated_arcs="DERIVED: register fit F = a + b x rail km (R2 %.4f, %d ODs) at rail km = straight line "
+                               "x k_r (also DERIVED)" % (S1["fit"]["r2"], S1["fit"]["n_ods"]),
+                rule_tariff="not used: the IR freight rate table was not opened",
+                arcs={s_: A[s_].freight_basis.value_counts().to_dict() for s_ in ARCSETS}),
+            origin_capacity=dict(
+                base="cap[f,o] = tonnes firm f actually loaded at origin o for the 27 ER cement goods-shed markets, "
+                     "Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for these markets: plant "
+                     "capacity and shipments to other regions are not in the register",
+                consequence="with h = 0 total supply equals total demand, so every cap binds and the saving comes "
+                            "only from swaps",
+                range_h=list(HEADROOM), range_tag="ASSUMED"),
+            destination_caps=dict(
+                definition=f"rail inflow to each market <= peak observed monthly tonnes x {n_months} months (REGISTER)",
+                min_cap_over_demand=round(float((dcap / dem_m.reindex(dcap.index)).min()), 3),
+                runs=len(dcaps), max_abs_saving_change_cr=float(dcaps.diff_cr.abs().max()),
+                max_cap_use=round(float(dcaps.max_cap_use.max()), 4),
+                markets_binding=int(dcaps.markets_binding.max()),
+                reading="non-binding by construction: each market's demand is fixed at today's tonnes, which never "
+                        "exceed peak monthly tonnes x months; a goods-shed cap can bind only if customers can be "
+                        "served from another goods shed (terminal choice, P5) or in a model with time periods"),
+            limits=["brand and cement grade: a firm's origins are treated as interchangeable for its markets; across "
+                    "firms (S) brands are pooled",
+                    "dealer contracts and market shares: demand per firm and market is fixed at today's tonnes",
+                    "plant capacity: unknown; caps are today's ER-bound tonnes (ASSUMED), spare capacity a range",
+                    "time: one 56-month period; no monthly or seasonal capacity",
+                    "rake lots and two-point rakes: not modelled (P6, C5)"],
+            framing=dict(
+                finding="The within-firm gain is small: Rs %.1f/t, %.1f %% of the rail freight bill and %.1f %% of "
+                        "door-to-door cost, so firms are near-optimal in their own origin choice. Two-thirds of the "
+                        "system-wide saving (G/S %.2f) needs origin swaps between firms: this goes to C5." % (
+                            main_.saving_rs_per_t, main_.saving_pct_of_bill, main_.saving_pct_of_door_to_door,
+                            1 - main_.saving_cr / r("S", "R", "OBS").saving_cr),
+                evidence=["E31 (opened): ACC and Ambuja (then both controlled by LafargeHolcim) agreed to supply "
+                          "cement and clinker to each other at a discount; the 2013 merger plan expected Rs 360-420 "
+                          "cr/yr from supply-chain optimisation, and a broker note said realised swap synergies may "
+                          "be much smaller (BQ Prime, undated)",
+                          "E32 (opened): Holcim's 2013 India restructuring aimed at more ACC-Ambuja coordination, "
+                          "including logistics (Business Standard / Reuters, 24-Jul-2013)",
+                          "No source found (opened) for supply swaps or rake sharing between independent Indian "
+                          "cement firms; one lead (East Coast Railway CC No. 373(G) of 2024, said to list JSW Cement "
+                          "and NU Vista as authorised users of one rake) could not be opened (site timed out)"],
+                implication="the evidence documents swaps only inside one corporate group (ACC and Ambuja are two "
+                            "consignor codes in this register, so part of G is intra-group); a firm = corporate "
+                            "group sensitivity is possible for this pair now that ownership is cited")),
     )
     runs.round(6).to_csv(os.path.join(OUT, "P4_runs.csv"), index=False)
     markets.round(6).to_csv(os.path.join(OUT, "P4_markets.csv"), index=False)
     flows.sort_values(["run", "firm", "m", "o"]).round(6).to_csv(os.path.join(OUT, "P4_flows.csv"), index=False)
     du.round(6).to_csv(os.path.join(OUT, "P4_duals.csv"), index=False)
+    ranges.sort_values(["run", "firm", "m", "o", "mode"]).round(6).to_csv(os.path.join(OUT, "P4_flow_ranges.csv"),
+                                                                           index=False)
+    dcaps.round(6).to_csv(os.path.join(OUT, "P4_dest_cap.csv"), index=False)
     A["EST-p50"].drop(columns=["c_ME", "c_MN"]).round(6).to_csv(os.path.join(OUT, "P4_arcs.csv"), index=False)
     json.dump(S, open(os.path.join(OUT, "P4_summary.json"), "w"), indent=1, default=float)
 
@@ -360,8 +529,12 @@ def main():
     print(f"gap {S['gap']}")
     print(f"C3: {c3}; taus {taus}")
     print(f"M: {S['mode_choice']['W_OBS_h0']}")
-    print(f"M robust {S['mode_choice']['robust_reassigned_mt']} Mt {S['mode_choice']['robust_by_mode_mt']} "
-          f"{S['mode_choice']['robust_by_group_mt']}")
+    print(f"M robust (one solution) {S['mode_choice']['robust_reassigned_mt_one_solution']} Mt; all optima "
+          f"{S['mode_choice']['robust_moves_all_optima_mt']} Mt {S['mode_choice']['robust_moves_all_optima_by_mode_mt']}"
+          f" {S['mode_choice']['robust_moves_all_optima_by_group_mt']}")
+    print(f"robust moves by run {S['post_run_additions']['robust_moves']}")
+    print(f"destination caps {S['post_run_additions']['destination_caps']}")
+    print(f"framing: {S['post_run_additions']['framing']['finding']}")
     print(runs[["scope", "cost", "arcs", "headroom", "n_vars", "saving_cr_per_yr", "saving_pct_of_bill",
                 "tonnes_moved_mt", "road_mt", "top5_share", "dual_gap_rs"]].round(3).to_string(index=False))
 

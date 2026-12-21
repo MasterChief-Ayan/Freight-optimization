@@ -45,6 +45,7 @@
   "saving_cr_per_yr": 12.49,
   "saving_pct_of_bill": 2.893,
   "saving_rs_per_t": 21.66,
+  "saving_pct_of_door_to_door": 1.852,
   "tonnes_moved_mt": 8.849,
   "road_mt": 0.0,
   "rail_tkm_change_pct": -1.51,
@@ -56,6 +57,7 @@
   "saving_cr_per_yr": 37.94,
   "saving_pct_of_bill": 8.79,
   "saving_rs_per_t": 65.81,
+  "saving_pct_of_door_to_door": 5.625,
   "tonnes_moved_mt": 20.275,
   "road_mt": 0.0,
   "rail_tkm_change_pct": -2.68,
@@ -119,6 +121,7 @@
     "saving_cr_per_yr": 28.13,
     "saving_pct_of_bill": 6.516,
     "saving_rs_per_t": 48.79,
+    "saving_pct_of_door_to_door": 4.17,
     "tonnes_moved_mt": 11.454,
     "road_mt": 5.629,
     "rail_tkm_change_pct": -7.86,
@@ -129,6 +132,7 @@
     "saving_cr_per_yr": 38.44,
     "saving_pct_of_bill": 8.904,
     "saving_rs_per_t": 66.67,
+    "saving_pct_of_door_to_door": 5.698,
     "tonnes_moved_mt": 15.591,
     "road_mt": 10.116,
     "rail_tkm_change_pct": -18.36,
@@ -143,7 +147,17 @@
    "East": 15.64,
    "National": 25.95
   },
-  "robust_reassigned_mt": 10.292,
+  "robust_reassigned_mt_one_solution": 10.292,
+  "robust_moves_all_optima_mt": 10.291,
+  "robust_moves_all_optima_by_mode_mt": {
+   "rail": 5.132,
+   "road": 5.16
+  },
+  "robust_moves_all_optima_by_group_mt": {
+   "Kolkata": 1.361,
+   "non-metro < 300 km": 5.272,
+   "non-metro >= 300 km": 3.659
+  },
   "robust_by_mode_mt": {
    "rail": 5.132,
    "road": 5.16
@@ -162,5 +176,110 @@
    10.0
   ],
   "optimum": 40.0
+ },
+ "post_run_additions": {
+  "note": "Ayan, 21-Dec-2026 07:30, after the run; the frozen objective, constraints and C3 rule are unchanged (docs/P4_PREREGISTRATION.md section 12)",
+  "door_to_door_baseline_cr_per_yr": 674.5,
+  "robust_moves": {
+   "definition": "a move counts only if the arc's flow differs from today's by >= 1 t in EVERY optimal solution (min and max of the flow over the optimal face, c x <= z (1 + 1e-9))",
+   "by_run": {
+    "W R OBS h=0": {
+     "robust_increase_mt": 8.848,
+     "robust_decrease_mt": 8.848,
+     "arcs_robust_increase": 121,
+     "arcs_robust_decrease": 239,
+     "arcs_free_over_1kt": 0,
+     "max_range_width_t": 194.3
+    },
+    "S R OBS h=0": {
+     "robust_increase_mt": 20.274,
+     "robust_decrease_mt": 20.274,
+     "arcs_robust_increase": 66,
+     "arcs_robust_decrease": 339,
+     "arcs_free_over_1kt": 0,
+     "max_range_width_t": 77.8
+    },
+    "W M-East OBS h=0": {
+     "robust_increase_mt": 11.453,
+     "robust_decrease_mt": 11.453,
+     "arcs_robust_increase": 147,
+     "arcs_robust_decrease": 282,
+     "arcs_free_over_1kt": 0,
+     "max_range_width_t": 189.7
+    },
+    "W M-National OBS h=0": {
+     "robust_increase_mt": 15.591,
+     "robust_decrease_mt": 15.591,
+     "arcs_robust_increase": 164,
+     "arcs_robust_decrease": 320,
+     "arcs_free_over_1kt": 0,
+     "max_range_width_t": 186.7
+    }
+   },
+   "reading": "no arc's flow can vary by more than max_range_width_t across optimal solutions (a width this small comes from the 1e-9 cost tolerance, about Rs 31 in total), so the optimum is unique in practice and every reported move appears in all optimal solutions",
+   "one_solution_moved_mt": {
+    "W R OBS h=0": 8.849,
+    "S R OBS h=0": 20.275,
+    "W M-East OBS h=0": 11.454,
+    "W M-National OBS h=0": 15.591
+   }
+  },
+  "freight_basis": {
+   "observed_arcs": "REGISTER: D1 freight as charged on that station pair",
+   "estimated_arcs": "DERIVED: register fit F = a + b x rail km (R2 0.9864, 427 ODs) at rail km = straight line x k_r (also DERIVED)",
+   "rule_tariff": "not used: the IR freight rate table was not opened",
+   "arcs": {
+    "OBS": {
+     "REGISTER": 427
+    },
+    "EST-p10": {
+     "DERIVED": 592,
+     "REGISTER": 427
+    },
+    "EST-p50": {
+     "DERIVED": 592,
+     "REGISTER": 427
+    },
+    "EST-p90": {
+     "DERIVED": 592,
+     "REGISTER": 427
+    }
+   }
+  },
+  "origin_capacity": {
+   "base": "cap[f,o] = tonnes firm f actually loaded at origin o for the 27 ER cement goods-shed markets, Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for these markets: plant capacity and shipments to other regions are not in the register",
+   "consequence": "with h = 0 total supply equals total demand, so every cap binds and the saving comes only from swaps",
+   "range_h": [
+    0.0,
+    0.1,
+    0.25
+   ],
+   "range_tag": "ASSUMED"
+  },
+  "destination_caps": {
+   "definition": "rail inflow to each market <= peak observed monthly tonnes x 56 months (REGISTER)",
+   "min_cap_over_demand": 1.507,
+   "runs": 18,
+   "max_abs_saving_change_cr": 7.958078640513122e-13,
+   "max_cap_use": 0.6638,
+   "markets_binding": 0,
+   "reading": "non-binding by construction: each market's demand is fixed at today's tonnes, which never exceed peak monthly tonnes x months; a goods-shed cap can bind only if customers can be served from another goods shed (terminal choice, P5) or in a model with time periods"
+  },
+  "limits": [
+   "brand and cement grade: a firm's origins are treated as interchangeable for its markets; across firms (S) brands are pooled",
+   "dealer contracts and market shares: demand per firm and market is fixed at today's tonnes",
+   "plant capacity: unknown; caps are today's ER-bound tonnes (ASSUMED), spare capacity a range",
+   "time: one 56-month period; no monthly or seasonal capacity",
+   "rake lots and two-point rakes: not modelled (P6, C5)"
+  ],
+  "framing": {
+   "finding": "The within-firm gain is small: Rs 21.7/t, 2.9 % of the rail freight bill and 1.9 % of door-to-door cost, so firms are near-optimal in their own origin choice. Two-thirds of the system-wide saving (G/S 0.67) needs origin swaps between firms: this goes to C5.",
+   "evidence": [
+    "E31 (opened): ACC and Ambuja (then both controlled by LafargeHolcim) agreed to supply cement and clinker to each other at a discount; the 2013 merger plan expected Rs 360-420 cr/yr from supply-chain optimisation, and a broker note said realised swap synergies may be much smaller (BQ Prime, undated)",
+    "E32 (opened): Holcim's 2013 India restructuring aimed at more ACC-Ambuja coordination, including logistics (Business Standard / Reuters, 24-Jul-2013)",
+    "No source found (opened) for supply swaps or rake sharing between independent Indian cement firms; one lead (East Coast Railway CC No. 373(G) of 2024, said to list JSW Cement and NU Vista as authorised users of one rake) could not be opened (site timed out)"
+   ],
+   "implication": "the evidence documents swaps only inside one corporate group (ACC and Ambuja are two consignor codes in this register, so part of G is intra-group); a firm = corporate group sensitivity is possible for this pair now that ownership is cited"
+  }
  }
 }

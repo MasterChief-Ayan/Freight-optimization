@@ -72,8 +72,9 @@ def build():
     a.set_ylim(0, None)
     a.set_ylabel("saving, % of today's rail freight bill")
     a.legend(loc="upper left", fontsize=7)
-    a.set_title(f"(a) Saving {S['main']['saving_pct_of_bill']:.1f} % of the bill within firms,\n"
-                f"{S['benchmark']['saving_pct_of_bill']:.1f} % system-wide (rail only, observed)", loc="left")
+    a.set_title(f"(a) Within firms Rs {S['main']['saving_rs_per_t']:.0f}/t ({S['main']['saving_pct_of_bill']:.1f} %"
+                f" of the bill);\nacross firms Rs {S['benchmark']['saving_rs_per_t']:.0f}/t "
+                f"({S['benchmark']['saving_pct_of_bill']:.1f} %), rail only", loc="left")
 
     # (b) saving by market, W R OBS h = 0
     m_all = mk[(mk.scope == "W") & (mk.cost == "R") & (mk.arcs == "OBS")].copy()
@@ -106,8 +107,9 @@ def build():
     c.set_ylabel("within-firm saving, Rs cr/yr")
     c.legend(loc="upper left", fontsize=7)
     rng = S["mode_choice"]["headline_saving_range_cr_per_yr"]
-    c.set_title(f"(c) Rail or road: Rs {rng[0]:.0f}-{rng[1]:.0f} cr/yr; {S['mode_choice']['robust_reassigned_mt']:.1f}"
-                f" Mt\nre-assigned under both schedules", loc="left")
+    c.set_title(f"(c) Rail or road: Rs {rng[0]:.0f}-{rng[1]:.0f} cr/yr; "
+                f"{S['mode_choice']['robust_moves_all_optima_mt']:.1f} Mt\nmoved in every optimum, both schedules",
+                loc="left")
 
     # (d) headroom sensitivity, R, OBS
     hs = np.array([0.0, 0.10, 0.25])

@@ -766,11 +766,112 @@ def p4(c):
     rob = float(np.minimum(inc["East"], inc["National"])[both].sum()) / 1e6
     ok = (lab == S["c3"]["decision"] and all(near(S["c3"]["kendall_tau_vs_obs"][k_], t, 1e-9) for k_, t in taus.items())
           and near(S["gap"]["G_pct_of_bill"], round(gap, 3), 1e-3)
-          and near(S["mode_choice"]["robust_reassigned_mt"], round(rob, 3), 1e-3))
+          and near(S["mode_choice"]["robust_reassigned_mt_one_solution"], round(rob, 3), 1e-3))
     c.assert_("C3 decision recomputed with the pre-registered rule (saving % of bill, top-5 share, min Kendall tau "
-              "over EST p10/p50/p90, gap); robust M re-assignment (wins under East and National) recomputed from the "
-              "flows", ok, f"C3 {lab}; saving {pct:.2f} %, top-5 {top5:.2f}, min tau {min(taus.values()):.3f}; "
+              "over EST p10/p50/p90, gap); robust M re-assignment as declared (one solution per schedule) recomputed "
+              "from the flows", ok, f"C3 {lab}; saving {pct:.2f} %, top-5 {top5:.2f}, min tau {min(taus.values()):.3f}; "
               f"G {gap:.2f} %; robust {rob:.3f} Mt")
+
+    # ---- post-run additions of 21-Dec-2026 (docs/P4_PREREGISTRATION.md section 12)
+    # 10 saving per tonne and as % of door-to-door cost
+    t_all = float(p2.tonnes.sum())
+    ok = (np.allclose(runs.saving_pct_of_door_to_door, 100 * runs.saving_cr / runs.today_cost_cr, atol=1e-6)
+          and np.allclose(runs.saving_rs_per_t, runs.saving_cr * 1e7 / t_all, atol=1e-6)
+          and near(S["main"]["saving_pct_of_door_to_door"], round(100 * (base - obj) / base, 3), 1e-3))
+    c.assert_("addition 1: every saving also in Rs/t and as % of door-to-door cost (today's tonnes x P2 rail "
+              "door-to-door cost), recomputed for all 72 runs", ok,
+              f"main Rs {(base - obj) * 1e7 / t_all:.2f}/t = {100 * (base - obj) / base:.2f} % of door-to-door")
+
+    # 11 flows over all optimal solutions: order, labels, totals, and two forcing tests with an LP built here
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix
+    fr = pd.read_csv(os.path.join(OUT, "P4_flow_ranges.csv"))
+    pr = S["post_run_additions"]["robust_moves"]["by_run"]
+    ok = bool(((fr.x_min <= fr.x_opt + 1) & (fr.x_opt <= fr.x_max + 1)).all())
+    inc, dec = (fr.x_min - fr.x0).clip(lower=0), (fr.x0 - fr.x_max).clip(lower=0)
+    lab = np.where(inc > 1, "increase", np.where(dec > 1, "decrease", "none"))
+    ok &= bool((lab == fr.robust).all())
+    for run, g in fr.groupby("run"):
+        ok &= near(pr[run]["robust_increase_mt"], round(g.robust_change_t[g.robust == "increase"].sum() / 1e6, 3),
+                   1e-3)
+    obs_c = arcs[arcs.basis == "OBS"].set_index(["o", "m"]).c_R
+    w_arcs = []
+    for f_, g in today.groupby("firm"):
+        for o in g.o.unique():
+            for m_ in g.m.unique():
+                if (o, m_) in obs_c.index:
+                    w_arcs.append((f_, o, m_, obs_c[(o, m_)]))
+    wa = pd.DataFrame(w_arcs, columns=["firm", "o", "m", "c"])
+    di = {k: i for i, k in enumerate(dem.index)}
+    si = {k: i for i, k in enumerate(cap.index)}
+    n = len(wa)
+    Aeq = coo_matrix((np.ones(n), ([di[(f_, m_)] for f_, m_ in zip(wa.firm, wa.m)], range(n))), (len(di), n))
+    Aub = coo_matrix((np.ones(n), ([si[(f_, o)] for f_, o in zip(wa.firm, wa.o)], range(n))), (len(si), n))
+    x0a = wa.merge(today, on=["firm", "o", "m"], how="left").tonnes_today.fillna(0).values
+
+    def solve(ub=None, lb=None):
+        bnd = [(0, None)] * n
+        if ub:
+            j, u = ub
+            bnd[j] = (0, u)
+        if lb:
+            j, lo_ = lb
+            bnd[j] = (lo_, None)
+        rr = linprog(wa.c.values, A_ub=Aub, b_ub=cap.values, A_eq=Aeq, b_eq=dem.values, bounds=bnd, method="highs")
+        return rr.fun / 1e7
+    z0 = solve()
+    ok &= near(z0, main.optimal_cost_cr, 1e-4) and n == 505
+    g = fr[fr.run == "W R OBS h=0"].set_index(["firm", "o", "m"])
+    top = g[g.robust == "increase"].robust_change_t.idxmax()
+    j = int(np.nonzero((wa.firm == top[0]).values & (wa.o == top[1]).values & (wa.m == top[2]).values)[0][0])
+    forced = solve((j, x0a[j])) - z0
+    wid = g.x_max - g.x_min
+    k = wid.idxmax()
+    jj = int(np.nonzero((wa.firm == k[0]).values & (wa.o == k[1]).values & (wa.m == k[2]).values)[0][0])
+    free_gap = solve(lb=(jj, float(g.x_max[k]))) - z0
+    ok &= (forced > 1e-6 and 0 <= free_gap * 1e7 < 100 and (fr.x_max - fr.x_min).max() < 1e3
+           and all(near(pr[r_]["max_range_width_t"], round(float((d.x_max - d.x_min).max()), 1), 0.11)
+                   for r_, d in fr.groupby("run")))
+    c.assert_("addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels "
+              "and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the "
+              "largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum "
+              "costs < Rs 100 (tolerance): the optimum is unique in practice", ok,
+              f"forced arc {top}: +Rs {forced:.2f} cr when blocked; widest range {wid.max():.0f} t, at its max "
+              f"+Rs {free_gap * 1e7:.0f}")
+
+    # 12 freight basis tags
+    fb = S["post_run_additions"]["freight_basis"]["arcs"]["EST-p50"]
+    ok = (arcs.freight_basis.eq(np.where(arcs.basis == "OBS", "REGISTER", "DERIVED")).all()
+          and fb == {"DERIVED": int((arcs.basis == "EST").sum()), "REGISTER": int((arcs.basis == "OBS").sum())})
+    c.assert_("addition 3: freight on observed arcs tagged REGISTER and on estimated arcs DERIVED (no RULE tariff "
+              "used)", ok, f"{fb}")
+
+    # 13 destination caps from the register: recomputed, non-binding
+    from tools.od_table import clean_register
+    rg = clean_register()
+    rg = rg[(rg.group == "CEMENT") & rg.to.isin(p2.to.unique())]
+    mo = rg.rr_date.dt.to_period("M")
+    pk = rg.groupby([rg.to, mo]).tonnes.sum().groupby(level=0).max() * mo.nunique()
+    dmd = rg.groupby("to").tonnes.sum()
+    dc = pd.read_csv(os.path.join(OUT, "P4_dest_cap.csv"))
+    dsum = S["post_run_additions"]["destination_caps"]
+    ok = (near(dsum["min_cap_over_demand"], round(float((pk / dmd).min()), 3), 1e-3) and mo.nunique() == 56
+          and len(dc) == 18 and (dc.diff_cr.abs() < 1e-6).all() and (dc.max_cap_use <= 1 + 1e-9).all()
+          and (dc.markets_binding == 0).all())
+    c.assert_("addition 5: destination goods-shed caps (peak monthly tonnes x 56 months, recomputed from the "
+              "register) leave all 18 OBS runs unchanged and bind nowhere", ok,
+              f"smallest cap / demand {float((pk / dmd).min()):.2f}; max use {dc.max_cap_use.max():.2f}")
+
+    # 14 robust moves under both schedules from the all-optima ranges
+    ge = fr[fr.run == "W M-East OBS h=0"].set_index(key)
+    gn = fr[fr.run == "W M-National OBS h=0"].set_index(key)
+    ie = ge.robust_change_t.where(ge.robust == "increase", 0.0)
+    i_n = gn.robust_change_t.where(gn.robust == "increase", 0.0)
+    kk = ie.index.union(i_n.index)
+    ie, i_n = ie.reindex(kk, fill_value=0.0), i_n.reindex(kk, fill_value=0.0)
+    rb = float(np.minimum(ie, i_n)[(ie > 1) & (i_n > 1)].sum()) / 1e6
+    c.assert_("addition 2 (M): moves forced in every optimal solution under BOTH schedules recomputed from the ranges",
+              near(S["mode_choice"]["robust_moves_all_optima_mt"], round(rb, 3), 1e-3), f"{rb:.3f} Mt")
 
     files = [f for f in os.listdir(OUT) if f.startswith("P4_") and f.endswith(".csv")]
     with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
