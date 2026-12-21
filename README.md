@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 7 for layer P6, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -175,6 +175,12 @@ move; C4 DROPPED). The Rs 2.5 cr/yr that shed switching seems to add is an estim
 estimated routes priced at average charges, and the register shows SPGJ dearer than DKAE. Key Part I link (direction,
 ASSUMED rake idle cost): package A cuts the waiting cost at the 27 sheds from Rs 24.9 to 13.4 cr/yr, a cut of
 Rs 11.5 cr/yr, close to what within-firm re-assignment saves (Rs 12.5-15 cr/yr) -> `results/part2/P5_*`.
+Layer P6 (levers for claim C5; pre-registered in `docs/P6_PREREGISTRATION.md`): `part2/p6_levers.py`. For the 145
+firm-market cells below one rake a month (21.5 % of tonnes) the full-rake inventory term is about 12 % of door-to-door
+cost, but mini and two-point rakes recover only 22 % of it under today's 5 % supplements (49 % without them).
+Cooperation between the top five groups and the rest adds Rs 19.9 cr/yr (87 % of the inter-firm bound) with a
+non-empty core (Shapley and the Equal Profit Method both stable). Waiving the busy-season charge cuts the cement rail
+bill by Rs 38.7 cr/yr. C5 WEAKENED -> `results/part2/P6_*`.
 
 ## Data
 

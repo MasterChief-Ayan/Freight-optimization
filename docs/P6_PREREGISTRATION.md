@@ -137,3 +137,57 @@ and CITED sources:
 - **C5 label** as section 5, with "full-rake inventory term >= 5 % of door-to-door cost for at least half of the
   low-volume cells' tonnes", "best option recovers >= 50 % (tonne-weighted over those cells)" and "v(N) > sum of
   v({i}) with a non-empty core".
+
+## 9. Results of the single run (21-Dec-2026)
+Numbers from `results/part2/P6_summary.json`, `P6_cells.csv`, `P6_game.csv`, `P6_allocation.csv`, `P6_tariffs.csv`.
+They rest on the CITED all-India cement price and the ASSUMED holding rate: directions and rankings.
+**Code fix after the first run (recorded):** the first run's EPM split broke its own constraints (relative-cost
+coefficients of about 1e-10, which the solver drops). The EPM LP was rewritten in relative costs and run again;
+every other number is identical between the two runs.
+
+**Lever A, rake size and inventory** (v = Rs 7,140/t, r = 15 %; full-rake lot 2,603 t, mini-rake lot 1,376 t):
+- 145 low-volume cells (21.5 % of tonnes). Their full-rake inventory term averages Rs 125.5/t = 11.9 % of
+  door-to-door cost, and is >= 5 % of it for 82.4 % of their tonnes. Where rail is cheaper than road (96 % of their
+  tonnes) the term is 1.6 times rail's margin.
+- **Recovery by the best smaller lot: 21.6 %** (tonne-weighted). The 5 % supplement on basic freight costs about as
+  much as the stock it saves. Best option: two-point rake within the firm in 77 cells, full rake 48, mini rake 16,
+  shared rake 4.
+- Ranges: recovery 14.3-28.4 % over v and r; 20.1 % if a shared rake also pays 5 %; **49.3 % with the supplements
+  off (T3)**.
+- Revealed check: in low-volume cells where the model prefers a smaller lot, 53.4 % of tonnes already move by mini or
+  two-point rake, against 32.1 % where it prefers a full rake.
+
+**Lever B, cooperation between groups** (6 players: Nuvoco, UTCL, Ambuja-ACC, RAMC, BRLC, all others):
+- Grand coalition saves Rs 37.94 cr/yr (= the P4 system-wide run); the players alone save Rs 18.07; cooperation adds
+  **Rs 19.87 cr/yr, 87.1 % of the Rs 22.81 cr/yr inter-firm bound**. All 57 multi-player coalitions save more than
+  their members alone; no superadditivity violation.
+- **The core is non-empty**, and the Shapley split lies in it. Relative savings: Shapley 1.8-6.9 % (largest for the
+  small BRLC and RAMC, as E10 reports); EPM 2.3-3.6 % (largest gap 1.27 points). The two splits differ by at most
+  Rs 0.93 cr/yr for one player.
+
+**Lever C, tariffs** (main T1, T3; Rs cr/yr):
+
+| Scenario | Rail freight bill | Rail cheaper (all / non-metro < 300 km) | Non-metro break-even | P4 within-firm saving |
+|---|---|---|---|---|
+| base | - | 84.5 % / 58.6 % | 165 km | 12.49 |
+| T1 busy-season charge off | -38.7 (-9.0 %) | 86.8 % / 64.7 % | 156 km | 10.29 |
+| T3 mini / two-point supplements off | -5.0 (-1.2 %) | 86.2 % / 63.2 % | 164 km | 12.45 |
+| T1 + T3 | -43.7 (-10.1 %) | 87.1 % / 65.4 % | 155 km | 9.96 |
+
+- Volume response (elasticity -0.416, direction): +3.7 % for T1, +0.5 % for T3.
+- T2 (context): no change; all 22 ODs within 90 km already carry a rebate in the register.
+- T4 (context, conversion share a what-if): 10 / 25 / 50 % converting to the bulk rate lowers the bill by
+  Rs 20.7 / 51.7 / 103.5 cr/yr.
+
+**C5: WEAKENED.**
+
+| Rule part | Result | Threshold | Met |
+|---|---|---|---|
+| Full-rake inventory term >= 5 % of door-to-door cost, low-volume tonnes | 82.4 % | >= 50 % | yes |
+| Best smaller lot recovers (net of supplements) | 21.6 % | >= 50 % | **no** |
+| Grand coalition beats the players alone, with a non-empty core | +19.87 cr/yr, core non-empty | both | yes |
+
+Reading: rake-size lots do add a large inventory cost for small firm-market cells, and cooperation between groups is
+worth most of the inter-firm bound with a stable split; but under today's 5 % supplements, mini and two-point rakes
+recover only about a fifth of the inventory cost. Waiving the supplements (T3, Rs 5.0 cr/yr of freight) would raise
+it to about half.
