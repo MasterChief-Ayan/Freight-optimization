@@ -1,8 +1,12 @@
 # P4 pre-registration: origin re-assignment for ER cement (claim C3)
 
-**Status: DRAFT, 21-Dec-2026.** Written after Ayan's message of 06:53 IST and before any P4 code or LP run. It is
-frozen once Ayan confirms the four open decisions (section 9). After that: one run, results reported as they come,
-no tuning afterwards. The same text goes into the claim ledger (v13).
+**Status: FROZEN, 21-Dec-2026.** Written after Ayan's message of 06:53 IST and before any P4 code or LP run.
+- The draft was commit af2a3ab.
+- Ayan confirmed the four decisions of section 9 as drafted (answers of 21-Dec-2026).
+- Section 11 fixes the remaining details.
+
+From here: one run, results reported as they come, no tuning afterwards. The same text is recorded in claim ledger
+v14 (`21December2026/MTP2_CLAIM_LEDGER.md`).
 
 ## 1. Question and claim
 - **C3, main claim (within-firm, W):** re-assigning each firm's own origins to its own markets gives a positive
@@ -117,7 +121,7 @@ finding moves to C5 (as in the ledger).
 - R identical under both schedules;
 - strong duality (primal = dual objective).
 
-## 9. Open decisions (Ayan), with the default taken if confirmed
+## 9. Decisions (Ayan, 21-Dec-2026: all four confirmed as drafted)
 - **D1 Structure.** Default:
   - R (rail only) is the main test of C3;
   - M (mode choice) is reported under both schedules, with robust = wins under both.
@@ -145,3 +149,48 @@ finding moves to C5 (as in the ledger).
 - `P4_summary.json`
 - `P4_duals.csv`
 - figure `fig_p4_reassignment`
+
+## 11. Details fixed at freezing (before any code)
+- **Units:**
+  - tonnes and rupees are totals over the 56 months;
+  - Rs cr = Rs / 1e7; Rs cr/yr = Rs cr / (56/12);
+  - the saving is also given as % of today's rail freight bill over the same period.
+- **Rail freight on arcs:**
+  - OBS arcs use the D1 rate of the station pair (P0, pooled over firms).
+  - EST arcs use F = a + b x (straight-line km x k_r), with a and b from `P1_summary.json` `fit`.
+  - k_r is the tonne-weighted p10 / p50 / p90 of rail km / straight line over the located cement ODs without a P0
+    location flag. It is computed at run time.
+  - Rail tonne-km uses the median charged km on OBS arcs and the estimated km on EST arcs.
+- **Road on arcs (M):**
+  - road km = the P1 table value on OBS arcs (OSRM, else the v6 rule);
+  - on EST arcs, straight line x the P1 road / straight-line factor (1.28).
+- **Mode choice (M):**
+  - The cost on each arc is min(rail, road under the schedule).
+  - The mode taken is reported.
+  - The M saving is split into re-assignment (= the R saving) and the extra from mode shift.
+- **Group of an arc** (for reporting):
+  - Kolkata if the market is metro;
+  - else non-metro >= 300 km if the arc's rail km >= 300;
+  - else non-metro < 300 km (direction only).
+- **Saving by market:**
+  - = today's cost of the market's demand - its optimal cost (both include every firm's cells in that market).
+  - It can be negative for a market when flows are swapped.
+  - Top-5 share = the sum of the five largest market savings / the total saving.
+- **Kendall tau (C3 rule):**
+  - tau-b over the 27 markets ranked by saving_W, between OBS and each of OBS + EST at k_r p10, p50 and p90;
+  - the rule uses the smallest of the three.
+- **Robust re-assignment (M):**
+  - On each (firm, origin, market, mode), the robust increase = min(increase under East, increase under National),
+    counted only when both are > 0.
+  - Robust re-assigned tonnes = the sum of these increases.
+  - The headline M saving is the range [the smaller, the larger] of the two schedules' savings.
+- **Runs:** W and S, crossed with:
+  - R; M-East; M-National;
+  - arcs OBS; OBS + EST (p10, p50, p90);
+  - headroom 0, 10 and 25 %.
+
+  That is 2 x 3 x 4 x 3 = 72 LPs. The main result is W, R, OBS, h = 0.
+- **Ties:**
+  - LP optima can be degenerate, so flows and duals need not be unique. The optimal cost is unique.
+  - HiGHS is run with default settings. Flows are reported as one optimal solution.
+- **Firms:** all 24 consignor codes, including those whose firm name is unresolved.
