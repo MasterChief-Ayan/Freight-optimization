@@ -383,5 +383,47 @@
  "validation": {
   "sheds": 27,
   "within": 26
+ },
+ "f2": {
+  "switching_gain_cr_per_yr": 2.5119,
+  "observed_routes_only_cr_per_yr": 0.2165,
+  "resting_on_estimated_routes_cr_per_yr": 2.2953,
+  "estimated_share": 0.9138,
+  "dkae_spgj_pair_gain_cr_per_yr": 0.71,
+  "pair_share": 0.2827,
+  "switched_t_by_class": {
+   "estimated route (tariff at DERIVED distance)": 842834.3,
+   "observed routes: register charges differ": 86597.7,
+   "origin change too (no same-origin comparison)": 132245.5
+  },
+  "gross_freight_gap_cr_per_yr_same_origin": {
+   "slab_and_distance": 0.3532,
+   "route_specific_charges": 1.4035
+  },
+  "register_dkae_vs_spgj": {
+   "common_origins": 5,
+   "spgj_minus_dkae_km": [
+    7.0,
+    8.0,
+    -3.0,
+    8.0,
+    8.0
+   ],
+   "spgj_minus_dkae_rs_per_t": [
+    48.6,
+    84.0,
+    24.1,
+    110.4,
+    37.6
+   ]
+  },
+  "pooled_other_charge_ratio": 0.21328,
+  "note": "post-run descriptive addition (docs/P5_PREREGISTRATION.md section 12); no frozen result changed"
+ },
+ "part1_link_waiting_cost": {
+  "system_today_cr_per_yr": 24.9342,
+  "system_A_cr_per_yr": 13.4373,
+  "payer_today_cr_per_yr": 11.8214,
+  "payer_A_cr_per_yr": 4.2041
  }
 }

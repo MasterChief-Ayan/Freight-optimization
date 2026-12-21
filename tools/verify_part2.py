@@ -1143,6 +1143,38 @@ def p5(c):
     c.assert_("validation at the main optimum recomputed and reported shed by shed (a failure is reported, not tuned)",
               (w == v.within).all() and int(w.sum()) == S["validation"]["within"] and len(v) == S["validation"]["sheds"],
               f"{int(w.sum())}/{len(v)} sheds within; outside: {', '.join(v.shed[~w]) or 'none'}")
+    # post-run addition: F2 explained (where the shed-switching gain comes from)
+    from part2.p4b_groups_tariff import tariff_rate
+    from tools.od_table import clean_register
+    F2 = S["f2"]
+    gt = (R.loc["3 congestion, no switching"].optimum_cr - r4.optimum_cr) / (56 / 12)
+    go = (R.loc["3 congestion, no switching"].optimum_cr - R.loc["R observed arcs only"].optimum_cr) / (56 / 12)
+    f2 = pd.read_csv(os.path.join(OUT, "P5_f2_switched_flows.csv"))
+    S4b = json.load(open(os.path.join(OUT, "P4B_summary.json")))
+    sl = pd.read_csv(os.path.join(OUT, "P4B_tariff_slabs.csv"))
+    pooled = S4b["tariff"]["m_w"] * (1 + S4b["tariff"]["s_o"])
+    fx = f2.dropna(subset=["F_om"])
+    t_os = tariff_rate(sl, fx.km_os.values) * pooled
+    t_om = tariff_rate(sl, fx.km_om.values) * pooled
+    slab = float((fx.x * (t_om - t_os)).sum()) / 1e7 / (56 / 12)
+    chg = float((fx.x * ((fx.F_om - t_om) - (fx.F_os - t_os))).sum()) / 1e7 / (56 / 12)
+    sw4 = X[(X.s != X.m)].x.sum()
+    rg = clean_register()
+    q = rg[(rg.group == "CEMENT") & rg.rate_ok & rg.to.isin(["DKAE", "SPGJ"])]
+    b = q.groupby(["frm", "to"]).agg(t=("tonnes", "sum"), km=("km", "median"), fr=("freight", "sum")).unstack("to")
+    b = b.dropna()
+    dkm = (b["km"]["SPGJ"] - b["km"]["DKAE"]).round(1).tolist()
+    drs = ((b["fr"]["SPGJ"] / b["t"]["SPGJ"]) - (b["fr"]["DKAE"] / b["t"]["DKAE"])).round(1).tolist()
+    ok = (near(gt, F2["switching_gain_cr_per_yr"], 1e-3) and near(go, F2["observed_routes_only_cr_per_yr"], 1e-3)
+          and near(slab, F2["gross_freight_gap_cr_per_yr_same_origin"]["slab_and_distance"], 1e-3)
+          and near(chg, F2["gross_freight_gap_cr_per_yr_same_origin"]["route_specific_charges"], 1e-3)
+          and near(f2.x.sum(), sw4, 1.0) and dkm == F2["register_dkae_vs_spgj"]["spgj_minus_dkae_km"]
+          and drs == F2["register_dkae_vs_spgj"]["spgj_minus_dkae_rs_per_t"]
+          and (f2[f2["class"].str.startswith("estimated")].basis_os == "EST").all())
+    c.assert_("F2 (post-run): switching gain and its observed-routes part recomputed from the runs; per-flow freight "
+              "gap split into slab/distance and route-specific charges recomputed from the tariff table; the "
+              "register's DKAE vs SPGJ charged km and Rs/t for common origins recomputed", ok,
+              f"gain {gt:.3f} cr/yr, {1 - go / gt:.1%} on estimated routes; slab {slab:.3f}, charges {chg:.3f}")
     files = [f for f in os.listdir(OUT) if f.startswith("P5_") and f.endswith(".csv")]
     with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
     c.assert_("committed P5 outputs carry no coordinates", not with_xy, f"{len(files)} files")

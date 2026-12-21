@@ -181,7 +181,8 @@ Numbers from `results/part2/P5_summary.json` and `P5_runs.csv`. Results resting 
 - Today's waiting cost at the 27 sheds: Rs 24.9 cr/yr (system view); Rs 11.8 cr/yr demurrage only (payer view);
   Rs 13.4 cr/yr with package A.
 - Switching moves 1.06 Mt in the main run, mostly DKAE <-> SPGJ (1.1 km apart). With observed routes only, it adds
-  Rs 0.22 cr/yr instead of Rs 2.5 cr/yr, so most of the switching gain rests on tariff-priced estimated routes.
+  Rs 0.22 cr/yr instead of Rs 2.5 cr/yr, so most of the switching gain rests on tariff-priced estimated routes
+  (explained in section 12: an estimation artefact).
 - Ranges: a 50 km radius changes nothing; busiest-month rates 14.70; idle cost 0 / Rs 6,000: 14.95 / 15.05;
   system-wide with switching and congestion 40.85 (37.94 without).
 
@@ -192,8 +193,36 @@ below the extra truck cost of moving to another shed, so shed choice is decided 
 
 **Validation:** 26 of 27 sheds within the 95 % interval at the main optimum (BT, at 0.002 rakes/day, is outside).
 
-## 11. Post-run note on the checks (no rule changed)
+## 11. DEVIATION from the frozen checks (confirmed by Ayan, 21-Dec-2026 12:40; kept on record)
 - Section 6 says "the fitted curve within each sweep point's 95 % interval". With 95 % intervals, about 5 % of points
   fall outside by chance even for the true curve, so the check counts the share: 148 of 150 stable sweep points are
-  within (98.7 %), and the check requires >= 95 %. The strict count is reported here.
+  within (98.7 %), and the check requires >= 95 %. The strict count is reported here. This is a deviation from the
+  frozen wording, not a change of any result.
 - "Validation runs within their intervals" is reported shed by shed (26 of 27), as section 8 states.
+
+## 12. Post-run addition: F2 explained (Ayan, 21-Dec-2026 12:40; descriptive, no frozen result changed)
+Question: the main run switches DKAE <-> SPGJ, 1.1 km apart. Is the switching gain real logistics, tariff arbitrage
+(different chargeable distances or slabs), or a product of the estimated routes? Code: the "F2" block of
+`part2/p5_goods_shed.py`; outputs `P5_f2_switched_flows.csv`, `P5_f2_dkae_spgj_register.csv`, `P5_summary.json` -> `f2`.
+The other P5 outputs are byte-identical to the run of section 10.
+
+- **Exact split (LP runs):** switching gain Rs 2.512 cr/yr (run 3 -> run 4). With observed routes only it is
+  Rs 0.217 cr/yr, so **Rs 2.295 cr/yr (91.4 %) rests on estimated routes**. Blocking DKAE <-> SPGJ alone removes
+  Rs 0.710 cr/yr (28.3 %).
+- **The register says SPGJ is dearer than DKAE, not cheaper.** For the 5 origins that ship to both, SPGJ is charged
+  7-8 km more (one origin 3 km less) and Rs 24-110 per tonne more.
+- **Why the model moves DKAE tonnes to SPGJ:** JBCT and ACCJ have never shipped to SPGJ, so those routes are priced
+  with the tariff at the pooled ratio of other charges (21.3 % of basic freight). Their real routes to DKAE pay
+  35 % and 34 %. The estimated and observed distances fall in the same slab (slab difference 0), so the whole
+  Rs 56-60/t gap is route-specific charges that the estimate cannot know.
+- **Per-flow split of the gross freight gap** (switched flows with a same-origin comparison, before truck cost):
+  slab and distance Rs 0.353 cr/yr; route-specific charges Rs 1.404 cr/yr. The slab part itself comes from
+  estimated distances (PBJT, PSMM, LKA, ACSY routes are estimated).
+- **Real register differences on observed routes (small):** MCCS -> CSZ instead of SGV (84 kt): same slab, but CSZ
+  carries net rebates (other charges -23 % of basic) and SGV +8 %, a charge difference, not logistics. SCGR -> CED
+  instead of NACC (2.6 kt): the NACC route's other charges are 7.1 times basic freight, an outlier.
+- 132 kt switch together with an origin change (no same-origin comparison).
+- **Label: F2 = ESTIMATION ARTEFACT.** The shed-switching gain is not logistics and not slab arbitrage; 91 % of it
+  rests on estimated routes priced at average charges, and the register shows the opposite price order for
+  DKAE vs SPGJ. The real part (Rs 0.22 cr/yr) is charge differences (rebates, an outlier route). Terminal choice (H3)
+  is not supported by P5.

@@ -23,4 +23,5 @@ C4: moved 0.0001 (forced 0.0001); gap Rs 0.000 cr/yr = 0.000 % of bill (run-2 sh
      1       A none (W > 10 h at every rate)            1.750         1.40         11.716     13.934
      2       A none (W > 10 h at every rate)            3.501         3.15         11.714     13.715
 validation: 26/27 sheds within the 95 % interval
+F2: gain 2.512 cr/yr; observed routes only 0.217; DKAE-SPGJ pair 0.710; same-origin gap: slab 0.3532, charges 1.4035
 P5 done

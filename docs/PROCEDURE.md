@@ -1,0 +1,109 @@
+# Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026)
+
+**Status: DRAFT** (built from Part II layers P0-P5; P6 levers to follow). Asked for by the supervisor as "a procedure
+worth applying". Each step says who does it, what goes in, the tool in this repository, the rule for reading the
+result, and what the step showed for Eastern Railway (ER) cement delivered through 27 goods sheds, 2022-26.
+
+**How to read the numbers.** They come from `results/part2/` (file and field named in each step). Rupee figures that
+rest on an ASSUMED input are directions and rankings, not exact values. Every input carries a tag: REGISTER, COSTDATA,
+RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
+
+**Who uses it.**
+- Shipper (logistics manager of a cement firm or group): steps 1-6 and 8.
+- Terminal operator / goods-shed manager and the railway division (commercial): steps 7 and 8.
+- Analyst (thesis, consultant): every step, with the checks in step 9.
+
+---
+
+## Step 1. Build the flow table from the Railway Receipt register (P0)
+- **Do:** decode the register; one row per origin-destination (OD) pair with tonnes, charged km and freight per tonne.
+  Use one rate definition everywhere: Rs/t = sum of total freight / sum of tonnes (D1). Locate the stations.
+- **Tool:** `tools/od_table.py` -> `results/part2/P0_*`.
+- **Rule:** totals must reconcile with the register before anything else is used.
+- **ER cement:** 26.9 Mt from 66 origins to 27 goods-shed markets, 24 consignor codes (`P0_summary.json` ->
+  `cement`); 427 ODs with valid rates (`P2_summary.json` -> `population`).
+
+## Step 2. Price the door-to-door chain for each OD, rail and road (P1-P2)
+- **Do:** rail = waiting at loading + rail freight + goods-shed transfer + waiting at unloading + city truck leg;
+  road = long-haul truck (+ depot and city leg in a metro). Price each leg from its own source.
+- **Tool:** `part2/cost.py`, `part2/p1_jbct_ced.py`, `part2/p2_cement_markets.py`.
+- **Rule:** compare per tonne; find the break-even lead where rail stops being dearer.
+- **ER cement:** with a 10-30 km last mile, the two ends cost 326 / 412 / 509 Rs/t (5th / 50th / 95th percentile
+  over the input ranges) against a tonne-weighted rail freight of 749 Rs/t: **rail freight, not the ends, dominates**
+  (`P3_summary.json` -> `c1.plain`).
+
+## Step 3. Check the model against what shippers actually do (P1 validation)
+- **Do:** compare the model's cheaper mode with the mode shippers chose (revealed preference) and with published
+  thresholds; leave one market out at a time.
+- **Rule:** trust a verdict only in a group where the check passes; elsewhere report a direction.
+- **ER cement:** below about 300 km in non-metro markets rail and road are near cost parity, and non-cost factors
+  (sidings, dealer networks, rake contracts) likely decide the mode (finding F1).
+
+## Step 4. Test the verdicts over the input ranges (P3)
+- **Do:** draw the uncertain inputs over their declared ranges (Latin hypercube); count how often each verdict holds.
+- **Tool:** `part2/p3_uncertainty.py`.
+- **Rule:** a verdict counts if it holds in >= 80 % of draws; a share near a decision line needs its Monte Carlo
+  interval.
+- **ER cement (full ranges):** rail cheaper robustly for 100 % of Kolkata tonnes, 92 % of non-metro >= 300 km tonnes
+  and only 44 % of non-metro < 300 km tonnes (`P3_summary.json` -> `groups`). The break-even lead (median 261 km)
+  is borderline against the 250-700 km band (C2 undecided).
+
+## Step 5. Re-assign origins to markets inside the firm, then inside the corporate group (P4, P4b)
+- **Do:** solve a transport LP: each firm (or group) serves its own markets from its own origins at least cost;
+  compare with today's flows. Report only moves that are in every optimal solution.
+- **Tool:** `part2/p4_reassignment.py`, `part2/p4b_groups_tariff.py`.
+- **Rule:** a saving below 1 % of the freight bill is not worth a plan; report the market ranking only if it is
+  stable when estimated routes are added (Kendall tau >= 0.7).
+- **ER cement** (rail only, observed routes, today's origin tonnes; freight bill Rs 431.7 cr/yr):
+  - within each firm: Rs 12.5 cr/yr = 2.9 % of the bill = Rs 21.7/t; firms are near-optimal in their own choice;
+  - within each corporate group (Ambuja-ACC, Nuvoco, Dalmia merged): Rs 15.1 cr/yr = 3.5 %;
+  - the market ranking is not stable (tau 0.670 with tariff-priced estimated routes): name the total, not the
+    markets (`P4_summary.json`, `P4B_summary.json`).
+
+## Step 6. Price routes nobody uses yet with the IR tariff, and treat them as hypotheses (P4b, P5 F2)
+- **Do:** class-140A slab rate x chargeable-weight ratio x (1 + other-charges ratio). The register charges every
+  cement 140A tonne exactly at the slab rate, so the slab is reliable.
+- **Rule:** route-specific charges (rebates, surcharges, busy-season charge) are unknown for an unused route. Any
+  gain that rests on such a route is a hypothesis: check it against the register's charges for the same origin to
+  a nearby terminal, or with one trial consignment, before acting.
+- **ER cement (the lesson of F2):** the model's Rs 2.5 cr/yr from switching goods sheds is 91 % on estimated routes.
+  For DKAE vs SPGJ (1.1 km apart) the register shows SPGJ charged 7-8 km more from four of the five common origins
+  (3 km less from the fifth) and Rs 24-110/t dearer from all five; the model saw SPGJ as cheaper only because unused routes carry the average other-charges ratio (21 %)
+  while the real routes to DKAE pay 34-35 % (`P5_summary.json` -> `f2`).
+
+## Step 7. Check the receiving terminal: congestion and paperwork (P5)
+- **Do:** build an unloading profile of the goods shed in the simulation (rtsim): lines, labour shifts, free time,
+  admin steps. Find the fewest lines that keep the busiest month stable. Turn waiting into a cost curve per shed.
+- **Tool:** `part2/p5_goods_shed.py` (rtsim public API).
+- **Rule:** if waiting changes the optimal plan, plan terminal choice with it; if not, attack the waiting itself.
+- **ER cement:**
+  - at today's volumes waiting does not change the plan (0.011 % of tonnes move; C4 dropped);
+  - **key finding (direction, ASSUMED rake idle cost Rs 3,000 per rake-hour):** Part I's procedural package A
+    (paperwork for placement advice and release on 24/7 calendars + digital release reporting) cuts the waiting
+    cost at the 27 sheds from Rs 24.9 to 13.4 cr/yr, a cut of Rs 11.5 cr/yr, close to what within-firm re-assignment
+    saves (Rs 12.5-15 cr/yr). In the payer's view (demurrage only) the cut is from Rs 11.8 to 4.2 cr/yr;
+  - package A also raises the rakes per day one unloading line can take steadily from 0.85 to 1.40.
+
+## Step 8. Decide, in this order
+1. **Fix the paperwork at the receiving goods sheds first** (24/7 placement advice and release; digital release
+   reporting). No capital, no change of route; the largest and surest saving found so far (step 7).
+2. **Re-assign origins to markets within the firm, then within the group** (step 5): moves that are in every optimal
+   solution only.
+3. **Cooperation between independent firms** (origin swaps, shared rakes): up to Rs 22.8 cr/yr in the model, but no
+   opened source shows such swaps between independent Indian cement firms; it needs agreements and a cost split
+   (P6).
+4. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
+5. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
+   (step 3).
+
+## Step 9. Checks before anything is reported
+- Every number is regenerated by code; the integrity checks pass (`tools/verify_part2.py`; Part I `run_all.sh`).
+- Rules from the MoR Compendium and rate circulars are tagged RULE; anything assumed is tagged and reported as a
+  direction.
+- Every decision rule is written down before the run that tests it (pre-registration in `docs/`).
+
+---
+
+**Open (P6, to be pre-registered):** rake sharing between firms and how to split its cost (Shapley vs Equal Profit
+Method); tariff scenarios (short-lead concession, bulk cement rate, busy-season charge, mini-rake and two-point
+surcharges); the inventory cost of rake-size lots for small markets.

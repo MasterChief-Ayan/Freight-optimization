@@ -14,7 +14,8 @@ B. LP: the P4 main setting (within-firm, rail only, h = 0) plus shed choice with
     python part2/p5_goods_shed.py      (needs P0-P4b outputs and the git-ignored station master; ~15-30 min, 2 cores)
 
 Outputs (results/part2/): P5_calibration.csv, P5_sweep.csv, P5_curves.csv, P5_sheds.csv, P5_runs.csv, P5_flows.csv,
-P5_flow_ranges.csv, P5_validation.csv, P5_summary.json, p5.log
+P5_flow_ranges.csv, P5_validation.csv,
+P5_f2_switched_flows.csv, P5_f2_dkae_spgj_register.csv (post-run addition), P5_summary.json, p5.log
 """
 import json
 import os
@@ -463,6 +464,69 @@ def main():
     val = pd.DataFrame(val)
     print(f"validation: {int(val.within.sum())}/{len(val)} sheds within the 95 % interval")
 
+    # ------------------------------------------------ post-run addition (Ayan, 21-Dec 12:40): F2 explained
+    # Where does the shed-switching gain come from? Exact LP split + a per-flow split of the freight gap.
+    obj = R.set_index("run").optimum_cr
+    g_total = (obj["3 congestion, no switching"] - obj["4 MAIN switching + congestion"]) / YEARS
+    g_obs = (obj["3 congestion, no switching"] - obj["R observed arcs only"]) / YEARS
+    nb_np = {m: [s for s in nb30[m] if {s, m} != {"DKAE", "SPGJ"}] for m in sheds}
+    row_np, _, _, _, _ = run("F2 main without DKAE-SPGJ switching", nb_np, arcs_est, True)
+    g_pair = (row_np["optimum_cr"] - obj["4 MAIN switching + congestion"]) / YEARS
+    cc = c[c.rate_ok].copy()
+    for col in ("BASIC FRGT", "OTHER CHARGE TOTAL", "REBATE TOTAL"):
+        cc[col] = pd.to_numeric(cc[col], errors="coerce").fillna(0.0)
+    rso = cc.groupby(["frm", "to"]).apply(lambda q: (q["OTHER CHARGE TOTAL"] - q["REBATE TOTAL"]).sum()
+                                          / q["BASIC FRGT"].sum(), include_groups=False)
+    A_ = arcs_est.set_index(["o", "m"])
+    slabs = pd.read_csv(os.path.join(OUT, "P4B_tariff_slabs.csv"))
+    pooled = S4b["tariff"]["m_w"] * (1 + S4b["tariff"]["s_o"])
+    X4 = flows["4 MAIN switching + congestion"]
+    f2 = X4[(X4.s != X4.m) & (X4.x > 1e-6)].groupby(["o", "s", "m"]).x.sum().reset_index()
+    for side, col in (("os", "s"), ("om", "m")):
+        key = list(zip(f2.o, f2[col]))
+        f2["basis_" + side] = [A_.basis.get(k, "none") for k in key]
+        f2["km_" + side] = [A_.rail_km.get(k, np.nan) for k in key]
+        f2["F_" + side] = [A_.F.get(k, np.nan) for k in key]
+        f2["T_" + side] = [float(tariff_rate(slabs, [km])[0]) * pooled if pd.notna(km) else np.nan
+                           for km in f2["km_" + side]]
+        f2["route_s_o_" + side] = [rso.get(k, np.nan) for k in key]
+    f2["slab_part"] = f2.T_om - f2.T_os                       # pooled tariff gap: charged distance and slab
+    f2["charge_part"] = (f2.F_om - f2.T_om) - (f2.F_os - f2.T_os)   # route-specific charges vs pooled ratios
+    f2["switch_cost"] = [sw_cost[(a_, b_)] for a_, b_ in zip(f2.s, f2.m)]
+    f2["class"] = np.where(f2.basis_om == "none", "origin change too (no same-origin comparison)",
+                           np.where(f2.basis_os == "EST", "estimated route (tariff at DERIVED distance)",
+                                    "observed routes: register charges differ"))
+    both = cc[cc.to.isin(["DKAE", "SPGJ"])].groupby(["frm", "to"]).agg(t=("tonnes", "sum"), km=("km", "median"),
+                                                                     fr=("freight", "sum"))
+    both["rs_per_t"] = both.fr / both.t
+    pv = both.drop(columns="fr").unstack("to").dropna()
+    pv.columns = [f"{a_}_{b_}" for a_, b_ in pv.columns]
+    pv = pv.reset_index().rename(columns={"frm": "origin"})
+    fx = f2.dropna(subset=["F_om"])
+    F2 = dict(
+        switching_gain_cr_per_yr=round(g_total, 4), observed_routes_only_cr_per_yr=round(g_obs, 4),
+        resting_on_estimated_routes_cr_per_yr=round(g_total - g_obs, 4),
+        estimated_share=round((g_total - g_obs) / g_total, 4) if g_total > 0 else None,
+        dkae_spgj_pair_gain_cr_per_yr=round(g_pair, 4), pair_share=round(g_pair / g_total, 4) if g_total > 0 else None,
+        switched_t_by_class={k: round(float(v), 1) for k, v in f2.groupby("class").x.sum().items()},
+        gross_freight_gap_cr_per_yr_same_origin=dict(
+            slab_and_distance=round(float((fx.x * fx.slab_part).sum()) / CR / YEARS, 4),
+            route_specific_charges=round(float((fx.x * fx.charge_part).sum()) / CR / YEARS, 4)),
+        register_dkae_vs_spgj=dict(common_origins=int(len(pv)),
+                                   spgj_minus_dkae_km=[round(float(v), 1) for v in pv.km_SPGJ - pv.km_DKAE],
+                                   spgj_minus_dkae_rs_per_t=[round(float(v), 1) for v in pv.rs_per_t_SPGJ - pv.rs_per_t_DKAE]),
+        pooled_other_charge_ratio=S4b["tariff"]["s_o"],
+        note="post-run descriptive addition (docs/P5_PREREGISTRATION.md section 12); no frozen result changed")
+    print(f"F2: gain {g_total:.3f} cr/yr; observed routes only {g_obs:.3f}; DKAE-SPGJ pair {g_pair:.3f}; "
+          f"same-origin gap: slab {F2['gross_freight_gap_cr_per_yr_same_origin']['slab_and_distance']}, "
+          f"charges {F2['gross_freight_gap_cr_per_yr_same_origin']['route_specific_charges']}")
+    # Part I link in both views (package A at today's flows)
+    link_cost = {}
+    for view, idle in (("system", IDLE), ("payer", 0.0)):
+        for pkg in ("today", "A"):
+            link_cost[f"{view}_{pkg}_cr_per_yr"] = round(congestion_cost(today_loads, curves_for(pkg, idle))[0]
+                                                         / CR / YEARS, 4)
+
     # ------------------------------------------------ outputs
     shed_tab = pd.DataFrame(dict(shed=sheds, lam_avg=lam_avg.reindex(sheds).values,
                                  lam_peak=lam_peak.reindex(sheds).values, lines=[lines[s] for s in sheds],
@@ -492,7 +556,8 @@ def main():
                 hhi_main=round(float(R.hhi[3]), 5), decision=c4,
                 rule="SUPPORTED if moved >= 5 % and gap >= 1 % of bill; DROPPED if moved < 1 % and gap < 0.25 %"),
         part1_link=link.round(4).to_dict("records"),
-        validation=dict(sheds=len(val), within=int(val.within.sum())))
+        validation=dict(sheds=len(val), within=int(val.within.sum())),
+        f2=F2, part1_link_waiting_cost=link_cost)
     cal.round(6).to_csv(os.path.join(OUT, "P5_calibration.csv"), index=False)
     sweep_df.round(6).to_csv(os.path.join(OUT, "P5_sweep.csv"), index=False)
     curves.round(6).to_csv(os.path.join(OUT, "P5_curves.csv"), index=False)
@@ -501,6 +566,8 @@ def main():
     fl.round(6).to_csv(os.path.join(OUT, "P5_flows.csv"), index=False)
     fr.round(6).to_csv(os.path.join(OUT, "P5_flow_ranges.csv"), index=False)
     val.round(6).to_csv(os.path.join(OUT, "P5_validation.csv"), index=False)
+    f2.round(6).to_csv(os.path.join(OUT, "P5_f2_switched_flows.csv"), index=False)
+    pv.round(4).to_csv(os.path.join(OUT, "P5_f2_dkae_spgj_register.csv"), index=False)
     json.dump(S, open(os.path.join(OUT, "P5_summary.json"), "w"), indent=1, default=float)
     print("P5 done")
 
