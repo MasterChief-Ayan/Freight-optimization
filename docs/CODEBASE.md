@@ -2,8 +2,8 @@
 
 Companion to `docs/PROJECT_STORY.md`. This file answers four questions:
 which file does what, how they connect, how to run and verify, and where a new feature goes.
-**Last verified:** 11-Nov-2026 (model); 21-Dec-2026 on branch `feat/part2-p5`: 107/107 Part I checks pass
-(70 model + 37 extension), 28/28 Part II P0 checks, 24/24 P1 checks, 6/6 P2 checks, 8/8 P3 checks, 14/14 P4 checks, 7/7 P4b checks, 11/11 P5 checks and 1/1 figure check (`tools/verify_part2.py`);
+**Last verified:** 11-Nov-2026 (model); 21-Dec-2026 on branch `feat/part2-p6`: 107/107 Part I checks pass
+(70 model + 37 extension), 28/28 Part II P0 checks, 24/24 P1 checks, 6/6 P2 checks, 8/8 P3 checks, 14/14 P4 checks, 7/7 P4b checks, 11/11 P5 checks, 8/8 P6 checks and 1/1 figure check (`tools/verify_part2.py`);
 every result in
 `results/` regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
 (layers P0-P8). Part II code lives in `part2/` and `tools/`; files under `rtsim/` are never edited by Part II.
@@ -66,7 +66,7 @@ Freight-optimization/
 │   ├── verify_extensions.py   37 integrity checks for Layers 5-9 and the decoding
 │   ├── fetch_external.py      PART II: downloads two public datasets at pinned commits (SHA-256 checked) -> data/external/
 │   ├── od_table.py            PART II P0: OD table, station master (graded locations), cement goods-shed markets -> results/part2/
-│   └── verify_part2.py        PART II integrity checks (P0: 28, P1: 24, P2: 6, P3: 8, P4: 14, P4b: 7, P5: 11, figure files: 1)
+│   └── verify_part2.py        PART II integrity checks (P0: 28, P1: 24, P2: 6, P3: 8, P4: 14, P4b: 7, P5: 11, P6: 8, figure files: 1)
 │
 ├── part2/                     PART II (MTP-2) code (never edits rtsim/)
 │   ├── cost.py                P1+: cost items as Input(value, source tag, source); each leg from its own source:
@@ -86,6 +86,8 @@ Freight-optimization/
 │   │                          140A tariff (validation vs the P1 fit; estimated arcs re-priced; Kendall taus, C3 label)
 │   ├── p5_goods_shed.py       P5: rtsim goods-shed unloading profile (calibration, sweep, convex cost curve per shed, lines
 │   │                          per shed) + P4 LP with shed switching and congestion; C4 decision; validation runs
+│   ├── p6_levers.py           P6: rake size and inventory per firm-market cell; 6-player cost-split game (Shapley, EPM,
+│   │                          core); tariff scenarios (busy-season charge, supplements, short-lead, bulk); C5 decision
 │   ├── __init__.py            package docstring (rule: never edit rtsim/)
 │   └── figures/common.py              save(): PDF + PNG without timestamps or version strings (byte-reproducible)
 │       figures/gen_fig_p0_pareto.py   Fig P0: Pareto of OD pairs + cement goods-shed markets
@@ -107,6 +109,7 @@ Freight-optimization/
 │                              P4_runs/markets/flows/duals/arcs/flow_ranges/dest_cap.csv, P4_summary.json, fig_p4_reassignment, p4.log
 │                              P4B_groups/group_runs/tariff_slabs/tariff_validation/tariff_runs/tariff_markets.csv, P4B_summary.json, p4b.log
 │                              P5_calibration/sweep/curves/sheds/runs/flows/flow_ranges/validation/f2_switched_flows/f2_dkae_spgj_register.csv, P5_summary.json, p5.log
+│                              P6_cells/game/allocation/tariffs/transfers_vs_real/value_range.csv, P6_summary.json, p6.log
 ├── archive/prototypes/        Phase-1 siding_sim v1/v2/v3 (superseded, kept for the record)
 ├── docs/
 │   ├── P1_V1_PREREGISTRATION.md  P1 frozen specification v7, declared before the OSRM rerun
@@ -115,6 +118,7 @@ Freight-optimization/
 │   ├── P4_PREREGISTRATION.md  P4 re-assignment LPs (C3), frozen before any code (decisions D1-D4 by Ayan)
 │   ├── P4B_PREREGISTRATION.md P4b corporate groups and the IR tariff (C3, C5), frozen before any code; results in section D
 │   ├── P5_PREREGISTRATION.md  P5 goods-shed congestion and shed switching (C4), frozen before any code (D1-D4 by Ayan); results in section 10, deviation 11, F2 12
+│   ├── P6_PREREGISTRATION.md  P6 levers (C5), frozen before any code (D1-D4 by Ayan); results in section 9, post-run labels 10
 │   ├── PROCEDURE.md           DRAFT procedure for shippers / terminal operators, built from Part II P0-P5
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
 │   ├── CODEBASE.md            this file
@@ -147,7 +151,7 @@ policies, experiment` · L1 administrative = `admin` · L2 road side = `trucks` 
 no new model code) · L5 sensitivity and L6 commodities = experiment scripts only (no model change) ·
 L7 sufficiency, L8 breakdown, L9 capacity = experiment scripts (+ optional `damage` module for L8) · field data = `tools/rr_register.py`, `tools/analyse_rr_register.py` · cross-cutting = `calibration`,
 `verify_*`, `tools/verify_extensions.py` · **Part II** P0 = `tools/od_table.py` (+ `fetch_external.py`, `data/part2/`),
-P1 = `part2/cost.py` + `part2/p1_jbct_ced.py`, P2 = `part2/p2_cement_markets.py`, P3 = `part2/p3_uncertainty.py` (design `docs/P3_DESIGN.md`), P4 = `part2/p4_reassignment.py` (pre-registration `docs/P4_PREREGISTRATION.md`), P4b = `part2/p4b_groups_tariff.py` (pre-registration `docs/P4B_PREREGISTRATION.md`), P5 = `part2/p5_goods_shed.py` (pre-registration `docs/P5_PREREGISTRATION.md`); checks `tools/verify_part2.py`.
+P1 = `part2/cost.py` + `part2/p1_jbct_ced.py`, P2 = `part2/p2_cement_markets.py`, P3 = `part2/p3_uncertainty.py` (design `docs/P3_DESIGN.md`), P4 = `part2/p4_reassignment.py` (pre-registration `docs/P4_PREREGISTRATION.md`), P4b = `part2/p4b_groups_tariff.py` (pre-registration `docs/P4B_PREREGISTRATION.md`), P5 = `part2/p5_goods_shed.py` (pre-registration `docs/P5_PREREGISTRATION.md`), P6 = `part2/p6_levers.py` (pre-registration `docs/P6_PREREGISTRATION.md`); checks `tools/verify_part2.py`.
 
 ---
 
@@ -244,7 +248,7 @@ python tools/verify_extensions.py                      # 37 extension checks
 python experiments/run_layer1.py   # any single layer (works from any folder)
 python tools/dry_run_two_rakes.py  # see one replication event by event
 python -m rtsim.calibration        # parameter provenance
-bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 + P2 + P3 + P4 + P4b + P5 tables and figures, 99 checks (~5 min)
+bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 + P2 + P3 + P4 + P4b + P5 + P6 tables and figures, 107 checks (~5 min)
 ```
 
 | Suite | Checks | Guards (examples) |
@@ -261,6 +265,7 @@ bash run_all.sh part2              # Part II only: fetch public data, P0 + P1 + 
 | `tools/verify_part2.py` (Part II) | 14 (P4) | arcs, runs and k_r as pre-registered (505 + 309 within-firm, 427 + 592 system-wide, 72 LPs); hand-solved 2 x 2 transport case; baseline = today's tonnes x P2 rail cost in every run; every LP optimal, saving >= 0, S >= W, M >= R, non-decreasing in headroom, strong duality; main flows meet every cell's demand and respect every cap, objective recomputed; rail cost identical under both schedules, M arc cost = min(rail, road) from P2; three estimated arcs recomputed from the station master; C3 label, gap and robust re-assignment recomputed; post-run additions: saving in Rs/t and % of door-to-door recomputed, flow ranges over all optima ordered and labelled, LP rebuilt in the checker with a forcing test, freight-basis tags, destination caps recomputed from the register and non-binding, forced moves under both schedules; no coordinates |
 | `tools/verify_part2.py` (Part II) | 7 (P4b) | all 24 cement consignor codes mapped, merged codes (ACC/AMBC/ACCS, NVCL/EMAC, DALM/DCNL) sourced; date-aware rule gives two periods on a synthetic case and one in this window; W-firm <= W-group <= S with W-firm and S equal to P4 and the parts adding up to the gap; W-group rebuilt with an LP in the checker; class 140A rate distance-only, FOIS slabs equal the register's applied rates, V-T1, ratios and both MAPEs recomputed, reliability label; tariff re-run taus and C3 label recomputed; no coordinates |
 | `tools/verify_part2.py` (Part II) | 11 (P5) | `rtsim/` unchanged against main; calibration rate = the grid value closest to E23's midpoint, detention inside E23's band; every fitted cost curve recomputed from the sweep (increasing, convex, cost per rake non-decreasing) and >= 95 % of sweep points within their 95 % interval; lines per shed = fewest stable at the busiest month; run 1 = P4 main, run 3 saves the same, switching never raises the optimum; hand-solved two-shed case (18 without congestion, 19 with); main plan rebuilt from the flows (objective, 30 km rule, switching cost from the station master, stable range, demand); C4 moved share and label recomputed; validation reported shed by shed; F2 (post-run): switching gain, its observed-routes part, the slab/charges split and the register's DKAE vs SPGJ comparison recomputed; no coordinates |
+| `tools/verify_part2.py` (Part II) | 8 (P6) | lot sizes and cell demand recomputed from the register, `rtsim/` unchanged; inventory term, best option and recovery recomputed by hand for three cells, low-volume shares recomputed; game: v(all) = P4 system-wide saving, two stand-alone costs rebuilt with an LP here, Shapley over all 720 orders, EPM inside the core; hand-solved symmetric 3-player game; tariffs: base reproduces P2/P3/P4, T1 recomputed from the busy-season head, T2 zero exactly when every OD within 90 km has a rebate; C5 label; post-run labels (transfers vs real recomputed, 9 value x rate rows recomputed by rescaling); no coordinates |
 | `verify_damage.py` | 13 | enabled with p = 0 reproduces L0 and L1 exactly; repairs raise detention and the pre-loading gap; repairs run in parallel with M4; detach removes every unfit wagon, inside the billed window; return-rake: wait rises by at least the lead time, free-time clock starts after the rejected visit; event chain in order; line never over capacity incl. rejected visits; loading damage repaired between loading end and release; detention rises with damage rate; every damage event has an owner |
 
 **Regression rule.** Before trusting any change, run the experiments into a fresh folder and run
@@ -294,6 +299,7 @@ cd presentation/mtp1 && node build_deck.js         # needs pptxgenjs; PPTX_SKILL
 | `part2/p4_reassignment.py` (Part II P4) | 72 re-assignment LPs for claim C3 (W/S x R/M-East/M-National x OBS/EST p10-p90 x headroom 0/10/25 %) | `results/part2/P4_runs.csv`, `P4_markets.csv`, `P4_flows.csv`, `P4_duals.csv`, `P4_arcs.csv`, `P4_flow_ranges.csv`, `P4_dest_cap.csv`, `P4_summary.json`, `p4.log`; figure `fig_p4_reassignment` (.pdf/.png) |
 | `part2/p4b_groups_tariff.py` (Part II P4b) | corporate groups (date-aware): W-firm, W-group, S for R / M-East / M-National; class 140A tariff validation and the tariff re-run of the W R ranking | `results/part2/P4B_groups.csv`, `P4B_group_runs.csv`, `P4B_tariff_slabs.csv`, `P4B_tariff_validation.csv`, `P4B_tariff_runs.csv`, `P4B_tariff_markets.csv`, `P4B_summary.json`, `p4b.log` |
 | `part2/p5_goods_shed.py` (Part II P5) | goods-shed unloading profile (calibration, sweep for 1-2 lines x today / package A), convex cost curves, 12 LP runs (5 main runs, 5 ranges, 2 system-wide context), C4 measures, flow ranges, validation | `results/part2/P5_calibration.csv`, `P5_sweep.csv`, `P5_curves.csv`, `P5_sheds.csv`, `P5_runs.csv`, `P5_flows.csv`, `P5_flow_ranges.csv`, `P5_validation.csv`, `P5_f2_switched_flows.csv`, `P5_f2_dkae_spgj_register.csv` (post-run), `P5_summary.json`, `p5.log` |
+| `part2/p6_levers.py` (Part II P6) | levers for C5: inventory per firm-market cell with four lot options, 64-coalition cost-split game (Shapley, EPM, core), 8 tariff scenarios | `results/part2/P6_cells.csv`, `P6_game.csv`, `P6_allocation.csv`, `P6_tariffs.csv`, `P6_transfers_vs_real.csv`, `P6_value_range.csv` (post-run), `P6_summary.json`, `p6.log` |
 | `tools/analyse_rr_register.py` | F0 code tables; F1 commodity profiles; F2 charges; F3 monthly tonnes; F4 model parameters; F5 coal by wagon type | `results/field/*` + `data/processed/terminal_*.csv` (git-ignored) |
 | `run_layer5b_hours_sweep.py` | detention, demurrage, breach for 8, 9, …, 24 terminal hours a day | `layer5b_hours_sweep.csv`, `layer5b_hours_sweep.png`, `l5b.log` |
 | `run_layer6_commodities.py` | C1 baseline per commodity; C2 8 levers x 10 commodities + classes (S3 silo for bulk only); C3 per-commodity tornado; C4 labour break-even; C5 labour cost vs demurrage (published handling rates, two pay models) | `layer6_results.png`, `layer6_C1_..C5_*.csv`, `l6.log` |

@@ -1,0 +1,490 @@
+{
+ "layer": "P6",
+ "preregistration": "docs/P6_PREREGISTRATION.md (frozen b6ff523)",
+ "lot_sizes_t": {
+  "full_rake": 2603.0,
+  "mini_rake": 1376.1,
+  "full_rake_nominal": 2757.72
+ },
+ "value_rs_t": {
+  "main": 7140.0,
+  "high": 7900.0
+ },
+ "holding_rate": {
+  "main": 0.15,
+  "range": [
+   0.1,
+   0.2
+  ]
+ },
+ "lever_a": {
+  "main": {
+   "v_rs_t": 7140.0,
+   "r": 0.15,
+   "supp_mini": 0.05,
+   "supp_shared": 0.0,
+   "low_cells": 145,
+   "low_tonnes_share": 0.21488245304747253,
+   "low_share_term_ge_5pct": 0.8236562045650418,
+   "any_cell_term_ge_5pct": true,
+   "low_recovery_tw": 0.2163129643891252,
+   "low_term_rs_t_tw": 125.51028938424554,
+   "low_term_share_d2d_tw": 0.1186433618447412,
+   "low_term_over_margin_tw": 1.6027856185509088,
+   "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+   "all_term_rs_cr_per_yr": 22.518670815,
+   "best_counts": {
+    "two-point": 77,
+    "full rake": 48,
+    "mini rake": 16,
+    "shared": 4
+   }
+  },
+  "ranges": [
+   {
+    "v_rs_t": 7140.0,
+    "r": 0.1,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.5342146200630188,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.14333851062524888,
+    "low_term_rs_t_tw": 83.67352625616368,
+    "low_term_share_d2d_tw": 0.0790955745631608,
+    "low_term_over_margin_tw": 1.068523745700606,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 15.01244721,
+    "best_counts": {
+     "two-point": 68,
+     "full rake": 59,
+     "mini rake": 13,
+     "shared": 5
+    }
+   },
+   {
+    "v_rs_t": 7140.0,
+    "r": 0.15,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.8236562045650418,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.2163129643891252,
+    "low_term_rs_t_tw": 125.51028938424554,
+    "low_term_share_d2d_tw": 0.1186433618447412,
+    "low_term_over_margin_tw": 1.6027856185509088,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 22.518670815,
+    "best_counts": {
+     "two-point": 77,
+     "full rake": 48,
+     "mini rake": 16,
+     "shared": 4
+    }
+   },
+   {
+    "v_rs_t": 7140.0,
+    "r": 0.2,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.8884946771030824,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.26767190347357056,
+    "low_term_rs_t_tw": 167.34705251232737,
+    "low_term_share_d2d_tw": 0.1581911491263216,
+    "low_term_over_margin_tw": 2.137047491401212,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 30.02489442,
+    "best_counts": {
+     "two-point": 81,
+     "full rake": 41,
+     "mini rake": 19,
+     "shared": 4
+    }
+   },
+   {
+    "v_rs_t": 7900.0,
+    "r": 0.1,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.6277818451246003,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.1599907571561792,
+    "low_term_rs_t_tw": 92.57995202012509,
+    "low_term_share_d2d_tw": 0.0875147113513964,
+    "low_term_over_margin_tw": 1.182260166811595,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 16.610410778571428,
+    "best_counts": {
+     "two-point": 71,
+     "full rake": 54,
+     "mini rake": 15,
+     "shared": 5
+    }
+   },
+   {
+    "v_rs_t": 7900.0,
+    "r": 0.15,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.8704167344918152,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.23545980666537009,
+    "low_term_rs_t_tw": 138.86992803018765,
+    "low_term_share_d2d_tw": 0.1312720670270946,
+    "low_term_over_margin_tw": 1.7733902502173922,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 24.91561616785714,
+    "best_counts": {
+     "two-point": 80,
+     "full rake": 42,
+     "mini rake": 19,
+     "shared": 4
+    }
+   },
+   {
+    "v_rs_t": 7900.0,
+    "r": 0.2,
+    "supp_mini": 0.05,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.9331718052659852,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.28379960387981745,
+    "low_term_rs_t_tw": 185.15990404025018,
+    "low_term_share_d2d_tw": 0.1750294227027928,
+    "low_term_over_margin_tw": 2.36452033362319,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 33.220821557142855,
+    "best_counts": {
+     "two-point": 82,
+     "full rake": 40,
+     "mini rake": 19,
+     "shared": 4
+    }
+   },
+   {
+    "v_rs_t": 7140.0,
+    "r": 0.15,
+    "supp_mini": 0.05,
+    "supp_shared": 0.05,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.8236562045650418,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.20104866817940048,
+    "low_term_rs_t_tw": 125.51028938424554,
+    "low_term_share_d2d_tw": 0.1186433618447412,
+    "low_term_over_margin_tw": 1.6027856185509088,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 22.518670815,
+    "best_counts": {
+     "two-point": 77,
+     "full rake": 48,
+     "mini rake": 16,
+     "shared": 4
+    },
+    "note": "shared rake pays 5 %"
+   },
+   {
+    "v_rs_t": 7140.0,
+    "r": 0.15,
+    "supp_mini": 0.0,
+    "supp_shared": 0.0,
+    "low_cells": 145,
+    "low_tonnes_share": 0.21488245304747253,
+    "low_share_term_ge_5pct": 0.8236562045650418,
+    "any_cell_term_ge_5pct": true,
+    "low_recovery_tw": 0.4932152116164281,
+    "low_term_rs_t_tw": 125.51028938424554,
+    "low_term_share_d2d_tw": 0.1186433618447412,
+    "low_term_over_margin_tw": 1.6027856185509088,
+    "low_tonnes_with_rail_margin_share": 0.9619602145158322,
+    "all_term_rs_cr_per_yr": 22.518670815,
+    "best_counts": {
+     "two-point": 86,
+     "full rake": 35,
+     "mini rake": 20,
+     "shared": 4
+    },
+    "note": "T3: supplements off"
+   }
+  ],
+  "revealed_small_lot_share_today": {
+   "best is a full rake": 0.321,
+   "best is a smaller lot": 0.5344
+  }
+ },
+ "lever_b": {
+  "players": [
+   "Nuvoco (Nirma group)",
+   "UTCL",
+   "Ambuja-ACC (Holcim; Adani from 2022-09-16)",
+   "RAMC",
+   "BRLC",
+   "All others"
+  ],
+  "v_N_cr_per_yr": 37.94235249931313,
+  "alone_cr_per_yr": 18.073653345238288,
+  "cooperation_extra_cr_per_yr": 19.868699154074843,
+  "share_of_inter_firm_bound": 0.8708955932548224,
+  "inter_firm_bound_cr_per_yr": 22.8141,
+  "core_nonempty": true,
+  "shapley_in_core": true,
+  "epm_max_rel_gap": 0.01266072943763763,
+  "coalitions_beating_members": 57,
+  "superadditivity_violations": 0,
+  "max_shapley_epm_gap_cr_per_yr": 0.9293205828047805
+ },
+ "lever_c": {
+  "break_even_base_km": 165.24853362470347,
+  "scenarios": [
+   {
+    "scenario": "base",
+    "bill_change_cr_per_yr": -0.0,
+    "freight_change_pct": -0.0,
+    "volume_response_pct": 0.0,
+    "break_even_nonmetro_km": 165.248534,
+    "p4_saving_cr_per_yr": 12.489405,
+    "p4_saving_pct_of_bill": 2.893376,
+    "rail_cheaper_share": 0.845288,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.585576,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T1 busy-season charge off",
+    "bill_change_cr_per_yr": -38.74937,
+    "freight_change_pct": -8.97693,
+    "volume_response_pct": 3.734403,
+    "break_even_nonmetro_km": 155.761184,
+    "p4_saving_cr_per_yr": 10.28785,
+    "p4_saving_pct_of_bill": 2.618402,
+    "rail_cheaper_share": 0.86822,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.647492,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T3 mini / two-point supplements off",
+    "bill_change_cr_per_yr": -4.985576,
+    "freight_change_pct": -1.154991,
+    "volume_response_pct": 0.480476,
+    "break_even_nonmetro_km": 163.984269,
+    "p4_saving_cr_per_yr": 12.446541,
+    "p4_saving_pct_of_bill": 2.917139,
+    "rail_cheaper_share": 0.862428,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.631853,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T1 + T3",
+    "bill_change_cr_per_yr": -43.734946,
+    "freight_change_pct": -10.131921,
+    "volume_response_pct": 4.214879,
+    "break_even_nonmetro_km": 154.594776,
+    "p4_saving_cr_per_yr": 9.954559,
+    "p4_saving_pct_of_bill": 2.566137,
+    "rail_cheaper_share": 0.87062,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.653972,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T2 short-lead concession (context)",
+    "bill_change_cr_per_yr": -0.0,
+    "freight_change_pct": -0.0,
+    "volume_response_pct": 0.0,
+    "break_even_nonmetro_km": 165.248534,
+    "p4_saving_cr_per_yr": 12.489405,
+    "p4_saving_pct_of_bill": 2.893376,
+    "rail_cheaper_share": 0.845288,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.585576,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T4 bulk 0.90 Rs/t-km, 10% converts (context)",
+    "bill_change_cr_per_yr": -20.698674,
+    "freight_change_pct": -4.795189,
+    "volume_response_pct": 1.994799,
+    "break_even_nonmetro_km": 160.085499,
+    "p4_saving_cr_per_yr": 11.578733,
+    "p4_saving_pct_of_bill": 2.817509,
+    "rail_cheaper_share": 0.865588,
+    "rail_cheaper_Kolkata": 0.995363,
+    "rail_cheaper_non-metro < 300 km": 0.640386,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T4 bulk 0.90 Rs/t-km, 25% converts (context)",
+    "bill_change_cr_per_yr": -51.746685,
+    "freight_change_pct": -11.987972,
+    "volume_response_pct": 4.986996,
+    "break_even_nonmetro_km": 152.744936,
+    "p4_saving_cr_per_yr": 10.225729,
+    "p4_saving_pct_of_bill": 2.691631,
+    "rail_cheaper_share": 0.894873,
+    "rail_cheaper_Kolkata": 0.998867,
+    "rail_cheaper_non-metro < 300 km": 0.716969,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   },
+   {
+    "scenario": "T4 bulk 0.90 Rs/t-km, 50% converts (context)",
+    "bill_change_cr_per_yr": -103.49337,
+    "freight_change_pct": -23.975945,
+    "volume_response_pct": 9.973993,
+    "break_even_nonmetro_km": 141.481147,
+    "p4_saving_cr_per_yr": 8.188921,
+    "p4_saving_pct_of_bill": 2.495392,
+    "rail_cheaper_share": 0.907007,
+    "rail_cheaper_Kolkata": 0.998867,
+    "rail_cheaper_non-metro < 300 km": 0.749728,
+    "rail_cheaper_non-metro >= 300 km": 1.0
+   }
+  ]
+ },
+ "c5": {
+  "decision": "WEAKENED",
+  "term_ge_5pct_half": true,
+  "recovery_ge_50pct": false,
+  "coalition_beats_with_core": true
+ },
+ "post_run_labels": {
+  "note": "post-run labels (Ayan, 21-Dec-2026 13:41); docs/P6_PREREGISTRATION.md section 10; frozen rules and results unchanged",
+  "transfers_vs_real": [
+   {
+    "scenario": "T1 busy-season charge off",
+    "transfer_ir_to_shippers_cr_per_yr": 38.74937,
+    "induced_tonnes_mt_per_yr": 0.215302,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.723529,
+    "real_small_lot_inventory_cr_per_yr": 0.0,
+    "real_total_cr_per_yr": 0.723529,
+    "label": "TRANSFER on today's tonnes; real = mode shift"
+   },
+   {
+    "scenario": "T3 mini / two-point supplements off",
+    "transfer_ir_to_shippers_cr_per_yr": 4.985576,
+    "induced_tonnes_mt_per_yr": 0.027701,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.011977,
+    "real_small_lot_inventory_cr_per_yr": 3.846747,
+    "real_total_cr_per_yr": 3.858724,
+    "label": "TRANSFER on today's tonnes; real = mode shift + small-lot inventory"
+   },
+   {
+    "scenario": "T1 + T3",
+    "transfer_ir_to_shippers_cr_per_yr": 43.734946,
+    "induced_tonnes_mt_per_yr": 0.243003,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.921688,
+    "real_small_lot_inventory_cr_per_yr": 3.846747,
+    "real_total_cr_per_yr": 4.768435,
+    "label": "TRANSFER on today's tonnes; real = mode shift + small-lot inventory"
+   }
+  ],
+  "real_small_lot_inventory_cr_per_yr": {
+   "today_supplements": 6.532039192552348,
+   "supplements_off": 10.378786173379979
+  },
+  "value_basis_rs_t": {
+   "ex_plant_ex_gst": 3491.0,
+   "retail_ex_gst": 5578.125,
+   "retail_incl_gst": 7140.0
+  },
+  "carrying_cost": "10 / 15 / 20 % a year: cost of money 8.64 % (RBI WALR on fresh rupee loans, Oct 2025) to 9.24 % (outstanding loans), E45, CITED; plus storage, insurance and losses, ASSUMED",
+  "value_range": [
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.180337,
+    "low_recovery_tw": 0.065467,
+    "low_term_share_d2d_tw": 0.038673,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.375743,
+    "low_recovery_tw": 0.100437,
+    "low_term_share_d2d_tw": 0.058009,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.534215,
+    "low_recovery_tw": 0.13978,
+    "low_term_share_d2d_tw": 0.077345,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.375743,
+    "low_recovery_tw": 0.107881,
+    "low_term_share_d2d_tw": 0.061793,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.644092,
+    "low_recovery_tw": 0.170752,
+    "low_term_share_d2d_tw": 0.09269,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.823656,
+    "low_recovery_tw": 0.223948,
+    "low_term_share_d2d_tw": 0.123587,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.534215,
+    "low_recovery_tw": 0.143339,
+    "low_term_share_d2d_tw": 0.079096,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.823656,
+    "low_recovery_tw": 0.216313,
+    "low_term_share_d2d_tw": 0.118643,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.888495,
+    "low_recovery_tw": 0.267672,
+    "low_term_share_d2d_tw": 0.158191,
+    "recovery_supplements_off": 0.493215
+   }
+  ],
+  "cooperation_framing": "logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. IR), never prices or volumes; competition-law review is a key limit (CCI cement cartel orders of 2012 and 2016, E41-E42)"
+ }
+}

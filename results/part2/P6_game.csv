@@ -1,0 +1,64 @@
+coalition,size,cost_cr,today_cr,saving_cr_per_yr
+Nuvoco (Nirma group),1,765.275836,780.496899,3.261657
+UTCL,1,839.516974,863.967027,5.239297
+Ambuja-ACC (Holcim; Adani from 2022-09-16),1,594.59484,614.33433,4.229891
+RAMC,1,248.89377,252.401789,0.751718
+BRLC,1,129.823501,130.392634,0.121957
+All others,1,485.316852,506.172809,4.469134
+Nuvoco (Nirma group) + UTCL,2,1569.303127,1644.463926,16.105886
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16),2,1347.010362,1394.831229,10.247329
+Nuvoco (Nirma group) + RAMC,2,1001.415488,1032.898689,6.7464
+Nuvoco (Nirma group) + BRLC,2,884.489238,910.889533,5.657206
+Nuvoco (Nirma group) + All others,2,1241.196295,1286.669708,9.744303
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16),2,1405.568431,1478.301357,15.585627
+UTCL + RAMC,2,1065.021307,1116.368817,11.003038
+UTCL + BRLC,2,954.114735,994.359661,8.623913
+UTCL + All others,2,1301.241124,1370.139836,14.76401
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC,2,832.174806,866.736119,7.405996
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC,2,711.438263,744.726963,7.133293
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + All others,2,1066.8858,1120.507138,11.490287
+RAMC + BRLC,2,366.027942,382.794423,3.592817
+RAMC + All others,2,718.521848,758.574598,8.582732
+BRLC + All others,2,610.959834,636.565442,5.486916
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16),3,2146.298332,2258.798256,24.107127
+Nuvoco (Nirma group) + UTCL + RAMC,3,1802.849799,1896.865716,20.146268
+Nuvoco (Nirma group) + UTCL + BRLC,3,1688.249023,1774.85656,18.558758
+Nuvoco (Nirma group) + UTCL + All others,3,2042.023773,2150.636735,23.274206
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC,3,1583.064124,1647.233019,13.750477
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC,3,1465.534077,1525.223863,12.790668
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + All others,3,1821.765529,1901.004038,16.97968
+Nuvoco (Nirma group) + RAMC + BRLC,3,1120.314861,1163.291322,9.209242
+Nuvoco (Nirma group) + RAMC + All others,3,1476.333842,1539.071497,13.443783
+Nuvoco (Nirma group) + BRLC + All others,3,1361.147901,1417.062342,11.981666
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC,3,1630.649585,1730.703146,21.440049
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC,3,1518.710719,1608.693991,19.28213
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + All others,3,1866.657699,1984.474166,25.246386
+UTCL + RAMC + BRLC,3,1181.999757,1246.76145,13.877506
+UTCL + RAMC + All others,3,1530.798281,1622.541625,19.659288
+UTCL + BRLC + All others,3,1421.128039,1500.532469,17.015235
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC,3,946.589204,997.128753,10.829903
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + All others,3,1302.356025,1372.908928,15.118479
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC + All others,3,1187.725347,1250.899772,13.537377
+RAMC + BRLC + All others,3,843.285317,888.967232,9.788982
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC,4,2379.479016,2511.200046,28.225935
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC,4,2263.705804,2389.19089,26.889661
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + All others,4,2617.987945,2764.971065,31.496383
+Nuvoco (Nirma group) + UTCL + RAMC + BRLC,4,1922.061455,2027.258349,22.542192
+Nuvoco (Nirma group) + UTCL + RAMC + All others,4,2276.442545,2403.038524,27.12771
+Nuvoco (Nirma group) + UTCL + BRLC + All others,4,2162.36861,2281.029369,25.427305
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC,4,1701.270972,1777.625652,16.361717
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + All others,4,2056.569158,2153.405827,20.750715
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC + All others,4,1941.315511,2031.396671,19.303106
+Nuvoco (Nirma group) + RAMC + BRLC + All others,4,1595.877368,1669.464131,15.768592
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC,4,1749.169009,1861.09578,23.984308
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + All others,4,2100.282511,2236.875955,29.270024
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC + All others,4,1989.068844,2114.866799,26.956705
+UTCL + RAMC + BRLC + All others,4,1652.568251,1752.934259,21.507002
+Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC + All others,4,1423.055732,1503.301561,17.195535
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC,5,2497.240377,2641.592679,30.932636
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + All others,5,2852.406275,3017.372854,35.349981
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + BRLC + All others,5,2736.357282,2895.363699,34.072804
+Nuvoco (Nirma group) + UTCL + RAMC + BRLC + All others,5,2396.781614,2533.431158,29.282045
+Nuvoco (Nirma group) + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC + All others,5,2176.088962,2283.798461,23.080607
+UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC + All others,5,2223.182617,2367.268589,30.875565
+Nuvoco (Nirma group) + UTCL + Ambuja-ACC (Holcim; Adani from 2022-09-16) + RAMC + BRLC + All others,6,2970.701176,3147.765488,37.942352

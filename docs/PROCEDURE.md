@@ -1,6 +1,6 @@
-# Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026)
+# Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026; P6 added)
 
-**Status: DRAFT** (built from Part II layers P0-P5; P6 levers to follow). Asked for by the supervisor as "a procedure
+**Status: DRAFT** (built from Part II layers P0-P6). Asked for by the supervisor as "a procedure
 worth applying". Each step says who does it, what goes in, the tool in this repository, the rule for reading the
 result, and what the step showed for Eastern Railway (ER) cement delivered through 27 goods sheds, 2022-26.
 
@@ -9,9 +9,9 @@ rest on an ASSUMED input are directions and rankings, not exact values. Every in
 RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 **Who uses it.**
-- Shipper (logistics manager of a cement firm or group): steps 1-6 and 8.
-- Terminal operator / goods-shed manager and the railway division (commercial): steps 7 and 8.
-- Analyst (thesis, consultant): every step, with the checks in step 9.
+- Shipper (logistics manager of a cement firm or group): steps 1-6, 8 and 9.
+- Terminal operator / goods-shed manager and the railway division (commercial): steps 7, 8 and 9.
+- Analyst (thesis, consultant): every step, with the checks in step 10.
 
 ---
 
@@ -84,19 +84,48 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
     saves (Rs 12.5-15 cr/yr). In the payer's view (demurrage only) the cut is from Rs 11.8 to 4.2 cr/yr;
   - package A also raises the rakes per day one unloading line can take steadily from 0.85 to 1.40.
 
-## Step 8. Decide, in this order
+## Step 8. Size the lots and price the commercial levers (P6)
+- **Do:** for each firm-market cell, compare the stock that a full-rake lot leaves at the receiving end
+  (value x holding rate x lot / (2 x yearly demand)) with a mini rake, a two-point rake and a rake shared with another
+  firm, each with its supplement. Price the tariff levers on today's flows. For cooperation, compute what each
+  coalition of firms saves and split it so that no group of firms would do better alone (core; Shapley, Equal Profit
+  Method).
+- **Tool:** `part2/p6_levers.py`.
+- **Rules for reading the levers:**
+  - a tariff cut on today's tonnes is a **transfer** from the railway to shippers, not a saving for the system; count
+    as real only what it changes (traffic won from road, smaller lots and the stock they save);
+  - value stock at a stated basis (ex-plant ex-GST up to retail incl. GST) and a carrying-cost rate with its source
+    (cost of money from the RBI lending rate, plus assumed storage, insurance and losses), and report the range;
+  - cooperation between competing firms is limited to logistics (origin swaps, shared rakes) arranged through a
+    neutral party such as the railway's rake allotment, with no exchange of prices, volumes, capacity or dispatch
+    plans; it needs a competition-law review first (the CCI fined major cement firms for a cartel in 2012 and 2016).
+- **ER cement** (directions):
+  - 145 of 195 firm-market cells get less than one full rake a month (21.5 % of tonnes). The stock a full-rake lot
+    leaves costs 4-16 % of door-to-door cost (tonne-weighted, from ex-plant value at 10 % to retail value at 20 %);
+  - under today's 5 % supplements, mini and two-point rakes recover only 7-27 % of it; without the supplements, 49 %;
+  - waiving the supplements moves Rs 5.0 cr/yr from the railway to shippers and saves about Rs 3.9 cr/yr of real
+    stock cost (before the railway's extra cost of small rakes);
+  - waiving the busy-season charge moves Rs 38.7 cr/yr from the railway to shippers; its real effect (traffic won
+    from road) is about Rs 0.7 cr/yr; it pulls the non-metro break-even lead from 165 to 156 km;
+  - logistics-only cooperation between the five largest groups and the rest is worth Rs 19.9 cr/yr, and a split
+    that no group of firms can improve on alone exists (the core is non-empty).
+
+## Step 9. Decide, in this order
 1. **Fix the paperwork at the receiving goods sheds first** (24/7 placement advice and release; digital release
    reporting). No capital, no change of route; the largest and surest saving found so far (step 7).
 2. **Re-assign origins to markets within the firm, then within the group** (step 5): moves that are in every optimal
    solution only.
-3. **Cooperation between independent firms** (origin swaps, shared rakes): up to Rs 22.8 cr/yr in the model, but no
-   opened source shows such swaps between independent Indian cement firms; it needs agreements and a cost split
-   (P6).
-4. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
-5. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
+3. **Logistics-only cooperation between independent firms** (origin swaps, shared rakes through a neutral party):
+   Rs 19.9 cr/yr among the five largest groups and the rest, with a stable cost split (step 8); only after a
+   competition-law review, and never sharing prices, volumes or dispatch plans.
+4. **Small firm-market cells:** use two-point rakes within the firm where a second market lies on the same corridor
+   that day; ask the railway to review the 5 % mini / two-point supplement, which blocks most of the saving (step 8).
+5. **Treat tariff concessions as transfers:** lobby for them only where they change behaviour (lot size, mode).
+6. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
+7. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
    (step 3).
 
-## Step 9. Checks before anything is reported
+## Step 10. Checks before anything is reported
 - Every number is regenerated by code; the integrity checks pass (`tools/verify_part2.py`; Part I `run_all.sh`).
 - Rules from the MoR Compendium and rate circulars are tagged RULE; anything assumed is tagged and reported as a
   direction.
@@ -104,6 +133,4 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 ---
 
-**Open (P6, to be pre-registered):** rake sharing between firms and how to split its cost (Shapley vs Equal Profit
-Method); tariff scenarios (short-lead concession, bulk cement rate, busy-season charge, mini-rake and two-point
-surcharges); the inventory cost of rake-size lots for small markets.
+**Open:** P7 (the same procedure on a coal cluster) and P8 (practitioner review, write-up).

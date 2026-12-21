@@ -1180,6 +1180,171 @@ def p5(c):
     c.assert_("committed P5 outputs carry no coordinates", not with_xy, f"{len(files)} files")
 
 
+def p6(c):
+    """P6: levers for C5 (part2/p6_levers.py; docs/P6_PREREGISTRATION.md). Recomputed independently here."""
+    import itertools
+    import subprocess
+    from scipy.optimize import linprog as _lp
+    import part2.p6_levers as P6
+    import part2.p4_reassignment as P4
+    from tools.od_table import clean_register
+    S = json.load(open(os.path.join(OUT, "P6_summary.json")))
+    cells = pd.read_csv(os.path.join(OUT, "P6_cells.csv"))
+    game = pd.read_csv(os.path.join(OUT, "P6_game.csv"))
+    al = pd.read_csv(os.path.join(OUT, "P6_allocation.csv"))
+    tar = pd.read_csv(os.path.join(OUT, "P6_tariffs.csv")).set_index("scenario")
+    diff = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "rtsim/"], cwd=ROOT, capture_output=True,
+                          text=True).stdout.strip()
+
+    rg = clean_register()
+    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    cc = rg[(rg.group == "CEMENT") & rg.to.isin(p2.to.unique())]
+    g = cc.groupby(["frm", "to", "rr_date", "rake_type_filled"]).tonnes.sum().reset_index()
+    qF = float(g[g.rake_type_filled == "RAKE"].tonnes.median())
+    qM = float(g[g.rake_type_filled == "MINI RAKE"].tonnes.median())
+    D = (cc.groupby(["CNSR CODE", "to"]).tonnes.sum() / 56 * 12)
+    ok = (near(qF, S["lot_sizes_t"]["full_rake"], 1e-6) and near(qM, S["lot_sizes_t"]["mini_rake"], 1e-6)
+          and np.allclose(cells.set_index(["cons", "to"]).D.reindex(D.index).values, D.values, rtol=1e-6)
+          and int((D / 12 < 42 * 65.66).sum()) == S["lever_a"]["main"]["low_cells"] + int(
+              cells[cells.low_volume & cells.d2d.isna()].shape[0]) and diff == "")
+    c.assert_("lot sizes (full rake, mini rake) and the demand of every firm-market cell recomputed from the register; "
+              "low-volume count; rtsim/ unchanged", ok, f"qF {qF:.0f} t, qM {qM:.0f} t, {len(D)} cells")
+
+    rows_ok = True
+    for i in (0, len(cells) // 2, len(cells) - 1):
+        r = cells.iloc[i]
+        v, rr = 357 * 20.0, 0.15
+        IF = v * rr * min(qF, r.D) / (2 * r.D)
+        IM = v * rr * min(qM, r.D) / (2 * r.D) + 0.05 * (0 if pd.isna(r.basic_pt) else r.basic_pt)
+        rows_ok &= near(IF, r.I_full, 1e-3) and near(IM, r.I_mini, 1e-3)
+        best = np.nanmin([r.I_full, r.I_mini, r.I_two_point, r.I_shared])
+        rows_ok &= near((r.I_full - best) / r.I_full, r.recovery, 1e-6)
+    low = cells[cells.low_volume & cells.d2d.notna()]
+    sh = float(low.tonnes[low.I_full / low.d2d >= 0.05].sum() / low.tonnes.sum())
+    rec = float(np.average(low.recovery, weights=low.tonnes))
+    rows_ok &= near(sh, S["lever_a"]["main"]["low_share_term_ge_5pct"], 1e-6) and near(
+        rec, S["lever_a"]["main"]["low_recovery_tw"], 1e-6)
+    c.assert_("inventory term v r min(q, D) / (2 D) recomputed by hand for three cells (full and mini rake, best "
+              "option, recovery); low-volume shares recomputed", rows_ok,
+              f"term >= 5 % of d2d for {sh:.1%} of low-volume t; recovery {rec:.1%}")
+
+    # game: costs, v(N), singletons rebuilt with an LP here, Shapley by permutations, EPM in the core
+    players = S["lever_b"]["players"]
+    cost = {frozenset(k.split(" + ")): v * 1e7 for k, v in zip(game.coalition, game.cost_cr)}
+    p4r = pd.read_csv(os.path.join(OUT, "P4_runs.csv"))
+    s_run = float(p4r[(p4r.scope == "S") & (p4r.cost == "R") & (p4r.arcs == "OBS") & (p4r.headroom == 0)]
+                  .saving_cr_per_yr.iloc[0])
+    phi = {p: 0.0 for p in players}
+    perms = list(itertools.permutations(players))
+    for order in perms:
+        done = frozenset()
+        for p in order:
+            phi[p] += (cost[done | {p}] - (cost[done] if done else 0.0)) / len(perms)
+            done = done | {p}
+    sh_ok = np.allclose([phi[p] / 1e7 for p in players], al.set_index("player").shapley_cost_cr.reindex(players), atol=1e-4)
+    core_ok = all(al.set_index("player").epm_cost_cr.reindex(list(Sx)).sum() <= cost[Sx] / 1e7 + 1e-4
+                  for Sx in cost if len(Sx) < len(players))
+    rel = 1 - al.epm_cost_cr / al.cost_alone_cr
+    f_ok = near(float(rel.max() - rel.min()), S["lever_b"]["epm_max_rel_gap"], 1e-6)
+    x0, obs, sm, k_r, mtype, od, *_ = P4.load(json.load(open(os.path.join(OUT, "P1_summary.json"))))
+    gm = pd.read_csv(os.path.join(ROOT, "data", "part2", "group_ownership.csv"))
+    gnow = gm[gm.member_to >= "2026-08-31"].set_index("code").group
+    arcs = pd.read_csv(os.path.join(OUT, "P4_arcs.csv"))
+    cR = arcs[arcs.basis == "OBS"].set_index(["o", "m"]).c_R
+    one_ok = True
+    for pl in ("UTCL", players[4]):
+        xs = x0[x0.firm.map(gnow) == pl]
+        dem = xs.groupby("m").x0.sum()
+        cap = xs.groupby("o").x0.sum()
+        A = [(o, m) for o in cap.index for m in dem.index if (o, m) in cR.index]
+        n = len(A)
+        Aeq = np.zeros((len(dem), n))
+        Aub = np.zeros((len(cap), n))
+        for j, (o, m) in enumerate(A):
+            Aeq[list(dem.index).index(m), j] = 1
+            Aub[list(cap.index).index(o), j] = 1
+        r = _lp([cR[k] for k in A], A_ub=Aub, b_ub=cap.values, A_eq=Aeq, b_eq=dem.values, bounds=(0, None),
+                method="highs")
+        one_ok &= near(r.fun / 1e7, cost[frozenset([pl])] / 1e7, 1e-4)
+    vN = float(game[game["size"] == len(players)].saving_cr_per_yr.iloc[0])
+    ok = sh_ok and core_ok and f_ok and one_ok and near(vN, s_run, 1e-3) and near(
+        sum(phi.values()), cost[frozenset(players)], 1.0)
+    c.assert_("game: v(all players) = the P4 system-wide saving; two stand-alone costs rebuilt with an LP here; Shapley "
+              "recomputed over all 720 orders and summing to c(N); EPM split inside the core with its largest "
+              "relative-saving gap recomputed", ok, f"v(N) {vN:.3f} cr/yr; EPM gap {S['lever_b']['epm_max_rel_gap']:.4f}")
+
+    # hand-solved 3-player game: c(1)=c(2)=c(3)=10, c(12)=c(13)=c(23)=16, c(123)=21
+    hc = {frozenset(k): v for k, v in [((1,), 10), ((2,), 10), ((3,), 10), ((1, 2), 16), ((1, 3), 16), ((2, 3), 16),
+                                        ((1, 2, 3), 21)]}
+    ph = P6.shapley([1, 2, 3], hc)
+    ep, f = P6.epm([1, 2, 3], {k: v * 1e7 for k, v in hc.items()})
+    c.assert_("hand-solved symmetric 3-player game: Shapley = EPM = 7 each, gap 0", all(near(ph[i], 7, 1e-9) for i in
+                                                                                      (1, 2, 3))
+              and all(near(ep[i] / 1e7, 7, 1e-6) for i in (1, 2, 3)) and near(f, 0, 1e-9), f"{ph}")
+
+    # tariffs: base reproduces P2/P3/P4; T1 recomputed from the busy-season head
+    p3 = json.load(open(os.path.join(OUT, "P3_summary.json")))["base_reproduces_p2"]["break_even_base"]["be_nonmetro_km"]
+    p4m = float(p4r[(p4r.scope == "W") & (p4r.cost == "R") & (p4r.arcs == "OBS") & (p4r.headroom == 0)].saving_cr_per_yr.iloc[0])
+    cv = cc[cc.rate_ok]
+    dpo = pd.to_numeric(cv["OTHER CHARGE DPO"], errors="coerce").fillna(0)
+    o2 = cv.assign(dpo=dpo).groupby(["frm", "to"]).agg(t=("tonnes", "sum"), dpo=("dpo", "sum"))
+    t1 = -float((p2.set_index(["frm", "to"]).tonnes * (o2.dpo / o2.t).reindex(
+        p2.set_index(["frm", "to"]).index).fillna(0)).sum()) / 1e7 / (56 / 12)
+    base_cheaper = float(p2.tonnes[p2.C_rail < p2.C_road].sum() / p2.tonnes.sum())
+    near90 = p2[p2.km_median <= 90]
+    reb = pd.to_numeric(cv["REBATE TOTAL"], errors="coerce").fillna(0).groupby([cv.frm, cv.to]).sum()
+    t2_zero = bool((reb.reindex(list(zip(near90.frm, near90.to))).fillna(0) > 0).all())
+    ok = (near(tar.loc["base"].break_even_nonmetro_km, p3, 1e-6) and near(tar.loc["base"].p4_saving_cr_per_yr, p4m, 1e-4)
+          and near(tar.loc["base"].rail_cheaper_share, base_cheaper, 1e-6)
+          and near(tar.loc["T1 busy-season charge off"].bill_change_cr_per_yr, t1, 1e-4)
+          and (t2_zero == near(tar.loc["T2 short-lead concession (context)"].bill_change_cr_per_yr, 0, 1e-9)))
+    c.assert_("tariffs: the base row reproduces the P3 break-even, the P4 main saving and the P2 rail-cheaper share; "
+              "T1 recomputed from the busy-season head; T2 is zero exactly when every OD within 90 km already "
+              "carries a rebate", ok, f"T1 {t1:.3f} cr/yr; ODs <= 90 km: {len(near90)}, all with a rebate: {t2_zero}")
+
+    a, b_ = S["lever_a"]["main"], S["lever_b"]
+    lab = ("DROPPED" if (not a["any_cell_term_ge_5pct"] or b_["coalitions_beating_members"] == 0) else
+           "SUPPORTED" if (a["low_share_term_ge_5pct"] >= 0.5 and a["low_recovery_tw"] >= 0.5
+                           and b_["v_N_cr_per_yr"] > b_["alone_cr_per_yr"] and b_["core_nonempty"]) else "WEAKENED")
+    c.assert_("C5 label follows the frozen rule", lab == S["c5"]["decision"], lab)
+    # post-run labels: transfers vs real, value range
+    pr = S["post_run_labels"]
+    tvr = pd.read_csv(os.path.join(OUT, "P6_transfers_vs_real.csv")).set_index("scenario")
+    vrr = pd.read_csv(os.path.join(OUT, "P6_value_range.csv"))
+    q_yr = float(p2.tonnes.sum()) / (56 / 12)
+    ok = True
+    for nm in tvr.index:
+        trn = -tar.loc[nm].bill_change_cr_per_yr
+        dq = 0.416 * abs(tar.loc[nm].freight_change_pct) / 100 * q_yr
+        roh = 0.5 * dq * (trn * 1e7 / q_yr) / 1e7
+        ok &= near(tvr.loc[nm].transfer_ir_to_shippers_cr_per_yr, trn, 1e-5) and near(
+            tvr.loc[nm].real_mode_shift_rule_of_half_cr_per_yr, roh, 1e-5)
+    base_vr = 357 * 20.0 * 0.15
+    cl = cells.copy()
+    supp_m = 0.05 * cl.basic_pt.fillna(0)
+    inv_m = cl.I_mini - supp_m
+    inv_tp = cl.I_two_point - supp_m
+    lowm = (cl.low_volume & cl.d2d.notna()).values
+    for r in vrr.itertuples():
+        k = r.v_rs_t * r.holding_rate / base_vr
+        IF = cl.I_full * k
+        best = np.nanmin(np.vstack([IF, inv_m * k + supp_m, inv_tp * k + supp_m, cl.I_shared * k]), axis=0)
+        rec_ = (IF - best) / IF
+        t_ = cl.tonnes.values
+        ok &= near(float(np.average(rec_[lowm], weights=t_[lowm])), r.low_recovery_tw, 1e-6)
+        ok &= near(float(t_[lowm & ((IF / cl.d2d).values >= 0.05)].sum() / t_[lowm].sum()), r.low_share_term_ge_5pct,
+                   1e-6)
+    ok &= near(pr["value_basis_rs_t"]["ex_plant_ex_gst"], 4900 - 1409, 1e-9) and near(
+        pr["value_basis_rs_t"]["retail_ex_gst"], 357 / 1.28 * 20, 1e-9)
+    c.assert_("post-run labels: each tariff transfer and its rule-of-half mode-shift saving recomputed; the 9 value x "
+              "holding-rate rows of the inventory test recomputed by rescaling the cell table", ok,
+              f"T1 transfer {tvr.iloc[0].transfer_ir_to_shippers_cr_per_yr:.2f}, real "
+              f"{tvr.iloc[0].real_total_cr_per_yr:.2f} cr/yr")
+    files = [f for f in os.listdir(OUT) if f.startswith("P6_") and f.endswith(".csv")]
+    with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P6 outputs carry no coordinates", not with_xy, f"{len(files)} files")
+
+
 def figures(c):
     """Every committed Part II figure is byte-reproducible: no timestamp, no software version."""
     import re
@@ -1240,6 +1405,10 @@ def main():
     if os.path.exists(os.path.join(OUT, "P5_summary.json")):
         c = Check("Part II - P5 goods-shed congestion and shed switching, claim C4 (part2/p5_goods_shed.py)")
         p5(c)
+        ok &= c.report()
+    if os.path.exists(os.path.join(OUT, "P6_summary.json")):
+        c = Check("Part II - P6 levers: rake size and inventory, shared rakes and cost split, tariffs; claim C5")
+        p6(c)
         ok &= c.report()
     c = Check("Part II - figure files (part2/figures/)")
     figures(c)

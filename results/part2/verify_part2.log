@@ -140,6 +140,20 @@ Part II - P5 goods-shed congestion and shed switching, claim C4 (part2/p5_goods_
   11/11 passed
 
 ==========================================================================================
+Part II - P6 levers: rake size and inventory, shared rakes and cost split, tariffs; claim C5
+==========================================================================================
+  [PASS] lot sizes (full rake, mini rake) and the demand of every firm-market cell recomputed from the register; low-volume count; rtsim/ unchanged qF 2603 t, qM 1376 t, 195 cells
+  [PASS] inventory term v r min(q, D) / (2 D) recomputed by hand for three cells (full and mini rake, best option, recovery); low-volume shares recomputed term >= 5 % of d2d for 82.4% of low-volume t; recovery 21.6%
+  [PASS] game: v(all players) = the P4 system-wide saving; two stand-alone costs rebuilt with an LP here; Shapley recomputed over all 720 orders and summing to c(N); EPM split inside the core with its largest relative-saving gap recomputed v(N) 37.942 cr/yr; EPM gap 0.0127
+  [PASS] hand-solved symmetric 3-player game: Shapley = EPM = 7 each, gap 0 {1: 7.0, 2: 7.0, 3: 7.0}
+  [PASS] tariffs: the base row reproduces the P3 break-even, the P4 main saving and the P2 rail-cheaper share; T1 recomputed from the busy-season head; T2 is zero exactly when every OD within 90 km already carries a rebate T1 -38.749 cr/yr; ODs <= 90 km: 22, all with a rebate: True
+  [PASS] C5 label follows the frozen rule                                 WEAKENED
+  [PASS] post-run labels: each tariff transfer and its rule-of-half mode-shift saving recomputed; the 9 value x holding-rate rows of the inventory test recomputed by rescaling the cell table T1 transfer 38.75, real 0.72 cr/yr
+  [PASS] committed P6 outputs carry no coordinates                        6 files
+------------------------------------------------------------------------------------------
+  8/8 passed
+
+==========================================================================================
 Part II - figure files (part2/figures/)
 ==========================================================================================
   [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 12 files; with metadata: []
