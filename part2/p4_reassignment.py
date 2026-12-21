@@ -89,9 +89,14 @@ def solve_transport(arcs, demand, caps, cost_col="c", dcap=None):
     return res.x, res.fun, res.eqlin.marginals, res.ineqlin.marginals, res
 
 
+EPS_USED = {}   # relative cost tolerance -> number of range LPs solved with it (deviation DV-P7-1)
+
+
 def flow_ranges(arcs, demand, caps, z, rel_eps=1e-9):
     """Post-run addition 2 (LP degeneracy): the range of each arc's flow over ALL optimal solutions, i.e. min and max
-    of x_j subject to the constraints and c x <= z (1 + rel_eps). Two LPs per arc."""
+    of x_j subject to the constraints and c x <= z (1 + rel_eps). Two LPs per arc.
+    DV-P7-1 (P7 coal run): at a large objective the solver can find c x <= z (1 + 1e-9) infeasible within its own
+    tolerances; the tolerance is then widened tenfold, up to 1e-5, for that LP only, and counted in EPS_USED."""
     c, A_ub, b_ub, A_eq, b_eq = lp_matrices(arcs, demand, caps)
     A = vstack([A_ub, coo_matrix(c.reshape(1, -1))]).tocsr()
     b = np.concatenate([b_ub, [z * (1 + rel_eps)]])
@@ -101,8 +106,15 @@ def flow_ranges(arcs, demand, caps, z, rel_eps=1e-9):
         e = np.zeros(n)
         e[j] = 1.0
         for sign, store in ((1.0, lo), (-1.0, hi)):
+            eps = rel_eps
+            b[-1] = z * (1 + eps)
             r = linprog(sign * e, A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method="highs")
+            while r.status == 2 and eps < 1e-5:          # infeasible at this tolerance: widen it
+                eps *= 10
+                b[-1] = z * (1 + eps)
+                r = linprog(sign * e, A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method="highs")
             assert r.status == 0, r.message
+            EPS_USED[eps] = EPS_USED.get(eps, 0) + 1
             store[j] = sign * r.fun
     return lo, hi
 
@@ -463,7 +475,9 @@ def main():
                 by_run={f"{sc} {cv} OBS h=0": rsum(g) for (sc, cv), g in robust_runs.items()},
                 reading=NT["robust_reading"],
                 one_solution_moved_mt={f"{sc} {cv} OBS h=0": round(float(r(sc, cv, "OBS").tonnes_moved_mt), 3)
-                                       for (sc, cv) in robust_runs}),
+                                       for (sc, cv) in robust_runs},
+                **({} if max(EPS_USED) <= 1e-9 else {"tolerance_widened_DV_P7_1": {
+                    f"{k_:.0e}": v_ for k_, v_ in sorted(EPS_USED.items())}})),
             freight_basis=dict(
                 observed_arcs="REGISTER: D1 freight as charged on that station pair",
                 estimated_arcs="DERIVED: register fit F = a + b x rail km (R2 %.4f, %d ODs) at rail km = straight line "
