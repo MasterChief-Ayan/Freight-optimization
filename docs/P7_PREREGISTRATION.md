@@ -1,7 +1,8 @@
 # P7 pre-registration: the same pipeline on a coal cluster ("one pair -> any pair")
 
 **Status: FROZEN, 21-Dec-2026**, after Ayan's decisions D1-D4 (section 6) and before any P7 code (the refactor of
-step A included). Section 7 fixes the details. One coal run; results are reported as they come.
+step A included). Step A done (section 8). Step B amended with Ayan's input-level constraints and FROZEN before the
+coal run (section 9). Section 7 fixes the details. One coal run; results are reported as they come.
 
 **Claim to prove:** the Part II pipeline (P0 -> P6) is a method, not a cement study: it runs on a different commodity
 and terminal type **with no code change beyond inputs**.
@@ -125,4 +126,58 @@ and terminal type **with no code change beyond inputs**.
   Kendall taus recomputed from 6-decimal CSVs can split near-zero ties (now: agree within 0.02), and two cement
   properties were moved to case facts ("the optimum is unique in practice"; "the class rate depends on distance
   only"). Its results (`results/part2_smoke/`) are not committed and are not results.
-- **Refactor commit:** recorded in section 9 when step B is frozen.
+- **Refactor commit: e6967b5** (branch `feat/part2-p7a-inputs`). D4 is tested against it.
+
+## 9. Step B amendment: input-level constraints (Ayan, 21-Dec-2026 13:59), fixed before the freeze
+No code change: both constraints are written in `inputs/coal_mtps14/firm_map.csv` (built by
+`inputs/coal_mtps14/build_maps.py` from the register). The firm of an RR is (traffic type, consignor, consignee) mapped
+to a firm; P4's within-firm LP (W) then re-assigns only inside a firm.
+- **K1 coal quality.** The register has no coal grade. GC coal may be re-assigned only between origins of the same coal
+  company: `GC|<company>`, company decoded from the consignor (ECF -> ECL, BCCL, CCL, MCFL -> MCL, SECL; Part I
+  decoding, `tools/rr_register.py` TRAFFIC_TYPE, grade B; 94.7 % of GC tonnes come from these five). Grade / GCV
+  compatibility is recorded as a **key limit**. The Ministry of Coal methodology for rationalisation of coal linkages /
+  swapping (OM of 9-Jun-2020; PIB 9-Jun-2020, PRID 1630494; opened copy at fedmin.com) swaps coal only in GCV
+  equivalence, for non-coking coal only, within one sector (power with power, NRS with NRS); captive and e-auction
+  coal are not eligible; CIL is the nodal agency. Company-level re-assignment does not separate coking from non-coking
+  coal (BCCL and CCL supply both) or power from non-power plants: both stay inside the key limit.
+- **K2 captive coal.** PC coal can only go to plants of the same owner: `PC|<company>><owner>`, owner = consignee
+  (PC 47.49 Mt: 31.55 Mt captive with consignor = consignee, 15.94 Mt from other consignors, mostly Coal India
+  subsidiaries to private consignees, which keep both company and owner). GG coal (5.46 Mt, coal moved as general
+  goods) stays with its consignor (`GG|<consignor>`, ASSUMED). 427 keys -> 405 firms (GC 14, PC 372, GG 19).
+- **Reported:** within-owner W (main: same company, captive within its owner) vs system-wide S (benchmark, ignores
+  company, grade and ownership), as for cement. P4b W-group pools the Coal India subsidiaries (`group_map.csv`; MoC
+  Annual Report 2023-24 ch. 8: ECL, BCCL, CCL, SECL, MCL are wholly owned CIL subsidiaries): it goes beyond K1 and is
+  context, between W and S.
+- **Data-fact correction (no decision changes).** D1's "156.0 Mt" is the cluster's coal from MTPS's 94 origins
+  (155.98 Mt). D1's own words, "with all their coal RRs", give 54,564 RRs and **166.34 Mt** (GC 113.40, PC 47.49,
+  GG 5.46), 589 ODs, 190 origins: this is what is run.
+
+### 9.1 Inputs fixed before the run (`inputs/coal_mtps14.json`; every value tagged in the file)
+- P0: group COAL, the 14 destinations; consignor map (8 of 144 codes graded B, the rest C "name not sourced");
+  focus pair KUHM -> MTPS (largest MTPS pair, consignor DVC).
+- P1-P2: rail = W_a (Part I Layer 6 coal hopper BOBRN, RTSIM) + F (REGISTER) + W_b at the plant siding (graded
+  demurrage, E23 detention, free time 7 h: Part I coal free time, RTSIM; the Corrigendum 54 annexure was fetched but
+  its table could not be aligned reliably, so the frozen fallback applies); no transfer, no city leg, no wharfage, first
+  mile left out (ASSUMED). Road = heavy-truck class (E19 NCAER Fig 4.14: 2.32 / 3.78, CITED+ASSUMED) x band rate x road
+  km + road-only end handling 20 Rs/t (ASSUMED; range 0-60 in P3; BCCL SOR 242 of 05.08.2025 lists pay-loader loading
+  but the table could not be read reliably). Road km = rail km x 1.040 (DERIVED, cement P1 pair factor). Market type
+  non-metro (direct) for all 14 (ASSUMED). Groups: lead >= 300 km, lead < 300 km. V2 not tested (no coal evidence
+  opened). Stress: S1-S6, S10 as cement; S9 = coal grade / GCV (limit).
+- P3: as cement, plus road-only end handling 0-60; d_km, truck mix and transfer fixed; k_line 1.19-1.483, k_rail
+  0.721-1.092 (cement OSRM p10-p90, DERIVED); C1/C2 labels for comparison only.
+- P4 / P4b: grid as cement (W/S x R/M-East/M-National x OBS/EST p10/p50/p90 x h 0/10/25 %); class 145A from the
+  register's applied rates (one rate per charged distance, held to the next); C3 thresholds for comparison only.
+- P5: Part I coal hopper profile (58 BOBRN, 61.29 t/wagon), mechanised 900 t/h (Part I, ASSUMED there), free time 7 h,
+  200 rakes x 30 replications, lambda step 0.5 rakes/day (coal plants take several rakes a day), up to 12 lines; no
+  terminal switching (plants are not interchangeable).
+- Not run: P6 (D2). Not located: 12 of 14 plants have no coordinates in the P0 station master, so estimated arcs
+  exist only where both ends are located (a limit, not a code change).
+
+### 9.2 Run and verdict rule (D4, unchanged)
+- One run: `bash run_all.sh part2-case coal_mtps14` from the freeze commit.
+- G1 "one pair -> any pair" is **MET** only if (i) `git diff --stat e6967b5 -- part2/ tools/` is empty at the run,
+  (ii) the run completes and every generic check passes on coal (case facts recorded, not asserted).
+- Any code change found necessary on coal is made on a separate commit, logged with its reason and effect, and G1 is
+  reported **NOT MET**. An error in an input file is fixed in the input file, logged and the run restarted; it is
+  reported but does not by itself fail G1. A machine restart during the run means the run is restarted from the start
+  (logged).

@@ -1,0 +1,15 @@
+code,name,market_type,road_alternative,basis,tag
+MTPS,MTPS (main consignee DVC),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+FSTP,FSTP (main consignee NTPC),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DSTP,DSTP (main consignee DVC),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DSEY,DSEY (main consignee SAIL),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DCOP,DCOP (main consignee DPLT),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+MMMT,MMMT (main consignee MHP),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+SSPL,SSPL (main consignee SSP),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+MSSL,MSSL (main consignee SUPR),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+BCME,BCME (main consignee SAIL),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DGR,DGR (main consignee SHYS),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DGTP,DGTP (main consignee DVC),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+TRTS,TRTS (main consignee ITCL),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+NLCP,NLCP (main consignee BCCL),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
+DMGS,DMGS (main consignee MHP),non-metro,direct,plant or plant-serving terminal: a road delivery goes direct to it (no city-entry rule known); the code is the register's station code,ASSUMED
