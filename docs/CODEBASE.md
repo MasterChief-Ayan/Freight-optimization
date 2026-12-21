@@ -2,7 +2,7 @@
 
 Companion to `docs/PROJECT_STORY.md`. This file answers four questions:
 which file does what, how they connect, how to run and verify, and where a new feature goes.
-**Last verified:** 11-Nov-2026 (model); 19-Dec-2026 on branch `feat/part2-p3`: 107/107 Part I checks pass
+**Last verified:** 11-Nov-2026 (model); 21-Dec-2026 on branch `feat/part2-p4`: 107/107 Part I checks pass
 (70 model + 37 extension), 28/28 Part II P0 checks, 24/24 P1 checks, 6/6 P2 checks, 8/8 P3 checks and 1/1 figure check (`tools/verify_part2.py`);
 every result in
 `results/` regenerates from `bash run_all.sh`. **MTP-2 (Part II)** plan: project doc `19December2026/MTP2_RND_ROADMAP.md`
@@ -102,6 +102,7 @@ Freight-optimization/
 │   ├── P1_V1_PREREGISTRATION.md  P1 frozen specification v7, declared before the OSRM rerun
 │   ├── P1B_V9_PREREGISTRATION.md P1 final round v9, declared before the run
 │   ├── P3_DESIGN.md           P3 design, declared before the run (ranges, sampling, decision rules)
+│   ├── P4_PREREGISTRATION.md  P4 re-assignment LPs (C3): DRAFT, awaiting Ayan's decisions D1-D4; not run
 │   ├── PROJECT_STORY.md       START HERE section, history, current state, numbers to quote, lessons, errata
 │   ├── CODEBASE.md            this file
 │   ├── WORKFLOW.md            saving, branching, tags, session routine
