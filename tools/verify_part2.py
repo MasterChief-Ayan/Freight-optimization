@@ -385,6 +385,66 @@ def p1(c):
     c.assert_("committed P1 outputs carry no coordinates", not with_xy, f"{len(p1files)} files")
 
 
+def p2(c):
+    """P2: door-to-door cost over the 27 cement markets, three groups (part2/p2_cement_markets.py)."""
+    from part2.cost import long_haul, CITY_TRUCK_RATE
+    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
+    S = json.load(open(os.path.join(OUT, "P2_summary.json")))
+    od = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    mk = pd.read_csv(os.path.join(OUT, "P2_markets.csv"))
+    gr = pd.read_csv(os.path.join(OUT, "P2_groups.csv")).set_index("group")
+    p1od = pd.read_csv(os.path.join(OUT, "P1_v1_road_km.csv"))
+    cod = pd.read_csv(os.path.join(OUT, "P0_cement_ods.csv")).dropna(subset=["rs_per_t"])
+    T = cod.tonnes.sum()
+    c.assert_("P2 covers the 427 rate-valid cement ODs, 27 markets and all their tonnes; market-group rows add up",
+              len(od) == len(cod) == 427 and od.to.nunique() == 27 and near(od.tonnes.sum(), T, 1e-3)
+              and near(mk.tonnes_mt.sum(), T / 1e6, 1e-6) and len(od.merge(cod[["frm", "to"]], on=["frm", "to"])) == 427,
+              f"{len(od)} ODs, {od.to.nunique()} markets, {od.tonnes.sum() / 1e6:.3f} Mt, {len(mk)} market-group rows")
+    W_a, W_b, H, d = S1["W_a"], S1["W_b_levels"]["mid"], 182.0, 20.0
+    city = CITY_TRUCK_RATE.value * d
+    rail = W_a + od.rs_per_t + H + W_b + city
+    lh = np.array([long_haul(x) for x in od.road_km])
+    road = np.where(od.market_type == "metro", lh + H + city, lh)
+    c.assert_("P2 costs recomputed per OD: rail = W_a + F + 182 + W_b + 9.546 x 20; road = long haul (direct) or long "
+              "haul + 182 + city leg (Kolkata, via depot); ends = W_a + 182 + W_b + city leg",
+              np.allclose(rail, od.C_rail, atol=1e-4) and np.allclose(road, od.C_road, atol=1e-4)
+              and np.allclose(od.ends, W_a + H + W_b + city, atol=1e-4) and near(S["ends_rs_t"], 421.25, 0.01),
+              f"ends {S['ends_rs_t']} Rs/t; city leg {city:.2f}")
+    m1 = od.merge(p1od[["frm", "to", "rail_cheaper", "road_km"]], on=["frm", "to"], suffixes=("", "_p1"))
+    c.assert_("P2 verdicts equal the P1 v9 base per OD (same road km, same rail-cheaper flag); group shares equal "
+              "the P1 v9 in-sample group V1",
+              (m1.rail_cheaper_p2 == m1.rail_cheaper).all() and np.allclose(m1.road_km, m1.road_km_p1)
+              and all(near(gr.loc[g, "rail_cheaper_share"], S1["frozen_rule_v9"]["groups"][g]["v1_in_sample"], 0.0005)
+                      for g in ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km", "all")),
+              f"{int(m1.rail_cheaper_p2.sum())} ODs rail-cheaper")
+    grp = np.where(od.market_type == "metro", "Kolkata", np.where(od.km_median >= 300, "non-metro >= 300 km",
+                                                                   "non-metro < 300 km"))
+    want = {g: ("finding" if S1["frozen_rule_v9"]["groups"][g]["passes_v1"] else "direction only")
+            for g in ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km")}
+    c.assert_("reporting rule: groups as defined in ledger v9; status = finding where the group's P1 V1 passes, "
+              "'direction only' where it fails (non-metro < 300 km); market rows carry their group's status",
+              (od.group == grp).all() and all(od.status[od.group == g].eq(st).all() for g, st in want.items())
+              and all(mk.status[mk.group == g].eq(st).all() for g, st in want.items())
+              and want["non-metro < 300 km"] == "direction only",
+              str(want))
+    c1 = float(od.tonnes[od.ends >= od.rs_per_t].sum() / od.tonnes.sum())
+    ok_m = all(near(r.tonnes_mt, od.tonnes[(od.to == r.to) & (od.group == r.group)].sum() / 1e6, 1e-6)
+               and near(r.rail_minus_road_tw, np.average(od.rail_minus_road[(od.to == r.to) & (od.group == r.group)],
+                                                         weights=od.tonnes[(od.to == r.to) & (od.group == r.group)]),
+                        1e-3) for r in mk.itertuples())
+    par = np.abs(od.C_rail - od.C_road) <= 0.15 * od.C_road
+    ok_p = (par == od.near_parity).all() and all(
+        near(S["v1_v2_finding"]["near_parity_share"][g], od.tonnes[par & (od.group == g)].sum()
+             / od.tonnes[od.group == g].sum(), 0.0005) for g in ("Kolkata", "non-metro >= 300 km", "non-metro < 300 km"))
+    c.assert_("C1 share, near-parity share (|rail - road| <= 15 % of road) and market-group aggregates recomputed from "
+              "the OD table (tonnes, tonne-weighted rail - road)",
+              near(c1, S["c1"]["share_all"], 0.0005) and ok_m and ok_p,
+              f"C1 share {c1:.3f}; near parity {S['v1_v2_finding']['near_parity_share']}; {len(mk)} rows")
+    files = [f for f in os.listdir(OUT) if f.startswith("P2_") and f.endswith(".csv")]
+    with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P2 outputs carry no coordinates", not with_xy, f"{len(files)} files")
+
+
 def figures(c):
     """Every committed Part II figure is byte-reproducible: no timestamp, no software version."""
     import re
@@ -422,6 +482,13 @@ def main():
         ok &= c.report()
     else:
         print("results/part2/P1_summary.json missing: run part2/p1_jbct_ced.py")
+        ok = False
+    if os.path.exists(os.path.join(OUT, "P2_summary.json")):
+        c = Check("Part II - P2 door-to-door cost over the 27 cement markets, three groups (part2/p2_cement_markets.py)")
+        p2(c)
+        ok &= c.report()
+    else:
+        print("results/part2/P2_summary.json missing: run part2/p2_cement_markets.py")
         ok = False
     c = Check("Part II - figure files (part2/figures/)")
     figures(c)

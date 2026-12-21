@@ -19,7 +19,8 @@ echo ">>> provenance table -> results/calibration_report.txt"
 if [[ "${1:-}" == "quick" ]]; then exit 0; fi
 
 part2() {
-  # Part II (MTP-2): P0 OD table, station master, cement goods-shed markets; P1 door-to-door cost JBCT -> CED; checks
+  # Part II (MTP-2): P0 OD table, station master, cement goods-shed markets; P1 door-to-door cost JBCT -> CED;
+  # P2 the 27 cement markets in three groups; checks
   if [ -d data/raw/RR_base_IN_freight_details ]; then
     mkdir -p results/part2
     echo ">>> Part II P0 (data foundation)"
@@ -30,6 +31,9 @@ part2() {
     python3 part2/p1_jbct_ced.py > results/part2/p1.log 2>&1
     python3 part2/figures/gen_fig_p1_door_to_door.py > /dev/null
     python3 part2/figures/gen_fig_p1_validation.py > /dev/null
+    echo ">>> Part II P2 (27 cement markets, three groups)"
+    python3 part2/p2_cement_markets.py > results/part2/p2.log 2>&1
+    python3 part2/figures/gen_fig_p2_groups.py > /dev/null
     python3 tools/verify_part2.py | tee results/part2/verify_part2.log
   fi
 }
