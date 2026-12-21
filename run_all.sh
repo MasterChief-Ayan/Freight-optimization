@@ -20,7 +20,7 @@ if [[ "${1:-}" == "quick" ]]; then exit 0; fi
 
 part2() {
   # Part II (MTP-2): P0 OD table, station master, cement goods-shed markets; P1 door-to-door cost JBCT -> CED;
-  # P2 the 27 cement markets in three groups; P3 uncertainty over input ranges; checks
+  # P2 the 27 cement markets in three groups; P3 uncertainty over input ranges; P4 re-assignment LPs; checks
   if [ -d data/raw/RR_base_IN_freight_details ]; then
     mkdir -p results/part2
     echo ">>> Part II P0 (data foundation)"
@@ -37,6 +37,9 @@ part2() {
     echo ">>> Part II P3 (uncertainty over input ranges, three groups)"
     python3 part2/p3_uncertainty.py > results/part2/p3.log 2>&1
     python3 part2/figures/gen_fig_p3_uncertainty.py > /dev/null
+    echo ">>> Part II P4 (re-assignment LPs, claim C3)"
+    python3 part2/p4_reassignment.py > results/part2/p4.log 2>&1
+    python3 part2/figures/gen_fig_p4_reassignment.py > /dev/null
     python3 tools/verify_part2.py | tee results/part2/verify_part2.log
   fi
 }

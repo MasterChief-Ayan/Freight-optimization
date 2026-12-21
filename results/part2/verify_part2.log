@@ -90,8 +90,28 @@ Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.p
   8/8 passed
 
 ==========================================================================================
+Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)
+==========================================================================================
+  [PASS] P4 arcs and runs as pre-registered: within-firm 505 OBS + 309 EST, system 427 + 592; 72 LPs; k_r recomputed from the P0 cement ODs; 24 firms, 66 origins, 195 cells k_r p10 1.151, p50 1.282, p90 1.687
+  [PASS] hand-solved 2 x 2 transport case: the LP returns the swap o1->m1, o2->m2 at cost 40 (today 60) optimum 40.0
+  [PASS] baseline = today's tonnes x P2 rail cost per OD, the same in all 72 runs; today's freight bill recomputed baseline Rs 3,147.8 cr; bill Rs 2,014.4 cr (431.7 cr/yr)
+  [PASS] every LP optimal; saving >= 0; S >= W; M >= R; saving non-decreasing in headroom; strong duality (primal = dual objective) max dual gap Rs 3.10e-05
+  [PASS] main run (W, R, OBS, h = 0): every cell's demand met, every firm-origin cap respected, arc costs = P2 rail cost, objective and saving recomputed from the flows saving Rs 58.28 cr = Rs 12.49 cr/yr = 2.89 % of the bill
+  [PASS] R does not depend on the truck schedule (rail cost identical under East and National on all 1,019 arcs); M arc cost = min(rail, road) with P2's rail and road costs on observed arcs max rail difference 0.0e+00 Rs/t
+  [PASS] three EST arcs recomputed from the station master: straight-line km, freight from the register fit at k_r p50, road km = straight line x 1.28 EST-p50
+  [PASS] C3 decision recomputed with the pre-registered rule (saving % of bill, top-5 share, min Kendall tau over EST p10/p50/p90, gap); robust M re-assignment as declared (one solution per schedule) recomputed from the flows C3 WEAKENED; saving 2.89 %, top-5 2.45, min tau 0.635; G 5.90 %; robust 10.292 Mt
+  [PASS] addition 1: every saving also in Rs/t and as % of door-to-door cost (today's tonnes x P2 rail door-to-door cost), recomputed for all 72 runs main Rs 21.66/t = 1.85 % of door-to-door
+  [PASS] addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs < Rs 100 (tolerance): the optimum is unique in practice forced arc ('UTCL', 'UCLH', 'SNT'): +Rs 0.27 cr when blocked; widest range 194 t, at its max +Rs 31
+  [PASS] addition 3: freight on observed arcs tagged REGISTER and on estimated arcs DERIVED (no RULE tariff used) {'DERIVED': 592, 'REGISTER': 427}
+  [PASS] addition 5: destination goods-shed caps (peak monthly tonnes x 56 months, recomputed from the register) leave all 18 OBS runs unchanged and bind nowhere smallest cap / demand 1.51; max use 0.66
+  [PASS] addition 2 (M): moves forced in every optimal solution under BOTH schedules recomputed from the ranges 10.291 Mt
+  [PASS] committed P4 outputs carry no coordinates                        7 files
+------------------------------------------------------------------------------------------
+  14/14 passed
+
+==========================================================================================
 Part II - figure files (part2/figures/)
 ==========================================================================================
-  [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 10 files; with metadata: []
+  [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 12 files; with metadata: []
 ------------------------------------------------------------------------------------------
   1/1 passed
