@@ -14,7 +14,8 @@ C. Tariff scenarios: T1 busy-season charge off, T3 mini/two-point supplements of
 
     python part2/p6_levers.py      (needs P0-P4b outputs and the git-ignored station master; ~1 min)
 
-Outputs (results/part2/): P6_cells.csv, P6_game.csv, P6_allocation.csv, P6_tariffs.csv, P6_summary.json, p6.log
+Outputs (results/part2/): P6_cells.csv, P6_game.csv, P6_allocation.csv, P6_tariffs.csv, P6_summary.json, p6.log;
+post-run labels: P6_transfers_vs_real.csv, P6_value_range.csv
 """
 import itertools
 import json
@@ -44,6 +45,9 @@ SHARED_SUPP_RANGE = 0.05
 ELASTICITY = -0.416                            # cement price elasticity of rail demand (E24, CITED)
 CONCESSION = ((50, 0.50), (75, 0.25), (90, 0.10))   # E24 short-lead concession (CITED)
 TOP_K = 5
+# post-run labels (Ayan, 21-Dec-2026 13:41): value basis and carrying-cost source
+V_RETAIL_EX_GST = 357 / 1.28 * 20.0            # E39 retail price net of 28 % GST (E43: 28 % until the Sep-2025 cut)
+V_EX_PLANT = 4900.0 - 1409.0                   # E44: Nuvoco Q4FY25 cement realisation minus freight, Rs/t
 
 
 def inv(v, r, q, D):
@@ -322,6 +326,45 @@ def main():
           f"a core: {p3ok}; any cell >= 5 %: {main_a['any_cell_term_ge_5pct']}; coalitions beating members: {beats} "
           f"-> {c5}")
 
+    # =========================================================== post-run labels (no frozen rule changed)
+    # 1. Transfers vs real savings. A tariff cut on today's tonnes is a transfer from IR to shippers. The real
+    #    (resource) part is the behaviour it changes: induced mode shift (rule of half on the CITED elasticity) and,
+    #    for T3, the inventory shippers save by moving to smaller lots (the supplement itself is a transfer).
+    q_yr = float(tw.sum()) / YEARS
+
+    def inv_real(supp):
+        IF_, IM_, ITP_, ISH_, best_, which_, _ = options(V_MAIN, R_MAIN, supp, 0.0)
+        part = best_ - np.where(np.isin(which_, ["mini rake", "two-point"]), supp * cell.basic_pt.fillna(0).values, 0.0)
+        return float(((IF_ - part) * cell.tonnes.values).sum()) / YEARS / CR
+    real_inv_today, real_inv_t3 = inv_real(SUPPLEMENT), inv_real(0.0)
+    tv = []
+    for name in ("T1 busy-season charge off", "T3 mini / two-point supplements off", "T1 + T3"):
+        rr_ = tar.set_index("scenario").loc[name]
+        transfer = -float(rr_.bill_change_cr_per_yr)
+        dp = transfer * CR / q_yr
+        dq = abs(ELASTICITY) * abs(float(rr_.freight_change_pct)) / 100.0 * q_yr
+        roh = 0.5 * dq * dp / CR
+        inv_gain = (real_inv_t3 - real_inv_today) if "T3" in name else 0.0
+        tv.append(dict(scenario=name, transfer_ir_to_shippers_cr_per_yr=transfer, induced_tonnes_mt_per_yr=dq / 1e6,
+                       real_mode_shift_rule_of_half_cr_per_yr=roh, real_small_lot_inventory_cr_per_yr=inv_gain,
+                       real_total_cr_per_yr=roh + inv_gain,
+                       label="TRANSFER on today's tonnes; real = mode shift" + (" + small-lot inventory" if
+                                                                                  "T3" in name else "")))
+    tvr = pd.DataFrame(tv)
+    print(tvr.round(3).to_string(index=False))
+    # 2. Value basis: retail incl. GST (frozen main), retail ex-GST, ex-plant ex-GST; holding rate 10 / 15 / 20 %
+    vr = []
+    for vname, v_ in (("ex-plant, ex-GST (E44)", V_EX_PLANT), ("retail, ex-GST (E39, E43)", V_RETAIL_EX_GST),
+                      ("retail, incl. GST (E39; frozen main)", V_MAIN)):
+        for r_ in (R_RANGE[0], R_MAIN, R_RANGE[1]):
+            m_ = c5_part1(v_, r_)
+            vr.append(dict(value_basis=vname, v_rs_t=v_, holding_rate=r_,
+                           low_share_term_ge_5pct=m_["low_share_term_ge_5pct"], low_recovery_tw=m_["low_recovery_tw"],
+                           low_term_share_d2d_tw=m_["low_term_share_d2d_tw"],
+                           recovery_supplements_off=c5_part1(v_, r_, supp_mini=0.0)["low_recovery_tw"]))
+    vrr = pd.DataFrame(vr)
+    print(vrr.round(3).to_string(index=False))
+
     S = dict(
         layer="P6", preregistration="docs/P6_PREREGISTRATION.md (frozen b6ff523)",
         lot_sizes_t=dict(full_rake=qF, mini_rake=qM, full_rake_nominal=FULL_RAKE_T),
@@ -339,11 +382,25 @@ def main():
         lever_c=dict(break_even_base_km=be0, scenarios=tar.round(6).to_dict("records")),
         c5=dict(decision=c5, term_ge_5pct_half=bool(p1ok), recovery_ge_50pct=bool(p2ok),
                 coalition_beats_with_core=bool(p3ok)),
+        post_run_labels=dict(
+            note="post-run labels (Ayan, 21-Dec-2026 13:41); docs/P6_PREREGISTRATION.md section 10; frozen rules "
+                 "and results unchanged",
+            transfers_vs_real=tvr.round(6).to_dict("records"),
+            real_small_lot_inventory_cr_per_yr=dict(today_supplements=real_inv_today, supplements_off=real_inv_t3),
+            value_basis_rs_t=dict(ex_plant_ex_gst=V_EX_PLANT, retail_ex_gst=V_RETAIL_EX_GST, retail_incl_gst=V_MAIN),
+            carrying_cost="10 / 15 / 20 % a year: cost of money 8.64 % (RBI WALR on fresh rupee loans, Oct 2025) to "
+                          "9.24 % (outstanding loans), E45, CITED; plus storage, insurance and losses, ASSUMED",
+            value_range=vrr.round(6).to_dict("records"),
+            cooperation_framing="logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. "
+                                "IR), never prices or volumes; competition-law review is a key limit (CCI cement "
+                                "cartel orders of 2012 and 2016, E41-E42)"),
     )
     cell.round(6).to_csv(os.path.join(OUT, "P6_cells.csv"), index=False)
     game.round(6).to_csv(os.path.join(OUT, "P6_game.csv"), index=False)
     alloc.round(6).to_csv(os.path.join(OUT, "P6_allocation.csv"), index=False)
     tar.round(6).to_csv(os.path.join(OUT, "P6_tariffs.csv"), index=False)
+    tvr.round(6).to_csv(os.path.join(OUT, "P6_transfers_vs_real.csv"), index=False)
+    vrr.round(6).to_csv(os.path.join(OUT, "P6_value_range.csv"), index=False)
     json.dump(S, open(os.path.join(OUT, "P6_summary.json"), "w"), indent=1, default=float)
     print("P6 done")
 

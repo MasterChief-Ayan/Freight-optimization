@@ -191,3 +191,55 @@ Reading: rake-size lots do add a large inventory cost for small firm-market cell
 worth most of the inter-firm bound with a stable split; but under today's 5 % supplements, mini and two-point rakes
 recover only about a fifth of the inventory cost. Waiving the supplements (T3, Rs 5.0 cr/yr of freight) would raise
 it to about half.
+
+## 10. Post-run labels (Ayan, 21-Dec-2026 13:41; logged; no frozen rule or result changed)
+Code: the "post-run labels" block of `part2/p6_levers.py`; outputs `P6_transfers_vs_real.csv`,
+`P6_value_range.csv`, `P6_summary.json` -> `post_run_labels`. The frozen P6 outputs are byte-identical.
+
+**L1. Tariff cuts on today's tonnes are TRANSFERS from IR to shippers, not system savings.** Only the behaviour they
+change counts as real: induced mode shift (rule of half, 1/2 x induced tonnes x price cut, with the CITED elasticity
+-0.416) and, for T3, the inventory saved when shippers move to smaller lots. IR's own cost of running more, smaller
+rakes and the external costs of road freight are not modelled.
+
+| Scenario (Rs cr/yr) | Transfer IR -> shippers | Induced tonnes | Real: mode shift | Real: small-lot inventory | Real total |
+|---|---|---|---|---|---|
+| T1 busy-season charge off | 38.75 | 0.215 Mt/yr | 0.72 | - | **0.72** |
+| T3 mini / two-point supplements off | 4.99 | 0.028 Mt/yr | 0.01 | 3.85 | **3.86** |
+| T1 + T3 | 43.74 | 0.243 Mt/yr | 0.92 | 3.85 | **4.77** |
+
+So the busy-season waiver is mostly a transfer (real part about 2 % of it); the supplement waiver buys a real
+inventory saving of about 0.8 times what it costs IR in revenue, before IR's extra cost of small rakes.
+
+**L2. Inventory value basis and carrying-cost rate.**
+- The frozen main value, Rs 357/bag (E39), is a retail price that includes GST (28 % until the Sept-2025 cut, E43)
+  and the dealer's margin. Two lower bases are reported:
+  - retail ex-GST: 357 / 1.28 x 20 = Rs 5,578/t (DERIVED);
+  - **ex-plant ex-GST: Rs 3,491/t** = Nuvoco's Q4FY25 cement realisation Rs 4,900/t minus its freight Rs 1,409/t
+    (E44, Prabhudas Lilladher result update, 6-May-2025; realisation is company revenue per tonne, which excludes
+    GST; the page does not say so).
+- **Carrying-cost rate 10 / 15 / 20 % a year:** the cost of money is 8.64 % (RBI weighted average lending rate on
+  fresh rupee loans, Oct 2025) to 9.24 % (outstanding loans) (E45, CITED); storage, insurance and losses on top are
+  ASSUMED. 10 % is close to the cost of money alone.
+- **Low-volume cells, by value basis** (share of their tonnes with the full-rake term >= 5 % of door-to-door cost /
+  recovery by the best smaller lot with today's supplements):
+
+| Value basis | 10 % | 15 % | 20 % |
+|---|---|---|---|
+| ex-plant ex-GST, Rs 3,491/t | 18.0 % / 6.5 % | 37.6 % / 10.0 % | 53.4 % / 14.0 % |
+| retail ex-GST, Rs 5,578/t | 37.6 % / 10.8 % | 64.4 % / 17.1 % | 82.4 % / 22.4 % |
+| retail incl. GST, Rs 7,140/t (frozen main) | 53.4 % / 14.3 % | 82.4 % / 21.6 % | 88.8 % / 26.8 % |
+
+- With the supplements off, recovery is 49.3 % at every value (it no longer depends on v x r).
+- **Reading:** the recovery test fails on every basis, so C5 stays WEAKENED. The inventory test (>= 5 % for at least
+  half of the tonnes) holds on retail values but fails at ex-plant value below 20 %: the size of the inventory
+  burden is value-sensitive and is reported as a range.
+
+**L3. Cooperation and competition law (key limit).** The Competition Commission of India fined major cement firms
+for a cartel: order of 20-Jun-2012 (Rs 6,307.32 crore on 11 firms and the Cement Manufacturers' Association; price
+parallelism, price rises after association meetings, low capacity use, dispatch parallelism; E41) and the order
+passed again after the appellate tribunal's remand, reported on 1-Sep-2016 (over Rs 6,700 crore; the firms shared
+prices, capacity use, production and dispatch details through the association; E42). ACC, Ambuja and UltraTech,
+which make up two of the five named P6 players (Ambuja-ACC, UTCL), were among them. So the cooperation value of lever B (Rs 19.9 cr/yr) is framed only as
+**logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. IR's rake allotment), with no
+exchange of prices, volumes, capacity or dispatch plans between competitors**. Any such scheme needs a
+competition-law review first; that review is a key limit of lever B, recorded in the claim ledger.

@@ -91,27 +91,38 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
   coalition of firms saves and split it so that no group of firms would do better alone (core; Shapley, Equal Profit
   Method).
 - **Tool:** `part2/p6_levers.py`.
-- **ER cement** (cement value from published all-India prices, holding rate ASSUMED 15 %: directions):
-  - 145 of 195 firm-market cells get less than one full rake a month (21.5 % of tonnes); for them the full-rake stock
-    costs about 12 % of door-to-door cost, more than rail's margin over road;
-  - under today's 5 % supplements, mini and two-point rakes recover only 22 % of it; without the supplements, 49 %;
-  - cooperation between the five largest groups and the rest adds Rs 19.9 cr/yr, and a stable split exists (the core
-    is non-empty; Shapley gives small partners more, the Equal Profit Method equalises relative savings);
-  - waiving the busy-season charge would cut the cement rail bill by Rs 38.7 cr/yr and pull the non-metro break-even
-    lead from 165 to 156 km.
+- **Rules for reading the levers:**
+  - a tariff cut on today's tonnes is a **transfer** from the railway to shippers, not a saving for the system; count
+    as real only what it changes (traffic won from road, smaller lots and the stock they save);
+  - value stock at a stated basis (ex-plant ex-GST up to retail incl. GST) and a carrying-cost rate with its source
+    (cost of money from the RBI lending rate, plus assumed storage, insurance and losses), and report the range;
+  - cooperation between competing firms is limited to logistics (origin swaps, shared rakes) arranged through a
+    neutral party such as the railway's rake allotment, with no exchange of prices, volumes, capacity or dispatch
+    plans; it needs a competition-law review first (the CCI fined major cement firms for a cartel in 2012 and 2016).
+- **ER cement** (directions):
+  - 145 of 195 firm-market cells get less than one full rake a month (21.5 % of tonnes). The stock a full-rake lot
+    leaves costs 4-16 % of door-to-door cost (tonne-weighted, from ex-plant value at 10 % to retail value at 20 %);
+  - under today's 5 % supplements, mini and two-point rakes recover only 7-27 % of it; without the supplements, 49 %;
+  - waiving the supplements moves Rs 5.0 cr/yr from the railway to shippers and saves about Rs 3.9 cr/yr of real
+    stock cost (before the railway's extra cost of small rakes);
+  - waiving the busy-season charge moves Rs 38.7 cr/yr from the railway to shippers; its real effect (traffic won
+    from road) is about Rs 0.7 cr/yr; it pulls the non-metro break-even lead from 165 to 156 km;
+  - logistics-only cooperation between the five largest groups and the rest is worth Rs 19.9 cr/yr, and a split
+    that no group of firms can improve on alone exists (the core is non-empty).
 
 ## Step 9. Decide, in this order
 1. **Fix the paperwork at the receiving goods sheds first** (24/7 placement advice and release; digital release
    reporting). No capital, no change of route; the largest and surest saving found so far (step 7).
 2. **Re-assign origins to markets within the firm, then within the group** (step 5): moves that are in every optimal
    solution only.
-3. **Cooperation between independent firms** (origin swaps, shared rakes): Rs 19.9 cr/yr among the five largest
-   groups and the rest, with a stable cost split (step 8); no opened source shows such swaps between independent
-   Indian cement firms today, so it needs agreements.
+3. **Logistics-only cooperation between independent firms** (origin swaps, shared rakes through a neutral party):
+   Rs 19.9 cr/yr among the five largest groups and the rest, with a stable cost split (step 8); only after a
+   competition-law review, and never sharing prices, volumes or dispatch plans.
 4. **Small firm-market cells:** use two-point rakes within the firm where a second market lies on the same corridor
    that day; ask the railway to review the 5 % mini / two-point supplement, which blocks most of the saving (step 8).
-5. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
-6. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
+5. **Treat tariff concessions as transfers:** lobby for them only where they change behaviour (lot size, mode).
+6. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
+7. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
    (step 3).
 
 ## Step 10. Checks before anything is reported

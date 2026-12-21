@@ -1,0 +1,10 @@
+value_basis,v_rs_t,holding_rate,low_share_term_ge_5pct,low_recovery_tw,low_term_share_d2d_tw,recovery_supplements_off
+"ex-plant, ex-GST (E44)",3491.0,0.1,0.180337,0.065467,0.038673,0.493215
+"ex-plant, ex-GST (E44)",3491.0,0.15,0.375743,0.100437,0.058009,0.493215
+"ex-plant, ex-GST (E44)",3491.0,0.2,0.534215,0.13978,0.077345,0.493215
+"retail, ex-GST (E39, E43)",5578.125,0.1,0.375743,0.107881,0.061793,0.493215
+"retail, ex-GST (E39, E43)",5578.125,0.15,0.644092,0.170752,0.09269,0.493215
+"retail, ex-GST (E39, E43)",5578.125,0.2,0.823656,0.223948,0.123587,0.493215
+"retail, incl. GST (E39; frozen main)",7140.0,0.1,0.534215,0.143339,0.079096,0.493215
+"retail, incl. GST (E39; frozen main)",7140.0,0.15,0.823656,0.216313,0.118643,0.493215
+"retail, incl. GST (E39; frozen main)",7140.0,0.2,0.888495,0.267672,0.158191,0.493215

@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 7 for layer P6, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 8 for layer P6, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -179,8 +179,10 @@ Layer P6 (levers for claim C5; pre-registered in `docs/P6_PREREGISTRATION.md`): 
 firm-market cells below one rake a month (21.5 % of tonnes) the full-rake inventory term is about 12 % of door-to-door
 cost, but mini and two-point rakes recover only 22 % of it under today's 5 % supplements (49 % without them).
 Cooperation between the top five groups and the rest adds Rs 19.9 cr/yr (87 % of the inter-firm bound) with a
-non-empty core (Shapley and the Equal Profit Method both stable). Waiving the busy-season charge cuts the cement rail
-bill by Rs 38.7 cr/yr. C5 WEAKENED -> `results/part2/P6_*`.
+non-empty core (Shapley and the Equal Profit Method both stable), framed as logistics-only swaps through a neutral
+party after a competition-law review (CCI cement cartel orders 2012, 2016). Waiving the busy-season charge moves
+Rs 38.7 cr/yr from IR to shippers (a transfer; its real effect is about Rs 0.7 cr/yr). C5 WEAKENED ->
+`results/part2/P6_*`.
 
 ## Data
 

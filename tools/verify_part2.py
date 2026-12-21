@@ -1307,6 +1307,39 @@ def p6(c):
            "SUPPORTED" if (a["low_share_term_ge_5pct"] >= 0.5 and a["low_recovery_tw"] >= 0.5
                            and b_["v_N_cr_per_yr"] > b_["alone_cr_per_yr"] and b_["core_nonempty"]) else "WEAKENED")
     c.assert_("C5 label follows the frozen rule", lab == S["c5"]["decision"], lab)
+    # post-run labels: transfers vs real, value range
+    pr = S["post_run_labels"]
+    tvr = pd.read_csv(os.path.join(OUT, "P6_transfers_vs_real.csv")).set_index("scenario")
+    vrr = pd.read_csv(os.path.join(OUT, "P6_value_range.csv"))
+    q_yr = float(p2.tonnes.sum()) / (56 / 12)
+    ok = True
+    for nm in tvr.index:
+        trn = -tar.loc[nm].bill_change_cr_per_yr
+        dq = 0.416 * abs(tar.loc[nm].freight_change_pct) / 100 * q_yr
+        roh = 0.5 * dq * (trn * 1e7 / q_yr) / 1e7
+        ok &= near(tvr.loc[nm].transfer_ir_to_shippers_cr_per_yr, trn, 1e-5) and near(
+            tvr.loc[nm].real_mode_shift_rule_of_half_cr_per_yr, roh, 1e-5)
+    base_vr = 357 * 20.0 * 0.15
+    cl = cells.copy()
+    supp_m = 0.05 * cl.basic_pt.fillna(0)
+    inv_m = cl.I_mini - supp_m
+    inv_tp = cl.I_two_point - supp_m
+    lowm = (cl.low_volume & cl.d2d.notna()).values
+    for r in vrr.itertuples():
+        k = r.v_rs_t * r.holding_rate / base_vr
+        IF = cl.I_full * k
+        best = np.nanmin(np.vstack([IF, inv_m * k + supp_m, inv_tp * k + supp_m, cl.I_shared * k]), axis=0)
+        rec_ = (IF - best) / IF
+        t_ = cl.tonnes.values
+        ok &= near(float(np.average(rec_[lowm], weights=t_[lowm])), r.low_recovery_tw, 1e-6)
+        ok &= near(float(t_[lowm & ((IF / cl.d2d).values >= 0.05)].sum() / t_[lowm].sum()), r.low_share_term_ge_5pct,
+                   1e-6)
+    ok &= near(pr["value_basis_rs_t"]["ex_plant_ex_gst"], 4900 - 1409, 1e-9) and near(
+        pr["value_basis_rs_t"]["retail_ex_gst"], 357 / 1.28 * 20, 1e-9)
+    c.assert_("post-run labels: each tariff transfer and its rule-of-half mode-shift saving recomputed; the 9 value x "
+              "holding-rate rows of the inventory test recomputed by rescaling the cell table", ok,
+              f"T1 transfer {tvr.iloc[0].transfer_ir_to_shippers_cr_per_yr:.2f}, real "
+              f"{tvr.iloc[0].real_total_cr_per_yr:.2f} cr/yr")
     files = [f for f in os.listdir(OUT) if f.startswith("P6_") and f.endswith(".csv")]
     with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
     c.assert_("committed P6 outputs carry no coordinates", not with_xy, f"{len(files)} files")

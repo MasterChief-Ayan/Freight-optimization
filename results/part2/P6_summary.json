@@ -360,5 +360,131 @@
   "term_ge_5pct_half": true,
   "recovery_ge_50pct": false,
   "coalition_beats_with_core": true
+ },
+ "post_run_labels": {
+  "note": "post-run labels (Ayan, 21-Dec-2026 13:41); docs/P6_PREREGISTRATION.md section 10; frozen rules and results unchanged",
+  "transfers_vs_real": [
+   {
+    "scenario": "T1 busy-season charge off",
+    "transfer_ir_to_shippers_cr_per_yr": 38.74937,
+    "induced_tonnes_mt_per_yr": 0.215302,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.723529,
+    "real_small_lot_inventory_cr_per_yr": 0.0,
+    "real_total_cr_per_yr": 0.723529,
+    "label": "TRANSFER on today's tonnes; real = mode shift"
+   },
+   {
+    "scenario": "T3 mini / two-point supplements off",
+    "transfer_ir_to_shippers_cr_per_yr": 4.985576,
+    "induced_tonnes_mt_per_yr": 0.027701,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.011977,
+    "real_small_lot_inventory_cr_per_yr": 3.846747,
+    "real_total_cr_per_yr": 3.858724,
+    "label": "TRANSFER on today's tonnes; real = mode shift + small-lot inventory"
+   },
+   {
+    "scenario": "T1 + T3",
+    "transfer_ir_to_shippers_cr_per_yr": 43.734946,
+    "induced_tonnes_mt_per_yr": 0.243003,
+    "real_mode_shift_rule_of_half_cr_per_yr": 0.921688,
+    "real_small_lot_inventory_cr_per_yr": 3.846747,
+    "real_total_cr_per_yr": 4.768435,
+    "label": "TRANSFER on today's tonnes; real = mode shift + small-lot inventory"
+   }
+  ],
+  "real_small_lot_inventory_cr_per_yr": {
+   "today_supplements": 6.532039192552348,
+   "supplements_off": 10.378786173379979
+  },
+  "value_basis_rs_t": {
+   "ex_plant_ex_gst": 3491.0,
+   "retail_ex_gst": 5578.125,
+   "retail_incl_gst": 7140.0
+  },
+  "carrying_cost": "10 / 15 / 20 % a year: cost of money 8.64 % (RBI WALR on fresh rupee loans, Oct 2025) to 9.24 % (outstanding loans), E45, CITED; plus storage, insurance and losses, ASSUMED",
+  "value_range": [
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.180337,
+    "low_recovery_tw": 0.065467,
+    "low_term_share_d2d_tw": 0.038673,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.375743,
+    "low_recovery_tw": 0.100437,
+    "low_term_share_d2d_tw": 0.058009,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "ex-plant, ex-GST (E44)",
+    "v_rs_t": 3491.0,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.534215,
+    "low_recovery_tw": 0.13978,
+    "low_term_share_d2d_tw": 0.077345,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.375743,
+    "low_recovery_tw": 0.107881,
+    "low_term_share_d2d_tw": 0.061793,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.644092,
+    "low_recovery_tw": 0.170752,
+    "low_term_share_d2d_tw": 0.09269,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, ex-GST (E39, E43)",
+    "v_rs_t": 5578.125,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.823656,
+    "low_recovery_tw": 0.223948,
+    "low_term_share_d2d_tw": 0.123587,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.1,
+    "low_share_term_ge_5pct": 0.534215,
+    "low_recovery_tw": 0.143339,
+    "low_term_share_d2d_tw": 0.079096,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.15,
+    "low_share_term_ge_5pct": 0.823656,
+    "low_recovery_tw": 0.216313,
+    "low_term_share_d2d_tw": 0.118643,
+    "recovery_supplements_off": 0.493215
+   },
+   {
+    "value_basis": "retail, incl. GST (E39; frozen main)",
+    "v_rs_t": 7140.0,
+    "holding_rate": 0.2,
+    "low_share_term_ge_5pct": 0.888495,
+    "low_recovery_tw": 0.267672,
+    "low_term_share_d2d_tw": 0.158191,
+    "recovery_supplements_off": 0.493215
+   }
+  ],
+  "cooperation_framing": "logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. IR), never prices or volumes; competition-law review is a key limit (CCI cement cartel orders of 2012 and 2016, E41-E42)"
  }
 }

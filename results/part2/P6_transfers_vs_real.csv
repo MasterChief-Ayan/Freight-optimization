@@ -1,0 +1,4 @@
+scenario,transfer_ir_to_shippers_cr_per_yr,induced_tonnes_mt_per_yr,real_mode_shift_rule_of_half_cr_per_yr,real_small_lot_inventory_cr_per_yr,real_total_cr_per_yr,label
+T1 busy-season charge off,38.74937,0.215302,0.723529,0.0,0.723529,TRANSFER on today's tonnes; real = mode shift
+T3 mini / two-point supplements off,4.985576,0.027701,0.011977,3.846747,3.858724,TRANSFER on today's tonnes; real = mode shift + small-lot inventory
+T1 + T3,43.734946,0.243003,0.921688,3.846747,4.768435,TRANSFER on today's tonnes; real = mode shift + small-lot inventory

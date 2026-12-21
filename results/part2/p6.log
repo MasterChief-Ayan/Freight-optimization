@@ -17,4 +17,18 @@ T4 bulk 0.90 Rs/t-km, 10% converts (context)                -20.699             
 T4 bulk 0.90 Rs/t-km, 25% converts (context)                -51.747             -11.988                4.987                 152.745               10.226                  2.692               0.895                 0.999                            0.717                               1.0
 T4 bulk 0.90 Rs/t-km, 50% converts (context)               -103.493             -23.976                9.974                 141.481                8.189                  2.495               0.907                 0.999                            0.750                               1.0
 C5: term >= 5 % for >= half of low-volume t: True; recovery >= 50 %: False; coalition beats alone with a core: True; any cell >= 5 %: True; coalitions beating members: 57 -> WEAKENED
+                           scenario  transfer_ir_to_shippers_cr_per_yr  induced_tonnes_mt_per_yr  real_mode_shift_rule_of_half_cr_per_yr  real_small_lot_inventory_cr_per_yr  real_total_cr_per_yr                                                               label
+          T1 busy-season charge off                             38.749                     0.215                                   0.724                               0.000                 0.724                       TRANSFER on today's tonnes; real = mode shift
+T3 mini / two-point supplements off                              4.986                     0.028                                   0.012                               3.847                 3.859 TRANSFER on today's tonnes; real = mode shift + small-lot inventory
+                            T1 + T3                             43.735                     0.243                                   0.922                               3.847                 4.768 TRANSFER on today's tonnes; real = mode shift + small-lot inventory
+                         value_basis   v_rs_t  holding_rate  low_share_term_ge_5pct  low_recovery_tw  low_term_share_d2d_tw  recovery_supplements_off
+              ex-plant, ex-GST (E44) 3491.000          0.10                   0.180            0.065                  0.039                     0.493
+              ex-plant, ex-GST (E44) 3491.000          0.15                   0.376            0.100                  0.058                     0.493
+              ex-plant, ex-GST (E44) 3491.000          0.20                   0.534            0.140                  0.077                     0.493
+           retail, ex-GST (E39, E43) 5578.125          0.10                   0.376            0.108                  0.062                     0.493
+           retail, ex-GST (E39, E43) 5578.125          0.15                   0.644            0.171                  0.093                     0.493
+           retail, ex-GST (E39, E43) 5578.125          0.20                   0.824            0.224                  0.124                     0.493
+retail, incl. GST (E39; frozen main) 7140.000          0.10                   0.534            0.143                  0.079                     0.493
+retail, incl. GST (E39; frozen main) 7140.000          0.15                   0.824            0.216                  0.119                     0.493
+retail, incl. GST (E39; frozen main) 7140.000          0.20                   0.888            0.268                  0.158                     0.493
 P6 done
