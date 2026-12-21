@@ -199,7 +199,7 @@ needed a code change (DV-P7-1). Even with it, P5 stops on coal (G-3), and one P4
 
 | # | Where | What happened on coal | Why | Status |
 |---|---|---|---|---|
-| DV-P7-1 | `part2/p4_reassignment.py` `range_lp` / `flow_ranges`; `part2/p5_goods_shed.py` `agg_ranges` | HiGHS reports some LPs over the optimal face infeasible (in run 3's terms: S rail only) | coal's optimum is about Rs 1.1e11; at a 1e-9 relative tolerance HiGHS's presolve and feasibility tolerances can reject the face | FIXED (code change): retry without presolve, then widen the tolerance tenfold up to 1e-5. Coal: 8,405 LPs solved at the first try, 74 without presolve, 1 at 1e-7 (`P4_summary.json` -> `post_run_additions.robust_moves.range_lp_retries_DV_P7_1`). Cement takes the first try every time |
+| DV-P7-1 | `part2/p4_reassignment.py` `range_lp` / `flow_ranges`; `part2/p5_goods_shed.py` `agg_ranges` | HiGHS reports some LPs over the optimal face infeasible (in run 3's terms: S rail only) | coal's optimum is about Rs 1.1e11; at a 1e-9 relative tolerance HiGHS's presolve and feasibility tolerances can reject the face | FIXED (code change; confirmed by Ayan, 21-Dec-2026 18:41): retry without presolve, then widen the tolerance tenfold up to 1e-5. Coal: 8,405 LPs solved at the first try, 74 without presolve, 1 at 1e-7 (`P4_summary.json` -> `post_run_additions.robust_moves.range_lp_retries_DV_P7_1`). Cement takes the first try every time |
 | G-2 | `tools/verify_part2.py`, P4 check "addition 2" (line 1009) | 13/14 P4 checks pass; this one fails | it requires "pushing the widest arc to its maximum costs < Rs 100"; Rs 100 is cement's scale. The LP's own tolerance is 1e-9 x optimum = Rs 110 on coal, and the widest arc at its maximum costs +Rs 110 | NOT FIXED. A scratch copy with the tolerance in place of Rs 100 passed P4 14/14 and every other check (copy deleted; nothing committed) |
 | G-3 | `part2/p5_goods_shed.py` `profile()` | P5 stops: no line count up to 12 keeps MTPS stable at its busiest month | the profile sets lines and crews, but leaves rtsim's default of 1 shunting loco (it places and removes every rake): a goods-shed value that is in neither the code's constants nor the inputs. One loco caps the throughput at about 12 rakes/day; MTPS needs 13.67 rakes/day in its busiest month (9.08 on average) | NOT FIXED. Diagnostic below |
 | G-4 | P2 label vs P3 break-even (no crash, no failed check) | P2 reports "break-even (last crossing) 285 km"; P3's base gives none | on coal the rail and road curves cross more than once: rail is cheaper only from 285 to 721 km (heavy truck, East schedule, non-metro: `P1_breakeven.csv`, crossings 96, 96, 285, 721 km); P2 takes the last crossing to rail, P3 asks for a lead beyond which rail stays cheaper. For cement they agree | NOT FIXED: one break-even lead does not describe coal |
@@ -248,6 +248,9 @@ ASSUMED or DERIVED; 12 of 14 plants are not located, so no estimated within-owne
 - Key limit (K1): grade / GCV is not in the register; the MoC rationalisation rules swap coal only in GCV
   equivalence, non-coking only, within one sector; company-level re-assignment does not separate coking from
   non-coking coal or power from non-power plants.
+
+**Next (Ayan, 21-Dec-2026 18:41):** this frozen result stays NOT MET on record. A separate, pre-registered "P7
+revised test" (`docs/P7R_PREREGISTRATION.md`) allows only the fixes of G-2, G-3 and G-4.
 
 **Confidence and what would prove it wrong.** G1 NOT MET: certain (the code diff is not empty). The coal directions:
 low to medium. The within-owner saving would shrink if grade / GCV data showed that origins of one company are not
