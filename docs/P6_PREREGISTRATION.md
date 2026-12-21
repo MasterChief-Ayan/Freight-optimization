@@ -1,7 +1,7 @@
 # P6 pre-registration: levers - rake size and inventory, shared rakes with a cost split, tariff scenarios (claim C5)
 
-**Status: DRAFT, 21-Dec-2026.** Not frozen; no P6 code and no run. Ayan settles the open decisions in section 7; then
-this file is frozen before any code, as for P4 and P5.
+**Status: FROZEN, 21-Dec-2026**, after Ayan's decisions D1-D4 (section 7) and before any P6 code or run. Section 8
+fixes the details. One run; results are reported as they come.
 
 **Claim C5 (H9):** for low-volume markets, rake-size lots add inventory cost that erodes rail's margin; mini,
 two-point or shared rakes recover most of it. **Disproved if** (19-Dec ledger): the inventory term is < 5 % of
@@ -81,9 +81,59 @@ and CITED sources:
 - each tariff scenario at zero change reproduces the base; T1 recomputed from the DPO head;
 - C5 label follows the rule; no coordinates; `rtsim/` unchanged.
 
-## 7. Open decisions (Ayan)
-- **D1 value and holding rate:** a published cement price per tonne (opened source; retail or ex-factory) and an
-  ASSUMED holding-rate range.
-- **D2 players of the cost-split game:** top-k groups by tonnes, the rest as one player or alone.
-- **D3 tariff scenarios** in the main result.
-- **D4 thresholds:** what counts as a low-volume cell, and what "recovers most" means.
+## 7. Decisions (Ayan, 21-Dec-2026)
+- **D1 value and holding rate: DECIDED.** A published retail price; holding rate 10 / 15 / 20 % a year (ASSUMED;
+  15 % main).
+- **D2 players: DECIDED.** Top 5 groups by tonnes (Nuvoco, UTCL, Ambuja-ACC, RAMC, BRLC) + "all others" as one player:
+  6 players, 64 coalitions.
+- **D3 tariff scenarios in the main result: DECIDED.** T1 busy-season charge off; T3 mini-rake and two-point
+  supplements off. T2 (short-lead concession) and T4 (bulk cement rate) are context only.
+- **D4 thresholds: DECIDED.** Low-volume cell = firm-market cell below one full rake a month (2,757.7 t, averaged over
+  the 56 months); "recovers most" = >= 50 % of the full-rake inventory term, net of supplements.
+
+## 8. Fixed details (frozen)
+- **Cement value (CITED, opened 21-Dec-2026):**
+  - main: Rs 357 per bag, the all-India average in April 2025 (Mint, 15-Apr-2025, citing Motilal Oswal; E39);
+  - range: Rs 395 per 50-kg bag, the top of the post-hike range in Feb 2023 (Business Standard, 17-Feb-2023,
+    citing sector experts; E40);
+  - per tonne = price per bag x 20 (50-kg bags; DERIVED): Rs 7,140 / 7,900 per tonne;
+  - no eastern-India price level was found in an opened source; both are all-India figures (a limit).
+- **Lot sizes (REGISTER):** full rake q_F = median tonnes of same-day full-rake groups on one OD; mini rake q_M = the
+  same for mini-rake groups; both over all cement RRs to the 27 markets.
+- **Demand D (REGISTER):** tonnes of the firm-market cell over 56 months x 12 / 56 (t/yr). Cell = consignor code x
+  market (lever A); group x market for the game (lever B).
+- **Inventory term:** I(q) = v x r x min(q, D) / (2 D) Rs/t: a lot larger than a year's demand D is counted as one
+  year's stock.
+- **Door-to-door cost of a cell:** the tonne-weighted P2 rail door-to-door cost (base) of the cell's ODs.
+  Rail margin = P2 road cost minus rail cost, tonne-weighted, counted only where positive.
+- **Options per cell:**
+  - full rake: I(q_F);
+  - mini rake: I(q_M) + 5 % of the cell's basic freight per tonne (MNRK as charged; REGISTER, RULE as charged);
+  - two-point within the firm: I(q_F / 2) + 5 % of basic (TPRC as charged), available only if the same firm sent RRs
+    from the same origin to another market on the same day at least once (REGISTER);
+  - shared full rake with another group at the same market: I(q_F x the cell's share of the two cells' demand),
+    supplement 0 (ASSUMED; range 5 %), available only where another group delivers to the same market from the same
+    origin station (REGISTER).
+  - Best option = the cheapest; recovery = (I(q_F) - best) / I(q_F) when I(q_F) > 0.
+- **Revealed check:** tonne share by mini or two-point rake today, cells where the best option is a smaller lot vs
+  cells where it is the full rake (reported, no threshold).
+- **Game (lever B):** c(S) = minimum rail door-to-door cost of the demand of the players in S, pooling their origins
+  (caps = today's tonnes) and markets, rail only, observed routes, h = 0 (P4 machinery, freight = register D1).
+  Savings v(S) = today's cost of S - c(S). "All others" plan jointly as one player.
+  - Shapley value on costs; Equal Profit Method (Frisk, Goethe-Lundgren, Joernsten & Roennqvist 2010, as used in
+    E10): choose cost shares y_i with sum y = c(N), sum over S of y_i <= c(S) for every S (core), minimising the
+    largest difference of relative savings 1 - y_i / c({i}) between any two players; if the core is empty, EPM is
+    reported as infeasible.
+  - Reported: v(N) and its share of the Rs 22.8 cr/yr bound (the bound counts all 20 groups as separate players, so
+    the share can differ from 1), Shapley and EPM shares, core empty or not, the largest gap between the two splits.
+- **Tariff scenarios** on the P2 rail freight per OD (REGISTER heads per OD, tonne-weighted):
+  - T1: F - DPO per tonne; T3: F - (MNRK + TPRC) per tonne; T2 (context): the E24 concession on basic freight for
+    ODs at 0-90 km where no rebate is recorded; T4 (context): 0.90 x charged km for the ODs that would convert, with
+    the conversion share left as a what-if (10 / 25 / 50 % of tonnes; no claim);
+  - measures: rail freight bill change (Rs cr/yr); rail-cheaper share of tonnes by P2 group; the non-metro
+    break-even lead with the P1 freight fit scaled by the scenario's share of freight (DERIVED); P4 main saving
+    (W, R, OBS, h = 0) re-run with the scenario's freight; volume response = elasticity -0.416 (E24, CITED) x % change
+    in freight per tonne, as a direction.
+- **C5 label** as section 5, with "full-rake inventory term >= 5 % of door-to-door cost for at least half of the
+  low-volume cells' tonnes", "best option recovers >= 50 % (tonne-weighted over those cells)" and "v(N) > sum of
+  v({i}) with a non-empty core".
