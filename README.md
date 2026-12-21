@@ -113,22 +113,22 @@ config ─► terminal (+admin, +trucks) ─► eventlog ─► accounting ─�
 pip install -r requirements.txt
 bash run_all.sh quick               # 70 model checks + provenance table (~1 min)
 bash run_all.sh                     # regenerate everything in results/ (~15 min, 2 cores)
-bash run_all.sh part2               # Part II only: P0 data, P1 door-to-door cost + checks (~1 min)
+bash run_all.sh part2               # Part II on cement: P0-P6 tables and figures + 109 checks (~5 min)
 bash run_all.sh part2-case <case>   # Part II on another case: inputs/<case>.json (same code; P7)
 python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 8 for layer P6, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 7 for layer P2, 9 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 8 for layer P6, 1 for the figure files).
 
-## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
+## Part II (MTP-2): door-to-door cost over origin-destination pairs
 
 Which origin -> terminal -> market choices minimise door-to-door cost per tonne (truck first/last mile + terminal +
 rail), how much could be saved against today's flows, and which levers matter most. First case: Eastern Railway
 cement delivered through goods sheds; Part I's simulation enters as the terminal (congestion and capacity) module.
 Layer P0 (done): `tools/od_table.py` builds the OD table of the register (6,454 pairs), a graded station master
 (public sources, see `data/part2/README.md`) and the 27 cement goods-shed markets -> `results/part2/`.
-Layer P1 (merged, PR #4; final round v9 on `feat/part2-p1b`): `part2/cost.py` prices each leg from its own source (CWC
+Layer P1 (final round v9): `part2/cost.py` prices each leg from its own source (CWC
 goods-shed transfer, NCAER small/medium-truck city delivery, NCAER/TERI long-haul distance classes, road alternative by market type from the Kolkata
 truck-entry rule) and `part2/p1_jbct_ced.py` compares, per tonne, Nuvoco cement JBCT -> CED (Kolkata goods shed)
 -> customer 10/20/30 km away by rail with the same trip by road, with truck size as a sensitivity. The same model is
@@ -140,7 +140,7 @@ flows) passes for the Kolkata and non-metro >= 300 km groups and fails for non-m
 all-India thresholds, not ER-specific) puts the model's 50 % crossing at 170 km instead of 250 km. Below ~300 km in
 non-metro markets rail and road are near cost parity (55 % of those tonnes within +/- 15 % of the road cost), so
 non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode (claim ledger v9-v11).
-Layer P2 (started): `part2/p2_cement_markets.py` runs the v9 base model over all 427 cement ODs and 27 markets and
+Layer P2: `part2/p2_cement_markets.py` runs the v9 base model over all 427 cement ODs and 27 markets and
 reports three groups separately; the non-metro < 300 km group is directions only -> `results/part2/P2_*`, figure
 `fig_p2_groups.pdf`.
 Layer P3 (uncertainty; design declared before running in `docs/P3_DESIGN.md`): `part2/p3_uncertainty.py` moves seven
@@ -156,7 +156,7 @@ Layer P4 (re-assignment LPs for claim C3; pre-registered in `docs/P4_PREREGISTRA
 `part2/p4_reassignment.py` solves 72 transport LPs on today's cement demand and origin tonnes. Re-assigning each firm's
 own origins (rail only, observed arcs, no spare capacity) saves Rs 12.5 cr/yr = Rs 21.7/t, 2.9 % of today's
 Rs 431.7 cr/yr rail freight bill and 1.9 % of door-to-door cost: firms are near-optimal in their own origin choice.
-Pooling origins across firms saves 8.8 % (Rs 65.8/t); two-thirds of that needs inter-firm swaps (to C5). The optimal
+Pooling origins across firms saves 8.8 % (Rs 65.8/t); two-thirds of that needs inter-firm swaps (to C5) with firm = consignor code, 60 % with firm = corporate group (P4b). The optimal
 flows are unique in practice (no arc can vary by more than 194 t across optimal solutions). Rail-only results do not depend on the truck schedule;
 allowing road raises the within-firm saving to Rs 28-38 cr/yr (East / National), mostly from road below 300 km,
 which is direction only. C3 is WEAKENED: the market ranking of the saving is not stable once estimated arcs are added
@@ -165,7 +165,7 @@ Layer P4b (corporate groups and the IR tariff; pre-registered in `docs/P4B_PRERE
 `part2/p4b_groups_tariff.py` merges consignor codes into corporate groups only where an opened source shows common
 ownership (Ambuja-ACC, Nuvoco, Dalmia; date-aware, one period in 2022-26). Of the Rs 25.5 cr/yr cooperation gap,
 Rs 2.6 cr/yr (10 %) lies within one group and Rs 22.8 cr/yr is truly inter-firm (the upper bound for C5). The class
-140A slab rates (FOIS, cross-checked with the register) reproduce every charged cement rate and predict OD freight
+140A slab rates (FOIS, cross-checked with the register) reproduce the charged rate of every rate-valid cement RR and predict OD freight
 better than the P1 fit (MAPE 5.35 % vs 5.96 %); re-pricing estimated arcs with the tariff raises the Kendall taus
 (min 0.67), so C3 stays WEAKENED -> `results/part2/P4B_*`.
 Layer P5 (goods-shed congestion and shed switching, claim C4; pre-registered in `docs/P5_PREREGISTRATION.md`):
@@ -184,11 +184,20 @@ non-empty core (Shapley and the Equal Profit Method both stable), framed as logi
 party after a competition-law review (CCI cement cartel orders 2012, 2016). Waiving the busy-season charge moves
 Rs 38.7 cr/yr from IR to shippers (a transfer; its real effect is about Rs 0.7 cr/yr). C5 WEAKENED ->
 `results/part2/P6_*`.
-Layer P7 (one pair -> any pair; pre-registered in `docs/P7_PREREGISTRATION.md`). Step A (done): every case value
-lives in `inputs/<case>.json`, read through `part2/case.py`; the code holds only the method. Cement is
+Layer P7 (one pair -> any pair; pre-registered in `docs/P7_PREREGISTRATION.md`). Step A: the case values
+live in `inputs/<case>.json`, read through `part2/case.py` (two that P7 found still in the code were moved by P7R). Cement is
 `inputs/cement_er.json` (all 85 cement outputs byte-identical after the refactor). Another case runs with
 `PART2_CASE=<case>` or `bash run_all.sh part2-case <case>`; its outputs go to the case's `out_dir`, and the checker
-records its case facts instead of asserting them.
+records its case facts instead of asserting them. Step B (`docs/P7_PREREGISTRATION.md` section 10): the strict test on
+14 ER coal destinations (166.3 Mt) was not met (one code change was needed and P5 stopped). The revised test
+(`docs/P7R_PREREGISTRATION.md`) allowed three declared fixes (shunting locos as an input, a relative check tolerance,
+break-even intervals) and passed: coal runs P0-P5 and every check passes -> `results/part2_coal_mtps14/`. Across both
+commodities, re-assigning each firm's own origins saves 2.9 % (cement) and 2.34 % (coal) of the rail bill, and
+89.6 % / 82.7 % of the system-wide gap needs cooperation between independent firms (finding K2, a direction).
+Layer P8 (validation and synthesis; `docs/P8_PREREGISTRATION.md`): an independent re-derivation of the key numbers, an
+audit of every number and count word in this README and the reporting documents (`tools/audit_part2_docs.py` ->
+`results/p8/AUDIT.md`), the final claim ledger `docs/CLAIM_LEDGER.md` and a one-page summary
+`docs/RESULTS_AND_LIMITS.md`.
 
 ## Data
 

@@ -171,5 +171,5 @@ Kolkata has only 2 markets, so for it the share of draws that keep the base orde
   - The rail freight is 749 Rs/t (tonne-weighted mean) and 539 Rs/t (tonne-weighted median).
   - So rail freight, not the ends, dominates the rail door-to-door cost for most tonnes. The freight exceeds the
     ends for 54-89 % of tonnes (P5-P95 over draws, full range).
-  - Moving the 80 % robustness line by +/- 1.96 binomial standard errors moves the robust-C1 share to 14.4-17.6 %
-    (inner); the full-range share stays at 13.0 %. Both stay far below 40 %.
+  - Moving the 80 % robustness line by +/- 1.96 binomial standard errors moves the robust-C1 share to 14.4-17.5 %
+    (inner; corrected in P8 from 17.6, which rounded 0.17547 twice); the full-range share stays at 13.0 %. Both stay far below 40 %.

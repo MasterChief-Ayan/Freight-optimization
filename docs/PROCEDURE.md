@@ -1,10 +1,11 @@
 # Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026; P6 added; checked on coal, P7)
 
-**Status: DRAFT** (built from Part II layers P0-P6 on ER cement and re-run on an ER coal cluster of 14 plants, P7).
-Asked for by the supervisor as "a procedure worth applying". Each step says who does it, what goes in, the tool in this repository, the rule for reading the
-result, and what the step showed for Eastern Railway (ER) cement delivered through 27 goods sheds, 2022-26.
+**Status: DRAFT** (built from Part II layers P0-P6 on ER cement and re-run on an ER coal cluster of 14 destinations, P7).
+Asked for by the supervisor as "a procedure worth applying". Steps 1-8 say what to do, the rule for reading the result,
+what the step showed for Eastern Railway (ER) cement delivered through 27 goods sheds, 2022-26 (and, where there is
+one, the tool in this repository); step 9 gives the decision order and step 10 the checks.
 
-**How to read the numbers.** They come from `results/part2/` (file and field named in each step). Rupee figures that
+**How to read the numbers.** They come from `results/part2/` (file and field named next to each number). Rupee figures that
 rest on an ASSUMED input are directions and rankings, not exact values. Every input carries a tag: REGISTER, COSTDATA,
 RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
@@ -32,8 +33,8 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 - **ER cement:** with a 10-30 km last mile, the two ends cost 326 / 412 / 509 Rs/t (5th / 50th / 95th percentile
   over the input ranges) against a tonne-weighted rail freight of 749 Rs/t: **rail freight, not the ends, dominates**
   (`P3_summary.json` -> `c1.plain`).
-- **ER coal:** rail is cheaper than direct road only from 285 to 721 km; beyond that road is cheaper again, so there
-  is no single break-even (`results/part2_coal_mtps14/P2_summary.json` -> `c2.rail_cheaper_intervals_km`).
+- **ER coal:** rail is cheaper than direct road only from 285 to 721 km (apart from a touch at 96 km, a seam between
+  truck-rate bands); beyond that road is cheaper again, so there is no single break-even (`results/part2_coal_mtps14/P2_summary.json` -> `c2.rail_cheaper_intervals_km`).
 
 ## Step 3. Check the model against what shippers actually do (P1 validation)
 - **Do:** compare the model's cheaper mode with the mode shippers chose (revealed preference) and with published
@@ -51,8 +52,9 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 - **Tool:** `part2/p3_uncertainty.py`.
 - **Rule:** a verdict counts if it holds in >= 80 % of draws; a share near a decision line needs its Monte Carlo
   interval.
-- **ER cement (full ranges):** rail cheaper robustly for 100 % of Kolkata tonnes, 92 % of non-metro >= 300 km tonnes
-  and only 44 % of non-metro < 300 km tonnes (`P3_summary.json` -> `groups`). The break-even lead (median 261 km)
+- **ER cement (full ranges):** the base verdict (rail or road) holds in >= 80 % of draws for 100 % of Kolkata tonnes,
+  92 % of non-metro >= 300 km tonnes and only 44 % of non-metro < 300 km tonnes (`P3_summary.json` -> `groups`); rail
+  is cheaper in >= 80 % of draws for 99.5 %, 92.4 % and 17.1 % of them (`P3_od_robustness.csv`). The break-even lead (median 261 km)
   is borderline against the 250-700 km band (C2 undecided).
 
 ## Step 5. Re-assign origins to markets inside the firm, then inside the corporate group (P4, P4b)
@@ -72,7 +74,7 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 ## Step 6. Price routes nobody uses yet with the IR tariff, and treat them as hypotheses (P4b, P5 F2)
 - **Do:** class-140A slab rate x chargeable-weight ratio x (1 + other-charges ratio). The register charges every
-  cement 140A tonne exactly at the slab rate, so the slab is reliable.
+  rate-valid cement 140A tonne exactly at the slab rate, so the slab is reliable.
 - **Rule:** route-specific charges (rebates, surcharges, busy-season charge) are unknown for an unused route. Any
   gain that rests on such a route is a hypothesis: check it against the register's charges for the same origin to
   a nearby terminal, or with one trial consignment, before acting.
@@ -95,7 +97,7 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
     cost at the 27 sheds from Rs 24.9 to 13.4 cr/yr, a cut of Rs 11.5 cr/yr, close to what within-firm re-assignment
     saves (Rs 12.5-15 cr/yr). In the payer's view (demurrage only) the cut is from Rs 11.8 to 4.2 cr/yr;
   - package A also raises the rakes per day one unloading line can take steadily from 0.85 to 1.40.
-- **ER coal** (direction; 2 shunting locos ASSUMED): package A cuts the waiting cost at the 14 plants from Rs 99.9 to
+- **ER coal** (direction; 2 shunting locos ASSUMED): package A cuts the waiting cost at the 14 destinations from Rs 99.9 to
   43.0 cr/yr (payer view Rs 54.1 -> 13.8), about the size of within-owner re-assignment (Rs 51.9 cr/yr).
 
 ## Step 8. Size the lots and price the commercial levers (P6)
@@ -117,7 +119,7 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
   - 145 of 195 firm-market cells get less than one full rake a month (21.5 % of tonnes). The stock a full-rake lot
     leaves costs 4-16 % of door-to-door cost (tonne-weighted, from ex-plant value at 10 % to retail value at 20 %);
   - under today's 5 % supplements, mini and two-point rakes recover only 7-27 % of it; without the supplements, 49 %;
-  - waiving the supplements moves Rs 5.0 cr/yr from the railway to shippers and saves about Rs 3.9 cr/yr of real
+  - waiving the supplements moves Rs 5.0 cr/yr from the railway to shippers and saves about Rs 3.8 cr/yr of real
     stock cost (before the railway's extra cost of small rakes);
   - waiving the busy-season charge moves Rs 38.7 cr/yr from the railway to shippers; its real effect (traffic won
     from road) is about Rs 0.7 cr/yr; it pulls the non-metro break-even lead from 165 to 156 km;
@@ -126,7 +128,8 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 ## Step 9. Decide, in this order
 1. **Fix the paperwork at the receiving goods sheds first** (24/7 placement advice and release; digital release
-   reporting). No capital, no change of route; the largest and surest saving found so far (step 7).
+   reporting). No capital, no change of route or partner; it saves about as much as within-firm re-assignment
+   (step 7).
 2. **Re-assign origins to markets within the firm, then within the group** (step 5): moves that are in every optimal
    solution only.
 3. **Logistics-only cooperation between independent firms** (origin swaps, shared rakes through a neutral party):
@@ -140,10 +143,10 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
    (step 3); where the receiver takes rakes only (coal power stations), do not compare with road at all.
 
 ## Does it carry to another commodity? (P7, ER coal)
-The same code, with every case value in an input file, ran on 14 coal plants (166.3 Mt) after three declared fixes
+The same code, with the case values in an input file, ran on 14 coal destinations (166.3 Mt; plant sidings and one goods shed) after three declared fixes
 (`docs/P7R_PREREGISTRATION.md`). The pattern repeats:
 
-| | Cement (27 goods sheds) | Coal (14 plants) |
+| | Cement (27 goods sheds) | Coal (14 destinations) |
 |---|---|---|
 | Re-assignment within the firm / owner, rail only | 2.9 % of the rail bill | 2.34 % |
 | System-wide benchmark | 8.8 % | 7.91 % |
