@@ -1,0 +1,89 @@
+# P6 pre-registration: levers - rake size and inventory, shared rakes with a cost split, tariff scenarios (claim C5)
+
+**Status: DRAFT, 21-Dec-2026.** Not frozen; no P6 code and no run. Ayan settles the open decisions in section 7; then
+this file is frozen before any code, as for P4 and P5.
+
+**Claim C5 (H9):** for low-volume markets, rake-size lots add inventory cost that erodes rail's margin; mini,
+two-point or shared rakes recover most of it. **Disproved if** (19-Dec ledger): the inventory term is < 5 % of
+door-to-door cost for every market, or shared rakes never beat single-firm rakes. **Upper bound** for what
+cooperation between independent firms can recover: Rs 22.8 cr/yr (P4b, rail only, observed routes).
+
+## 1. Data facts (REGISTER; computed before drafting, 21-Dec-2026; cement to the 27 goods-shed markets)
+- **Lot sizes** (tonnes per same-day group of RRs on one OD, median): full rake 2,603 t; mini rake 1,376 t;
+  piecemeal 779 t. A full BCN rake at Part I's payload: 42 x 65.66 = 2,757.7 t.
+- **Low volume:** 10 of the 27 markets receive less than one full rake a month on average over the 56 months
+  (1.55 % of tonnes): BNJ, BT, DGCW, DGLE, DHAE, GZM, MDP, MHUR, PCLS, TAK; 14 markets less than two a month
+  (5.46 %). Per firm and market: 145 of 195 cells are below one rake a month, with 21.5 % of tonnes.
+- **Mini rakes** carry 10.8 % of the tonnes (rate-valid RRs); their supplementary charge (MNRK) is 5.0 % of basic
+  freight. Mini-rake share in the 10 low-volume markets 11.7 %, elsewhere 10.7 %.
+- **Two-point rakes:** the two-point combination charge (TPRC), 5.0 % of basic, is paid on 25 % of the tonnes.
+  Same-origin, same-day groups carrying it: 2,947; 1,543 of them reach two or more destinations (most common pairs
+  CED + NACC 181, DMSJ + TKLE 146, KNJ + SGV 127). **Only 4 groups carry two or more consignor codes**: two-point
+  rakes are used within a firm, almost never shared between firms.
+- **Other charges on cement (share of basic freight, whole scope):** busy-season charge (DPO) 10.9 % (15 % where
+  charged; 74 % of RRs; charged in 11 calendar months); development surcharge (DS) 5.6 %; destination terminal charge
+  (DTC) 3.25 %; TPRC 1.1 %; MNRK 0.3 %. Rebates are small (largest 0.4 % of basic).
+
+## 2. Lever A: rake size and inventory (C5, part 1)
+- **Inventory term (cycle stock at the receiving end, EOQ form, E04/E05):** Rs/t = v x r x q / (2 D), with
+  v = cement value per tonne (CITED, decision D1), r = holding rate per year (ASSUMED range, D1), q = lot size per
+  delivery (REGISTER, by rake type), D = annual demand of the firm-market cell (REGISTER). In-transit stock does not
+  depend on the lot size and is left out.
+- **Share of door-to-door cost:** the term over the P2 rail door-to-door cost per tonne of the cell's main OD.
+- **Erosion of rail's margin:** the term against the P2 rail-over-road advantage of the same OD (only where P2 calls
+  rail cheaper).
+- **Options per cell:** full rake (q = full-rake median); mini rake (q = mini-rake median, +5 % of basic freight,
+  RULE as charged); two-point rake within the firm (q halves only if the firm serves a second market on the same
+  corridor the same day; +5 %); shared rake with another firm to the same market (q split, no supplement; the rule
+  for multi-consignor rakes is to be confirmed in an opened IR source before freezing; the register shows only 4
+  such groups).
+- **Recovery:** the inventory cost saved by the best smaller-lot option net of its supplement, as a share of the
+  full-rake inventory term.
+- **Revealed check:** do cells where the model prefers smaller lots use mini or two-point rakes more today? (as V1).
+
+## 3. Lever B: shared rakes and origin swaps between independent firms, with a cost split (C5, part 2)
+- **Game:** players = corporate groups (P4b map). Value of a coalition S = the saving when the groups in S plan their
+  origins jointly (P4b LP with S pooled, rail only, observed routes, no spare capacity); groups outside S plan
+  alone. v(grand coalition) <= S-run saving (Rs 37.9 cr/yr); v(singletons) = W-group (Rs 15.1 cr/yr in all).
+- **Players:** decision D2 (2^k coalitions; one LP each).
+- **Splits:** Shapley value; Equal Profit Method (maximise the smallest relative saving, subject to the core);
+  core non-empty or not; the largest difference between the two splits (E10: Shapley favours small partners;
+  4-player cores can be empty).
+- **Reported:** share of the Rs 22.8 cr/yr inter-firm bound that the grand coalition of the k players reaches; who
+  gains; whether a stable split exists.
+
+## 4. Lever C: tariff scenarios (A15)
+Applied to today's flows and to the P4 within-firm optimum; rates from the register's charge heads (RULE as charged)
+and CITED sources:
+- **T1** busy-season charge off (DPO, 15 % of basic where charged);
+- **T2** short-lead concession 50 / 25 / 10 % for 0-50 / 51-75 / 76-90 km (E24, TERI citing the IR rule; to be
+  confirmed in an opened IR circular before freezing, else CITED) where the register shows it is not already given;
+- **T3** mini-rake and two-point supplements off (5 % -> 0), feeding lever A;
+- **T4** bulk cement 0.90 Rs/t-km (E28): bulk in tank containers only, so a context scenario on the share of tonnes
+  that would have to convert (no conversion assumed in the main result).
+- **Measures:** change in the rail freight bill (Rs cr/yr), in the rail-cheaper share of tonnes by P2 group, in the
+  break-even lead, and in the P4 saving. Volume response with the CITED cement price elasticity -0.416 (E24) as a
+  direction only.
+
+## 5. C5 decision rule (draft)
+- **SUPPORTED** if, in the low-volume cells (decision D4), the full-rake inventory term is >= 5 % of door-to-door cost
+  for at least half of their tonnes AND the best smaller-lot or shared option recovers >= 50 % of it net of
+  supplements AND the k-player grand coalition saves more than the players alone with a non-empty core.
+- **DROPPED** if the inventory term is < 5 % of door-to-door cost in every cell, or shared rakes never beat
+  single-firm rakes (no coalition saves more than its members alone).
+- **Otherwise WEAKENED.**
+
+## 6. Checks (planned, `tools/verify_part2.py`, p6)
+- inventory term recomputed by hand for three cells; lot sizes and demand recomputed from the register;
+- v(singletons) = P4b W-group per group, v(all groups) = P4 S-run; superadditivity reported, not assumed;
+- Shapley shares sum to v(grand coalition); EPM inside the core when the core is non-empty; a hand-solved
+  3-player game;
+- each tariff scenario at zero change reproduces the base; T1 recomputed from the DPO head;
+- C5 label follows the rule; no coordinates; `rtsim/` unchanged.
+
+## 7. Open decisions (Ayan)
+- **D1 value and holding rate:** a published cement price per tonne (opened source; retail or ex-factory) and an
+  ASSUMED holding-rate range.
+- **D2 players of the cost-split game:** top-k groups by tonnes, the rest as one player or alone.
+- **D3 tariff scenarios** in the main result.
+- **D4 thresholds:** what counts as a low-volume cell, and what "recovers most" means.
