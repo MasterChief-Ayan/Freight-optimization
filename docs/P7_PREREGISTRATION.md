@@ -1,7 +1,7 @@
 # P7 pre-registration: the same pipeline on a coal cluster ("one pair -> any pair")
 
-**Status: DRAFT, 21-Dec-2026.** Not frozen; no P7 code and no run. Ayan settles the open decisions in section 6;
-then this file is frozen before any code.
+**Status: FROZEN, 21-Dec-2026**, after Ayan's decisions D1-D4 (section 6) and before any P7 code (the refactor of
+step A included). Section 7 fixes the details. One coal run; results are reported as they come.
 
 **Claim to prove:** the Part II pipeline (P0 -> P6) is a method, not a cement study: it runs on a different commodity
 and terminal type **with no code change beyond inputs**.
@@ -60,11 +60,43 @@ and terminal type **with no code change beyond inputs**.
   ends vs line haul, break-even lead, re-assignment saving as % of the bill, waiting cost).
 - Link to coal linkage rationalisation (E18: PIB, Ministry of Coal, four rounds; 92.16 Mt rationalised).
 
-## 6. Open decisions (Ayan)
-- **D1 cluster:** MTPS alone (P4 degenerate) / the 14 destinations drawing >= 80 % of their coal from MTPS's origins /
-  all 28 destinations fed by them.
-- **D2 layers in P7:** P0-P4b (+ P5 profile) / all of P0-P6 / P0-P3 only.
-- **D3 road alternative for coal:** long-haul truck by distance band (CITED rates) with mine-end and plant-end
-  handling / rail only (no mode verdict).
-- **D4 strictness:** zero code change after the refactor (a generic bug found on coal means "not met") / allow
-  logged generic fixes with byte-identical cement outputs.
+## 6. Decisions (Ayan, 21-Dec-2026)
+- **D1 cluster: DECIDED.** The 14 destinations that draw >= 80 % of their coal from MTPS's origins: MTPS, FSTP, DSTP,
+  DSEY, DCOP, MMMT, SSPL, MSSL, BCME, DGR, DGTP, TRTS, NLCP, DMGS, with all their coal RRs (156.0 Mt).
+- **D2 layers: DECIDED.** P0-P4b and a P5 plant-siding profile. P6 is not run on coal.
+- **D3 road alternative: DECIDED.** Long-haul truck by distance band with cited rates, plus mine-end and plant-end
+  handling.
+- **D4 strictness: DECIDED.** Zero code change after the refactor; any code fix found on coal is made, logged and
+  reported as "not met".
+
+## 7. Fixed details (frozen)
+- **Step A (refactor) moves into `inputs/cement_er.json`:** commodity group; destination rule (goods-shed markets);
+  tariff class; rake profile (wagons, t/wagon, unloading method and rate range, free time); rail-chain legs and
+  whether each applies (loading wait, transfer, unloading wait, city leg, last-mile km); road rules (market types,
+  depot, band schedules, truck class); consignor map and group map file names; P3 ranges; P4 run grid; P5 profile
+  and switching inputs; P6 inputs; and the checker's case facts. Code reads only the input file for these.
+  Acceptance as section 1 (byte-identical cement outputs; 107 + 107 checks).
+- **Step B inputs `inputs/coal_mtps14.json` (every value tagged):**
+  - group COAL; the 14 destinations of D1; window as cement; rate definition D1;
+  - tariff class 145A from the register's applied rates (REGISTER; the P4b distance-only test is re-run on coal);
+  - rake: Part I Layer 6 coal hopper (BOBRN) profile, 3,555 t per rake, mechanised (RTSIM, REGISTER-refreshed);
+    loading wait W_a from Part I's coal profile (RTSIM);
+  - unloading at the plant siding (P5 profile, D2): mechanised unloading at Part I's coal rate; free time for
+    unloading hopper rakes from the Compendium free-time annexure (Corrigendum 54, RULE) if it is opened before
+    step B, else Part I's coal free time, tagged RTSIM; lines per plant by the P5 rule (fewest stable at the busiest
+    month); no goods-shed transfer, no city leg, no shed switching (plants are not interchangeable);
+  - road (D3): band rate x road km, road km = rail km x the P1 road/rail factor (DERIVED), heavy-truck class; truck
+    loading at the mine and unloading at the plant from an opened source if found before step B, else an ASSUMED
+    range reported as a direction; first mile (mine to siding) and plant-internal handling are common to both modes
+    and left out (a limit);
+  - groups: consignor codes merged only where an opened source shows common ownership (the P4b rule), e.g. Coal
+    India subsidiaries;
+  - P3: the shared inputs keep their cement ranges; coal-specific ranges come from their sources or are ASSUMED and
+    stated;
+  - P4/P4b: W (firm = consignor code), W-group, S; rail only (R) main; road choice (M) and tariff-priced estimated
+    arcs as ranges; the P4 C3 thresholds are applied for comparison only (no coal claim is decided by them).
+- **Reported comparison, cement vs coal:** ends vs line haul share, break-even lead, rail-cheaper share, within-firm
+  and system-wide re-assignment saving as % of the bill, group split, waiting cost at the receiving end.
+- **Pass rule (D4):** step A byte-identical; step B with an empty `git diff --stat <refactor commit> -- part2/ tools/`
+  and every generic check passing. Any code change after the refactor = "one pair -> any pair: NOT MET", with the
+  change, its reason and its effect logged.
