@@ -86,5 +86,50 @@ Otherwise **NOT MET**; any further code fix is logged with its reason and makes 
 is fixed there, logged and the run restarted. A machine restart restarts the run (logged). Risk declared: P5 has
 never run past the line sweep on coal; whatever fails after it is reported as is.
 
-## 6. Results
-(to be filled after the run)
+## 6. Results (21-Dec-2026; one run)
+**Verdict: G1-R MET.** (The frozen P7 test stays NOT MET on record.)
+
+| Condition (section 5) | Result |
+|---|---|
+| 1. code diff since the freeze faf680c | `git diff --stat faf680c -- part2/ tools/`: the four declared files only (`part2/p2_cement_markets.py`, `part2/p3_uncertainty.py`, `part2/p5_goods_shed.py`, `tools/verify_part2.py`); fixes committed as 3da0633 |
+| 2. coal run P0-P5, generic checks | completed (exit 0). P0 28/28, P1 21/21 + 3 skipped (no OSRM km, no V2 evidence), P2 7/7, P3 9/9, P4 14/14 (widest arc at its maximum +Rs 110 against a tolerance of Rs 110), P4b 7/7, P5 10/10 + 1 skipped (no shed pair for F2). Part I 70/70; extensions 37/37 |
+| 3. cement acceptance and smoke case | cement Part II 109/109; every existing file in `results/part2/` byte-identical except `P2_summary.json`, `P3_summary.json` (equal once the added key is removed) and `verify_part2.log`; `P3_rail_intervals.csv` new; smoke case passes its generic checks |
+
+**What changed in the coal outputs** (checked key by key against the frozen run): P0-P4b numbers unchanged. Text:
+`P1_summary.json` (V1 note), `P2_summary.json` (note), `P4_summary.json` (mode-choice note). P2: the break-even is now
+null and `rail_cheaper_intervals_km` = 96-96 and 285-721 km (the 96 km point is a touch at a truck-rate band seam).
+New: `P3_rail_intervals.csv` and all of P5.
+
+**Coal results** (directions; `results/part2_coal_mtps14/`):
+- **Main: rail-only re-assignment.** Within-owner Rs 51.94 cr/yr = 2.34 % of the coal rail bill (Rs 2,216.4 cr/yr),
+  Rs 14.57/t; system-wide Rs 175.29 cr/yr = 7.91 %; 82.7 % of the gap lies between independent owners (P4b R).
+- **Receivers** (`P7R_receivers.csv`, `experiments/p7r_receivers.py`): power stations (DVC, NTPC: DGTP, DSTP, FSTP,
+  MTPS) 116.321 Mt = 69.9 % of tonnes, 273 ODs: road and V1 NOT APPLICABLE (their P2 rail-cheaper share, 0.204, is
+  kept as context only). Other 10 destinations 50.024 Mt = 30.1 %, 316 ODs: rail-cheaper share 0.334, direction only.
+- **Break-even as intervals (R3):** base, rail cheaper than direct road only from 285 to 721 km. Over 2,000 full-range
+  draws rail is cheaper somewhere in 37.8 % of draws, and in every one of them road is cheaper again before 1,700 km;
+  the main window runs from 327.8 km to 706.4 km at the median (p5-p95: from 83.0-694.6 km, to 93.2-830.6 km).
+- **P5, plant sidings** (2 shunting locos, ASSUMED; calibration 12.59 h, outside E23's 14.57-18.67 h band, a fact
+  recorded): lines for the busiest month MTPS 11, FSTP 5, DSTP 5, DCOP 3, DSEY 3, others 1-2. Congestion moves no
+  tonnes (C4-type label DROPPED; plants cannot switch). Validation: 9 of 14 plants within the 95 % interval.
+- **Part I link (direction; ASSUMED idle cost and loco count):** package A raises the stable rate of one line from
+  1.0 to 2.0 rakes/day and cuts detention at low traffic from 12.59 h to 7.69 h; it cuts the waiting cost at the 14
+  plants from Rs 99.88 to 43.01 cr/yr (system view; payer view Rs 54.06 -> 13.76 cr/yr), about the size of the
+  within-owner re-assignment saving, as for cement (K1).
+
+**Cross-commodity finding (highlighted):**
+
+| | Cement (27 goods sheds) | Coal (14 plants) |
+|---|---|---|
+| Within-firm / within-owner re-assignment, rail only | 2.9 % of the rail bill | 2.34 % |
+| System-wide benchmark | 8.8 % | 7.91 % |
+| Share of the gap that needs cooperation between independent firms / owners | 89.6 % | 82.7 % |
+| Part I package A, cut in waiting cost (system view, direction) | Rs 11.5 cr/yr | Rs 56.87 cr/yr |
+
+In both commodities firms are near-optimal within their own origins, most of the remaining saving needs cooperation
+(limited by competition law for cement and by GCV / sector rules for coal), and the receiving-end paperwork is a
+lever of the same size as re-assignment.
+
+**Confidence and what would prove it wrong.** G1-R: high (the conditions are mechanical and all hold). The coal
+numbers: low to medium; P5 rests on the ASSUMED loco count (2) and idle cost, with a calibration outside E23's band;
+the within-owner saving would shrink if GCV data showed one company's origins are not interchangeable for a plant.

@@ -1,21 +1,50 @@
 P5 calibration: rate 900 t/h -> detention 12.59 h (E23 14.57-18.67); in band False
   sweep L=1 today: last stable 1.0
   sweep L=2 today: last stable 2.5
-  sweep L=3 today: last stable 4.0
-  sweep L=4 today: last stable 5.5
-  sweep L=5 today: last stable 7.0
-  sweep L=6 today: last stable 7.5
-  sweep L=7 today: last stable 8.5
-  sweep L=8 today: last stable 9.5
-  sweep L=9 today: last stable 10.0
-  sweep L=10 today: last stable 11.0
-  sweep L=11 today: last stable 11.5
-  sweep L=12 today: last stable 11.5
-Traceback (most recent call last):
-  File "/home/claude/Freight-optimization/part2/p5_goods_shed.py", line 601, in <module>
-    main()
-    ~~~~^^
-  File "/home/claude/Freight-optimization/part2/p5_goods_shed.py", line 385, in main
-    assert s in lines, f"no line count up to {L_MAX} keeps {s} stable"
-           ^^^^^^^^^^
-AssertionError: no line count up to 12 keeps MTPS stable
+  sweep L=3 today: last stable 4.5
+  sweep L=4 today: last stable 6.0
+  sweep L=5 today: last stable 7.5
+  sweep L=6 today: last stable 9.0
+  sweep L=7 today: last stable 10.5
+  sweep L=8 today: last stable 11.5
+  sweep L=9 today: last stable 12.5
+  sweep L=10 today: last stable 13.5
+  sweep L=11 today: last stable 15.0
+  sweep L=1 package A: last stable 2.0
+  sweep L=2 package A: last stable 4.0
+  sweep L=3 package A: last stable 7.0
+  sweep L=5 package A: last stable 11.0
+  sweep L=11 package A: last stable 19.0
+                                         run  saving_cr_per_yr  saving_pct_of_bill  switched_share    hhi over_capacity
+               1 no switching, no congestion           51.9436              2.3436             0.0 0.1945              
+                  2 switching, no congestion           51.9436              2.3436             0.0 0.1945              
+                  3 congestion, no switching           51.9436              2.3436             0.0 0.1945              
+               4 MAIN switching + congestion           51.9436              2.3436             0.0 0.1945              
+                       5 main with package A           51.9436              2.3436             0.0 0.1945              
+                              R radius 50 km           51.9436              2.3436             0.0 0.1945              
+                        R busiest-month rate           51.9436              2.3436             0.0 0.1945              
+                  R idle cost 0 (payer view)           51.9436              2.3436             0.0 0.1945              
+                        R idle cost Rs 6,000           51.9436              2.3436             0.0 0.1945              
+                        R observed arcs only           51.9436              2.3436             0.0 0.1945              
+                       C system-wide S, main          184.4142              8.3204             0.0 0.1945              
+C system-wide S, no switching, no congestion          175.2890              7.9087             0.0 0.1945              
+C4: moved 0.0000 (forced 0.0000); gap Rs 0.000 cr/yr = 0.000 % of bill (run-2 sheds over capacity: []); HHI run2 0.1945 main 0.1945 -> DROPPED
+ lines package             lam_W_reaches_10h  ceiling_per_day  last_stable  detention_low  dwell_low
+     1   today none (W > 10 h at every rate)            1.646          1.0         12.586     18.341
+     2   today none (W > 10 h at every rate)            3.333          2.5         12.407     14.630
+     3   today none (W > 10 h at every rate)            5.007          4.5         12.384     14.395
+     4   today none (W > 10 h at every rate)            6.675          6.0         12.385     14.382
+     5   today none (W > 10 h at every rate)            8.344          7.5         12.385     14.382
+     6   today none (W > 10 h at every rate)           10.013          9.0         12.385     14.382
+     7   today none (W > 10 h at every rate)           11.682         10.5         12.385     14.382
+     8   today none (W > 10 h at every rate)           13.351         11.5         12.385     14.382
+     9   today none (W > 10 h at every rate)           15.019         12.5         12.385     14.382
+    10   today none (W > 10 h at every rate)           16.688         13.5         12.385     14.382
+    11   today none (W > 10 h at every rate)           18.357         15.0         12.385     14.382
+     1       A none (W > 10 h at every rate)            2.477          2.0          7.693     11.051
+     2       A none (W > 10 h at every rate)            4.988          4.0          7.627      9.688
+     3       A none (W > 10 h at every rate)            7.485          7.0          7.623      9.624
+     5       A none (W > 10 h at every rate)           12.476         11.0          7.622      9.619
+    11       A none (W > 10 h at every rate)           27.446         19.0          7.622      9.619
+validation: 9/14 sheds within the 95 % interval
+P5 done

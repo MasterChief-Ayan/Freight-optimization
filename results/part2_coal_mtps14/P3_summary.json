@@ -222,7 +222,39 @@
   "tonnes_below_700_km": 0.9938,
   "rule_declared": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED (cement rule, applied to coal for comparison only)",
   "correction_21_dec_2026": "Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval (binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds (declared 20261219 and the post-run 20261220); if the seeds disagree the decision is BORDERLINE/UNDECIDED; no draws are added",
-  "reading": "comparison with cement only; no coal claim is decided by the C1/C2 rules"
+  "reading": "comparison with cement only; no coal claim is decided by the C1/C2 rules",
+  "rail_cheaper_intervals": {
+   "grid_km": [
+    20.0,
+    1700.0
+   ],
+   "base": {
+    "be_nonmetro_km": {
+     "n_intervals": 2,
+     "main_from_km": 284.8965053245648,
+     "main_to_km": 721.4297822983935
+    }
+   },
+   "full_range": {
+    "be_nonmetro_km": {
+     "n_draws": 2000,
+     "share_with_interval": 0.378,
+     "share_more_than_one": 0.1435,
+     "share_main_closed": 0.378,
+     "main_from_km_p5_p50_p95": [
+      83.0,
+      327.8,
+      694.6
+     ],
+     "main_to_km_p5_p50_p95": [
+      93.2,
+      706.4,
+      830.6
+     ]
+    }
+   },
+   "note": "P7R R3: lead intervals where rail is cheaper; main = the longest; closed = road cheaper again before the grid end (docs/P7R_PREREGISTRATION.md)"
+  }
  },
  "groups": {
   "lead >= 300 km": {

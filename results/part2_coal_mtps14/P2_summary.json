@@ -10,7 +10,7 @@
   },
   "parity_band": "|rail - road| <= 15 % of the road cost (cement reading aid E13, kept for comparison)"
  },
- "p1_note": "Coal case: groups whose V1 fails are directions only; direct road break-even (last crossing, rail cheaper beyond) 285.0 km",
+ "p1_note": "Coal case: road and V1 are NOT APPLICABLE for the power-station destinations (consignee DVC or NTPC: rakes unloaded by track hoppers / wagon tipplers, no road receipt in CEA's design criteria, several rakes a day; docs/P7R_PREREGISTRATION.md section 3); elsewhere road is context only (direction). Rail cheaper than direct road only at 96-96 km and 285-721 km; single break-even (last crossing to rail): None",
  "setting": {
   "d_km": 0.0,
   "city_rate": 9.546,
@@ -40,12 +40,24 @@
  },
  "c2": {
   "break_even_lead_km": {
-   "plants (direct road)": 285.0
+   "plants (direct road)": null
   },
   "rail_cheaper_share": {
    "lead >= 300 km": 0.687,
    "lead < 300 km": 0.057,
    "all": 0.243
+  },
+  "rail_cheaper_intervals_km": {
+   "plants (direct road)": [
+    [
+     96.0,
+     96.0
+    ],
+    [
+     285.0,
+     721.0
+    ]
+   ]
   }
  },
  "groups": {

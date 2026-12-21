@@ -163,6 +163,14 @@ P1 = `part2/cost.py` + `part2/p1_jbct_ced.py`, P2 = `part2/p2_cement_markets.py`
 | `inputs/smoke_cement_plant.json` (+ folder) | Branch smoke test on 10 cement markets with every non-cement branch on (not a result) |
 | `run_all.sh part2-case <case>` | Runs the layers a case lists into its `out_dir`, then `tools/verify_part2.py` |
 Rule: a new case adds only an input file (and its maps under `inputs/<case>/`); `part2/` and `tools/` do not change.
+| `inputs/coal_mtps14.json` (+ folder) | The coal case (P7): 14 plants, 166.3 Mt; outputs `results/part2_coal_mtps14/` (P0-P5) |
+| `experiments/p7_coal_diagnostics.py`, `experiments/p7r_receivers.py` | P7 diagnostic of the P5 stop (shunting locos); P7R table of the coal cluster by receiver type (no pipeline code) |
+
+P7 (frozen test) found that the rule above did not yet hold: G1 NOT MET (`docs/P7_PREREGISTRATION.md` section 10).
+The revised test P7R (`docs/P7R_PREREGISTRATION.md`) allowed three fixes, now in the code: the shunting-loco count is
+an input (`p5.shunting_locos`), the P4 flow-range check uses the LP's relative tolerance, and P2 / P3 report the
+rail-cheaper intervals (`c2.rail_cheaper_intervals_km`, `P3_rail_intervals.csv`) where the curves cross more than once.
+With them, coal runs P0-P5 and every generic check passes (G1-R MET). Part II checks on cement: 109.
 
 ## 2. How the pieces connect
 

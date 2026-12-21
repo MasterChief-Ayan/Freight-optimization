@@ -1,14 +1,14 @@
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:163: RuntimeWarning: All-NaN slice encountered
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:191: RuntimeWarning: All-NaN slice encountered
   out["n_draws"], out["median_km"] = n, float(np.nanmedian(be))
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:442: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:442: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:442: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:442: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
-/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:442: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
 P3: 589 ODs, 2000 draws x 2 ranges; base reproduces P2 (max error 1.17e-03 Rs/t)
 C1: DROPPED; robust-C1 share inner 0.000, full 0.000; inner p5-p95 0.000-0.000
