@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 14 for layer P4, 7 for layer P4b, 11 for layer P5, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -167,6 +167,14 @@ Rs 2.6 cr/yr (10 %) lies within one group and Rs 22.8 cr/yr is truly inter-firm 
 140A slab rates (FOIS, cross-checked with the register) reproduce every charged cement rate and predict OD freight
 better than the P1 fit (MAPE 5.35 % vs 5.96 %); re-pricing estimated arcs with the tariff raises the Kendall taus
 (min 0.67), so C3 stays WEAKENED -> `results/part2/P4B_*`.
+Layer P5 (goods-shed congestion and shed switching, claim C4; pre-registered in `docs/P5_PREREGISTRATION.md`):
+`part2/p5_goods_shed.py` builds an rtsim goods-shed unloading profile (42 BCN wagons, manual unloading calibrated to
+TERI's 14:34-18:40 h unloading detention), fits the waiting cost per shed as a convex curve in rakes/day, and adds it
+with shed switching within 30 km to the P4 LP. At today's volumes congestion barely changes the plan (0.01 % of tonnes
+move; C4 DROPPED). The Rs 2.5 cr/yr that shed switching seems to add is an estimation artefact: 91 % rests on
+estimated routes priced at average charges, and the register shows SPGJ dearer than DKAE. Key Part I link (direction,
+ASSUMED rake idle cost): package A cuts the waiting cost at the 27 sheds from Rs 24.9 to 13.4 cr/yr, a cut of
+Rs 11.5 cr/yr, close to what within-firm re-assignment saves (Rs 12.5-15 cr/yr) -> `results/part2/P5_*`.
 
 ## Data
 
