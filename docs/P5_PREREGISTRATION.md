@@ -30,8 +30,10 @@ this happens.
 - **Free time and charges (RULE):**
   - unloading free time 9 h, removal free time 12 h (Railway Board Corrigendum No. 47, as in `part2/cost.py`);
   - graded demurrage (rtsim `graded_demurrage`, Compendium 03.04.2024);
-  - stabling for a rake held because the shed cannot take it: rate and trigger to be read in the Compendium before
-    freezing. If it cannot be confirmed there, queue time is reported in hours only.
+  - stabling: Corrigendum No. 52 (07.03.2024; opened 21-Dec-2026) sets Rs 650 per wagon per day or part, for
+    **privately owned wagons only**. Cement reaches goods sheds in railway-owned covered wagons (BCN), so it does not
+    apply. No opened rule charges the consignee for a railway-owned rake that waits to be placed. **So in the
+    payer's view, queue time before placement costs the payer nothing; it falls on IR's wagon time** (see D4).
 - **Admin chain and labour calendar:** Part I defaults (`rtsim/admin.py`), labour in daylight shifts (ASSUMED).
 - **Evacuation by truck (H10):** rtsim's L2 pickup trucks after unloading; truck arrival rate ASSUMED, swept as a
   sensitivity.
@@ -79,11 +81,13 @@ this happens.
 - a hand-solved two-shed case;
 - the LP rebuilt in the checker; validation runs within their intervals; no coordinates.
 
-## 7. Open decisions (Ayan)
-- **D1 switching set:** sheds within 30 km straight-line of the market (main; 50 km as a range), or another rule.
-- **D2 rate basis for lambda:** whole-window average (main) with the busiest month as a range, or monthly runs.
-- **D3 shed capacity (lines, labour):** not in any data we hold. Proposal: per shed, the fewest unloading lines that
-  keep its busiest month stable in the profile; the same labour profile everywhere.
-- **D4 rupee value of waiting:** the payer's view (demurrage + stabling per the Compendium; main, as P1 v9), with
-  wagon time valued at an ASSUMED Rs per wagon-hour as a range.
+## 7. Decisions (Ayan, 21-Dec-2026)
+- **D1 switching set: DECIDED.** Sheds within 30 km straight-line of the market (main); 50 km as a range.
+- **D2 rate basis for lambda: DECIDED.** Whole-window average (main); the busiest month as a range.
+- **D3 shed capacity: DECIDED.** Per shed, the fewest unloading lines that keep its busiest month stable in the
+  profile; the same labour profile everywhere; calibrated to E23 unloading detention (14:34-18:40 h).
+- **D4 rupee value of waiting: decided as "payer's view (demurrage + stabling), wagon time as a range", then
+  REOPENED** by the stabling finding in section 2: stabling does not apply to railway-owned BCN wagons, so the payer's
+  view prices only demurrage after placement, and the queue before placement (where congestion shows) gets no
+  rupee value. Asked again before freezing.
 - **Cost of the sweep:** about 2 line counts x 2 packages x 15 rates x 30 replications; minutes on this machine.
