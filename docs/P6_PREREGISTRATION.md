@@ -238,8 +238,9 @@ inventory saving of about 0.8 times what it costs IR in revenue, before IR's ext
 for a cartel: order of 20-Jun-2012 (Rs 6,307.32 crore on 11 firms and the Cement Manufacturers' Association; price
 parallelism, price rises after association meetings, low capacity use, dispatch parallelism; E41) and the order
 passed again after the appellate tribunal's remand, reported on 1-Sep-2016 (over Rs 6,700 crore; the firms shared
-prices, capacity use, production and dispatch details through the association; E42). ACC, Ambuja and UltraTech,
-which make up two of the five named P6 players (Ambuja-ACC, UTCL), were among them. So the cooperation value of lever B (Rs 19.9 cr/yr) is framed only as
+prices, capacity use, production and dispatch details through the association; E42). ACC, Ambuja, UltraTech and
+Ramco were among them; they belong to three of the five named P6 players (Ambuja-ACC, UTCL, and RAMC, which the
+consignor map reads as The Ramco Cements Ltd, grade B). So the cooperation value of lever B (Rs 19.9 cr/yr) is framed only as
 **logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. IR's rake allotment), with no
 exchange of prices, volumes, capacity or dispatch plans between competitors**. Any such scheme needs a
 competition-law review first; that review is a key limit of lever B, recorded in the claim ledger.
