@@ -143,3 +143,33 @@ Kolkata has only 2 markets, so for it the share of draws that keep the base orde
   (`P3_summary.json`, `drivers_spearman_full`).
   - This block was added after the run and was not declared above.
   - It decides nothing; it only shows which inputs move the results.
+
+## Correction of 21-Dec-2026 (Ayan, after the first run): C2 is BORDERLINE/UNDECIDED
+- **Monte Carlo error.** 2,000 draws estimate each share with a sampling error. A 50 % line now counts as crossed
+  only if the whole 95 % interval lies beyond it. The interval is the binomial approximation
+  p +/- 1.96 sqrt(p(1 - p) / 2,000).
+- **If the interval of a deciding share contains 50 %, C2 is BORDERLINE/UNDECIDED.**
+- **No draws are added** to settle it.
+- **Both seeds are reported.** The full range ran with seed 20261220, a post-run choice. It is now also run with the
+  declared seed 20261219, for the break-even only (`results/part2/P3_c2_seed_check.csv`).
+  - If the two seeds give different labels, C2 is BORDERLINE/UNDECIDED.
+
+| Full range, seed | 250-700 km share | 95 % MC interval | < 200 km | Median break-even | Point rule (as declared) | Interval rule |
+|---|---|---|---|---|---|---|
+| 20261220 (run, seed + 1) | 51.45 % | 49.3-53.6 % | 19.3 % | 261 km | SUPPORTED | BORDERLINE/UNDECIDED |
+| 20261219 (declared seed) | 53.80 % | 51.6-56.0 % | 19.7 % | 267 km | SUPPORTED | SUPPORTED |
+
+- **Under the declared point rule, the seed change does not flip C2**: both seeds give > 50 %.
+- **Under the interval rule, the seed changes the label.** The run seed's interval contains 50 %; the declared
+  seed's does not.
+- **Decision: C2 BORDERLINE/UNDECIDED.** The break-even median (261-267 km) sits at the lower edge of the 250-700 km
+  band.
+- **The interval is the simple-random-sampling one.** A Latin hypercube usually estimates a share at least as
+  precisely, so the interval is likely conservative.
+- **C1 is unchanged: DROPPED.**
+  - With a 10-30 km last mile, the two ends cost 326 / 412 / 509 Rs/t (P5 / P50 / P95, full range).
+  - The rail freight is 749 Rs/t (tonne-weighted mean) and 539 Rs/t (tonne-weighted median).
+  - So rail freight, not the ends, dominates the rail door-to-door cost for most tonnes. The freight exceeds the
+    ends for 54-89 % of tonnes (P5-P95 over draws, full range).
+  - Moving the 80 % robustness line by +/- 1.96 binomial standard errors moves the robust-C1 share to 14.4-17.6 %
+    (inner); the full-range share stays at 13.0 %. Both stay far below 40 %.

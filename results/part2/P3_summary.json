@@ -90,6 +90,37 @@
  },
  "c1": {
   "decision": "DROPPED",
+  "plain": {
+   "statement": "C1 dropped: with a 10-30 km last mile the two ends cost less than the rail freight for most tonnes, so rail freight, not the ends, dominates the rail door-to-door cost",
+   "ends_rs_t_base": 421.25,
+   "ends_rs_t_full_p5_p50_p95": [
+    325.69,
+    412.04,
+    509.35
+   ],
+   "rail_freight_rs_t_tonne_weighted": 748.71,
+   "rail_freight_rs_t_tonne_weighted_p25_p50_p75": [
+    443.04,
+    538.83,
+    984.75
+   ],
+   "tonnes_freight_above_ends_full_p5_p50_p95": [
+    0.538,
+    0.794,
+    0.889
+   ],
+   "mc_check": {
+    "note": "robust-C1 share with the 80 % line moved by +/- 1.96 binomial standard errors (+/- 0.0175) for each range",
+    "inner": [
+     0.144,
+     0.1755
+    ],
+    "full": [
+     0.1298,
+     0.1303
+    ]
+   }
+  },
   "robust_c1_share": {
    "inner": 0.15984062851866662,
    "full": 0.1298792451108687
@@ -116,14 +147,78 @@
   }
  },
  "c2": {
-  "decision": "SUPPORTED",
+  "decision": "BORDERLINE/UNDECIDED",
   "nonmetro_break_even_full": {
    "below_200": 0.193,
    "in_250_700": 0.5145,
    "above_1000_or_none": 0.035
   },
+  "by_seed": {
+   "20261220": {
+    "below_200": {
+     "share": 0.193,
+     "se": 0.008824709626950906,
+     "ci95": [
+      0.17570356913117624,
+      0.21029643086882377
+     ]
+    },
+    "in_250_700": {
+     "share": 0.5145,
+     "se": 0.011175637565705145,
+     "ci95": [
+      0.4925957503712179,
+      0.5364042496287821
+     ]
+    },
+    "above_1000_or_none": {
+     "share": 0.035,
+     "se": 0.004109440351191388,
+     "ci95": [
+      0.026945496911664882,
+      0.043054503088335125
+     ]
+    },
+    "n_draws": 2000,
+    "median_km": 261.17545790720305,
+    "decision": "BORDERLINE/UNDECIDED",
+    "decision_point_rule": "SUPPORTED"
+   },
+   "20261219": {
+    "below_200": {
+     "share": 0.197,
+     "se": 0.008893565089434044,
+     "ci95": [
+      0.17956861242470928,
+      0.21443138757529073
+     ]
+    },
+    "in_250_700": {
+     "share": 0.538,
+     "se": 0.011148004305704227,
+     "ci95": [
+      0.5161499115608198,
+      0.5598500884391803
+     ]
+    },
+    "above_1000_or_none": {
+     "share": 0.028,
+     "se": 0.0036889022757454555,
+     "ci95": [
+      0.02076975153953891,
+      0.03523024846046109
+     ]
+    },
+    "n_draws": 2000,
+    "median_km": 266.7320052684423,
+    "decision": "SUPPORTED",
+    "decision_point_rule": "SUPPORTED"
+   }
+  },
   "tonnes_below_700_km": 0.7873,
-  "rule": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED"
+  "rule_declared": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED",
+  "correction_21_dec_2026": "Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval (binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds (declared 20261219 and the post-run 20261220); if the seeds disagree the decision is BORDERLINE/UNDECIDED; no draws are added",
+  "reading": "the break-even median sits at the lower edge of the 250-700 km band; report C2 as borderline, not as supported"
  },
  "groups": {
   "Kolkata": {

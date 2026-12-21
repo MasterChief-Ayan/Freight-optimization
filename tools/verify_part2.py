@@ -578,19 +578,60 @@ def p3(c):
     flips = qi.quantile(0.05) <= 0.5 <= qi.quantile(0.95)
     c1 = ("DROPPED" if rc["inner"] < 0.40 else
           "SUPPORTED" if rc["inner"] >= 0.5 and rc["full"] >= 0.5 and not flips else "WEAKENED")
-    be = dr[(dr.range == "full") & (dr.group == "all")].be_nonmetro_km
     below700 = od.tonnes[od.km_median < 700].sum() / od.tonnes.sum()
-    sh = dict(lo=(be < 200).mean(), mid=((be >= 250) & (be <= 700)).mean(), hi=(be.isna() | (be > 1000)).mean())
-    c2 = ("DROPPED (rail wins almost everywhere)" if sh["lo"] > 0.5 else "DROPPED (road wins almost everywhere)"
-          if sh["hi"] > 0.5 else "SUPPORTED" if sh["mid"] > 0.5 and below700 > 0.5 else "WEAKENED")
+    alt = pd.read_csv(os.path.join(OUT, "P3_c2_seed_check.csv"))
+
+    def c2_rule(be):
+        """C2 with Ayan's correction of 21-Dec-2026: a 50 % line is crossed only if the whole binomial 95 % interval
+        lies beyond it; an interval containing 50 % gives BORDERLINE/UNDECIDED."""
+        n = len(be)
+        sh = {k: m.mean() for k, m in (("lo", be < 200), ("mid", (be >= 250) & (be <= 700)),
+                                       ("hi", be.isna() | (be > 1000)))}
+        ci = {k: (p - 1.96 * np.sqrt(p * (1 - p) / n), p + 1.96 * np.sqrt(p * (1 - p) / n)) for k, p in sh.items()}
+        lab = ("DROPPED (rail wins almost everywhere)" if ci["lo"][0] > 0.5 else
+               "DROPPED (road wins almost everywhere)" if ci["hi"][0] > 0.5 else
+               "SUPPORTED" if ci["mid"][0] > 0.5 and below700 > 0.5 else
+               "BORDERLINE/UNDECIDED" if any(a <= 0.5 <= b for a, b in ci.values()) else "WEAKENED")
+        return lab, sh, ci
+
+    by_seed = {str(S["sampling"]["seeds"]["full"]): c2_rule(dr[(dr.range == "full") & (dr.group == "all")]
+                                                           .be_nonmetro_km.reset_index(drop=True)),
+               str(S["sampling"]["seeds"]["inner"]): c2_rule(alt.be_nonmetro_km)}
+    labs = {v[0] for v in by_seed.values()}
+    c2 = labs.pop() if len(labs) == 1 else "BORDERLINE/UNDECIDED"
+    ok_seed = all(S["c2"]["by_seed"][sd]["decision"] == v[0]
+                  and near(S["c2"]["by_seed"][sd]["in_250_700"]["share"], v[1]["mid"], 1e-9)
+                  and near(S["c2"]["by_seed"][sd]["in_250_700"]["ci95"][0], v[2]["mid"][0], 1e-9)
+                  for sd, v in by_seed.items())
     taus = {g: gr[(gr.range == "full") & (gr.group == g)].kendall_tau_p50.iloc[0] for g in G[1:]}
     lab = {g: "stable" if t >= 0.7 else "moderate" if t >= 0.5 else "unstable" for g, t in taus.items()}
-    ok = (c1 == S["c1"]["decision"] and c2 == S["c2"]["decision"] and bool(flips) == S["c1"]["flips_inner"]
+    ok = (c1 == S["c1"]["decision"] and c2 == S["c2"]["decision"] and ok_seed
+          and bool(flips) == S["c1"]["flips_inner"]
           and all(S["groups"][g]["full"]["ranking"] == lab[g] for g in G[1:])
           and all(gr[gr.group == g].status.eq(st).all() for g, st in S["p2_status"]["statuses"].items()))
-    c.assert_("decision labels follow the declared rules: C1 from the robust-C1 shares and the inner-range flip test, "
-              "C2 from the full-range non-metro break-evens, ranking labels from the median tau; groups keep P2 status",
-              ok, f"C1 {c1}; C2 {c2} ({sh['mid']:.3f} of draws in 250-700 km); ranking {lab}")
+    mid = {sd: f"{v[1]['mid']:.4f} ({v[2]['mid'][0]:.4f}-{v[2]['mid'][1]:.4f})" for sd, v in by_seed.items()}
+    c.assert_("decision labels follow the rules: C1 from the robust-C1 shares and the inner-range flip test; C2 from "
+              "the full-range non-metro break-evens under both seeds, with the Monte Carlo 95 % interval rule "
+              "(Ayan, 21-Dec-2026); ranking labels from the median tau; groups keep P2 status",
+              ok, f"C1 {c1}; C2 {c2}; 250-700 km share by seed {mid}; ranking {lab}")
+
+    from scipy.stats import qmc as _qmc
+    u = _qmc.LatinHypercube(d=7, seed=S["sampling"]["seeds"]["inner"]).random(2000)
+    ok = len(alt) == 2000 and all(np.allclose(want_full[k][0] + u[:, j] * (want_full[k][1] - want_full[k][0]),
+                                              alt[k], atol=1e-6) for j, k in enumerate(want_full))
+    for k in (1, 999, 2000):
+        p = alt.iloc[k - 1]
+        W_b = graded_demurrage(max(0.0, p.detention_h - 9.0), Config()) / S1["register"]["t_per_wagon"]
+        city = (p.small_share * 11.03 + (1 - p.small_share) * 3.61) * p.d_km
+        rail = S1["W_a"] + fit["a"] + fit["b"] * Lg + p.H + W_b + city
+        lh = np.array([p.lam * long_haul(v, EAST) + (1 - p.lam) * long_haul(v, NATIONAL) for v in Lg * p.k_rail])
+        diff = rail - lh
+        cx = crossings(Lg, diff)
+        be = np.nan if diff[-1] > 0 else (cx[-1][0] if cx else 20.0)
+        ok &= (np.isnan(be) and np.isnan(p.be_nonmetro_km)) or near(be, p.be_nonmetro_km, 0.01)
+    c.assert_("C2 seed check: full-range draws regenerated from the declared seed 20261219, and three of their "
+              "non-metro break-evens recomputed with cost.crossings", ok, "P3_c2_seed_check.csv")
+
     files = [f for f in os.listdir(OUT) if f.startswith("P3_") and f.endswith(".csv")]
     with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
     c.assert_("committed P3 outputs carry no coordinates", not with_xy, f"{len(files)} files")

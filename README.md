@@ -118,7 +118,7 @@ python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
 Integrity: **107/107 checks pass** (70 model + 37 extensions); Part II adds its own checks in
-`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 7 for layer P3, 1 for the figure files).
+`tools/verify_part2.py` (28 for layer P0, 24 for layer P1, 6 for layer P2, 8 for layer P3, 1 for the figure files).
 
 ## Part II (MTP-2, in progress): door-to-door cost over origin-destination pairs
 
@@ -144,8 +144,11 @@ reports three groups separately; the non-metro < 300 km group is directions only
 `fig_p2_groups.pdf`.
 Layer P3 (uncertainty; design declared before running in `docs/P3_DESIGN.md`): `part2/p3_uncertainty.py` moves seven
 inputs over their declared ranges (2 x 2,000 Latin-hypercube draws) and decides C1 and C2 by the declared rules:
-C1 (ends >= line haul for most tonnes) is dropped, C2 (break-even lead in the 250-700 km band) is supported in 51 % of
-the full-range draws, just over the 50 % rule. The base verdict holds in >= 80 % of full-range draws for 100 % of the
+C1 (ends >= line haul for most tonnes) is dropped: with a 10-30 km last mile the ends cost 326-509 Rs/t (P5-P95)
+against a tonne-weighted rail freight of 749 Rs/t, so rail freight, not the ends, dominates. C2 (break-even lead in
+the 250-700 km band) is BORDERLINE/UNDECIDED: 51.45 % of the full-range draws (95 % Monte Carlo interval 49.3-53.6 %)
+under the run seed and 53.8 % (51.6-56.0 %) under the declared seed; median break-even 261-267 km, at the lower
+edge of the band. The base verdict holds in >= 80 % of full-range draws for 100 % of the
 Kolkata tonnes, 92 % of the non-metro >= 300 km tonnes and only 44 % of the non-metro < 300 km tonnes
 -> `results/part2/P3_*`, figure `fig_p3_uncertainty.pdf`.
 

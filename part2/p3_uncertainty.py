@@ -26,7 +26,8 @@ Decision rules for C1 and C2: docs/P3_DESIGN.md (applied in decide_c1 / decide_c
 
     python part2/p3_uncertainty.py        (needs the P1 and P2 outputs; ~10 s)
 
-Outputs (results/part2/): P3_draws.csv, P3_groups.csv, P3_markets.csv, P3_od_robustness.csv, P3_summary.json
+Outputs (results/part2/): P3_draws.csv, P3_groups.csv, P3_markets.csv, P3_od_robustness.csv, P3_c2_seed_check.csv,
+P3_summary.json. C2 uses the Monte Carlo 95 % interval rule and both seeds (Ayan, 21-Dec-2026; docs/P3_DESIGN.md).
 """
 import json
 import os
@@ -138,18 +139,58 @@ def decide_c1(robust_share, inner_p5, inner_p95):
     return "WEAKENED", flips
 
 
-def decide_c2(be_full, most_tonnes_below_700):
-    """Rule declared in docs/P3_DESIGN.md (C2): non-metro break-even over the full range."""
+def c2_shares(be_full):
+    """Shares of draws by non-metro break-even band, each with its Monte Carlo 95 % interval
+    (binomial approximation p +/- 1.96 sqrt(p (1 - p) / n))."""
     be = np.asarray(be_full, float)
-    shares = dict(below_200=float(np.mean(be < 200)), in_250_700=float(np.mean((be >= 250) & (be <= 700))),
-                  above_1000_or_none=float(np.mean(np.isnan(be) | (be > 1000))))
-    if shares["below_200"] > 0.5:
-        return "DROPPED (rail wins almost everywhere)", shares
-    if shares["above_1000_or_none"] > 0.5:
-        return "DROPPED (road wins almost everywhere)", shares
-    if shares["in_250_700"] > 0.5 and most_tonnes_below_700:
-        return "SUPPORTED", shares
-    return "WEAKENED", shares
+    n = len(be)
+    out = {}
+    for k, m in (("below_200", be < 200), ("in_250_700", (be >= 250) & (be <= 700)),
+                 ("above_1000_or_none", np.isnan(be) | (be > 1000))):
+        p = float(m.mean())
+        se = float(np.sqrt(p * (1 - p) / n))
+        out[k] = dict(share=p, se=se, ci95=[p - 1.96 * se, p + 1.96 * se])
+    out["n_draws"], out["median_km"] = n, float(np.nanmedian(be))
+    return out
+
+
+def decide_c2_point(sh, most_tonnes_below_700):
+    """Rule declared in docs/P3_DESIGN.md (C2), on the point estimates only (as first run, 19-Dec-2026)."""
+    if sh["below_200"]["share"] > 0.5:
+        return "DROPPED (rail wins almost everywhere)"
+    if sh["above_1000_or_none"]["share"] > 0.5:
+        return "DROPPED (road wins almost everywhere)"
+    if sh["in_250_700"]["share"] > 0.5 and most_tonnes_below_700:
+        return "SUPPORTED"
+    return "WEAKENED"
+
+
+def decide_c2(sh, most_tonnes_below_700):
+    """Declared C2 rule with Ayan's correction of 21-Dec-2026: a 50 % line counts as crossed only if the whole Monte
+    Carlo 95 % interval of the share lies beyond it; if the interval of a deciding share contains 50 %, the claim is
+    BORDERLINE/UNDECIDED. No draws are added to settle it."""
+    lo = {k: sh[k]["ci95"][0] for k in ("below_200", "in_250_700", "above_1000_or_none")}
+    hi = {k: sh[k]["ci95"][1] for k in ("below_200", "in_250_700", "above_1000_or_none")}
+    if lo["below_200"] > 0.5:
+        return "DROPPED (rail wins almost everywhere)"
+    if lo["above_1000_or_none"] > 0.5:
+        return "DROPPED (road wins almost everywhere)"
+    if lo["in_250_700"] > 0.5 and most_tonnes_below_700:
+        return "SUPPORTED"
+    if any(lo[k] <= 0.5 <= hi[k] for k in lo):
+        return "BORDERLINE/UNDECIDED"
+    return "WEAKENED"
+
+
+def wq(x, w, q):
+    """Tonne-weighted quantile (lower value at the cumulative-weight step)."""
+    i = np.argsort(x)
+    c = np.cumsum(w[i]) / w.sum()
+    return float(np.asarray(x)[i][np.searchsorted(c, q)])
+
+
+def odr_c1(odr, rng):
+    return odr[f"c1_share_draws_{rng}"].values
 
 
 def label_tau(median_tau):
@@ -300,8 +341,39 @@ def main():
     allf = groups[(groups.range == "inner") & (groups.group == "all")].iloc[0]
     c1_label, c1_flips = decide_c1(robust_c1, allf.c1_share_p5, allf.c1_share_p95)
     below700 = float(w[od.km_median.values < 700].sum() / T)
-    c2_label, c2_shares = decide_c2(draws[(draws.range == "full") & (draws.group == "all")].be_nonmetro_km,
-                                    below700 > 0.5)
+    # C2 under both seeds (Ayan, 21-Dec-2026): the full range was run with seed + 1 (a choice made after the
+    # declaration); the declared seed is run here for the full range too, for the break-even only
+    Xalt = design(full, SEED)
+    alt = pd.DataFrame([dict(draw=k + 1, **p, **break_even(p, fit, W_a, tpw)) for k, p in
+                        enumerate(Xalt.to_dict("records"))])
+    c2_by_seed = {}
+    for seed, be_ in ((SEED + 1, draws[(draws.range == "full") & (draws.group == "all")].be_nonmetro_km),
+                      (SEED, alt.be_nonmetro_km)):
+        sh = c2_shares(be_)
+        c2_by_seed[str(seed)] = dict(sh, decision=decide_c2(sh, below700 > 0.5),
+                                     decision_point_rule=decide_c2_point(sh, below700 > 0.5))
+    labels = {v["decision"] for v in c2_by_seed.values()}
+    c2_label = labels.pop() if len(labels) == 1 else "BORDERLINE/UNDECIDED"
+    c2_shares_main = c2_by_seed[str(SEED + 1)]
+    # C1 in plain terms: ends against the rail freight
+    fdr_all = draws[(draws.range == "full") & (draws.group == "all")]
+    f_tw = float(np.average(F, weights=w))
+    se80 = float(np.sqrt(0.8 * 0.2 / N_DRAWS))
+    c1_plain = dict(
+        statement="C1 dropped: with a 10-30 km last mile the two ends cost less than the rail freight for most "
+                  "tonnes, so rail freight, not the ends, dominates the rail door-to-door cost",
+        ends_rs_t_base=round(float(ends0), 2),
+        ends_rs_t_full_p5_p50_p95=[round(float(fdr_all.ends.quantile(q)), 2) for q in (0.05, 0.5, 0.95)],
+        rail_freight_rs_t_tonne_weighted=round(f_tw, 2),
+        rail_freight_rs_t_tonne_weighted_p25_p50_p75=[round(wq(F, w, q), 2) for q in (0.25, 0.5, 0.75)],
+        tonnes_freight_above_ends_full_p5_p50_p95=[round(1 - float(fdr_all.c1_share.quantile(q)), 4)
+                                                   for q in (0.95, 0.5, 0.05)],
+        mc_check=dict(note="robust-C1 share with the 80 % line moved by +/- 1.96 binomial standard errors "
+                           f"(+/- {1.96 * se80:.4f}) for each range",
+                      inner=[round(float(w[odr_c1(odr, 'inner') >= 0.8 + 1.96 * se80].sum() / T), 4),
+                             round(float(w[odr_c1(odr, 'inner') >= 0.8 - 1.96 * se80].sum() / T), 4)],
+                      full=[round(float(w[odr_c1(odr, 'full') >= 0.8 + 1.96 * se80].sum() / T), 4),
+                            round(float(w[odr_c1(odr, 'full') >= 0.8 - 1.96 * se80].sum() / T), 4)]))
     # ---------------------------------------------------------------- drivers (added after the run: descriptive only)
     fdr = draws[draws.range == "full"]
     drivers = {}
@@ -318,15 +390,26 @@ def main():
                     inner={k: [round(v[0], 4), round(v[1], 4)] for k, v in inner_ranges(full).items()},
                     base={k: round(float(v), 4) for k, v in base.items()}),
         base_reproduces_p2=dict(max_abs_error_rs_t=base_err, break_even_base=be0),
-        c1=dict(decision=c1_label, robust_c1_share=robust_c1, flips_inner=bool(c1_flips),
+        c1=dict(decision=c1_label, plain=c1_plain, robust_c1_share=robust_c1, flips_inner=bool(c1_flips),
                 inner_c1_share_p5_p95=[round(allf.c1_share_p5, 4), round(allf.c1_share_p95, 4)],
                 rule="SUPPORTED if robust-C1 share >= 0.50 in both ranges and no flip; DROPPED if < 0.40 in the inner "
                      "range; else WEAKENED (robust: ends >= F in >= 80 % of draws)",
                 by_group={g: {r: round(float(groups[(groups.range == r) & (groups.group == g)].robust_c1_share.iloc[0]),
                                        4) for r in ("inner", "full")} for g in GROUPS}),
-        c2=dict(decision=c2_label, nonmetro_break_even_full=c2_shares, tonnes_below_700_km=round(below700, 4),
-                rule="DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED "
-                     "if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED"),
+        c2=dict(decision=c2_label,
+                nonmetro_break_even_full={k: (v["share"] if isinstance(v, dict) else v)
+                                          for k, v in c2_shares_main.items() if k in
+                                          ("below_200", "in_250_700", "above_1000_or_none")},
+                by_seed=c2_by_seed, tonnes_below_700_km=round(below700, 4),
+                rule_declared="DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; "
+                              "SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED",
+                correction_21_dec_2026="Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval "
+                                       "(binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval "
+                                       "containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds "
+                                       "(declared 20261219 and the post-run 20261220); if the seeds disagree the "
+                                       "decision is BORDERLINE/UNDECIDED; no draws are added",
+                reading="the break-even median sits at the lower edge of the 250-700 km band; report C2 as "
+                        "borderline, not as supported"),
         groups={g: {r: dict(status=x.status,
                             rail_cheaper_share_p5_p50_p95=[round(x.rail_cheaper_share_p5, 3),
                                                            round(x.rail_cheaper_share_p50, 3),
@@ -346,6 +429,7 @@ def main():
                        statuses={g: S2["groups"][g]["status"] for g in GROUPS}),
     )
     draws.round(6).to_csv(os.path.join(OUT, "P3_draws.csv"), index=False)
+    alt.round(6).to_csv(os.path.join(OUT, "P3_c2_seed_check.csv"), index=False)
     groups.round(6).to_csv(os.path.join(OUT, "P3_groups.csv"), index=False)
     markets.round(6).to_csv(os.path.join(OUT, "P3_markets.csv"), index=False)
     odr.sort_values(["to", "frm"]).round(6).to_csv(os.path.join(OUT, "P3_od_robustness.csv"), index=False)
@@ -354,7 +438,13 @@ def main():
     print(f"P3: {len(od)} ODs, {N_DRAWS} draws x 2 ranges; base reproduces P2 (max error {base_err:.2e} Rs/t)")
     print(f"C1: {c1_label}; robust-C1 share inner {robust_c1['inner']:.3f}, full {robust_c1['full']:.3f}; "
           f"inner p5-p95 {allf.c1_share_p5:.3f}-{allf.c1_share_p95:.3f}")
-    print(f"C2: {c2_label}; {c2_shares}; tonnes below 700 km {below700:.3f}")
+    for sd, v in c2_by_seed.items():
+        print(f"C2 seed {sd}: 250-700 km {v['in_250_700']['share']:.4f} (95 % MC {v['in_250_700']['ci95'][0]:.4f}-"
+              f"{v['in_250_700']['ci95'][1]:.4f}); < 200 km {v['below_200']['share']:.4f}; median "
+              f"{v['median_km']:.1f} km; corrected rule {v['decision']}; point rule {v['decision_point_rule']}")
+    print(f"C2: {c2_label}; tonnes below 700 km {below700:.3f}")
+    print(f"C1 plain: ends {c1_plain['ends_rs_t_full_p5_p50_p95']} Rs/t (full P5/P50/P95) vs rail freight "
+          f"{c1_plain['rail_freight_rs_t_tonne_weighted']} Rs/t (tonne-weighted); MC check {c1_plain['mc_check']}")
     cols = ["range", "group", "status", "c1_share_p50", "rail_cheaper_share_p5", "rail_cheaper_share_p50",
             "rail_cheaper_share_p95", "near_parity_share_p50", "rail_minus_road_tw_p50", "verdict_robust_share",
             "interval_crosses_zero_share", "kendall_tau_p50", "ranking", "break_even_p5_km", "break_even_p50_km",

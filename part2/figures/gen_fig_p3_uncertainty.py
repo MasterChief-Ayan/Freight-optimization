@@ -98,8 +98,9 @@ def build():
     sh = S["c2"]["nonmetro_break_even_full"]
     b.set_xlabel("non-metro break-even lead (km)")
     b.set_ylabel("draws")
-    b.set_title(f"(b) C2 {S['c2']['decision'].lower()}: {sh['in_250_700']:.0%} of full draws\nin 250-700 km "
-                f"(rule: > 50 %)", loc="left")
+    ci = S["c2"]["by_seed"][str(S["sampling"]["seeds"]["full"])]["in_250_700"]["ci95"]
+    b.set_title(f"(b) C2 {S['c2']['decision'].split('/')[0].lower()}: {sh['in_250_700']:.0%} of full draws in\n"
+                f"250-700 km (95 % MC interval {ci[0]:.0%}-{ci[1]:.0%})", loc="left")
     b.legend(loc="center right", fontsize=7, bbox_to_anchor=(1.0, 0.45))
 
     # (c) per-OD robustness of the verdict
