@@ -1,0 +1,161 @@
+{
+ "layer": "P4b",
+ "preregistration": "docs/P4B_PREREGISTRATION.md (commit 74f5c28)",
+ "groups": {
+  "map": "data/part2/group_ownership.csv",
+  "merged": {
+   "Ambuja-ACC (Holcim; Adani from 2022-09-16)": [
+    "ACC",
+    "ACCS",
+    "AMBC"
+   ],
+   "Dalmia": [
+    "DALM",
+    "DCNL"
+   ],
+   "Nuvoco (Nirma group)": [
+    "EMAC",
+    "NVCL"
+   ]
+  },
+  "periods": [
+   [
+    "2022-01-01",
+    "2026-08-31"
+   ]
+  ],
+  "synthetic_check_periods": 2,
+  "firms": 24,
+  "groups_in_window": 20,
+  "decomposition": {
+   "M-East": {
+    "W_firm_cr_per_yr": 28.1268,
+    "W_group_cr_per_yr": 36.0629,
+    "S_cr_per_yr": 74.0699,
+    "G_cr_per_yr": 45.9432,
+    "within_group_cr_per_yr": 7.9361,
+    "inter_firm_cr_per_yr": 38.007,
+    "within_group_share_of_G": 0.1727,
+    "W_group_rs_per_t": 62.551,
+    "inter_firm_rs_per_t": 65.9232,
+    "W_group_pct_of_bill": 8.3546,
+    "inter_firm_pct_of_bill": 8.805
+   },
+   "M-National": {
+    "W_firm_cr_per_yr": 38.4363,
+    "W_group_cr_per_yr": 45.4705,
+    "S_cr_per_yr": 80.7267,
+    "G_cr_per_yr": 42.2904,
+    "within_group_cr_per_yr": 7.0342,
+    "inter_firm_cr_per_yr": 35.2562,
+    "within_group_share_of_G": 0.1663,
+    "W_group_rs_per_t": 78.8686,
+    "inter_firm_rs_per_t": 61.1518,
+    "W_group_pct_of_bill": 10.534,
+    "inter_firm_pct_of_bill": 8.1677
+   },
+   "R": {
+    "W_firm_cr_per_yr": 12.4894,
+    "W_group_cr_per_yr": 15.1282,
+    "S_cr_per_yr": 37.9424,
+    "G_cr_per_yr": 25.4529,
+    "within_group_cr_per_yr": 2.6388,
+    "inter_firm_cr_per_yr": 22.8141,
+    "within_group_share_of_G": 0.1037,
+    "W_group_rs_per_t": 26.2399,
+    "inter_firm_rs_per_t": 39.5711,
+    "W_group_pct_of_bill": 3.5047,
+    "inter_firm_pct_of_bill": 5.2853
+   }
+  },
+  "within_group_by_group_cr_per_yr": {
+   "M-East": {
+    "Ambuja-ACC (Holcim; Adani from 2022-09-16)": 5.8845,
+    "Dalmia": 0.3168,
+    "Nuvoco (Nirma group)": 1.7348
+   },
+   "M-National": {
+    "Ambuja-ACC (Holcim; Adani from 2022-09-16)": 5.2805,
+    "Dalmia": 0.3225,
+    "Nuvoco (Nirma group)": 1.4312
+   },
+   "R": {
+    "Ambuja-ACC (Holcim; Adani from 2022-09-16)": 1.6384,
+    "Dalmia": 0.3168,
+    "Nuvoco (Nirma group)": 0.6836
+   }
+  },
+  "note_by_group": "post-run descriptive split of the same runs (docs/P4B_PREREGISTRATION.md, post-run additions)"
+ },
+ "tariff": {
+  "class_": "140A (train load); 140B wagon load (34 cement RRs)",
+  "table": "FOIS rate-detail page for class 140A, 1-1,400 km (page not reachable from this workspace; values from the search engine's copy) + register applied rates for 1,401-1,700 km",
+  "fois_slabs_agree_with_register": 1.0,
+  "V_T1_share_tonnes_charged_at_slab_rate": 1.0,
+  "m_w": 1.00343,
+  "s_o": 0.21328,
+  "V_T2": {
+   "fit": {
+    "mape": 0.0596,
+    "within_5pct": 0.7146,
+    "median_abs_err_rs_t": 36.7782
+   },
+   "tariff": {
+    "mape": 0.0535,
+    "within_5pct": 0.7254,
+    "median_abs_err_rs_t": 27.8547
+   }
+  },
+  "reliable": true,
+  "rule": "RELIABLE if V-T1 >= 0.99 and MAPE(tariff) <= MAPE(fit)"
+ },
+ "rerun": {
+  "runs": [
+   {
+    "arcs": "OBS",
+    "est_arcs": 0,
+    "est_beyond_table": 0,
+    "saving_cr_per_yr": 12.4894,
+    "saving_pct_of_bill": 2.8934,
+    "saving_rs_per_t": 21.6629,
+    "top5_share": 2.4461
+   },
+   {
+    "arcs": "EST-p10",
+    "est_arcs": 592,
+    "est_beyond_table": 6,
+    "saving_cr_per_yr": 16.8668,
+    "saving_pct_of_bill": 3.9075,
+    "saving_rs_per_t": 29.2555,
+    "top5_share": 2.8141
+   },
+   {
+    "arcs": "EST-p50",
+    "est_arcs": 592,
+    "est_beyond_table": 6,
+    "saving_cr_per_yr": 14.0282,
+    "saving_pct_of_bill": 3.2499,
+    "saving_rs_per_t": 24.3319,
+    "top5_share": 3.1911
+   },
+   {
+    "arcs": "EST-p90",
+    "est_arcs": 592,
+    "est_beyond_table": 28,
+    "saving_cr_per_yr": 12.6418,
+    "saving_pct_of_bill": 2.9287,
+    "saving_rs_per_t": 21.9271,
+    "top5_share": 2.3672
+   }
+  ],
+  "kendall_tau_vs_obs": {
+   "EST-p10": 0.6697,
+   "EST-p50": 0.7979,
+   "EST-p90": 0.9692
+  },
+  "min_tau": 0.6697,
+  "c3_decision": "WEAKENED",
+  "c3_decision_p4_fit": "WEAKENED",
+  "note": "declared before the run: the tariff-based label supersedes the fit-based P4 label"
+ }
+}

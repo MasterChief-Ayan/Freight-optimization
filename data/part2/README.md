@@ -22,6 +22,23 @@ Consignor code -> firm, with a grade:
 `costdata_firm` links to the CostData firm IDs (12December2026/MTP_COSTDATA_STANDARDIZED.md) where the firm is the same.
 Note: Nuvoco (NVCL) also ships from the Emami siding PECP, and Emami (EMAC) from Nuvoco sidings PCPN/PMLR.
 
+## `group_ownership.csv` (committed, P4b)
+Consignor code -> corporate group, one row per membership spell (`member_from`, `member_to`), with grade (as above)
+and the opened source. Codes are merged only where an opened source shows common ownership (Ambuja-ACC, Nuvoco,
+Dalmia; see `docs/P4B_PREREGISTRATION.md` A1); every other code is its own group. Sources opened 21-Dec-2026:
+Adani media release, Mumbai, 16-Sep-2022 (Holcim's stake in Ambuja and ACC acquired); Global Cement, 16-Jul-2020
+(Emami Cement 100 % held by Nuvoco Vistas); CRISIL rating rationale, 31-Jul-2020 (acquisition of Nu Vista Ltd,
+formerly Emami Cement, completed); Dalmia Cement compliance report (Dalmia Cement (North East) Ltd, formerly Calcom
+Cement India, a subsidiary of Dalmia Cement Bharat, at Lanka, Assam); E31 in the project's evidence table (ACC and
+Ambuja both controlled by LafargeHolcim).
+
+## `tariff_140A_fois.csv` (committed, P4b)
+Indian Railways class 140A freight rate (Rs/t) by distance slab, 1-1,400 km, as published on the FOIS rate-detail
+page for class 140A. That page could not be opened from the project's workspace (connection timeout); the values are
+the search engine's copy of it. `part2/p4b_groups_tariff.py` checks them against the rate applied on every class-140A
+RR in the register (`RATE /T` at `DISTANCE CHRG`; they agree at every distance) and fills 1,401-1,700 km from the
+register. Cement moves at 140A (train load) and 140B (wagon load) per the FOIS commodity pages.
+
 ## External datasets (downloaded, not committed)
 `python tools/fetch_external.py` downloads two files at pinned commits (SHA-256 checked) into `data/external/`
 (git-ignored):

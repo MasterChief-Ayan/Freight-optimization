@@ -878,6 +878,149 @@ def p4(c):
     c.assert_("committed P4 outputs carry no coordinates", not with_xy, f"{len(files)} files")
 
 
+def p4b(c):
+    """P4b: corporate groups (date-aware) and the IR class 140A tariff (part2/p4b_groups_tariff.py;
+    docs/P4B_PREREGISTRATION.md). Recomputed here from the register, the group map and an LP built here."""
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix
+    from scipy.stats import kendalltau
+    from tools.od_table import clean_register
+    from part2.p4b_groups_tariff import synthetic_periods
+    S = json.load(open(os.path.join(OUT, "P4B_summary.json")))
+    S4 = json.load(open(os.path.join(OUT, "P4_summary.json")))
+    runs4 = pd.read_csv(os.path.join(OUT, "P4_runs.csv"))
+    gm = pd.read_csv(os.path.join(ROOT, "data", "part2", "group_ownership.csv"))
+    gr = pd.read_csv(os.path.join(OUT, "P4B_group_runs.csv"))
+    rg = clean_register()
+    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    cem = rg[(rg.group == "CEMENT") & rg.to.isin(p2.to.unique())]
+    codes = set(cem["CNSR CODE"])
+    multi = gm.groupby("group").code.nunique()
+    merged = gm[gm.group.isin(multi[multi > 1].index)]
+    src = gm.drop_duplicates("code").set_index("code").basis
+    sourced = all(len(b) > 20 or (b.startswith("as ") and len(src.get(b[3:], "")) > 20) for b in merged.basis)
+    ok = (codes <= set(gm.code) and len(codes) == 24 and sourced
+          and set(merged.code) == {"ACC", "AMBC", "ACCS", "NVCL", "EMAC", "DALM", "DCNL"})
+    c.assert_("P4b group map covers all 24 cement consignor codes; only ACC/AMBC/ACCS, NVCL/EMAC and DALM/DCNL are "
+              "merged, each with a recorded source", ok, f"{len(codes)} codes; {multi[multi > 1].to_dict()}")
+
+    # date-aware split: synthetic two-period case; this window: every merged code's spell covers its RRs
+    lo, hi = cem.rr_date.min(), cem.rr_date.max()
+    spl = True
+    for code in set(merged.code):
+        dts = cem.rr_date[cem["CNSR CODE"] == code]
+        if dts.empty:
+            continue
+        sp = gm[gm.code == code]
+        grp = [sp[(sp.member_from <= str(t.date())) & (sp.member_to >= str(t.date()))].group.iloc[0]
+               for t in (dts.min(), dts.max())]
+        spl &= grp[0] == grp[1]
+    ok = len(synthetic_periods()) == 2 and len(S["groups"]["periods"]) == 1 and spl
+    c.assert_("date-aware rule: a synthetic code that changes group mid-window gives two periods; in this window no "
+              "merged code changes group between its first and last RR, so one period", ok,
+              f"window {lo.date()} to {hi.date()}")
+
+    # decomposition and consistency with P4
+    ok = True
+    for cv, g in gr.groupby("cost"):
+        d = S["groups"]["decomposition"][cv]
+        wf, wg, s_ = g.W_firm_cr.sum(), g.W_group_cr.sum(), g.S_cr.sum()
+        p4w = runs4[(runs4.scope == "W") & (runs4.cost == cv) & (runs4.arcs == "OBS") & (runs4.headroom == 0)]
+        p4s = runs4[(runs4.scope == "S") & (runs4.cost == cv) & (runs4.arcs == "OBS") & (runs4.headroom == 0)]
+        ok &= (wf <= wg + 1e-6 <= s_ + 2e-6 and near(wf, p4w.saving_cr.iloc[0], 1e-4) and near(s_, p4s.saving_cr.iloc[0],
+                                                                                              1e-4)
+               and near(d["within_group_cr_per_yr"] + d["inter_firm_cr_per_yr"], d["G_cr_per_yr"], 1e-3))
+    c.assert_("W-firm <= W-group <= S for R, M-East and M-National; W-firm and S equal P4; within-group + inter-firm "
+              "= G", ok, f"R: G {S['groups']['decomposition']['R']['G_cr_per_yr']:.2f} = "
+              f"{S['groups']['decomposition']['R']['within_group_cr_per_yr']:.2f} + "
+              f"{S['groups']['decomposition']['R']['inter_firm_cr_per_yr']:.2f} Rs cr/yr")
+
+    # W-group (R) rebuilt here
+    arcs = pd.read_csv(os.path.join(OUT, "P4_arcs.csv"))
+    cr = arcs[arcs.basis == "OBS"].set_index(["o", "m"]).c_R
+    gof = gm.drop_duplicates("code", keep="first").set_index("code").group
+    t0 = cem.groupby(["CNSR CODE", "frm", "to"]).tonnes.sum().reset_index()
+    t0["g"] = t0["CNSR CODE"].map(lambda k: gm[(gm.code == k) & (gm.member_to >= "2026-08-31")].group.iloc[0])
+    tg = t0.groupby(["g", "frm", "to"]).tonnes.sum().reset_index()
+    rows = [(g_, o, m_, cr[(o, m_)]) for g_, gg in tg.groupby("g") for o in gg.frm.unique() for m_ in gg.to.unique()
+            if (o, m_) in cr.index]
+    wa = pd.DataFrame(rows, columns=["g", "o", "m", "c"])
+    dem = tg.groupby(["g", "to"]).tonnes.sum()
+    cap = tg.groupby(["g", "frm"]).tonnes.sum()
+    di = {k: i for i, k in enumerate(dem.index)}
+    si = {k: i for i, k in enumerate(cap.index)}
+    n = len(wa)
+    Aeq = coo_matrix((np.ones(n), ([di[(a, b)] for a, b in zip(wa.g, wa.m)], range(n))), (len(di), n))
+    Aub = coo_matrix((np.ones(n), ([si[(a, b)] for a, b in zip(wa.g, wa.o)], range(n))), (len(si), n))
+    r = linprog(wa.c.values, A_ub=Aub, b_ub=cap.values, A_eq=Aeq, b_eq=dem.values, bounds=(0, None), method="highs")
+    base = float((tg.tonnes * [cr[(o, m_)] for o, m_ in zip(tg.frm, tg.to)]).sum())
+    wg_here = (base - r.fun) / 1e7 / (56 / 12)
+    c.assert_("W-group (R, observed arcs, no headroom) recomputed with an LP built here from the register and the "
+              "group map", near(wg_here, S["groups"]["decomposition"]["R"]["W_group_cr_per_yr"], 1e-3),
+              f"Rs {wg_here:.3f} cr/yr")
+
+    # tariff: V-T1, FOIS vs register, ratios and MAPEs from the register
+    sl = pd.read_csv(os.path.join(OUT, "P4B_tariff_slabs.csv"))
+
+    def trate(km):
+        km = np.ceil(np.asarray(km, float))
+        out = np.full(km.shape, np.nan)
+        for q in sl.itertuples():
+            out[(km >= q.km_from) & (km <= q.km_to)] = q.rate_rs_per_t
+        return out
+    a140 = rg[rg["CHBL CLASS"] == "140A"]
+    reg = a140.groupby(pd.to_numeric(a140["DISTANCE CHRG"])).apply(
+        lambda z: pd.to_numeric(z["RATE /T"]).unique(), include_groups=False)
+    one = reg.map(len).eq(1).all()
+    fo = sl[sl.source.str.startswith("FOIS")]
+    regv = reg.map(lambda x: x[0])
+    fk = regv[regv.index <= 1400]
+    fois_ok = np.allclose(trate(fk.index.values), fk.values, atol=0.05) and len(fo) == 31
+    cc = cem[(cem["CHBL CLASS"] == "140A") & cem.rate_ok]
+    vt1 = cc.tonnes[np.abs(trate(pd.to_numeric(cc["DISTANCE CHRG"])) - pd.to_numeric(cc["RATE /T"])) <= 0.05].sum() \
+        / cc.tonnes.sum()
+    nm = lambda s_: pd.to_numeric(cc[s_], errors="coerce").fillna(0)  # noqa: E731
+    m_w = nm("WEIGHT CHRG").sum() / cc.tonnes.sum()
+    s_o = (nm("OTHER CHARGE TOTAL") - nm("REBATE TOTAL")).sum() / nm("BASIC FRGT").sum()
+    v = pd.read_csv(os.path.join(OUT, "P4B_tariff_validation.csv"))
+    tv = trate(v.km_median) * m_w * (1 + s_o)
+    w = v.tonnes.values
+    mape = {k_: float(np.sum(w * np.abs(p_ - v.rs_per_t) / v.rs_per_t) / w.sum())
+            for k_, p_ in (("fit", v.fit.values), ("tariff", tv))}
+    T = S["tariff"]
+    ok = (one and fois_ok and near(T["V_T1_share_tonnes_charged_at_slab_rate"], round(vt1, 5), 1e-5)
+          and near(T["m_w"], round(m_w, 5), 1e-5) and near(T["s_o"], round(s_o, 5), 1e-5)
+          and all(near(T["V_T2"][k_]["mape"], round(v_, 4), 1e-4) for k_, v_ in mape.items())
+          and T["reliable"] == (vt1 >= 0.99 and mape["tariff"] <= mape["fit"]))
+    c.assert_("tariff: the class-140A rate applied in the register depends on distance only (2022-26); the 31 FOIS slabs "
+              "(1-1,400 km) equal the applied rates; V-T1, weight and surcharge ratios and both MAPEs recomputed; "
+              "reliability label follows the rule", ok,
+              f"V-T1 {vt1:.4f}; MAPE fit {mape['fit']:.4f}, tariff {mape['tariff']:.4f}")
+
+    # re-run: taus and C3 label
+    tm = pd.read_csv(os.path.join(OUT, "P4B_tariff_markets.csv"))
+    trn = pd.read_csv(os.path.join(OUT, "P4B_tariff_runs.csv"))
+    base_m = tm[tm.arcs == "OBS"].set_index("market").saving_cr.sort_index()
+    taus = {a_: kendalltau(base_m.values, tm[tm.arcs == a_].set_index("market").saving_cr.reindex(base_m.index)
+                           .values).statistic for a_ in ("EST-p10", "EST-p50", "EST-p90")}
+    pct = trn[trn.arcs == "OBS"].saving_pct_of_bill.iloc[0]
+    p50 = trn[trn.arcs == "EST-p50"].saving_pct_of_bill.iloc[0]
+    top5 = trn[trn.arcs == "OBS"].top5_share.iloc[0]
+    gap = S4["gap"]["G_pct_of_bill"]
+    mt = min(taus.values())
+    lab = ("WEAKENED (the saving lies in cooperation; the finding moves to C5)" if pct < 1 and gap >= 1 else
+           "DROPPED" if (pct < .25 and p50 < .25) or mt < .5 else
+           "SUPPORTED" if pct >= 1 and top5 >= .5 and mt >= .7 else "WEAKENED")
+    ok = (S["rerun"]["c3_decision"] == lab and all(near(S["rerun"]["kendall_tau_vs_obs"][k_], round(t_, 4), 1e-4)
+                                                   for k_, t_ in taus.items())
+          and len(base_m) == 27)
+    c.assert_("tariff re-run: Kendall taus (OBS vs OBS + tariff-priced EST at k_r p10/p50/p90) and the C3 label "
+              "recomputed with the frozen P4 thresholds", ok, f"min tau {mt:.3f}; C3 {lab}")
+    files = [f for f in os.listdir(OUT) if f.startswith("P4B_") and f.endswith(".csv")]
+    with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P4b outputs carry no coordinates", not with_xy, f"{len(files)} files")
+
+
 def figures(c):
     """Every committed Part II figure is byte-reproducible: no timestamp, no software version."""
     import re
@@ -930,6 +1073,10 @@ def main():
     if os.path.exists(os.path.join(OUT, "P4_summary.json")):
         c = Check("Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)")
         p4(c)
+        ok &= c.report()
+    if os.path.exists(os.path.join(OUT, "P4B_summary.json")):
+        c = Check("Part II - P4b corporate groups and the class 140A tariff (part2/p4b_groups_tariff.py)")
+        p4b(c)
         ok &= c.report()
     c = Check("Part II - figure files (part2/figures/)")
     figures(c)

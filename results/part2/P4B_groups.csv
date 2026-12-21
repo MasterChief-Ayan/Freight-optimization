@@ -1,0 +1,25 @@
+group,firm,x0,period,grade,basis
+Ambuja-ACC (Holcim; Adani from 2022-09-16),ACC,2661193.2,1,A,"E31 (BQ Prime: ACC and Ambuja both controlled by LafargeHolcim); Adani media release, Mumbai 16 Sep 2022: acquisition of Holcim's stake in Ambuja and ACC completed, ACC held through Ambuja"
+Ambuja-ACC (Holcim; Adani from 2022-09-16),ACCS,586.2,1,B,"second ACC code: loads only at SNFC, named ACC's siding (erail, consignor map); code reading"
+Ambuja-ACC (Holcim; Adani from 2022-09-16),AMBC,2164656.7,1,A,as ACC
+BRLC,BRLC,1564260.9000000001,1,C,own group
+CCC,CCC,109282.2,1,C,unresolved
+DCMT,DCMT,41557.2,1,C,unresolved
+Dalmia,DALM,1088502.8,1,A,"consignor map (CAG audit: PBJT Dalmia Cement East, OCIG Orissa Cement)"
+Dalmia,DCNL,20725.6,1,B,"Dalmia Cement compliance report: Dalmia Cement (North East) Ltd, formerly Calcom Cement India, subsidiary of Dalmia Cement Bharat, at Lanka (Assam); DCNL loads at LKA (Lanka); code reading"
+ICML,ICML,309518.2,1,C,unresolved; shares origin ICLV with UTCL but no source links them
+JKC,JKC,7866.4,1,C,unresolved
+JSCL,JSCL,773473.9,1,A,own group (JSW Cement); no source links JSPL or JSPK
+JSPK,JSPK,2761.6,1,C,unresolved
+JSPL,JSPL,11064.0,1,C,unresolved; no source of common ownership with JSW
+MHIL,MHIL,8189.6,1,C,unresolved
+Nuvoco (Nirma group),EMAC,1743699.3,1,A,Global Cement 16 Jul 2020: Emami Cement now 100% held by Nuvoco Vistas; CRISIL 31 Jul 2020: completion of acquisition of Nu Vista Ltd (formerly Emami Cement)
+Nuvoco (Nirma group),NVCL,6302063.0,1,A,"Nuvoco Vistas Corporation (consignor map); Nirma group (CRISIL rating rationale, 31 Jul 2020)"
+PNCL,PNCL,19136.0,1,C,Penna Cement (code reading); no opened source on a later owner; last RR 28 May 2022
+PRC,PRC,45770.2,1,C,unresolved
+RAMC,RAMC,1675641.6,1,B,own group
+RECC,RECC,57288.8,1,C,unresolved
+SCG,SCG,636.0,1,C,Star Cement (code reading); own group
+SPCV,SPCV,177411.4,1,C,unresolved; shares origin SCGR with SREE but no source links them
+SREE,SREE,1368183.6,1,B,own group
+UTCL,UTCL,6751520.9,1,A,"own group (UltraTech, Aditya Birla); no other code linked by a source"

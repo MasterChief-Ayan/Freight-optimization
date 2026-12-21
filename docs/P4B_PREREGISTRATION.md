@@ -130,3 +130,57 @@ Otherwise it is NOT RELIABLE, and the reason is recorded.
 - `P4B_tariff_runs.csv`
 - `P4B_summary.json`
 - `p4b.log`
+
+## D. Results of the single run (21-Dec-2026) and post-run additions
+Status above stays FROZEN; this section only records what came out. Numbers from `results/part2/P4B_summary.json`.
+
+### D1. Groups (A)
+- 24 consignor codes -> 20 groups; merged as in A1. **One period** (2022-01-01 to 2026-08-31), as expected; the
+  synthetic case splits into two periods.
+- **Decomposition, R, OBS, h = 0 (Rs cr/yr):**
+
+| | W-firm | W-group | S | G = S - W-firm | within one group | truly inter-firm |
+|---|---|---|---|---|---|---|
+| R (rail only) | 12.49 | 15.13 | 37.94 | 25.45 | 2.64 (10.4 % of G) | 22.81 (89.6 % of G) |
+| M-East (context) | 28.13 | 36.06 | 74.07 | 45.94 | 7.94 (17.3 %) | 38.01 |
+| M-National (context) | 38.44 | 45.47 | 80.73 | 42.29 | 7.03 (16.6 %) | 35.26 |
+
+- R in other units: W-group = Rs 26.2/t, 3.50 % of the freight bill (W-firm: Rs 21.7/t, 2.89 %); truly inter-firm
+  = Rs 39.6/t, 5.29 % of the bill.
+- **Within-group part by group (post-run descriptive split of the same runs; each group's LP optimum is unique in
+  value):** R: Ambuja-ACC 1.64, Nuvoco 0.68, Dalmia 0.32 Rs cr/yr. M-East: 5.88 / 1.73 / 0.32. M-National:
+  5.28 / 1.43 / 0.32.
+
+### D2. Tariff (B)
+- The 31 FOIS slab values (1-1,400 km) equal the register's applied 140A rates at every charged distance (share 1.0).
+  Slabs 1,401-1,700 km come from the register.
+- **V-T1 = 1.0:** every cement class-140A tonne (rate-valid) is charged exactly at the slab rate.
+- m_w = 1.0034; s_o = 0.2133.
+- **V-T2 (427 ODs, tonne-weighted):**
+
+| | MAPE | tonnes within +/- 5 % | median abs error (Rs/t) |
+|---|---|---|---|
+| Fit (P1) | 5.96 % | 71.5 % | 36.8 |
+| Tariff | 5.35 % | 72.5 % | 27.9 |
+
+- **RELIABLE** (V-T1 >= 0.99 and tariff MAPE <= fit MAPE). The base rate is exact; what is left of the OD error comes
+  from the pooled weight and surcharge ratios and the median distance, not from the slab rate.
+- **Re-tag and re-run (W, R, h = 0):** 592 estimated arcs re-priced as "RULE (class 140A slab) at DERIVED distance";
+  6 (k_r p10, p50) and 28 (p90) arcs lie beyond 1,700 km and keep the fit.
+
+| arcs | saving Rs cr/yr | % of bill | Kendall tau vs OBS (P4 fit-based) |
+|---|---|---|---|
+| OBS | 12.49 | 2.89 | - |
+| EST-p10 | 16.87 | 3.91 | 0.670 (0.635) |
+| EST-p50 | 14.03 | 3.25 | 0.798 (0.700) |
+| EST-p90 | 12.64 | 2.93 | 0.969 (0.959) |
+
+- **C3 label (frozen P4 thresholds): WEAKENED**, same as P4. The tariff raises every tau, but min tau 0.670 (k_r p10)
+  stays below 0.7. As declared, this label supersedes the fit-based one; the P4 label stays on record.
+
+### D3. Post-run additions (no change to the frozen rules)
+1. The within-group part split by group (D1), from the same LP solutions.
+2. One extra output, `P4B_tariff_markets.csv` (market savings of the tariff re-run), so the checker recomputes the taus.
+3. Check 1 accepts a basis that points to another row's opened source (AMBC: "as ACC"); the data file is unchanged.
+4. Observed while coding: total freight = basic + other charges - rebates on all but 0.02 % of cement tonnes (by
+   tonnes, +/- Rs 2), which is the form F_T uses.
