@@ -155,6 +155,15 @@ P1 = `part2/cost.py` + `part2/p1_jbct_ced.py`, P2 = `part2/p2_cement_markets.py`
 
 ---
 
+### 1b. Part II cases (P7 step A, 21-Dec-2026)
+| File | Role |
+|---|---|
+| `part2/case.py` | Loads `inputs/<case>.json` (`PART2_CASE`, default `cement_er`); `out()`, `rows()` (case RRs), `firm_of()` (firm definition) |
+| `inputs/cement_er.json` | The cement case: every case value of P0-P6, notes written into the summaries, checker facts and wording |
+| `inputs/smoke_cement_plant.json` (+ folder) | Branch smoke test on 10 cement markets with every non-cement branch on (not a result) |
+| `run_all.sh part2-case <case>` | Runs the layers a case lists into its `out_dir`, then `tools/verify_part2.py` |
+Rule: a new case adds only an input file (and its maps under `inputs/<case>/`); `part2/` and `tools/` do not change.
+
 ## 2. How the pieces connect
 
 ### 2.1 Import graph (arrows = "imports")

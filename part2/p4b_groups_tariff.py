@@ -32,10 +32,11 @@ sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
 import part2.p4_reassignment as P4  # noqa: E402
 from tools.od_table import clean_register  # noqa: E402
+from part2.case import CASE, out, path, rows, firm_of  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
-DATA = os.path.join(ROOT, "data", "part2")
-CR, YEARS = 1e7, 56 / 12
+P4BC = CASE["p4b"]
+CLS = P4BC["tariff_class"]
+CR, YEARS = 1e7, CASE["months"] / 12
 
 
 # ---------------------------------------------------------------- A. groups
@@ -71,7 +72,7 @@ def synthetic_periods():
 
 
 def load_gmap():
-    g = pd.read_csv(os.path.join(DATA, "group_ownership.csv"))
+    g = pd.read_csv(path(CASE["files"]["group_map"]), dtype={"code": str, "group": str})
     g["member_from"] = pd.to_datetime(g.member_from)
     g["member_to"] = pd.to_datetime(g.member_to)
     return g
@@ -79,11 +80,18 @@ def load_gmap():
 
 # ---------------------------------------------------------------- B. tariff
 def slab_table(c140):
-    """FOIS slabs (1-1,400 km) plus slabs beyond, filled from the register's applied rates."""
-    f = pd.read_csv(os.path.join(DATA, "tariff_140A_fois.csv")).assign(source="FOIS (search-engine copy)")
+    """Rate table of the tariff class. With a FOIS file (cement 140A, 1-1,400 km): its slabs plus the input file's
+    blocks beyond, filled from the register's applied rates where one rate holds in the block. Without one: the
+    register's applied rate at each charged distance (first RR's rate; REGISTER)."""
     reg = c140.groupby("dist").rate.first()
+    if P4BC["fois_file"] is None:               # each applied rate holds up to the next charged distance
+        km = reg.index.astype(int).values
+        return pd.DataFrame(dict(km_from=km, km_to=np.append(km[1:] - 1, km[-1]),
+                                 rate_rs_per_t=reg.values.astype(float),
+                                 source="REGISTER (applied RATE /T, held to the next charged distance)"))
+    f = pd.read_csv(path(P4BC["fois_file"])).assign(source="FOIS (search-engine copy)")
     extra = []
-    for lo, hi in ((1401, 1500), (1501, 1600), (1601, 1700), (1701, 1800), (1801, 1900), (1901, 2000)):
+    for lo, hi in P4BC["extra_blocks"]:
         v = reg[(reg.index >= lo) & (reg.index <= hi)].unique()
         if len(v) == 1:
             extra.append(dict(km_from=lo, km_to=hi, rate_rs_per_t=float(v[0]), source="REGISTER (applied RATE /T)"))
@@ -103,12 +111,13 @@ def wmape(pred, obs, w):
 
 
 def main():
-    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
-    S4 = json.load(open(os.path.join(OUT, "P4_summary.json")))
+    S1 = json.load(open(out("P1_summary.json")))
+    S4 = json.load(open(out("P4_summary.json")))
     d = clean_register()
-    mk27 = pd.read_csv(os.path.join(OUT, "P0_cement_markets.csv")).to
-    c = d[(d.group == "CEMENT") & d.to.isin(mk27)].copy()
-    c["code"] = c["CNSR CODE"]
+    mk27 = pd.read_csv(out("P0_{tag}_markets.csv")).to
+    c = rows(d)
+    c = c[c.to.isin(mk27)].copy()
+    c["code"] = firm_of(c)
     gmap = load_gmap()
 
     x0_all, obs, sm, k_r, mtype, od, _, _ = P4.load(S1)
@@ -165,21 +174,22 @@ def main():
                        W_group_rs_per_t=r.W_group_cr * CR / T, inter_firm_rs_per_t=(r.S_cr - r.W_group_cr) * CR / T,
                        W_group_pct_of_bill=100 * r.W_group_cr * CR / bill,
                        inter_firm_pct_of_bill=100 * (r.S_cr - r.W_group_cr) * CR / bill)
-    bg = pd.DataFrame(bygroup).groupby(["cost", "group"]).within_group_cr.sum() / YEARS
+    bg = pd.DataFrame(bygroup, columns=["period", "cost", "group", "within_group_cr"]).groupby(
+        ["cost", "group"]).within_group_cr.sum() / YEARS             # empty when no group merges codes
     groups = pd.concat(gtab).merge(gmap.drop_duplicates("code")[["code", "grade", "basis"]], left_on="firm",
                                    right_on="code", how="left").drop(columns="code")
 
     # ------------------------------------------------------------ B. tariff
     d["rate"] = pd.to_numeric(d["RATE /T"], errors="coerce")
     d["dist"] = pd.to_numeric(d["DISTANCE CHRG"], errors="coerce")
-    c140_all = d[d["CHBL CLASS"] == "140A"]
+    c140_all = d[d["CHBL CLASS"] == CLS]
     slabs = slab_table(c140_all)
     fois = slabs[slabs.source.str.startswith("FOIS")]
     reg_rate = c140_all.groupby("dist").rate.first()
     fois_vs_reg = tariff_rate(fois, reg_rate.index.values)
     agree = ~np.isnan(fois_vs_reg)
-    fois_agree = float(np.mean(np.abs(fois_vs_reg[agree] - reg_rate.values[agree]) <= 0.05))
-    cc = c[(c["CHBL CLASS"] == "140A") & c.rate_ok].copy()
+    fois_agree = float(np.mean(np.abs(fois_vs_reg[agree] - reg_rate.values[agree]) <= 0.05)) if agree.any() else None
+    cc = c[(c["CHBL CLASS"] == CLS) & c.rate_ok].copy()
     cc["rate"] = pd.to_numeric(cc["RATE /T"], errors="coerce")
     cc["dist"] = pd.to_numeric(cc["DISTANCE CHRG"], errors="coerce")
     cc["t_rate"] = tariff_rate(slabs, cc.dist)
@@ -209,7 +219,7 @@ def main():
             ft = tariff_rate(slabs, a.rail_km[e]) * m_w * (1 + s_o)
             a.loc[e, "F"] = np.where(np.isnan(ft), a.F[e], ft)
             a.loc[e, "freight_basis"] = np.where(np.isnan(ft), "DERIVED (fit; beyond slab table)",
-                                                 "RULE (class 140A slab) at DERIVED distance")
+                                                 f"RULE (class {CLS} slab) at DERIVED distance")
             a["c_R"], road_e, road_n, _ = P4.costs(a, model)
             a["c_ME"], a["c_MN"] = np.minimum(a.c_R, road_e), np.minimum(a.c_R, road_n)
             At = dict(A, **{s: a})
@@ -231,10 +241,11 @@ def main():
     tmk = pd.DataFrame([dict(arcs=s_, market=m_, saving_cr=v_ / CR) for s_, ms in (mks.items() if reliable else [])
                         for m_, v_ in ms.items()])
 
+    NT = P4BC["notes"]
     S = dict(
-        layer="P4b", preregistration="docs/P4B_PREREGISTRATION.md (commit 74f5c28)",
+        layer="P4b", preregistration=NT["preregistration"],
         groups=dict(
-            map="data/part2/group_ownership.csv",
+            map=CASE["files"]["group_map"],
             merged={g: sorted(set(gg.code)) for g, gg in gmap.groupby("group") if gg.code.nunique() > 1},
             periods=[[str(p0.date()), str((p1 - pd.Timedelta(days=1)).date())] for p0, p1 in per],
             synthetic_check_periods=len(synthetic_periods()),
@@ -245,10 +256,9 @@ def main():
             note_by_group="post-run descriptive split of the same runs (docs/P4B_PREREGISTRATION.md, post-run"
                           " additions)"),
         tariff=dict(
-            class_="140A (train load); 140B wagon load (34 cement RRs)",
-            table="FOIS rate-detail page for class 140A, 1-1,400 km (page not reachable from this workspace; values "
-                  "from the search engine's copy) + register applied rates for 1,401-1,700 km",
-            fois_slabs_agree_with_register=round(fois_agree, 4),
+            class_=NT["class"],
+            table=NT["table"],
+            fois_slabs_agree_with_register=None if fois_agree is None else round(fois_agree, 4),
             V_T1_share_tonnes_charged_at_slab_rate=round(vt1, 5),
             m_w=round(m_w, 5), s_o=round(s_o, 5),
             V_T2={k: {kk: round(vv, 4) for kk, vv in m.items()} for k, m in met.items()},
@@ -258,15 +268,15 @@ def main():
             runs=tr.round(4).to_dict("records"), kendall_tau_vs_obs={k: round(v_, 4) for k, v_ in taus.items()},
             min_tau=round(min(taus.values()), 4), c3_decision=c3,
             c3_decision_p4_fit=S4["c3"]["decision"],
-            note="declared before the run: the tariff-based label supersedes the fit-based P4 label"),
+            note=NT["rerun"]),
     )
-    groups.to_csv(os.path.join(OUT, "P4B_groups.csv"), index=False)
-    gr.round(6).to_csv(os.path.join(OUT, "P4B_group_runs.csv"), index=False)
-    slabs.to_csv(os.path.join(OUT, "P4B_tariff_slabs.csv"), index=False)
-    v.round(4).to_csv(os.path.join(OUT, "P4B_tariff_validation.csv"), index=False)
-    tr.round(6).to_csv(os.path.join(OUT, "P4B_tariff_runs.csv"), index=False)
-    tmk.round(6).to_csv(os.path.join(OUT, "P4B_tariff_markets.csv"), index=False)
-    json.dump(S, open(os.path.join(OUT, "P4B_summary.json"), "w"), indent=1, default=float)
+    groups.to_csv(out("P4B_groups.csv"), index=False)
+    gr.round(6).to_csv(out("P4B_group_runs.csv"), index=False)
+    slabs.to_csv(out("P4B_tariff_slabs.csv"), index=False)
+    v.round(4).to_csv(out("P4B_tariff_validation.csv"), index=False)
+    tr.round(6).to_csv(out("P4B_tariff_runs.csv"), index=False)
+    tmk.round(6).to_csv(out("P4B_tariff_markets.csv"), index=False)
+    json.dump(S, open(out("P4B_summary.json"), "w"), indent=1, default=float)
 
     print(f"P4b groups: {S['groups']['firms']} codes -> {S['groups']['groups_in_window']} groups; merged "
           f"{S['groups']['merged']}; periods {S['groups']['periods']}")
@@ -276,7 +286,8 @@ def main():
               f"{dd['within_group_cr_per_yr']:.2f} ({dd['within_group_share_of_G']:.1%}) + inter-firm "
               f"{dd['inter_firm_cr_per_yr']:.2f}")
     print(f"  within-group part by group (Rs cr/yr): {S['groups']['within_group_by_group_cr_per_yr']}")
-    print(f"P4b tariff: V-T1 {vt1:.5f}; FOIS vs register {fois_agree:.4f}; m_w {m_w:.4f}, s_o {s_o:.4f}; "
+    fa = "n/a (no FOIS table)" if fois_agree is None else f"{fois_agree:.4f}"
+    print(f"P4b tariff: V-T1 {vt1:.5f}; FOIS vs register {fa}; m_w {m_w:.4f}, s_o {s_o:.4f}; "
           f"fit {met['fit']}; tariff {met['tariff']}; reliable {reliable}")
     if reliable:
         print(tr.round(3).to_string(index=False))

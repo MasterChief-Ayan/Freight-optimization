@@ -114,6 +114,7 @@ pip install -r requirements.txt
 bash run_all.sh quick               # 70 model checks + provenance table (~1 min)
 bash run_all.sh                     # regenerate everything in results/ (~15 min, 2 cores)
 bash run_all.sh part2               # Part II only: P0 data, P1 door-to-door cost + checks (~1 min)
+bash run_all.sh part2-case <case>   # Part II on another case: inputs/<case>.json (same code; P7)
 python tools/dry_run_two_rakes.py   # watch one simulation, event by event
 ```
 
@@ -183,6 +184,11 @@ non-empty core (Shapley and the Equal Profit Method both stable), framed as logi
 party after a competition-law review (CCI cement cartel orders 2012, 2016). Waiving the busy-season charge moves
 Rs 38.7 cr/yr from IR to shippers (a transfer; its real effect is about Rs 0.7 cr/yr). C5 WEAKENED ->
 `results/part2/P6_*`.
+Layer P7 (one pair -> any pair; pre-registered in `docs/P7_PREREGISTRATION.md`). Step A (done): every case value
+lives in `inputs/<case>.json`, read through `part2/case.py`; the code holds only the method. Cement is
+`inputs/cement_er.json` (all 85 cement outputs byte-identical after the refactor). Another case runs with
+`PART2_CASE=<case>` or `bash run_all.sh part2-case <case>`; its outputs go to the case's `out_dir`, and the checker
+records its case facts instead of asserting them.
 
 ## Data
 

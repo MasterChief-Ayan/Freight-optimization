@@ -35,36 +35,44 @@ import sys
 
 import numpy as np
 import pandas as pd
-from scipy.stats import kendalltau, qmc, spearmanr
+from scipy.stats import kendalltau, qmc, spearmanr  # noqa: F401  (qmc: Latin hypercube)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
-from part2.cost import EAST, NATIONAL, UNLOAD_DETENTION_H, UNLOAD_FREE_H, unload_demurrage_per_t  # noqa: E402
+from part2.cost import (EAST, NATIONAL, UNLOAD_DETENTION_H, UNLOAD_FREE_H, unload_demurrage_per_t,  # noqa: E402
+                        CITY_SMALL_SHARE, ROAD_END_RS_T)
+from part2.case import CASE, out  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
-SEED, N_DRAWS = 20261219, 2000
-PARITY_BAND = 0.15                      # same reading aid as P2 (E13 lower bound)
-ROBUST = 0.80                           # an OD result is robust if it holds in >= 80 % of draws
+P3C = CASE["p3"]
+SEED, N_DRAWS = P3C["seed"], P3C["n_draws"]
+PARITY_BAND = P3C["parity_band"]        # same reading aid as P2 (cement: E13 lower bound)
+ROBUST = P3C["robust"]                  # an OD result is robust if it holds in >= 80 % of draws
 GROUPS = P1.GROUPS
-LEAD_GRID = np.arange(20, 1701, 1.0)    # same grid as the P1 break-even table
-INPUTS = ("d_km", "small_share", "H", "detention_h", "lam", "k_line", "k_rail")
+LEAD_GRID = np.arange(*P3C["lead_grid"])    # same grid as the P1 break-even table
+INPUTS = tuple(P3C["inputs"])
+BE_KEYS = P3C["be_keys"]                # break-even column per market type (cement: non-metro direct, Kolkata depot)
+GTYPE = {g[0]: g[1] for g in P1.GROUP_RULES}
+C2B = P3C["c2_bands"]
+K_BELOW, K_IN, K_ABOVE = f"below_{C2B['below']}", f"in_{C2B['lo']}_{C2B['hi']}", f"above_{C2B['above']}_or_none"
 
 
 def full_ranges(S1):
-    """Full (min-max) range of each varied input; sources in docs/P3_DESIGN.md."""
-    hl, osr = S1["handling_levels"], S1["osrm"]["circuity"]
-    return {
-        "d_km": (10.0, 30.0),
-        "small_share": (0.6, 1.0),
-        "H": (hl["low"], hl["high"]),
-        "detention_h": (UNLOAD_DETENTION_H["low"].value, UNLOAD_DETENTION_H["high"].value),
-        "lam": (0.0, 1.0),
-        "k_line": (osr["road_over_straight"]["tonne_weighted_quantiles"]["0.1"],
-                   osr["road_over_straight"]["tonne_weighted_quantiles"]["0.9"]),
-        "k_rail": (osr["road_over_rail"]["tonne_weighted_quantiles"]["0.1"],
-                   osr["road_over_rail"]["tonne_weighted_quantiles"]["0.9"]),
-    }
+    """Full (min-max) range of each varied input, from the input file: [lo, hi], or 'transfer_levels' (P1 low-high),
+    'unload_detention' (E23 low-high), 'osrm:<ratio>' (P1 OSRM tonne-weighted p10-p90); sources in docs/P3_DESIGN.md."""
+    out_ = {}
+    for k in INPUTS:
+        v = P3C["ranges"][k]
+        if v == "transfer_levels":
+            out_[k] = (S1["handling_levels"]["low"], S1["handling_levels"]["high"])
+        elif v == "unload_detention":
+            out_[k] = (UNLOAD_DETENTION_H["low"].value, UNLOAD_DETENTION_H["high"].value)
+        elif isinstance(v, str) and v.startswith("osrm:"):
+            q = S1["osrm"]["circuity"][v[5:]]["tonne_weighted_quantiles"]
+            out_[k] = (q["0.1"], q["0.9"])
+        else:
+            out_[k] = (v[0], v[1])
+    return out_
 
 
 def inner_ranges(full):
@@ -77,7 +85,7 @@ def design(ranges, seed):
     u = qmc.LatinHypercube(d=len(INPUTS), seed=seed).random(N_DRAWS)
     lo = np.array([ranges[k][0] for k in INPUTS])
     hi = np.array([ranges[k][1] for k in INPUTS])
-    return pd.DataFrame(qmc.scale(u, lo, hi), columns=INPUTS)
+    return pd.DataFrame(u * (hi - lo) + lo, columns=INPUTS)   # = qmc.scale, which refuses a fixed (lo = hi) input
 
 
 def road_km(od, k_line, k_rail):
@@ -90,7 +98,8 @@ def evaluate(p, od, W_a, t_per_wagon):
     """Rail and road cost per OD for one input point p (dict with INPUTS); returns rail, road, ends, W_b."""
     W_b = unload_demurrage_per_t(p["detention_h"], UNLOAD_FREE_H.value, t_per_wagon)
     x = road_km(od, p["k_line"], p["k_rail"])
-    mE = P1.Model(W_a + W_b, p["H"], schedule=EAST, d=p["d_km"], small_share=p["small_share"])
+    mE = P1.Model(W_a + W_b, p["H"], schedule=EAST, d=p["d_km"], small_share=p["small_share"],
+                  road_end=p.get("road_end", ROAD_END_RS_T))
     mN = mE.with_(schedule=NATIONAL)
     rail, road_e = mE.costs(od.rs_per_t.values, x, od.market_type.values)
     _, road_n = mN.costs(od.rs_per_t.values, x, od.market_type.values)
@@ -105,9 +114,10 @@ def break_even(p, fit, W_a, t_per_wagon):
     W_b = unload_demurrage_per_t(p["detention_h"], UNLOAD_FREE_H.value, t_per_wagon)
     F = fit["a"] + fit["b"] * LEAD_GRID
     out = {}
-    for typ, key in (("non-metro", "be_nonmetro_km"), ("metro", "be_kolkata_km")):
+    for typ, key in BE_KEYS.items():
         mt = np.array([typ] * len(LEAD_GRID))
-        mE = P1.Model(W_a + W_b, p["H"], schedule=EAST, d=p["d_km"], small_share=p["small_share"])
+        mE = P1.Model(W_a + W_b, p["H"], schedule=EAST, d=p["d_km"], small_share=p["small_share"],
+                      road_end=p.get("road_end", ROAD_END_RS_T))
         rail, re_ = mE.costs(F, LEAD_GRID * p["k_rail"], mt)
         _, rn = mE.with_(schedule=NATIONAL).costs(F, LEAD_GRID * p["k_rail"], mt)
         diff = rail - (p["lam"] * re_ + (1 - p["lam"]) * rn)
@@ -145,8 +155,8 @@ def c2_shares(be_full):
     be = np.asarray(be_full, float)
     n = len(be)
     out = {}
-    for k, m in (("below_200", be < 200), ("in_250_700", (be >= 250) & (be <= 700)),
-                 ("above_1000_or_none", np.isnan(be) | (be > 1000))):
+    for k, m in ((K_BELOW, be < C2B["below"]), (K_IN, (be >= C2B["lo"]) & (be <= C2B["hi"])),
+                 (K_ABOVE, np.isnan(be) | (be > C2B["above"]))):
         p = float(m.mean())
         se = float(np.sqrt(p * (1 - p) / n))
         out[k] = dict(share=p, se=se, ci95=[p - 1.96 * se, p + 1.96 * se])
@@ -156,11 +166,11 @@ def c2_shares(be_full):
 
 def decide_c2_point(sh, most_tonnes_below_700):
     """Rule declared in docs/P3_DESIGN.md (C2), on the point estimates only (as first run, 19-Dec-2026)."""
-    if sh["below_200"]["share"] > 0.5:
+    if sh[K_BELOW]["share"] > 0.5:
         return "DROPPED (rail wins almost everywhere)"
-    if sh["above_1000_or_none"]["share"] > 0.5:
+    if sh[K_ABOVE]["share"] > 0.5:
         return "DROPPED (road wins almost everywhere)"
-    if sh["in_250_700"]["share"] > 0.5 and most_tonnes_below_700:
+    if sh[K_IN]["share"] > 0.5 and most_tonnes_below_700:
         return "SUPPORTED"
     return "WEAKENED"
 
@@ -169,13 +179,13 @@ def decide_c2(sh, most_tonnes_below_700):
     """Declared C2 rule with Ayan's correction of 21-Dec-2026: a 50 % line counts as crossed only if the whole Monte
     Carlo 95 % interval of the share lies beyond it; if the interval of a deciding share contains 50 %, the claim is
     BORDERLINE/UNDECIDED. No draws are added to settle it."""
-    lo = {k: sh[k]["ci95"][0] for k in ("below_200", "in_250_700", "above_1000_or_none")}
-    hi = {k: sh[k]["ci95"][1] for k in ("below_200", "in_250_700", "above_1000_or_none")}
-    if lo["below_200"] > 0.5:
+    lo = {k: sh[k]["ci95"][0] for k in (K_BELOW, K_IN, K_ABOVE)}
+    hi = {k: sh[k]["ci95"][1] for k in (K_BELOW, K_IN, K_ABOVE)}
+    if lo[K_BELOW] > 0.5:
         return "DROPPED (rail wins almost everywhere)"
-    if lo["above_1000_or_none"] > 0.5:
+    if lo[K_ABOVE] > 0.5:
         return "DROPPED (road wins almost everywhere)"
-    if lo["in_250_700"] > 0.5 and most_tonnes_below_700:
+    if lo[K_IN] > 0.5 and most_tonnes_below_700:
         return "SUPPORTED"
     if any(lo[k] <= 0.5 <= hi[k] for k in lo):
         return "BORDERLINE/UNDECIDED"
@@ -198,21 +208,24 @@ def label_tau(median_tau):
 
 
 def main():
-    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
-    S2 = json.load(open(os.path.join(OUT, "P2_summary.json")))
-    od = pd.read_csv(os.path.join(OUT, "P1_v1_road_km.csv"))
-    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    S1 = json.load(open(out("P1_summary.json")))
+    S2 = json.load(open(out("P2_summary.json")))
+    od = pd.read_csv(out("P1_v1_road_km.csv"))
+    p2 = pd.read_csv(out("P2_od_costs.csv"))
     od = od.merge(p2[["frm", "to", "group", "status", "market", "C_rail", "C_road"]], on=["frm", "to"],
                   how="left", validate="one_to_one")
-    mk2 = pd.read_csv(os.path.join(OUT, "P2_markets.csv"))
+    mk2 = pd.read_csv(out("P2_markets.csv"))
     W_a, tpw, fit = S1["W_a"], S1["register"]["t_per_wagon"], S1["fit"]
     T, w = od.tonnes.sum(), od.tonnes.values
     F = od.rs_per_t.values
 
     full = full_ranges(S1)
-    base = dict(d_km=P1.D_BASE, small_share=0.8, H=S1["handling_levels"]["base"],
-                detention_h=UNLOAD_DETENTION_H["mid"].value, lam=1.0,
+    base = dict(d_km=P1.D_BASE, small_share=CITY_SMALL_SHARE.value, H=S1["handling_levels"]["base"],
+                detention_h=UNLOAD_DETENTION_H["mid"].value, lam=P3C["base_lam"],
                 k_line=S1["road_over_straight"], k_rail=S1["road_over_rail"])
+    if "road_end" in INPUTS:
+        base["road_end"] = ROAD_END_RS_T
+    present = tuple(g for g in GROUPS if (od.group == g).any())     # reporting groups with ODs in this case
 
     # ---------------------------------------------------------------- base reproduces P2
     rail0, road0, ends0, _ = evaluate(base, od, W_a, tpw)
@@ -224,7 +237,7 @@ def main():
     be0 = break_even(base, fit, W_a, tpw)
 
     # ---------------------------------------------------------------- group and market index
-    gmask = {g: (od.group == g).values for g in GROUPS}
+    gmask = {g: (od.group == g).values for g in present}
     gmask["all"] = np.ones(len(od), bool)
     mk_rows = mk2[["group", "to", "market", "rank_in_group", "status", "tonnes_mt"]].copy()
     Wm = np.zeros((len(mk_rows), len(od)))
@@ -254,7 +267,7 @@ def main():
                            rail_cheaper_share=float(ww[RMR[k][m] < 0].sum() / ww.sum()),
                            near_parity_share=float(ww[np.abs(RMR[k][m]) <= PARITY_BAND * road[m]].sum() / ww.sum()),
                            rail_minus_road_tw=tw(RMR[k][m], ww), **be)
-                if g in GROUPS:
+                if g in present:
                     sel = (mk_rows.group == g).values
                     if sel.sum() >= 3:
                         row["kendall_tau"] = float(kendalltau(base_mk[sel], M[sel]).statistic)
@@ -284,7 +297,7 @@ def main():
     robust_c1 = {}
     for r in ("inner", "full"):
         dr = draws[draws.range == r]
-        for g in GROUPS + ("all",):
+        for g in present + ("all",):
             m, q = gmask[g], dr[dr.group == g]
             ww = w[m]
             d = dict(range=r, group=g, status="mixed" if g == "all" else od.status[m].iloc[0], ods=int(m.sum()),
@@ -301,18 +314,17 @@ def main():
                                               / ww.sum())
             R = per_od[r]["RMR"][:, m]
             d["interval_crosses_zero_share"] = float(ww[(R.min(axis=0) < 0) & (R.max(axis=0) > 0)].sum() / ww.sum())
-            if g in GROUPS:
+            if g in present:
+                has_tau = "kendall_tau" in q and q.kendall_tau.notna().any()
                 d["markets"] = int((mk_rows.group == g).sum())
-                d["kendall_tau_p50"] = q.kendall_tau.median() if "kendall_tau" in q and q.kendall_tau.notna().any() \
-                    else np.nan
-                d["kendall_tau_p5"] = q.kendall_tau.quantile(0.05) if q.kendall_tau.notna().any() else np.nan
-                d["tau_ge_0_7_share"] = float((q.kendall_tau >= 0.7).mean()) if q.kendall_tau.notna().any() \
-                    else np.nan
+                d["kendall_tau_p50"] = q.kendall_tau.median() if has_tau else np.nan
+                d["kendall_tau_p5"] = q.kendall_tau.quantile(0.05) if has_tau else np.nan
+                d["tau_ge_0_7_share"] = float((q.kendall_tau >= 0.7).mean()) if has_tau else np.nan
                 d["base_order_kept_share"] = float(q.base_order_kept.mean())
-                d["ranking"] = (label_tau(d["kendall_tau_p50"]) if q.kendall_tau.notna().any() else
-                                "n/a (2 markets): base order kept in "
+                d["ranking"] = (label_tau(d["kendall_tau_p50"]) if has_tau else
+                                f"n/a ({d['markets']} markets): base order kept in "
                                 f"{d['base_order_kept_share']:.0%} of draws")
-            be_col = "be_kolkata_km" if g == GROUPS[0] else "be_nonmetro_km"
+            be_col = BE_KEYS[GTYPE[g]] if g != "all" else None
             if g != "all":
                 bq = q[be_col]
                 d.update(break_even_base_km=be0[be_col], break_even_p5_km=bq.quantile(0.05),
@@ -340,7 +352,7 @@ def main():
     # ---------------------------------------------------------------- decisions
     allf = groups[(groups.range == "inner") & (groups.group == "all")].iloc[0]
     c1_label, c1_flips = decide_c1(robust_c1, allf.c1_share_p5, allf.c1_share_p95)
-    below700 = float(w[od.km_median.values < 700].sum() / T)
+    below700 = float(w[od.km_median.values < C2B["hi"]].sum() / T)
     # C2 under both seeds (Ayan, 21-Dec-2026): the full range was run with seed + 1 (a choice made after the
     # declaration); the declared seed is run here for the full range too, for the break-even only
     Xalt = design(full, SEED)
@@ -359,9 +371,9 @@ def main():
     fdr_all = draws[(draws.range == "full") & (draws.group == "all")]
     f_tw = float(np.average(F, weights=w))
     se80 = float(np.sqrt(0.8 * 0.2 / N_DRAWS))
+    NT = P3C["notes"]
     c1_plain = dict(
-        statement="C1 dropped: with a 10-30 km last mile the two ends cost less than the rail freight for most "
-                  "tonnes, so rail freight, not the ends, dominates the rail door-to-door cost",
+        statement=NT["c1_statement"],
         ends_rs_t_base=round(float(ends0), 2),
         ends_rs_t_full_p5_p50_p95=[round(float(fdr_all.ends.quantile(q)), 2) for q in (0.05, 0.5, 0.95)],
         rail_freight_rs_t_tonne_weighted=round(f_tw, 2),
@@ -377,13 +389,18 @@ def main():
     # ---------------------------------------------------------------- drivers (added after the run: descriptive only)
     fdr = draws[draws.range == "full"]
     drivers = {}
-    for g, col in (("all", "be_nonmetro_km"), ("all", "c1_share"), (GROUPS[1], "rail_cheaper_share"),
-                   (GROUPS[2], "rail_cheaper_share"), (GROUPS[1], "kendall_tau"), (GROUPS[2], "kendall_tau")):
+    DG = [g for g in P3C["driver_groups"] if g in present]
+    for g, col in ([("all", "be_nonmetro_km"), ("all", "c1_share")] + [(g, "rail_cheaper_share") for g in DG]
+                   + [(g, "kendall_tau") for g in DG]):
+        if col not in fdr:
+            continue
         q = fdr[fdr.group == g].dropna(subset=[col])
+        if len(q) < 3:
+            continue
         drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
     S = dict(
-        layer="P3", design="docs/P3_DESIGN.md (declared before running; claim ledger v11)",
-        model="P2 base = P1 v9 base (P1 tuning closed); inputs moved over declared ranges",
+        layer="P3", design=NT["design"],
+        model=NT["model"],
         sampling=dict(method="Latin hypercube (scipy.stats.qmc)", draws_per_range=N_DRAWS,
                       seeds=dict(inner=SEED, full=SEED + 1)),
         ranges=dict(full={k: [round(v[0], 4), round(v[1], 4)] for k, v in full.items()},
@@ -395,21 +412,15 @@ def main():
                 rule="SUPPORTED if robust-C1 share >= 0.50 in both ranges and no flip; DROPPED if < 0.40 in the inner "
                      "range; else WEAKENED (robust: ends >= F in >= 80 % of draws)",
                 by_group={g: {r: round(float(groups[(groups.range == r) & (groups.group == g)].robust_c1_share.iloc[0]),
-                                       4) for r in ("inner", "full")} for g in GROUPS}),
+                                       4) for r in ("inner", "full")} for g in present}),
         c2=dict(decision=c2_label,
                 nonmetro_break_even_full={k: (v["share"] if isinstance(v, dict) else v)
                                           for k, v in c2_shares_main.items() if k in
-                                          ("below_200", "in_250_700", "above_1000_or_none")},
+                                          (K_BELOW, K_IN, K_ABOVE)},
                 by_seed=c2_by_seed, tonnes_below_700_km=round(below700, 4),
-                rule_declared="DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; "
-                              "SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED",
-                correction_21_dec_2026="Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval "
-                                       "(binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval "
-                                       "containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds "
-                                       "(declared 20261219 and the post-run 20261220); if the seeds disagree the "
-                                       "decision is BORDERLINE/UNDECIDED; no draws are added",
-                reading="the break-even median sits at the lower edge of the 250-700 km band; report C2 as "
-                        "borderline, not as supported"),
+                rule_declared=NT["c2_rule_declared"],
+                correction_21_dec_2026=NT["c2_correction"],
+                reading=NT["c2_reading"]),
         groups={g: {r: dict(status=x.status,
                             rail_cheaper_share_p5_p50_p95=[round(x.rail_cheaper_share_p5, 3),
                                                            round(x.rail_cheaper_share_p50, 3),
@@ -420,27 +431,26 @@ def main():
                             ranking=x.ranking if g != "all" else None)
                     for r in ("inner", "full")
                     for x in [groups[(groups.range == r) & (groups.group == g)].iloc[0]]}
-                for g in GROUPS + ("all",)},
+                for g in present + ("all",)},
         drivers_spearman_full=dict(
-            note="added after the run, not declared in docs/P3_DESIGN.md: Spearman rank correlation of each input with "
-                 "a measure over the full-range draws; descriptive only, no decision uses it",
+            note=NT["drivers"],
             rho=drivers),
         p2_status=dict(rule="status per group is P2's: groups whose P1 v9 V1 fails stay 'direction only'",
-                       statuses={g: S2["groups"][g]["status"] for g in GROUPS}),
+                       statuses={g: S2["groups"][g]["status"] for g in present}),
     )
-    draws.round(6).to_csv(os.path.join(OUT, "P3_draws.csv"), index=False)
-    alt.round(6).to_csv(os.path.join(OUT, "P3_c2_seed_check.csv"), index=False)
-    groups.round(6).to_csv(os.path.join(OUT, "P3_groups.csv"), index=False)
-    markets.round(6).to_csv(os.path.join(OUT, "P3_markets.csv"), index=False)
-    odr.sort_values(["to", "frm"]).round(6).to_csv(os.path.join(OUT, "P3_od_robustness.csv"), index=False)
-    json.dump(S, open(os.path.join(OUT, "P3_summary.json"), "w"), indent=1, default=float)
+    draws.round(6).to_csv(out("P3_draws.csv"), index=False)
+    alt.round(6).to_csv(out("P3_c2_seed_check.csv"), index=False)
+    groups.round(6).to_csv(out("P3_groups.csv"), index=False)
+    markets.round(6).to_csv(out("P3_markets.csv"), index=False)
+    odr.sort_values(["to", "frm"]).round(6).to_csv(out("P3_od_robustness.csv"), index=False)
+    json.dump(S, open(out("P3_summary.json"), "w"), indent=1, default=float)
 
     print(f"P3: {len(od)} ODs, {N_DRAWS} draws x 2 ranges; base reproduces P2 (max error {base_err:.2e} Rs/t)")
     print(f"C1: {c1_label}; robust-C1 share inner {robust_c1['inner']:.3f}, full {robust_c1['full']:.3f}; "
           f"inner p5-p95 {allf.c1_share_p5:.3f}-{allf.c1_share_p95:.3f}")
     for sd, v in c2_by_seed.items():
-        print(f"C2 seed {sd}: 250-700 km {v['in_250_700']['share']:.4f} (95 % MC {v['in_250_700']['ci95'][0]:.4f}-"
-              f"{v['in_250_700']['ci95'][1]:.4f}); < 200 km {v['below_200']['share']:.4f}; median "
+        print(f"C2 seed {sd}: {C2B['lo']}-{C2B['hi']} km {v[K_IN]['share']:.4f} (95 % MC {v[K_IN]['ci95'][0]:.4f}-"
+              f"{v[K_IN]['ci95'][1]:.4f}); < {C2B['below']} km {v[K_BELOW]['share']:.4f}; median "
               f"{v['median_km']:.1f} km; corrected rule {v['decision']}; point rule {v['decision_point_rule']}")
     print(f"C2: {c2_label}; tonnes below 700 km {below700:.3f}")
     print(f"C1 plain: ends {c1_plain['ends_rs_t_full_p5_p50_p95']} Rs/t (full P5/P50/P95) vs rail freight "

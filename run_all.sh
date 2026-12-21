@@ -3,6 +3,8 @@
 #   bash run_all.sh            full run  (~17 min on a 2-core cloud machine; Layers 5-6 are the slowest)
 #   bash run_all.sh quick      70 integrity checks + calibration report only (~1 min)
 #   bash run_all.sh part2      Part II (MTP-2) layers only, with their checks (~1 min)
+#   bash run_all.sh part2-case <case>   Part II on another case: the layers listed in inputs/<case>.json, written to
+#                              that file's out_dir, then the checks (P7: same code, inputs only)
 # All outputs (charts, CSVs, logs) are written to results/.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -52,6 +54,32 @@ part2() {
   fi
 }
 if [[ "${1:-}" == "part2" ]]; then part2; exit 0; fi
+
+part2_case() {
+  # Any case: PART2_CASE selects inputs/<case>.json; layers and output folder come from that file.
+  local cname="$1"
+  export PART2_CASE="$cname"
+  local outdir layers
+  outdir=$(python3 -c "import json; print(json.load(open('inputs/$cname.json'))['out_dir'])")
+  layers=$(python3 -c "import json; print(' '.join(json.load(open('inputs/$cname.json'))['layers']))")
+  mkdir -p "$outdir"
+  python3 tools/fetch_external.py
+  for l in $layers; do
+    case "$l" in
+      P0)  echo ">>> $cname P0";  python3 tools/od_table.py > "$outdir/p0.log" 2>&1 ;;
+      P1)  echo ">>> $cname P1";  python3 part2/p1_jbct_ced.py > "$outdir/p1.log" 2>&1 ;;
+      P2)  echo ">>> $cname P2";  python3 part2/p2_cement_markets.py > "$outdir/p2.log" 2>&1 ;;
+      P3)  echo ">>> $cname P3";  python3 part2/p3_uncertainty.py > "$outdir/p3.log" 2>&1 ;;
+      P4)  echo ">>> $cname P4";  python3 part2/p4_reassignment.py > "$outdir/p4.log" 2>&1 ;;
+      P4b) echo ">>> $cname P4b"; python3 part2/p4b_groups_tariff.py > "$outdir/p4b.log" 2>&1 ;;
+      P5)  echo ">>> $cname P5";  python3 part2/p5_goods_shed.py > "$outdir/p5.log" 2>&1 ;;
+      P6)  echo ">>> $cname P6";  python3 part2/p6_levers.py > "$outdir/p6.log" 2>&1 ;;
+      figures) echo "  (figures are drawn for the cement case only: bash run_all.sh part2)" ;;
+    esac
+  done
+  python3 tools/verify_part2.py | tee "$outdir/verify_part2.log"
+}
+if [[ "${1:-}" == "part2-case" ]]; then part2_case "${2:?usage: bash run_all.sh part2-case <case>}"; exit 0; fi
 
 for l in 0 1 2 3 4; do
   echo ">>> Layer $l"

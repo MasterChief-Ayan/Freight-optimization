@@ -32,22 +32,26 @@ sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
 import part2.p3_uncertainty as P3  # noqa: E402
 import part2.p4_reassignment as P4  # noqa: E402
-from part2.cost import UNLOAD_DETENTION_H  # noqa: E402
+from part2.cost import UNLOAD_DETENTION_H, CITY_SMALL_SHARE  # noqa: E402
 from tools.od_table import clean_register  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
-CR, YEARS, MONTHS = 1e7, 56 / 12, 56
-FULL_RAKE_T = 42 * 65.66                       # Part I Layer 6 BCN payload
-V_MAIN, V_HIGH = 357 * 20.0, 395 * 20.0        # Rs/t: E39 (Mint, Apr 2025), E40 (Business Standard, Feb 2023)
-R_MAIN, R_RANGE = 0.15, (0.10, 0.20)           # ASSUMED holding rate per year
-SUPPLEMENT = 0.05                              # MNRK and TPRC, 5 % of basic freight as charged (REGISTER)
-SHARED_SUPP_RANGE = 0.05
-ELASTICITY = -0.416                            # cement price elasticity of rail demand (E24, CITED)
-CONCESSION = ((50, 0.50), (75, 0.25), (90, 0.10))   # E24 short-lead concession (CITED)
-TOP_K = 5
+from part2.case import CASE, out, path, firm_of, rows as case_rows  # noqa: E402
+
+P6C = CASE["p6"]
+CR, YEARS, MONTHS = 1e7, CASE["months"] / 12, CASE["months"]
+FULL_RAKE_T = CASE["p5"]["wagons"] * CASE["p5"]["t_per_wagon"]   # cement: Part I Layer 6 BCN payload
+V_MAIN = P6C["price_per_bag"] * P6C["bags_per_t"]               # Rs/t: cement E39 (Mint, Apr 2025)
+V_HIGH = P6C["price_high_per_bag"] * P6C["bags_per_t"]          # cement E40 (Business Standard, Feb 2023)
+R_MAIN, R_RANGE = P6C["holding_rate_main"], tuple(P6C["holding_rate_range"])   # ASSUMED holding rate per year
+SUPPLEMENT = P6C["supplement"]                 # MNRK and TPRC, 5 % of basic freight as charged (REGISTER)
+SHARED_SUPP_RANGE = P6C["shared_supp_range"]
+ELASTICITY = P6C["elasticity"]                 # cement price elasticity of rail demand (E24, CITED)
+CONCESSION = tuple(tuple(x) for x in P6C["concession"])   # E24 short-lead concession (CITED)
+TOP_K = P6C["top_k"]
 # post-run labels (Ayan, 21-Dec-2026 13:41): value basis and carrying-cost source
-V_RETAIL_EX_GST = 357 / 1.28 * 20.0            # E39 retail price net of 28 % GST (E43: 28 % until the Sep-2025 cut)
-V_EX_PLANT = 4900.0 - 1409.0                   # E44: Nuvoco Q4FY25 cement realisation minus freight, Rs/t
+# cement: E39 retail price net of 28 % GST (E43: 28 % until the Sep-2025 cut)
+V_RETAIL_EX_GST = P6C["price_per_bag"] / P6C["gst_factor"] * P6C["bags_per_t"]
+V_EX_PLANT = P6C["ex_plant_realisation"] - P6C["ex_plant_freight"]   # E44: Nuvoco Q4FY25 realisation minus freight
 
 
 def inv(v, r, q, D):
@@ -114,14 +118,15 @@ def core_nonempty(players, cost):
 
 
 def main():
-    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
-    S4b = json.load(open(os.path.join(OUT, "P4B_summary.json")))
-    p2 = pd.read_csv(os.path.join(OUT, "P2_od_costs.csv"))
+    S1 = json.load(open(out("P1_summary.json")))
+    S4b = json.load(open(out("P4B_summary.json")))
+    p2 = pd.read_csv(out("P2_od_costs.csv"))
     d = clean_register()
-    c = d[(d.group == "CEMENT") & d.to.isin(p2.to.unique())].copy()
-    c["cons"] = c["CNSR CODE"]
-    gm = pd.read_csv(os.path.join(ROOT, "data", "part2", "group_ownership.csv"))
-    gnow = gm[gm.member_to >= "2026-08-31"].set_index("code").group
+    c = case_rows(d)
+    c = c[c.to.isin(p2.to.unique())].copy()
+    c["cons"] = firm_of(c)
+    gm = pd.read_csv(path(CASE["files"]["group_map"]), dtype={"code": str, "group": str})
+    gnow = gm[gm.member_to >= P6C["group_date"]].set_index("code").group
     c["grp"] = c.cons.map(gnow)
     assert c.grp.notna().all()
     cv = c[c.rate_ok]
@@ -279,11 +284,11 @@ def main():
     scen = {"T1 busy-season charge off": T.dpo_pt.values, "T3 mini / two-point supplements off": T.sup_pt.values,
             "T1 + T3": T.dpo_pt.values + T.sup_pt.values,
             "T2 short-lead concession (context)": conc * T.b_pt.values}
-    for s_ in (0.10, 0.25, 0.50):
-        scen[f"T4 bulk 0.90 Rs/t-km, {s_:.0%} converts (context)"] = s_ * np.clip(T.rs_per_t - 0.90 * T.km_median,
-                                                                                    0, None).values
+    for s_ in P6C["t4_shares"]:
+        scen[f"T4 bulk {P6C['t4_rate']:.2f} Rs/t-km, {s_:.0%} converts (context)"] = s_ * np.clip(
+            T.rs_per_t - P6C["t4_rate"] * T.km_median, 0, None).values
     W_a, tpw, fit = S1["W_a"], S1["register"]["t_per_wagon"], S1["fit"]
-    base_p = dict(d_km=P1.D_BASE, small_share=0.8, H=S1["handling_levels"]["base"],
+    base_p = dict(d_km=P1.D_BASE, small_share=CITY_SMALL_SHARE.value, H=S1["handling_levels"]["base"],
                   detention_h=UNLOAD_DETENTION_H["mid"].value, lam=1.0, k_line=S1["road_over_straight"],
                   k_rail=S1["road_over_rail"])
     be0 = P3.break_even(base_p, fit, W_a, tpw)["be_nonmetro_km"]
@@ -354,8 +359,7 @@ def main():
     print(tvr.round(3).to_string(index=False))
     # 2. Value basis: retail incl. GST (frozen main), retail ex-GST, ex-plant ex-GST; holding rate 10 / 15 / 20 %
     vr = []
-    for vname, v_ in (("ex-plant, ex-GST (E44)", V_EX_PLANT), ("retail, ex-GST (E39, E43)", V_RETAIL_EX_GST),
-                      ("retail, incl. GST (E39; frozen main)", V_MAIN)):
+    for vname, v_ in zip(P6C["value_labels"], (V_EX_PLANT, V_RETAIL_EX_GST, V_MAIN)):
         for r_ in (R_RANGE[0], R_MAIN, R_RANGE[1]):
             m_ = c5_part1(v_, r_)
             vr.append(dict(value_basis=vname, v_rs_t=v_, holding_rate=r_,
@@ -366,7 +370,7 @@ def main():
     print(vrr.round(3).to_string(index=False))
 
     S = dict(
-        layer="P6", preregistration="docs/P6_PREREGISTRATION.md (frozen b6ff523)",
+        layer="P6", preregistration=P6C["notes"]["preregistration"],
         lot_sizes_t=dict(full_rake=qF, mini_rake=qM, full_rake_nominal=FULL_RAKE_T),
         value_rs_t=dict(main=V_MAIN, high=V_HIGH), holding_rate=dict(main=R_MAIN, range=list(R_RANGE)),
         lever_a=dict(main=main_a, ranges=rng_a, revealed_small_lot_share_today={
@@ -383,25 +387,21 @@ def main():
         c5=dict(decision=c5, term_ge_5pct_half=bool(p1ok), recovery_ge_50pct=bool(p2ok),
                 coalition_beats_with_core=bool(p3ok)),
         post_run_labels=dict(
-            note="post-run labels (Ayan, 21-Dec-2026 13:41); docs/P6_PREREGISTRATION.md section 10; frozen rules "
-                 "and results unchanged",
+            note=P6C["notes"]["post_run"],
             transfers_vs_real=tvr.round(6).to_dict("records"),
             real_small_lot_inventory_cr_per_yr=dict(today_supplements=real_inv_today, supplements_off=real_inv_t3),
             value_basis_rs_t=dict(ex_plant_ex_gst=V_EX_PLANT, retail_ex_gst=V_RETAIL_EX_GST, retail_incl_gst=V_MAIN),
-            carrying_cost="10 / 15 / 20 % a year: cost of money 8.64 % (RBI WALR on fresh rupee loans, Oct 2025) to "
-                          "9.24 % (outstanding loans), E45, CITED; plus storage, insurance and losses, ASSUMED",
+            carrying_cost=P6C["notes"]["carrying_cost"],
             value_range=vrr.round(6).to_dict("records"),
-            cooperation_framing="logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. "
-                                "IR), never prices or volumes; competition-law review is a key limit (CCI cement "
-                                "cartel orders of 2012 and 2016, E41-E42)"),
+            cooperation_framing=P6C["notes"]["cooperation_framing"]),
     )
-    cell.round(6).to_csv(os.path.join(OUT, "P6_cells.csv"), index=False)
-    game.round(6).to_csv(os.path.join(OUT, "P6_game.csv"), index=False)
-    alloc.round(6).to_csv(os.path.join(OUT, "P6_allocation.csv"), index=False)
-    tar.round(6).to_csv(os.path.join(OUT, "P6_tariffs.csv"), index=False)
-    tvr.round(6).to_csv(os.path.join(OUT, "P6_transfers_vs_real.csv"), index=False)
-    vrr.round(6).to_csv(os.path.join(OUT, "P6_value_range.csv"), index=False)
-    json.dump(S, open(os.path.join(OUT, "P6_summary.json"), "w"), indent=1, default=float)
+    cell.round(6).to_csv(out("P6_cells.csv"), index=False)
+    game.round(6).to_csv(out("P6_game.csv"), index=False)
+    alloc.round(6).to_csv(out("P6_allocation.csv"), index=False)
+    tar.round(6).to_csv(out("P6_tariffs.csv"), index=False)
+    tvr.round(6).to_csv(out("P6_transfers_vs_real.csv"), index=False)
+    vrr.round(6).to_csv(out("P6_value_range.csv"), index=False)
+    json.dump(S, open(out("P6_summary.json"), "w"), indent=1, default=float)
     print("P6 done")
 
 

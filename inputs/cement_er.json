@@ -1,0 +1,932 @@
+{
+ "case": "cement_er",
+ "tag": "cement",
+ "commodity_group": "CEMENT",
+ "out_dir": "results/part2",
+ "title": "ER inward cement: 27 goods-shed markets, Jan-2022 to Aug-2026",
+ "destinations": null,
+ "firm": {
+  "columns": [
+   "CNSR CODE"
+  ],
+  "map": null,
+  "note": "firm = consignor code (P4 frozen rule)"
+ },
+ "files": {
+  "consignor_map": "data/part2/consignor_map.csv",
+  "market_type": "data/part2/market_type.csv",
+  "group_map": "data/part2/group_ownership.csv"
+ },
+ "p0": {
+  "focus": {
+   "key": "nuvoco",
+   "consignor": "NVCL",
+   "origin": "JBCT",
+   "dest": "CED"
+  }
+ },
+ "p1": {
+  "origin": "JBCT",
+  "dest": "CED",
+  "costdata": {
+   "firm": "F02",
+   "file": "results/costdata/CostData_Standardized.xlsx"
+  },
+  "rtsim_commodity": "CEMENT",
+  "d_km": [
+   10.0,
+   20.0,
+   30.0
+  ],
+  "groups": [
+   [
+    "Kolkata",
+    "metro",
+    null,
+    null
+   ],
+   [
+    "non-metro >= 300 km",
+    "non-metro",
+    300,
+    null
+   ],
+   [
+    "non-metro < 300 km",
+    "non-metro",
+    null,
+    300
+   ]
+  ],
+  "lead_bands": [
+   [
+    0,
+    100
+   ],
+   [
+    100,
+    300
+   ],
+   [
+    300,
+    500
+   ],
+   [
+    500,
+    700
+   ],
+   [
+    700,
+    5000
+   ]
+  ],
+  "v2": {
+   "bands": [
+    [
+     50,
+     250
+    ],
+    [
+     250,
+     300
+    ],
+    [
+     300,
+     500
+    ],
+    [
+     500,
+     700
+    ],
+    [
+     700,
+     1500
+    ]
+   ],
+   "road_below": 250.0,
+   "rail_above": 700.0,
+   "source": "data/part2/published_modal_evidence.csv (M1, M3)"
+  },
+  "v1_pass": 0.8,
+  "grid": [
+   50,
+   1501,
+   10.0
+  ],
+  "ratio_q": [
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "basis_main": "OSRM where measured, else straight line (base)",
+  "basis_alt": "rail km x road/rail (pair)",
+  "road_km": {
+   "rule": "osrm_line_rail",
+   "pair_file": "data/part2/road_km.csv",
+   "osrm_file": "data/part2/road_km_osrm.csv",
+   "osrm_lead": [
+    100.0,
+    500.0
+   ],
+   "osrm_source": "OSRM table, router.project-osrm.org, OpenStreetMap data (c) OpenStreetMap contributors, ODbL",
+   "pair_note": "road km OSRM (data/part2/road_km.csv)"
+  },
+  "inputs": {
+   "T1": {
+    "from_costdata": "T1",
+    "tag": "COSTDATA",
+    "source": "F02 first mile = 0; JBCT is the plant's own siding (REGISTER)"
+   },
+   "W_a_source": "Part I Layer 6 {commodity}: demurrage Rs {per_rake:,.0f} per rake / {t_per_rake:,.0f} t (loading siding; manual 350 t/h ASSUMED in Part I)",
+   "H_gs_suffix": "; wagon -> stack -> truck at the goods shed",
+   "W_b": {
+    "tag": "RULE+CITED+ASSUMED",
+    "source": "graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention {det:.2f} h (E23 midpoint) - free time 9 h (Board Corr. 47), / {tpw:.2f} t per wagon (REGISTER)"
+   },
+   "wharfage": [
+    0.0,
+    "ASSUMED",
+    "goods cleared within the 12 h removal free time (Board Corr. 47)",
+    "Rs/t"
+   ],
+   "C_city_source": "city trucks {src}: {rate:.3f} Rs/t-km x {d:.0f} km (E29: 10-30 km)"
+  },
+  "item_names": {
+   "T1": "first-mile truck",
+   "W_a": "waiting at loading siding",
+   "F": "rail freight",
+   "H_gs": "goods-shed transfer (unload, stack, reload)",
+   "W_b": "demurrage at goods shed",
+   "wharfage": "wharfage at goods shed",
+   "C_city": "city-delivery truck ({d:.0f} km)"
+  },
+  "stress": [
+   [
+    "S0",
+    "base",
+    "",
+    "-",
+    {}
+   ],
+   [
+    "S1",
+    "truck load limits enforced (no excess load)",
+    "every truck leg x 1.10",
+    "CITED+ASSUMED: MoRTH notification of 14-Apr-2026 charges no overload fee up to 10 % excess load; ASSUMED that market rates embed that 10 %",
+    {
+     "f_road": 1.1
+    }
+   ],
+   [
+    "S2",
+    "truck load limits, upper bound",
+    "every truck leg x 1.25",
+    "ASSUMED upper bound (no opened source on how often trucks run overloaded)",
+    {
+     "f_road": 1.25
+    }
+   ],
+   [
+    "S3",
+    "tolls not in the band rates",
+    "long haul x 1.069",
+    "CITED+ASSUMED: tolls are 6.9 % of road cost (E19 NCAER Fig. 4.12); ASSUMED that TERI rates exclude them",
+    {
+     "f_road": 1.069,
+     "f_city": 1.0
+    }
+   ],
+   [
+    "S4",
+    "GST not creditable, 5 % on both modes",
+    "rail freight x 1.05; truck legs x 1.05",
+    "CITED: rail freight 5 %; GTA 5 % under reverse charge (rates as amended from 22-Sep-2025)",
+    {
+     "f_road": 1.05,
+     "f_rail": 1.05
+    }
+   ],
+   [
+    "S5",
+    "GST: road under forward charge 18 %, not creditable",
+    "rail freight x 1.05; truck legs x 1.18",
+    "CITED: GTA forward-charge option 18 % with ITC from 22-Sep-2025 (12 % before)",
+    {
+     "f_road": 1.18,
+     "f_rail": 1.05
+    }
+   ],
+   [
+    "S6",
+    "rake contract / freight rebate off the RR",
+    "rail freight x {rebate_factor:.3f}",
+    "CITED+ASSUMED: LSFTO rebate 12 % of base freight (Railway Board RC 57(G) of 2025) is given on the RR, so it is already in TOTAL FRGT; LTTC closed to new contracts since 18.12.2020; upper bound if paid off-RR",
+    {
+     "f_rail": "$rebate_factor"
+    },
+    {
+     "rebate_of_basic": 0.12
+    }
+   ],
+   [
+    "S7",
+    "metro road delivered direct at night",
+    "Kolkata markets: direct instead of via depot",
+    "CITED: TP/25 allows HGV/MGV 22:00-06:00",
+    {
+     "rule": "all direct"
+    }
+   ],
+   [
+    "S8",
+    "non-metro last mile all by medium truck",
+    "city truck in non-metro markets at 3.61 Rs/t-km",
+    "CITED: E19 NCAER Fig 4.14 medium truck 3.61 (v9; was the ASSUMED fleet average 3.78)",
+    {
+     "city_rate_nonmetro": "$medium_truck_rate"
+    }
+   ],
+   [
+    "S9",
+    "transit damage of bagged cement in rail's extra handling",
+    "LIMIT",
+    "no opened source with a usable loss rate: recorded as a limit (Rs/t margin it must erase is reported)",
+    null
+   ],
+   [
+    "S10",
+    "diesel price change since TERI's Mar-2020 rates",
+    "LIMIT",
+    "no opened source for the change: recorded as a limit (fuel is 42.1 % of road cost, E19)",
+    null
+   ]
+  ],
+  "notes": {
+   "gst_basis": {
+    "rail": "TOTAL FRGT, ex-GST (REGISTER)",
+    "road": "NCAER 3.78: GST not stated; its cost breakdown (fuel 42.1 %, annual costs 40.5 %, tolls 6.9 %, driver 4.7 %, misc. 4.6 %, informal 2.4 %) has no GST line, so ex-GST; TERI Table 4 does not say, so treated as ex-GST",
+    "handling": "CWC tariff stated exclusive of tax",
+    "note": "NCAER's own rail 1.96 lists GST (4.8 %) as a component, so it is not used here"
+   },
+   "previous_version": {
+    "commit": "decad64",
+    "note": "v8: frozen v7 rerun (last mile 40 km at 11.03; TERI East 4.35 below 250 km)",
+    "rail_minus_road": -692.33,
+    "rail_minus_road_direct": -69.13,
+    "v1_base": 0.619,
+    "v1_lomo": 0.722,
+    "v2_l50_km": 260.0,
+    "verdict": "FAIL"
+   },
+   "frozen_rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80 AND V2 passes for the base setting; one run, no other setting searched, last P1 calibration round (docs/P1B_V9_PREREGISTRATION.md, commit dc68cfe)",
+   "market_types_basis": "CED and NACC checked against the TP/25 area on 19-Dec-2026 (data/part2/market_type.csv)"
+  }
+ },
+ "p2": {
+  "parity_band": 0.15,
+  "break_even_labels": {
+   "metro": "Kolkata (via depot)",
+   "non-metro": "non-metro (direct)"
+  },
+  "notes": {
+   "model": "P1 v9 base (claim ledger v9; docs/P1B_V9_PREREGISTRATION.md)",
+   "v1_v2_finding": {
+    "v1": "revealed preference on real ER flows (register): in-sample 0.845; Kolkata 0.995, non-metro >= 300 km 1.000, non-metro < 300 km 0.586",
+    "v2": "general all-India statements (road preferred below 250-300 km; CMA citing EY 2018, NITI Aayog E20), not ER-specific: the model's 50 % crossing is at 170 km",
+    "reading": "a finding, not a defect: below ~300 km in non-metro markets rail and road are near cost parity, so non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode"
+   },
+   "parity_band": "|rail - road| <= 15 % of the road cost (E13 lower bound; reading aid)",
+   "p1_note": "P1 tuning is closed (stop rule after v9). Groups whose V1 fails are directions only; the Kolkata V1 pass is close to structural (via depot, rail is cheaper beyond {be[metro]:.0f} km).",
+   "T1": "0 (ASSUMED: plant sidings)"
+  }
+ },
+ "p3": {
+  "seed": 20261219,
+  "n_draws": 2000,
+  "parity_band": 0.15,
+  "robust": 0.8,
+  "lead_grid": [
+   20,
+   1701,
+   1.0
+  ],
+  "inputs": [
+   "d_km",
+   "small_share",
+   "H",
+   "detention_h",
+   "lam",
+   "k_line",
+   "k_rail"
+  ],
+  "ranges": {
+   "d_km": [
+    10.0,
+    30.0
+   ],
+   "small_share": [
+    0.6,
+    1.0
+   ],
+   "H": "transfer_levels",
+   "detention_h": "unload_detention",
+   "lam": [
+    0.0,
+    1.0
+   ],
+   "k_line": "osrm:road_over_straight",
+   "k_rail": "osrm:road_over_rail"
+  },
+  "base_lam": 1.0,
+  "be_keys": {
+   "non-metro": "be_nonmetro_km",
+   "metro": "be_kolkata_km"
+  },
+  "c2_bands": {
+   "below": 200,
+   "lo": 250,
+   "hi": 700,
+   "above": 1000
+  },
+  "driver_groups": [
+   "non-metro >= 300 km",
+   "non-metro < 300 km"
+  ],
+  "notes": {
+   "design": "docs/P3_DESIGN.md (declared before running; claim ledger v11)",
+   "model": "P2 base = P1 v9 base (P1 tuning closed); inputs moved over declared ranges",
+   "c1_statement": "C1 dropped: with a 10-30 km last mile the two ends cost less than the rail freight for most tonnes, so rail freight, not the ends, dominates the rail door-to-door cost",
+   "c2_rule_declared": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED",
+   "c2_correction": "Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval (binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds (declared 20261219 and the post-run 20261220); if the seeds disagree the decision is BORDERLINE/UNDECIDED; no draws are added",
+   "c2_reading": "the break-even median sits at the lower edge of the 250-700 km band; report C2 as borderline, not as supported",
+   "drivers": "added after the run, not declared in docs/P3_DESIGN.md: Spearman rank correlation of each input with a measure over the full-range draws; descriptive only, no decision uses it"
+  },
+  "be_labels": {
+   "non-metro": "non-metro",
+   "metro": "Kolkata"
+  }
+ },
+ "p4": {
+  "headroom": [
+   0.0,
+   0.1,
+   0.25
+  ],
+  "arcsets": [
+   "OBS",
+   "EST-p10",
+   "EST-p50",
+   "EST-p90"
+  ],
+  "costs": [
+   "R",
+   "M-East",
+   "M-National"
+  ],
+  "notes": {
+   "preregistration": "docs/P4_PREREGISTRATION.md (draft af2a3ab, frozen 6f4d051; claim ledger v14)",
+   "post_run": "Ayan, 21-Dec-2026 07:30, after the run; the frozen objective, constraints and C3 rule are unchanged (docs/P4_PREREGISTRATION.md section 12)",
+   "mode_choice": "M: rail or road on each arc; road shifts in the non-metro < 300 km group are directions only",
+   "robust_reading": "no arc's flow can vary by more than max_range_width_t across optimal solutions (a width this small comes from the 1e-9 cost tolerance, about Rs 31 in total), so the optimum is unique in practice and every reported move appears in all optimal solutions",
+   "origin_capacity_base": "cap[f,o] = tonnes firm f actually loaded at origin o for the 27 ER cement goods-shed markets, Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for these markets: plant capacity and shipments to other regions are not in the register",
+   "dest_cap_reading": "non-binding by construction: each market's demand is fixed at today's tonnes, which never exceed peak monthly tonnes x months; a goods-shed cap can bind only if customers can be served from another goods shed (terminal choice, P5) or in a model with time periods",
+   "limits": [
+    "brand and cement grade: a firm's origins are treated as interchangeable for its markets; across firms (S) brands are pooled",
+    "dealer contracts and market shares: demand per firm and market is fixed at today's tonnes",
+    "plant capacity: unknown; caps are today's ER-bound tonnes (ASSUMED), spare capacity a range",
+    "time: one 56-month period; no monthly or seasonal capacity",
+    "rake lots and two-point rakes: not modelled (P6, C5)"
+   ],
+   "finding": "The within-firm gain is small: Rs %.1f/t, %.1f %% of the rail freight bill and %.1f %% of door-to-door cost, so firms are near-optimal in their own origin choice. Two-thirds of the system-wide saving (G/S %.2f) needs origin swaps between firms: this goes to C5.",
+   "evidence": [
+    "E31 (opened): ACC and Ambuja (then both controlled by LafargeHolcim) agreed to supply cement and clinker to each other at a discount; the 2013 merger plan expected Rs 360-420 cr/yr from supply-chain optimisation, and a broker note said realised swap synergies may be much smaller (BQ Prime, undated)",
+    "E32 (opened): Holcim's 2013 India restructuring aimed at more ACC-Ambuja coordination, including logistics (Business Standard / Reuters, 24-Jul-2013)",
+    "No source found (opened) for supply swaps or rake sharing between independent Indian cement firms; one lead (East Coast Railway CC No. 373(G) of 2024, said to list JSW Cement and NU Vista as authorised users of one rake) could not be opened (site timed out)"
+   ],
+   "implication": "the evidence documents swaps only inside one corporate group (ACC and Ambuja are two consignor codes in this register, so part of G is intra-group); a firm = corporate group sensitivity is possible for this pair now that ownership is cited"
+  }
+ },
+ "p4b": {
+  "tariff_class": "140A",
+  "fois_file": "data/part2/tariff_140A_fois.csv",
+  "extra_blocks": [
+   [
+    1401,
+    1500
+   ],
+   [
+    1501,
+    1600
+   ],
+   [
+    1601,
+    1700
+   ],
+   [
+    1701,
+    1800
+   ],
+   [
+    1801,
+    1900
+   ],
+   [
+    1901,
+    2000
+   ]
+  ],
+  "notes": {
+   "preregistration": "docs/P4B_PREREGISTRATION.md (commit 74f5c28)",
+   "class": "140A (train load); 140B wagon load (34 cement RRs)",
+   "table": "FOIS rate-detail page for class 140A, 1-1,400 km (page not reachable from this workspace; values from the search engine's copy) + register applied rates for 1,401-1,700 km",
+   "rerun": "declared before the run: the tariff-based label supersedes the fit-based P4 label"
+  }
+ },
+ "p5": {
+  "n_rakes": 200,
+  "warmup": 20,
+  "n_reps": 30,
+  "wagons": 42,
+  "t_per_wagon": 65.66,
+  "profile_note": "Part I Layer 6 bagged-cement BCN profile",
+  "free_h": 9.0,
+  "rate_grid": [
+   300,
+   351,
+   5
+  ],
+  "cal_lambda": 0.5,
+  "step": 0.05,
+  "l_max": 6,
+  "idle_range": [
+   0.0,
+   6000.0
+  ],
+  "radius_km": 30.0,
+  "radius_range_km": 50.0,
+  "admin_ablate": [
+   "M1",
+   "M2",
+   "M3",
+   "M5"
+  ],
+  "f2_pair": [
+   "DKAE",
+   "SPGJ"
+  ],
+  "notes": {
+   "preregistration": "docs/P5_PREREGISTRATION.md (frozen 1dbea9f; notes c9f2eb6)"
+  }
+ },
+ "p6": {
+  "price_per_bag": 357,
+  "price_high_per_bag": 395,
+  "bags_per_t": 20.0,
+  "gst_factor": 1.28,
+  "ex_plant_realisation": 4900.0,
+  "ex_plant_freight": 1409.0,
+  "holding_rate_main": 0.15,
+  "holding_rate_range": [
+   0.1,
+   0.2
+  ],
+  "supplement": 0.05,
+  "shared_supp_range": 0.05,
+  "elasticity": -0.416,
+  "concession": [
+   [
+    50,
+    0.5
+   ],
+   [
+    75,
+    0.25
+   ],
+   [
+    90,
+    0.1
+   ]
+  ],
+  "top_k": 5,
+  "group_date": "2026-08-31",
+  "t4_rate": 0.9,
+  "t4_shares": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "value_labels": [
+   "ex-plant, ex-GST (E44)",
+   "retail, ex-GST (E39, E43)",
+   "retail, incl. GST (E39; frozen main)"
+  ],
+  "notes": {
+   "preregistration": "docs/P6_PREREGISTRATION.md (frozen b6ff523)",
+   "post_run": "post-run labels (Ayan, 21-Dec-2026 13:41); docs/P6_PREREGISTRATION.md section 10; frozen rules and results unchanged",
+   "carrying_cost": "10 / 15 / 20 % a year: cost of money 8.64 % (RBI WALR on fresh rupee loans, Oct 2025) to 9.24 % (outstanding loans), E45, CITED; plus storage, insurance and losses, ASSUMED",
+   "cooperation_framing": "logistics-only origin swaps or rake sharing arranged through a neutral party (e.g. IR), never prices or volumes; competition-law review is a key limit (CCI cement cartel orders of 2012 and 2016, E41-E42)"
+  },
+  "check_player": "UTCL"
+ },
+ "layers": [
+  "P0",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P4b",
+  "P5",
+  "P6",
+  "figures"
+ ],
+ "road": {
+  "schedules": {
+   "East (TERI 2020; NCAER below 200 km)": [
+    [
+     0,
+     50,
+     7.14,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips up to 50 km",
+     "Rs/t-km"
+    ],
+    [
+     50,
+     100,
+     6.77,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips 51-100 km",
+     "Rs/t-km"
+    ],
+    [
+     100,
+     200,
+     4.51,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips 101-200 km",
+     "Rs/t-km"
+    ],
+    [
+     200,
+     250,
+     4.35,
+     "CITED+ASSUMED",
+     "E24 TERI Vol III Table 4 gives no band below 250 km; the East 250-750 km rate is extended to 200 km (NCAER national classes below 200 km)",
+     "Rs/t-km"
+    ],
+    [
+     250,
+     750,
+     4.35,
+     "CITED",
+     "E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020)",
+     "Rs/t-km"
+    ],
+    [
+     750,
+     null,
+     2.62,
+     "CITED",
+     "E24 TERI Vol III Table 4: East, >750 km (Mar 2020)",
+     "Rs/t-km"
+    ]
+   ],
+   "National (NCAER 2025)": [
+    [
+     0,
+     50,
+     7.14,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips up to 50 km",
+     "Rs/t-km"
+    ],
+    [
+     50,
+     100,
+     6.77,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips 51-100 km",
+     "Rs/t-km"
+    ],
+    [
+     100,
+     200,
+     4.51,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips 101-200 km",
+     "Rs/t-km"
+    ],
+    [
+     200,
+     500,
+     3.31,
+     "CITED",
+     "E19 NCAER Fig 4.13 p.61: trips 201-500 km",
+     "Rs/t-km"
+    ],
+    [
+     500,
+     1000,
+     2.95,
+     "CITED",
+     "E19 NCAER Table 4.3 p.61: distance group 500-1,000 km",
+     "Rs/t-km"
+    ],
+    [
+     1000,
+     1500,
+     3.06,
+     "CITED",
+     "E19 NCAER Table 4.3: 1,000-1,500 km",
+     "Rs/t-km"
+    ],
+    [
+     1500,
+     null,
+     3.04,
+     "CITED",
+     "E19 NCAER Table 4.3: 1,500-2,500 km",
+     "Rs/t-km"
+    ]
+   ]
+  },
+  "schedule_base": "East (TERI 2020; NCAER below 200 km)",
+  "schedule_east": "East (TERI 2020; NCAER below 200 km)",
+  "schedule_national": "National (NCAER 2025)",
+  "truck_classes": {
+   "fleet average": [
+    1.0,
+    "CITED",
+    "band rates are fleet averages",
+    "x"
+   ],
+   "55-t trailer": [
+    0.3994708994708995,
+    "CITED+ASSUMED",
+    "E19 NCAER s.4.6.6: 55-ton 1.51 / average 3.78; the ratio is ASSUMED to hold in every band",
+    "x"
+   ],
+   "6-t light truck": [
+    2.917989417989418,
+    "CITED+ASSUMED",
+    "E19 NCAER s.4.6.6: 6-ton 11.03 / average 3.78; the ratio is ASSUMED to hold in every band",
+    "x"
+   ]
+  },
+  "class_base": "fleet average",
+  "city": {
+   "small": [
+    11.03,
+    "CITED",
+    "E19 NCAER Fig 4.14 p.63: light commercial vehicle (s.4.6.6: 6-ton) 11.03",
+    "Rs/t-km"
+   ],
+   "medium": [
+    3.61,
+    "CITED",
+    "E19 NCAER Fig 4.14 p.63: medium truck 3.61",
+    "Rs/t-km"
+   ],
+   "small_share": [
+    0.8,
+    "ASSUMED",
+    "E29 (Ranit, 19-Dec-2026): delivery usually to a dealer by small truck; direct to large sites by medium truck only for unusually large orders; tonne share of small trucks ASSUMED 0.8",
+    "share"
+   ],
+   "rate_tag": "CITED+ASSUMED",
+   "rate_source": "mix {share:.0%} small ({small}) + {rest:.0%} medium ({medium}), E19 Fig 4.14 and E29"
+  },
+  "d0_km": 20.0,
+  "road_end": null
+ },
+ "rail": {
+  "transfer": {
+   "kind": "cwc_file",
+   "file": "data/part2/cwc_rwc_handling.csv",
+   "source": "CWC RWC handling tariff (cewacor.nic.in/docs/rwc_Handling_Tariff.pdf), cement in jute/HDPE bags",
+   "region": "East",
+   "base_rwc": "Dankuni",
+   "labels": {
+    "low": "East minimum (Pahleja)",
+    "base": "Dankuni, West Bengal (91 + 91)",
+    "high": "East maximum (Hatia)"
+   }
+  },
+  "unload_free_h": [
+   9.0,
+   "RULE",
+   "Railway Board Corrigendum No. 47 to Rates Master Circular/Demurrage-Wharfage-Waiver/2016/0, 24.01.2024: free time for unloading a BCN rake 9 h",
+   "h"
+  ],
+  "removal_free_h": [
+   12.0,
+   "RULE",
+   "same Corrigendum No. 47: free time for removal, Group-I goods shed, 12 h",
+   "h"
+  ],
+  "unload_detention_h": {
+   "low": [
+    14.566666666666666,
+    "CITED",
+    "E23 TERI Vol I (2023): unloading detention, low end 14:34 h",
+    "h"
+   ],
+   "mid": [
+    16.616666666666664,
+    "ASSUMED",
+    "midpoint of the E23 range",
+    "h"
+   ],
+   "high": [
+    18.666666666666668,
+    "CITED",
+    "E23 TERI Vol I (2023): unloading detention, high end 18:40 h",
+    "h"
+   ]
+  }
+ },
+ "months": 56,
+ "days": 1704,
+ "facts": {
+  "register": {
+   "rrs": 220395,
+   "tonnes_mt": 508.55,
+   "tol": 0.05,
+   "od_origin_dest": [
+    6454,
+    1192,
+    231
+   ],
+   "pairs_50_80_90": [
+    67,
+    420,
+    971
+   ],
+   "top10_50_100": [
+    22.6,
+    45.1,
+    57.0
+   ],
+   "rr_median_27nov": {
+    "COAL": 3.38,
+    "IRON ORE": 2.38,
+    "CEMENT": 1.82,
+    "FOODGRAINS": 1.47
+   },
+   "nominal_rrs": 15
+  },
+  "d1_pair": {
+   "frm": "JCWS",
+   "to": "CED",
+   "d1": 1401.3,
+   "all_rr": 1397.4,
+   "excluded": 1
+  },
+  "case": {
+   "tonnes_mt": 26.9,
+   "destinations": 27,
+   "multi_origin": 24,
+   "goods_shed_min": 0.99,
+   "lead_median": 283,
+   "below_300": 0.542,
+   "below_700": 0.787,
+   "destinations_located": 27,
+   "origin_located_min": 0.8,
+   "grade_ab_min": 0.9
+  },
+  "focus": {
+   "rrs": 5853,
+   "tonnes_mt": 12.79,
+   "od_pairs": 73,
+   "types": {
+    "CEMENT|GOODS SHED": 58,
+    "CLINKER|PRIVATE SIDING": 15
+   },
+   "pair": {
+    "rrs": 1605,
+    "tonnes_mt": 2.06,
+    "km": 274,
+    "rs_per_t": 498.7,
+    "siding_type_raw": "GOODS SHED"
+   },
+   "top_pair": "PCPN->PMLR"
+  },
+  "transfer": {
+   "rwcs": 16,
+   "base": 182
+  },
+  "band_rates": {
+   "East (TERI 2020; NCAER below 200 km)": [
+    7.14,
+    6.77,
+    4.51,
+    4.35,
+    4.35,
+    2.62
+   ],
+   "National (NCAER 2025)": [
+    7.14,
+    6.77,
+    4.51,
+    3.31,
+    2.95,
+    3.06,
+    3.04
+   ]
+  },
+  "city_mix": 9.546,
+  "market_types": {
+   "metro": [
+    "CED",
+    "NACC"
+   ],
+   "pair": "metro",
+   "basis_word": "TP/25"
+  },
+  "pair_F": 498.65,
+  "fit": {
+   "r2_min": 0.95,
+   "pair_err": 0.05
+  },
+  "p2": {
+   "ods": 427,
+   "markets": 27,
+   "ends": 421.25,
+   "status": {
+    "non-metro < 300 km": "direction only"
+   }
+  },
+  "p4": {
+   "obs_within": 505,
+   "obs_system": 427,
+   "est_within": 309,
+   "est_system": 592,
+   "firms": 24,
+   "origins": 66,
+   "cells": 195,
+   "unique_optimum": true
+  },
+  "p4b": {
+   "codes": 24,
+   "merged": [
+    "ACC",
+    "AMBC",
+    "ACCS",
+    "NVCL",
+    "EMAC",
+    "DALM",
+    "DCNL"
+   ],
+   "distance_only": true,
+   "fois_slabs": 31
+  },
+  "p5": {
+   "calibration_in_band": true
+  }
+ },
+ "check_names": {
+  "p0.register": "register totals: 220,395 RRs and 508.5 Mt",
+  "p0.od_pairs": "6,454 OD pairs, 1,192 origins, 231 destinations",
+  "p0.concentration": "concentration = 27-Nov: 67 / 420 / 971 pairs carry 50 / 80 / 90 %",
+  "p0.top_pairs": "top 10 / 50 / 100 pairs = 22.6 / 45.1 / 57.0 % of tonnes (27-Nov)",
+  "p0.rr_median": "reproduction: RR-median Rs/t-km = 27-Nov (coal 3.38, iron ore 2.38, cement 1.82, foodgrains 1.47)",
+  "p0.d1_pair": "D1 exact: JCWS -> CED Rs/t = 1,401.3 (one nominal RR out); all RRs would give 1,397.4",
+  "p0.case_totals": "cement: 26.9 Mt to 27 destinations, 24 fed by >=2 origins (>=5 % share)",
+  "p0.terminal_type": "cement goes to goods sheds: >=99 % by back-filled AND by raw siding-type field",
+  "p0.lead": "cement lead: tonne-weighted median 283 km; 54.2 % < 300 km; 78.7 % < 700 km",
+  "p0.focus": "Nuvoco: 5,853 RRs, 12.79 Mt, 73 ODs = 58 cement goods-shed + 15 clinker siding",
+  "p0.pair": "P1 pair JBCT -> CED: 1,605 RRs, 2.06 Mt, 274 km, Rs 498.7/t (D1), goods shed",
+  "p0.top_pair": "top Nuvoco pair by tonnes is PCPN -> PMLR (clinker), not JBCT -> CED",
+  "p0.located": "cement cluster located: all 27 destinations; >=80 % of origin tonnes",
+  "p0.graded": "every cement consignor code is graded; >= 90 % of cement tonnes graded A/B",
+  "p1.transfer": "goods-shed transfer from the CWC tariff: transfer = wagon-to-stack + stack-to-truck for all 16 RWCs; base = Dankuni 91 + 91, low/high = East min/max",
+  "p1.bands": "long-haul band rates as cited (v9: NCAER Fig 4.13 classes 7.14 / 6.77 / 4.51 below 200 km in both schedules; East 4.35 / 4.35 / 2.62 above; National 3.31 / 2.95 / 3.06 / 3.04 above) and the bands cover 0 km to infinity without gaps",
+  "p1.legs": "each leg from its own source in every scenario row: city truck = (0.8 x 11.03 + 0.2 x 3.61) x d, last mile 10 / 20 / 30 km, long haul = class factor x band rate x km, road via depot = long haul + transfer + city truck, direct = long haul",
+  "p1.market_types": "market types: all 27 cement markets classified; metro = the Kolkata Police markets (TP/25), CED among them",
+  "p1.freight": "rail freight = register (D1, Rs 498.65/t, ex-GST) and its charge heads add up to it",
+  "p1.waits": "W_a = Part I Layer 6 bagged-cement demurrage per tonne; W_b by hand = rtsim graded demurrage per tonne",
+  "p1.hand": "hand check of the base case: rail = W_a + 498.65 + 182 + W_b + 9.546 x 20; road via depot = 4.35 x 284.9 + 182 + 9.546 x 20; direct = 4.35 x 284.9",
+  "p1.fit": "cement freight fit F = a + b x km: R2 >= 0.95 and predicts the pair within 5 % of the register",
+  "p1.v1_od": "V1 recomputed OD by OD (base: East rates with NCAER classes below 200 km, fleet average, Dankuni transfer, truck mix x 20 km, market rule, OSRM road km where measured)",
+  "p1.groups": "v9 groups: Kolkata / non-metro >= 300 km / non-metro < 300 km partition the 427 ODs and all tonnes; in-sample group V1 recomputed from the OD file; group out-of-sample V1 adds up to the LOMO value",
+  "p2.cover": "P2 covers the 427 rate-valid cement ODs, 27 markets and all their tonnes; market-group rows add up",
+  "p2.costs": "P2 costs recomputed per OD: rail = W_a + F + 182 + W_b + 9.546 x 20; road = long haul (direct) or long haul + 182 + city leg (Kolkata, via depot); ends = W_a + 182 + W_b + city leg",
+  "p2.status": "reporting rule: groups as defined in ledger v9; status = finding where the group's P1 V1 passes, 'direction only' where it fails (non-metro < 300 km); market rows carry their group's status",
+  "p3.design": "P3 design as declared (docs/P3_DESIGN.md): 2 ranges x 2,000 draws; each input inside its range (full = CWC East, E23, OSRM p10-p90 ...; inner = middle half); draws regenerated from the declared seeds; Latin hypercube: one draw per 1/2,000 stratum of every input",
+  "p4.arcs": "P4 arcs and runs as pre-registered: within-firm 505 OBS + 309 EST, system 427 + 592; 72 LPs; k_r recomputed from the P0 cement ODs; 24 firms, 66 origins, 195 cells",
+  "p4b.map": "P4b group map covers all 24 cement consignor codes; only ACC/AMBC/ACCS, NVCL/EMAC and DALM/DCNL are merged, each with a recorded source",
+  "p4b.dates": "date-aware rule: a synthetic code that changes group mid-window gives two periods; in this window no merged code changes group between its first and last RR, so one period",
+  "p4b.tariff": "tariff: the class-140A rate applied in the register depends on distance only (2022-26); the 31 FOIS slabs (1-1,400 km) equal the applied rates; V-T1, weight and surcharge ratios and both MAPEs recomputed; reliability label follows the rule",
+  "p5.calibration": "calibration: the unloading rate in 300-350 t/h closest to E23's 16:37 h midpoint is the one used; its detention lies in E23's 14:34-18:40 h band (calibration, not validation)",
+  "p4.ranges": "addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs < Rs 100 (tolerance): the optimum is unique in practice"
+ },
+ "check_titles": {
+  "P1": "Part II - P1 door-to-door cost JBCT -> CED, validation V1/V2, LOMO, stress (part2/p1_jbct_ced.py)",
+  "P2": "Part II - P2 door-to-door cost over the 27 cement markets, three groups (part2/p2_cement_markets.py)",
+  "P3": "Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.py)",
+  "P4b": "Part II - P4b corporate groups and the class 140A tariff (part2/p4b_groups_tariff.py)",
+  "P5": "Part II - P5 goods-shed congestion and shed switching, claim C4 (part2/p5_goods_shed.py)"
+ }
+}

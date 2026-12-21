@@ -45,12 +45,13 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
+from part2.case import CASE, TAG, path, out  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
-DATA = os.path.join(ROOT, "data", "part2")
+P2C = CASE["p2"]
 FINDING, DIRECTION = "finding", "direction only"
-PARITY_BAND = 0.15   # |rail - road| <= 15 % of road cost: "near parity" (CITED E13: rail needed a 15-30 % discount at
-                     # road-equal quality, Delhi-Bombay 1998; dated and not ER cement, so a reading aid, not a rule)
+PARITY_BAND = P2C["parity_band"]   # |rail - road| <= band x road cost: "near parity" (cement: CITED E13, 15 %: rail
+                     # needed a 15-30 % discount at road-equal quality, Delhi-Bombay 1998; a reading aid, not a rule)
+MTYPES = list(dict.fromkeys(g[1] for g in P1.GROUP_RULES))     # market types of the reporting groups, in order
 
 
 def wavg(x, w):
@@ -58,13 +59,13 @@ def wavg(x, w):
 
 
 def main():
-    S1 = json.load(open(os.path.join(OUT, "P1_summary.json")))
+    S1 = json.load(open(out("P1_summary.json")))
     g9 = S1["frozen_rule_v9"]["groups"]
-    od = pd.read_csv(os.path.join(OUT, "P1_v1_road_km.csv"))
-    p0 = pd.read_csv(os.path.join(OUT, "P0_cement_ods.csv"))[["frm", "to", "consignor", "firm", "rrs"]]
+    od = pd.read_csv(out("P1_v1_road_km.csv"))
+    p0 = pd.read_csv(out("P0_{tag}_ods.csv"))[["frm", "to", "consignor", "firm", "rrs"]]
     od = od.merge(p0, on=["frm", "to"], how="left", validate="one_to_one")
-    mt = pd.read_csv(os.path.join(DATA, "market_type.csv"))
-    be = pd.read_csv(os.path.join(OUT, "P1_breakeven.csv"))
+    mt = pd.read_csv(path(CASE["files"]["market_type"]))
+    be = pd.read_csv(out("P1_breakeven.csv"))
 
     W_a, W_b = S1["W_a"], S1["W_b_levels"]["mid"]
     H = S1["handling_levels"]["base"]
@@ -80,22 +81,24 @@ def main():
     od["road_alternative"] = np.where(od.market_type == "metro", "via depot", "direct")
     od["rail_cheaper_p2"] = rail < road
     od["near_parity"] = np.abs(rail - road) <= PARITY_BAND * road
-    od["group"] = np.where(od.market_type == "metro", P1.GROUPS[0],
-                           np.where(od.km_median >= 300, P1.GROUPS[1], P1.GROUPS[2]))
+    od["group"] = P1.assign_groups(od.market_type, od.km_median)
     od["status"] = [FINDING if g9[g]["passes_v1"] else DIRECTION for g in od.group]
     od = od.merge(mt[["code", "name"]].rename(columns={"code": "to", "name": "market"}), on="to", how="left")
     T = od.tonnes.sum()
 
     # ---------------------------------------------------------------- groups
     stable = {}
-    for typ in ("metro", "non-metro"):
+    for typ in MTYPES:
         r = be[(be.schedule == P1.SCHEDULE_BASE) & (be.truck == P1.CLASS_BASE) & (be.d_km == P1.D_BASE)
                & (be.market_type == typ)].iloc[0]
         rc = [float(t.split(" ")[0]) for t in str(r.crossings_km).split(";") if "rail cheaper beyond" in t]
         stable[typ] = rc[-1] if rc else None                    # last crossing: rail stays cheaper beyond it
     grows = []
+    gtype = {g[0]: g[1] for g in P1.GROUP_RULES}
     for gname in P1.GROUPS + ("all",):
         g = od if gname == "all" else od[od.group == gname]
+        if not len(g):                                          # a group with no OD in this case
+            continue
         w = g.tonnes
         grows.append(dict(
             group=gname, ods=len(g), markets=g.to.nunique(), tonnes_mt=w.sum() / 1e6, tonnes_share=w.sum() / T,
@@ -109,8 +112,7 @@ def main():
             rail_minus_road_tw=wavg(g.rail_minus_road, w),
             rail_minus_road_p25=float(np.percentile(g.rail_minus_road, 25)),
             rail_minus_road_p75=float(np.percentile(g.rail_minus_road, 75)),
-            break_even_lead_km=(stable["metro"] if gname == P1.GROUPS[0] else
-                                stable["non-metro"] if gname != "all" else None)))
+            break_even_lead_km=stable[gtype[gname]] if gname != "all" else None))
     groups = pd.DataFrame(grows)
 
     # ---------------------------------------------------------------- markets, one row per market and group
@@ -133,22 +135,17 @@ def main():
     markets["group"] = markets.group.astype(str)
 
     # ---------------------------------------------------------------- summary
+    NT = P2C["notes"]
     S = dict(
-        layer="P2", model="P1 v9 base (claim ledger v9; docs/P1B_V9_PREREGISTRATION.md)",
+        layer="P2", model=NT["model"],
         p1_verdict=S1["frozen_rule_v9"]["verdict"],
         v1_v2_finding=dict(
-            v1="revealed preference on real ER flows (register): in-sample 0.845; Kolkata 0.995, non-metro >= 300 km "
-               "1.000, non-metro < 300 km 0.586",
-            v2="general all-India statements (road preferred below 250-300 km; CMA citing EY 2018, NITI Aayog E20), not "
-               "ER-specific: the model's 50 % crossing is at 170 km",
-            reading="a finding, not a defect: below ~300 km in non-metro markets rail and road are near cost parity, "
-                    "so non-cost factors (sidings, dealer networks, rake contracts; H8) likely decide the mode",
+            **(NT["v1_v2_finding"] or {}),
             near_parity_share={r.group: round(r.near_parity_share, 3) for r in groups.itertuples()},
-            parity_band="|rail - road| <= 15 % of the road cost (E13 lower bound; reading aid)"),
-        p1_note="P1 tuning is closed (stop rule after v9). Groups whose V1 fails are directions only; the Kolkata V1 "
-                f"pass is close to structural (via depot, rail is cheaper beyond {stable['metro']:.0f} km).",
+            parity_band=NT["parity_band"]),
+        p1_note=NT["p1_note"].format(be=stable),
         setting=dict(d_km=S1["base"]["d_km"], city_rate=S1["base"]["city_rate"], transfer=H, W_a=round(W_a, 3),
-                     W_b=round(W_b, 3), schedule=P1.SCHEDULE_BASE, truck=P1.CLASS_BASE, T1="0 (ASSUMED: plant sidings)"),
+                     W_b=round(W_b, 3), schedule=P1.SCHEDULE_BASE, truck=P1.CLASS_BASE, T1=NT["T1"]),
         population=dict(ods=len(od), markets=od.to.nunique(), tonnes_mt=round(T / 1e6, 3),
                         period="register Jan 2022 - Aug 2026"),
         ends_rs_t=round(float(od.ends.iloc[0]), 2),
@@ -157,28 +154,28 @@ def main():
                 threshold_lead_km=round(float((od.ends.iloc[0] - S1["fit"]["a"]) / S1["fit"]["b"]), 0),
                 note="ends are the same for every OD in the base setting, so C1 holds where F <= ends, i.e. below the "
                      "lead given by the register freight fit"),
-        c2=dict(break_even_lead_km={"Kolkata (via depot)": stable["metro"], "non-metro (direct)": stable["non-metro"]},
+        c2=dict(break_even_lead_km={P2C["break_even_labels"][t]: stable[t] for t in MTYPES},
                 rail_cheaper_share={r.group: round(r.rail_cheaper_share, 3) for r in groups.itertuples()}),
         groups={r.group: dict(status=r.status, ods=r.ods, markets=r.markets, tonnes_mt=round(r.tonnes_mt, 3),
                               rail_minus_road_tw=round(r.rail_minus_road_tw, 1),
                               ends_over_line_haul_tw=round(r.ends_over_line_haul_tw, 3))
                 for r in groups.itertuples()},
-        freight_outliers=dict(rule="register freight > 3 x the cement freight fit at the OD's lead (kept as charged, D1)",
+        freight_outliers=dict(rule=f"register freight > 3 x the {TAG} freight fit at the OD's lead (kept as charged, D1)",
                               ods=od[od.rs_per_t > 3 * (S1["fit"]["a"] + S1["fit"]["b"] * od.km_median)][
                                   ["frm", "to", "km_median", "rrs", "tonnes", "rs_per_t"]].round(1).values.tolist()),
         market_group_rows={k: int(v) for k, v in markets.group.value_counts().items()},
         top5_rail_advantage_by_group={gn: markets[markets.group == gn].head(5)[["to", "rail_minus_road_tw",
                                                                                  "tonnes_mt"]].round(2).values.tolist()
-                                      for gn in P1.GROUPS},
+                                      for gn in P1.GROUPS if gn in set(markets.group)},
     )
     cols = ["frm", "to", "market", "consignor", "firm", "group", "status", "market_type", "road_alternative",
             "km_median", "road_km", "road_basis", "rrs", "tonnes", "rs_per_t", "W_a", "transfer", "W_b", "city_leg",
             "ends", "ends_over_line_haul", "c1_ends_ge_line_haul", "C_rail", "C_road", "rail_minus_road",
             "rail_cheaper_p2", "near_parity"]
-    od[cols].sort_values(["to", "frm"]).round(6).to_csv(os.path.join(OUT, "P2_od_costs.csv"), index=False)
-    markets.round(6).to_csv(os.path.join(OUT, "P2_markets.csv"), index=False)
-    groups.round(6).to_csv(os.path.join(OUT, "P2_groups.csv"), index=False)
-    json.dump(S, open(os.path.join(OUT, "P2_summary.json"), "w"), indent=1, default=float)
+    od[cols].sort_values(["to", "frm"]).round(6).to_csv(out("P2_od_costs.csv"), index=False)
+    markets.round(6).to_csv(out("P2_markets.csv"), index=False)
+    groups.round(6).to_csv(out("P2_groups.csv"), index=False)
+    json.dump(S, open(out("P2_summary.json"), "w"), indent=1, default=float)
 
     print(f"P2: {len(od)} ODs, {od.to.nunique()} markets, {T / 1e6:.2f} Mt; ends {S['ends_rs_t']} Rs/t")
     print(groups.round(3).to_string(index=False))

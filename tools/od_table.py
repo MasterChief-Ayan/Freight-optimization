@@ -49,7 +49,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from tools.rr_register import load_register  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "part2")
+from part2.case import CASE, TAG, OUT, path, out, rows  # noqa: E402
+
 EXT = os.path.join(ROOT, "data", "external")
 P2DATA = os.path.join(ROOT, "data", "part2")
 CACHE = os.path.join(ROOT, "data", "processed", "part2_station_master.csv")
@@ -261,7 +262,8 @@ def geography(od, sm):
 
 # --------------------------------------------------------------------------- cement
 def cement_tables(d, od, cmap):
-    c = d[d.group == "CEMENT"]
+    """OD table and destination table of the case (inputs/<case>.json: commodity group and destinations)."""
+    c = rows(d)
     cod = od_table(c)
     cod = cod.merge(od[["frm", "to", "gc_km", "circuity", "o_grade", "d_grade", "geo_violation"]], on=["frm", "to"])
     cod["firm"] = cod.consignor.map(cmap.firm)
@@ -302,7 +304,7 @@ def main():
     dm = load_datameet(os.path.join(EXT, "datameet_railways", "stations.json"))
     pins, districts = load_pins(os.path.join(EXT, "pincodes_india", "pincode.csv"))
     supp = pd.read_csv(os.path.join(P2DATA, "station_supplement.csv"), dtype=str).set_index("code")
-    cmap = pd.read_csv(os.path.join(P2DATA, "consignor_map.csv"), dtype=str).set_index("code")
+    cmap = pd.read_csv(path(CASE["files"]["consignor_map"]), dtype=str).set_index("code")
 
     codes = sorted(set(od.frm) | set(od.to))
     sm = station_master(codes, dm, supp, pins, districts)
@@ -314,14 +316,15 @@ def main():
     t_to = d.groupby("to").tonnes.sum()
     located = sm.grade.isin(["A", "B", "C"])
     loc_codes = set(sm.index[located])
-    c = d[d.group == "CEMENT"]
+    c = rows(d)
     corig = c.groupby("frm").tonnes.sum()
     rate = d[d.rate_ok].groupby("group").rs_tkm.median()          # 27-Nov reproduction check only
     rg = rate_sums(d, "group")
     rate_w = rg.f_ok / rg.tkm_ok
-    nv = od_table(d[d["CNSR CODE"] == "NVCL"])          # every pair Nuvoco ships on (its RRs only)
+    FO = CASE["p0"]["focus"]                            # focus firm and pair (cement: Nuvoco, JBCT -> CED)
+    nv = od_table(d[d["CNSR CODE"] == FO["consignor"]])  # every pair the focus firm ships on (its RRs only)
     nv_types = nv.groupby(["group", "siding_type_filled"]).agg(n=("tonnes", "size"), t=("tonnes", "sum"))
-    jc = od[(od.frm == "JBCT") & (od.to == "CED")].iloc[0]
+    jc = od[(od.frm == FO["origin"]) & (od.to == FO["dest"])].iloc[0]
     craw = c.dropna(subset=["SIDING TYPE"])
     geo = od[od.gc_km.notna()]
     S = {
@@ -350,7 +353,7 @@ def main():
                       "violation_tonne_share": round(float(geo[geo.geo_violation].tonnes.sum() / geo.tonnes.sum()), 4),
                       "circuity_median": round(float(geo.circuity.median()), 2),
                       "circuity_p05_p95": [round(float(geo.circuity.quantile(q)), 2) for q in (0.05, 0.95)]},
-        "cement": {"tonnes_mt": round(c.tonnes.sum() / 1e6, 1),
+        TAG: {"tonnes_mt": round(c.tonnes.sum() / 1e6, 1),
                    "goods_shed_share_filled": round(float(c[c.siding_type_filled == "GOODS SHED"].tonnes.sum() / c.tonnes.sum()), 3),
                    "goods_shed_share_raw": round(float(craw[craw["SIDING TYPE"] == "GOODS SHED"].tonnes.sum() / craw.tonnes.sum()), 3),
                    "raw_field_rr_share": round(len(craw) / len(c), 3),
@@ -365,11 +368,12 @@ def main():
                    "consignors": int(c["CNSR CODE"].nunique()),
                    "consignors_graded": int(c["CNSR CODE"].drop_duplicates().isin(cmap.index).sum()),
                    "consignor_tonnes_grade_A_or_B": round(float(c[c["CNSR CODE"].map(cmap.grade).isin(["A", "B"])].tonnes.sum() / c.tonnes.sum()), 3)},
-        "nuvoco": {"rrs": int((d["CNSR CODE"] == "NVCL").sum()), "tonnes_mt": round(d[d["CNSR CODE"] == "NVCL"].tonnes.sum() / 1e6, 2),
+        FO["key"]: {"rrs": int((d["CNSR CODE"] == FO["consignor"]).sum()),
+                    "tonnes_mt": round(d[d["CNSR CODE"] == FO["consignor"]].tonnes.sum() / 1e6, 2),
                    "od_pairs": int(len(nv)),
                    "od_types": {f"{g}|{s}": [int(r.n), round(r.t / 1e6, 2)] for (g, s), r in nv_types.iterrows()},
                    "top_pair_by_tonnes": f"{nv.iloc[0].frm}->{nv.iloc[0].to}",
-                   "JBCT_CED": {"rrs": int(jc.rrs), "tonnes_mt": round(jc.tonnes / 1e6, 2), "km": float(jc.km_median),
+                   f"{FO['origin']}_{FO['dest']}": {"rrs": int(jc.rrs), "tonnes_mt": round(jc.tonnes / 1e6, 2), "km": float(jc.km_median),
                                 "rs_per_t": round(float(jc.rs_per_t), 1), "wagons_median": float(jc.wagons_median),
                                 "siding_type_raw": jc.siding_type_raw, "gc_km": None if pd.isna(jc.gc_km) else round(float(jc.gc_km), 1),
                                 "grades": f"{jc.o_grade}/{jc.d_grade}"}},
@@ -384,9 +388,9 @@ def main():
     cod_keep = ["frm", "to", "rrs", "tonnes", "rs_per_t", "rs_per_tkm", "km_median", "wagons_median", "consignor",
                 "consignor_share", "firm", "firm_grade", "siding_type_raw", "o_grade", "d_grade", "gc_km", "circuity",
                 "geo_violation", "first_year", "last_year"]
-    cod[cod_keep].to_csv(os.path.join(OUT, "P0_cement_ods.csv"), index=False, float_format="%.4f")
+    cod[cod_keep].to_csv(out("P0_{tag}_ods.csv"), index=False, float_format="%.4f")
     cm["d_grade"] = cm.to.map(sm.grade)
-    cm.to_csv(os.path.join(OUT, "P0_cement_markets.csv"), index=False, float_format="%.4f")
+    cm.to_csv(out("P0_{tag}_markets.csv"), index=False, float_format="%.4f")
     sm[["name", "grade", "basis"]].to_csv(os.path.join(OUT, "P0_station_grades.csv"))
     od[["rank", "tonnes", "cum_share"]].to_csv(os.path.join(OUT, "P0_concentration.csv"), index=False, float_format="%.6f")
     with open(os.path.join(OUT, "P0_summary.json"), "w") as f:
@@ -404,8 +408,8 @@ def main():
     print(f"stations {st['codes']}: grades {st['by_grade']}; suspect {st['suspect_X']}; "
           f"tonnes located: origins {st['origin_tonne_share_located']}, destinations {st['dest_tonne_share_located']}")
     print(f"geo check: {S['geo_check']}")
-    print(f"cement: {S['cement']}")
-    print(f"nuvoco: {S['nuvoco']}")
+    print(f"{TAG}: {S[TAG]}")
+    print(f"{FO['key']}: {S[FO['key']]}")
 
 
 if __name__ == "__main__":
