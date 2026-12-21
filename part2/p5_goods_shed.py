@@ -257,9 +257,9 @@ def agg_ranges(lp, z, keys, rel_eps=1e-9):
         idx = [i for i, kk in enumerate(key) if kk == k]
         g = np.zeros(nvar)
         g[idx] = 1.0
-        lo = linprog(g, A_ub=A_ub, b_ub=b_ub, A_eq=lp["A_eq"], b_eq=lp["b_eq"], bounds=lp["bounds"], method="highs")
-        hi = linprog(-g, A_ub=A_ub, b_ub=b_ub, A_eq=lp["A_eq"], b_eq=lp["b_eq"], bounds=lp["bounds"], method="highs")
-        out.append(dict(firm=k[0], m=k[1], s=k[2], lo=lo.fun, hi=-hi.fun))
+        lo = P4.range_lp(g, A_ub, b_ub, lp["A_eq"], lp["b_eq"], lp["bounds"], z, rel_eps)      # DV-P7-1
+        hi = -P4.range_lp(-g, A_ub, b_ub, lp["A_eq"], lp["b_eq"], lp["bounds"], z, rel_eps)
+        out.append(dict(firm=k[0], m=k[1], s=k[2], lo=lo, hi=hi))
     return pd.DataFrame(out)
 
 

@@ -1,0 +1,21 @@
+schedule,truck,d_km,market_type,road_alternative,rail_cheaper_at_100km,rail_cheaper_at_1500km,n_crossings,crossings_km,first_rail_cheaper_km,base
+East (TERI 2020; NCAER below 200 km),fleet average,0.0,metro,via depot,True,True,1,45 (rail cheaper beyond),44.836241,False
+East (TERI 2020; NCAER below 200 km),fleet average,0.0,non-metro,direct,True,True,1,41 (rail cheaper beyond),41.15488,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,0.0,metro,via depot,False,False,0,,,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,0.0,non-metro,direct,False,False,0,,,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,0.0,metro,via depot,True,True,0,,0.0,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,0.0,non-metro,direct,True,True,0,,0.0,False
+East (TERI 2020; NCAER below 200 km),heavy truck,0.0,metro,via depot,False,False,2,310 (rail cheaper beyond);721 (road cheaper beyond),310.38329,True
+East (TERI 2020; NCAER below 200 km),heavy truck,0.0,non-metro,direct,False,False,4,96 (rail cheaper beyond);96 (road cheaper beyond);285 (rail cheaper beyond);721 (road cheaper beyond),95.993678,True
+East (TERI 2020; NCAER below 200 km),multi-axle,0.0,metro,via depot,False,False,2,428 (rail cheaper beyond);721 (road cheaper beyond),427.788889,False
+East (TERI 2020; NCAER below 200 km),multi-axle,0.0,non-metro,direct,False,False,2,393 (rail cheaper beyond);721 (road cheaper beyond),392.664513,False
+National (NCAER 2025),fleet average,0.0,metro,via depot,True,True,1,45 (rail cheaper beyond),44.836241,False
+National (NCAER 2025),fleet average,0.0,non-metro,direct,True,True,1,41 (rail cheaper beyond),41.15488,False
+National (NCAER 2025),55-t trailer,0.0,metro,via depot,False,False,0,,,False
+National (NCAER 2025),55-t trailer,0.0,non-metro,direct,False,False,0,,,False
+National (NCAER 2025),6-t light truck,0.0,metro,via depot,True,True,0,,0.0,False
+National (NCAER 2025),6-t light truck,0.0,non-metro,direct,True,True,0,,0.0,False
+National (NCAER 2025),heavy truck,0.0,metro,via depot,False,False,0,,,False
+National (NCAER 2025),heavy truck,0.0,non-metro,direct,False,False,2,96 (rail cheaper beyond);96 (road cheaper beyond),95.993678,False
+National (NCAER 2025),multi-axle,0.0,metro,via depot,False,False,0,,,False
+National (NCAER 2025),multi-axle,0.0,non-metro,direct,False,False,0,,,False

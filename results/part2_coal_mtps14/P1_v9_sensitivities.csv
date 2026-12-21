@@ -1,0 +1,4 @@
+setting,v1_in_sample,v1_out_of_sample,v2_l50_km,v2_passes,v2_share_50-100,v2_share_100-300,v2_share_300-700,v2_share_700-1500,pair_rail,pair_road,pair_rail_minus_road,pair_verdict,would_pass_rule
+payer view: dealer pays the last mile,0.24324,0.24324,310.0,True,0.16,0.21,0.925,0.044444,906.562747,888.903739,17.659009,road cheaper,False
+truck mix: small share 1.0,0.24324,0.24324,310.0,True,0.16,0.21,0.925,0.044444,906.562747,888.903739,17.659009,road cheaper,False
+truck mix: small share 0.6,0.24324,0.24324,310.0,True,0.16,0.21,0.925,0.044444,906.562747,888.903739,17.659009,road cheaper,False

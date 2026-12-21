@@ -1,0 +1,287 @@
+{
+ "layer": "P4",
+ "preregistration": "docs/P7_PREREGISTRATION.md section 8 (P7 step B, coal)",
+ "data": {
+  "coal_mt": 166.345,
+  "firms": 405,
+  "origins": 190,
+  "markets": 14,
+  "cells": 476,
+  "today_bill_cr": 10343.3,
+  "today_bill_cr_per_yr": 2216.4,
+  "years": 4.6667,
+  "k_r": {
+   "p10": 1.1532,
+   "p50": 1.2089,
+   "p90": 1.2832
+  },
+  "arcs": {
+   "OBS": {
+    "system": 589,
+    "within_firm": 1217,
+    "within_firm_est": 0
+   },
+   "EST-p10": {
+    "system": 627,
+    "within_firm": 1217,
+    "within_firm_est": 0
+   },
+   "EST-p50": {
+    "system": 627,
+    "within_firm": 1217,
+    "within_firm_est": 0
+   },
+   "EST-p90": {
+    "system": 627,
+    "within_firm": 1217,
+    "within_firm_est": 0
+   }
+  },
+  "p2_reproduction_max_error_rs_t": 4.994708433514461e-07
+ },
+ "main": {
+  "run": "W, R, OBS, h = 0",
+  "saving_cr": 242.4,
+  "saving_cr_per_yr": 51.94,
+  "saving_pct_of_bill": 2.344,
+  "saving_rs_per_t": 14.57,
+  "saving_pct_of_door_to_door": 2.164,
+  "tonnes_moved_mt": 59.462,
+  "road_mt": 0.0,
+  "rail_tkm_change_pct": -0.96,
+  "top5_share": 1.246
+ },
+ "benchmark": {
+  "run": "S, R, OBS, h = 0",
+  "saving_cr": 818.02,
+  "saving_cr_per_yr": 175.29,
+  "saving_pct_of_bill": 7.909,
+  "saving_rs_per_t": 49.18,
+  "saving_pct_of_door_to_door": 7.301,
+  "tonnes_moved_mt": 112.411,
+  "road_mt": 0.0,
+  "rail_tkm_change_pct": -1.28,
+  "top5_share": 1.927
+ },
+ "gap": {
+  "G_cr_per_yr": 123.35,
+  "G_pct_of_bill": 5.565,
+  "G_over_S": 0.704
+ },
+ "c3": {
+  "decision": "SUPPORTED",
+  "kendall_tau_vs_obs": {
+   "EST-p10": 1.0,
+   "EST-p50": 1.0,
+   "EST-p90": 1.0
+  },
+  "min_tau": 1.0,
+  "est_p50_saving_pct": 2.344,
+  "rule": "SUPPORTED if saving_W >= 1 % of the bill, top-5 markets >= 50 % of it and min tau >= 0.7; DROPPED if < 0.25 % in OBS and EST-p50, or min tau < 0.5; WEAKENED otherwise; if W < 1 % but G >= 1 % of the bill, WEAKENED and the finding moves to C5"
+ },
+ "ranges": {
+  "W_R": {
+   "OBS h=0%": 2.344,
+   "OBS h=10%": 4.124,
+   "OBS h=25%": 5.627,
+   "EST-p10 h=0%": 2.344,
+   "EST-p10 h=10%": 4.124,
+   "EST-p10 h=25%": 5.627,
+   "EST-p50 h=0%": 2.344,
+   "EST-p50 h=10%": 4.124,
+   "EST-p50 h=25%": 5.627,
+   "EST-p90 h=0%": 2.344,
+   "EST-p90 h=10%": 4.124,
+   "EST-p90 h=25%": 5.627
+  },
+  "S_R": {
+   "OBS h=0%": 7.909,
+   "OBS h=10%": 19.747,
+   "OBS h=25%": 32.014,
+   "EST-p10 h=0%": 8.633,
+   "EST-p10 h=10%": 20.066,
+   "EST-p10 h=25%": 32.123,
+   "EST-p50 h=0%": 8.513,
+   "EST-p50 h=10%": 19.952,
+   "EST-p50 h=25%": 32.085,
+   "EST-p90 h=0%": 8.356,
+   "EST-p90 h=10%": 19.816,
+   "EST-p90 h=25%": 32.034
+  }
+ },
+ "R_schedule_free": {
+  "note": "rail cost on every arc computed with the East and with the National model",
+  "max_abs_diff_rs_t": 0.0
+ },
+ "mode_choice": {
+  "note": "M: rail or road on each arc; road shifts are directions only (road-only end handling ASSUMED)",
+  "W_OBS_h0": {
+   "East": {
+    "saving_cr": 1413.64,
+    "saving_cr_per_yr": 302.92,
+    "saving_pct_of_bill": 13.667,
+    "saving_rs_per_t": 84.98,
+    "saving_pct_of_door_to_door": 12.617,
+    "tonnes_moved_mt": 140.941,
+    "road_mt": 123.158,
+    "rail_tkm_change_pct": -54.74,
+    "top5_share": 0.923
+   },
+   "National": {
+    "saving_cr": 2519.7,
+    "saving_cr_per_yr": 539.94,
+    "saving_pct_of_bill": 24.361,
+    "saving_rs_per_t": 151.47,
+    "saving_pct_of_door_to_door": 22.489,
+    "tonnes_moved_mt": 163.64,
+    "road_mt": 156.477,
+    "rail_tkm_change_pct": -96.47,
+    "top5_share": 0.867
+   }
+  },
+  "headline_saving_range_cr_per_yr": [
+   302.92,
+   539.94
+  ],
+  "extra_over_R_cr_per_yr": {
+   "East": 250.98,
+   "National": 487.99
+  },
+  "robust_reassigned_mt_one_solution": 90.398,
+  "robust_moves_all_optima_mt": 67.171,
+  "robust_moves_all_optima_by_mode_mt": {
+   "rail": 7.143,
+   "road": 60.028
+  },
+  "robust_moves_all_optima_by_group_mt": {
+   "lead < 300 km": 50.573,
+   "lead >= 300 km": 16.598
+  },
+  "robust_by_mode_mt": {
+   "rail": 7.143,
+   "road": 83.254
+  },
+  "robust_by_group_mt": {
+   "lead < 300 km": 72.71,
+   "lead >= 300 km": 17.688
+  }
+ },
+ "tiny_case": {
+  "x": [
+   10.0,
+   0.0,
+   -0.0,
+   10.0
+  ],
+  "optimum": 40.0
+ },
+ "post_run_additions": {
+  "note": "none (P7 coal run; P4 post-run additions of cement run as part of the method)",
+  "door_to_door_baseline_cr_per_yr": 2400.8,
+  "robust_moves": {
+   "definition": "a move counts only if the arc's flow differs from today's by >= 1 t in EVERY optimal solution (min and max of the flow over the optimal face, c x <= z (1 + 1e-9))",
+   "by_run": {
+    "W R OBS h=0": {
+     "robust_increase_mt": 59.455,
+     "robust_decrease_mt": 59.455,
+     "arcs_robust_increase": 144,
+     "arcs_robust_decrease": 259,
+     "arcs_free_over_1kt": 0,
+     "max_range_width_t": 729.4
+    },
+    "S R OBS h=0": {
+     "robust_increase_mt": 112.409,
+     "robust_decrease_mt": 112.407,
+     "arcs_robust_increase": 136,
+     "arcs_robust_decrease": 391,
+     "arcs_free_over_1kt": 1,
+     "max_range_width_t": 1179.5
+    },
+    "W M-East OBS h=0": {
+     "robust_increase_mt": 111.255,
+     "robust_decrease_mt": 140.94,
+     "arcs_robust_increase": 609,
+     "arcs_robust_decrease": 806,
+     "arcs_free_over_1kt": 87,
+     "max_range_width_t": 4046458.0
+    },
+    "W M-National OBS h=0": {
+     "robust_increase_mt": 127.32,
+     "robust_decrease_mt": 163.64,
+     "arcs_robust_increase": 853,
+     "arcs_robust_decrease": 1085,
+     "arcs_free_over_1kt": 127,
+     "max_range_width_t": 4046454.9
+    }
+   },
+   "reading": "flow ranges over all optimal solutions as reported (max_range_width_t per run); a wide range means the optimum is not unique",
+   "one_solution_moved_mt": {
+    "W R OBS h=0": 59.462,
+    "S R OBS h=0": 112.411,
+    "W M-East OBS h=0": 140.941,
+    "W M-National OBS h=0": 163.64
+   },
+   "range_lp_retries_DV_P7_1": {
+    "tol 1e-09, presolve off": 74,
+    "tol 1e-09, presolve on": 8405,
+    "tol 1e-07, presolve on": 1
+   }
+  },
+  "freight_basis": {
+   "observed_arcs": "REGISTER: D1 freight as charged on that station pair",
+   "estimated_arcs": "DERIVED: register fit F = a + b x rail km (R2 0.9676, 589 ODs) at rail km = straight line x k_r (also DERIVED)",
+   "rule_tariff": "not used: the IR freight rate table was not opened",
+   "arcs": {
+    "OBS": {
+     "REGISTER": 589
+    },
+    "EST-p10": {
+     "REGISTER": 589,
+     "DERIVED": 38
+    },
+    "EST-p50": {
+     "REGISTER": 589,
+     "DERIVED": 38
+    },
+    "EST-p90": {
+     "REGISTER": 589,
+     "DERIVED": 38
+    }
+   }
+  },
+  "origin_capacity": {
+   "base": "cap[f,o] = tonnes firm f loaded at origin o for the 14 plants, Jan-2022 to Aug-2026 (REGISTER), ASSUMED to be the most it can load for them: mine capacity and coal for other consumers are not in the cluster",
+   "consequence": "with h = 0 total supply equals total demand, so every cap binds and the saving comes only from swaps",
+   "range_h": [
+    0.0,
+    0.1,
+    0.25
+   ],
+   "range_tag": "ASSUMED"
+  },
+  "destination_caps": {
+   "definition": "rail inflow to each market <= peak observed monthly tonnes x 56 months (REGISTER)",
+   "min_cap_over_demand": 1.187,
+   "runs": 18,
+   "max_abs_saving_change_cr": 2.9558577807620168e-12,
+   "max_cap_use": 0.8423,
+   "markets_binding": 0,
+   "reading": "non-binding by construction: each plant's demand is fixed at today's tonnes, which never exceed peak monthly tonnes x months"
+  },
+  "limits": [
+   "coal grade and GCV (KEY LIMIT): the register has no grade; re-assignment only between origins of the same coal company is a proxy. The Ministry of Coal methodology for rationalisation of linkages / swapping (OM of 9-Jun-2020; PIB 9-Jun-2020) swaps coal only in GCV equivalence, for non-coking coal, within one sector (power with power, NRS with NRS); captive and e-auction coal are not eligible",
+   "captive coal (PC) goes only to plants of the same owner (consignee); PC from a Coal India subsidiary to a private consignee stays with that company and that owner",
+   "coking vs non-coking: BCCL and CCL supply both; the firm key does not separate them (the register has no grade)",
+   "plant demand per firm and plant is fixed at today's tonnes; mine capacity unknown (caps = today's tonnes, a range with headroom)",
+   "time: one 56-month period; no monthly or seasonal capacity"
+  ],
+  "framing": {
+   "finding": "Within-firm (same coal company; captive coal within its owner) saving: Rs 14.6/t, 2.3 % of the rail freight bill and 2.2 % of door-to-door cost; G/S 0.70.",
+   "evidence": [
+    "E18 (opened): PIB, Ministry of Coal, 1-Sep-2023: four rounds of linkage rationalisation, 92.16 Mt rationalised (optimisation criteria not published)",
+    "MoC methodology for rationalisation of coal linkages / swapping of coal (OM of 9-Jun-2020, fedmin.com copy, opened 21-Dec-2026): GCV equivalence; non-coking coal only; same sector only; captive and e-auction coal not eligible; CIL is the nodal agency"
+   ],
+   "implication": "the system-wide benchmark S ignores coal company, grade and captive ownership: an upper bound, not a feasible plan; W-group pools the Coal India subsidiaries and so also goes beyond the same-company constraint"
+  }
+ }
+}

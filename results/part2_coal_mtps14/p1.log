@@ -1,0 +1,136 @@
+/home/claude/Freight-optimization/part2/p1_jbct_ced.py:674: RuntimeWarning: invalid value encountered in scalar divide
+  metro=round(float(c.tonnes[cheap0 & (c.market_type == "metro").values].sum()
+P1 KUHM->MTPS (non-metro): rail 313 km, road 325.5 km; F 854.82 Rs/t ex-GST
+  symbol  rs_per_t                 tag
+      T1      0.00             ASSUMED
+     W_a     28.54               RTSIM
+       F    854.82            REGISTER
+    H_gs      0.00             ASSUMED
+     W_b     23.20 RTSIM+CITED+ASSUMED
+wharfage      0.00             ASSUMED
+  C_city      0.00       CITED+ASSUMED
+base: rail 906.6 vs road via depot 888.9 -> +17.7; road direct 888.9 -> +17.7
+ d_km market_type                                                                                          crossings_km  first_rail_cheaper_km
+  0.0       metro                                                   310 (rail cheaper beyond);721 (road cheaper beyond)             310.383290
+  0.0   non-metro 96 (rail cheaper beyond);96 (road cheaper beyond);285 (rail cheaper beyond);721 (road cheaper beyond)              95.993678
+V1: {'base': 0.243, 'passes': False, 'threshold': 0.8, 'ods': 589, 'tonnes_mt': np.float64(166.345), 'metro_tonnes_share': 0.0, 'all_direct': 0.243, 'all_via_depot': 0.238, 'range_all_specs': [0.001, 0.998], 'alt_road_km': 0.243, 'metro': nan, 'non_metro': 0.243, 'non_metro_100_500km_tonnes_share': 0.717, 'best_v2_passing_spec': {'OSRM where measured, else straight line (base)': 0.998, 'rail km x road/rail (pair)': 0.998}, 'lomo_out_of_sample': {'OSRM where measured, else straight line (base)': 0.243, 'rail km x road/rail (pair)': 0.243}}
+OSRM: {
+ "scope": {
+  "rule": "non-metro market, 0 <= rail km < 0",
+  "ods": 0,
+  "tonnes_mt": 0.0
+ },
+ "measured": {
+  "ods": 0,
+  "tonnes_mt": 0.0,
+  "tonnes_share_of_scope": null
+ },
+ "fallback": {
+  "unlocated_or_grade_x": 0,
+  "p0_location_flag": 0,
+  "no_route": 0
+ },
+ "circuity": null,
+ "road_km_change_vs_v6": null,
+ "source": "none (no OSRM road km for coal ODs)"
+}
+frozen rule v9: {
+ "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8)",
+ "lomo_out_of_sample_v1": 0.243,
+ "v1_in_sample": 0.243,
+ "v2_base_passes": true,
+ "v2_l50_km": 310.0,
+ "verdict": "FAIL",
+ "groups": {
+  "lead >= 300 km": {
+   "tonnes_mt": 49.13,
+   "v1_in_sample": 0.687,
+   "v1_out_of_sample": 0.687,
+   "passes_v1": false
+  },
+  "lead < 300 km": {
+   "tonnes_mt": 117.215,
+   "v1_in_sample": 0.057,
+   "v1_out_of_sample": 0.057,
+   "passes_v1": false
+  },
+  "all": {
+   "tonnes_mt": 166.345,
+   "v1_in_sample": 0.243,
+   "v1_out_of_sample": 0.243,
+   "passes_v1": false
+  }
+ },
+ "pair": {
+  "rail_minus_road_via_depot": 17.66,
+  "rail_minus_road_direct": 17.66,
+  "verdict": "road cheaper"
+ },
+ "market_types": {
+  "metro": [],
+  "basis": "14 plants: a road delivery goes direct to the plant (inputs/coal_mtps14/market_type.csv, ASSUMED)"
+ }
+}
+                              setting          group  ods  tonnes_mt  tonnes_share  v1_in_sample  v1_out_of_sample  passes_v1
+                     base (pass rule) lead >= 300 km  240     49.130         0.295         0.687             0.687      False
+                     base (pass rule)  lead < 300 km  349    117.215         0.705         0.057             0.057      False
+                     base (pass rule)            all  589    166.345         1.000         0.243             0.243      False
+payer view: dealer pays the last mile lead >= 300 km  240     49.130         0.295         0.687             0.687      False
+payer view: dealer pays the last mile  lead < 300 km  349    117.215         0.705         0.057             0.057      False
+payer view: dealer pays the last mile            all  589    166.345         1.000         0.243             0.243      False
+           truck mix: small share 1.0 lead >= 300 km  240     49.130         0.295         0.687             0.687      False
+           truck mix: small share 1.0  lead < 300 km  349    117.215         0.705         0.057             0.057      False
+           truck mix: small share 1.0            all  589    166.345         1.000         0.243             0.243      False
+           truck mix: small share 0.6 lead >= 300 km  240     49.130         0.295         0.687             0.687      False
+           truck mix: small share 0.6  lead < 300 km  349    117.215         0.705         0.057             0.057      False
+           truck mix: small share 0.6            all  589    166.345         1.000         0.243             0.243      False
+                              setting  v1_in_sample  v1_out_of_sample  v2_l50_km  v2_passes  v2_share_50-100  v2_share_100-300  v2_share_300-700  v2_share_700-1500  pair_rail  pair_road  pair_rail_minus_road pair_verdict  would_pass_rule
+payer view: dealer pays the last mile         0.243             0.243      310.0       True             0.16              0.21             0.925              0.044    906.563    888.904                17.659 road cheaper            False
+           truck mix: small share 1.0         0.243             0.243      310.0       True             0.16              0.21             0.925              0.044    906.563    888.904                17.659 road cheaper            False
+           truck mix: small share 0.6         0.243             0.243      310.0       True             0.16              0.21             0.925              0.044    906.563    888.904                17.659 road cheaper            False
+lead_band_km  ods  tonnes_mt  tonnes_share  metro_tonnes_share  rail_cheaper_share  rail_cheaper_share_all_direct  rail_cheaper_share_all_via_depot
+       0-100  145     37.817         0.227                 0.0               0.167                          0.167                             0.151
+     100-300  204     79.397         0.477                 0.0               0.005                          0.005                             0.004
+     300-500   96     39.855         0.240                 0.0               0.640                          0.640                             0.633
+     500-700   97      8.252         0.050                 0.0               0.995                          0.995                             0.992
+       >=700   47      1.024         0.006                 0.0               0.077                          0.077                             0.077
+V2 base: {'base_bands': {'50-100': 0.16, '100-300': 0.21, '300-700': 0.925, '700-1500': 0.044}, 'base_l50_km': np.float64(310.0), 'passes': True, 'metro_bands': {'50-100': 0.08, '100-300': 0.17, '300-700': 0.88, '700-1500': 0.037}, 'thresholds': {'road_dominant_below_km': None, 'rail_dominant_above_km': None}, 'specs_passing': 30, 'specs_total': 30, 'freight_ratio_quantiles': {'0.1': 0.778, '0.25': 0.951, '0.5': 1.02, '0.75': 1.049, '0.9': 1.086}, 'tested': False, 'note': 'no published modal evidence in the input file: bands reported, every specification counts as passing'}
+                                 road_km_basis market_left_out  specs_passing_v2                      chosen_schedule chosen_handling  chosen_d_km  v1_left_out
+OSRM where measured, else straight line (base)            BCME                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.844
+OSRM where measured, else straight line (base)            DCOP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.089
+OSRM where measured, else straight line (base)             DGR                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.100
+OSRM where measured, else straight line (base)            DGTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.903
+OSRM where measured, else straight line (base)            DMGS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.000
+OSRM where measured, else straight line (base)            DSEY                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.177
+OSRM where measured, else straight line (base)            DSTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.429
+OSRM where measured, else straight line (base)            FSTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.171
+OSRM where measured, else straight line (base)            MMMT                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.351
+OSRM where measured, else straight line (base)            MSSL                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.746
+OSRM where measured, else straight line (base)            MTPS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.109
+OSRM where measured, else straight line (base)            NLCP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.000
+OSRM where measured, else straight line (base)            SSPL                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.556
+OSRM where measured, else straight line (base)            TRTS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.437
+                    rail km x road/rail (pair)            BCME                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.844
+                    rail km x road/rail (pair)            DCOP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.089
+                    rail km x road/rail (pair)             DGR                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.100
+                    rail km x road/rail (pair)            DGTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.903
+                    rail km x road/rail (pair)            DMGS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.000
+                    rail km x road/rail (pair)            DSEY                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.177
+                    rail km x road/rail (pair)            DSTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.429
+                    rail km x road/rail (pair)            FSTP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.171
+                    rail km x road/rail (pair)            MMMT                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.351
+                    rail km x road/rail (pair)            MSSL                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.746
+                    rail km x road/rail (pair)            MTPS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.109
+                    rail km x road/rail (pair)            NLCP                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.000
+                    rail km x road/rail (pair)            SSPL                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.556
+                    rail km x road/rail (pair)            TRTS                 6 East (TERI 2020; NCAER below 200 km)             low          0.0        0.437
+ id                                              factor  pair_rail_minus_road  v1_share  v2_l50_km v2_passes changes_a_conclusion
+ S0                                                base                17.659     0.243      310.0      True                False
+ S1         truck load limits enforced (no excess load)               -69.231     0.392       90.0      True                 True
+ S2                      truck load limits, upper bound              -199.567     0.616       70.0      True                 True
+ S3                         tolls not in the band rates               -42.295     0.377       90.0      True                 True
+ S4               GST not creditable, 5 % on both modes                16.955     0.243      310.0      True                False
+ S5 GST: road under forward charge 18 %, not creditable               -96.002     0.417       90.0      True                 True
+ S6           rake contract / freight rebate off the RR               -80.771     0.398       90.0      True                 True
+ S9            coal grade and GCV, coking vs non-coking                   NaN       NaN        NaN       NaN                 None
+S10     diesel price change since TERI's Mar-2020 rates                   NaN       NaN        NaN       NaN                 None

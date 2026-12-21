@@ -1,7 +1,9 @@
 # P7 pre-registration: the same pipeline on a coal cluster ("one pair -> any pair")
 
 **Status: FROZEN, 21-Dec-2026**, after Ayan's decisions D1-D4 (section 6) and before any P7 code (the refactor of
-step A included). Section 7 fixes the details. One coal run; results are reported as they come.
+step A included). Step A done (section 8). Step B amended with Ayan's input-level constraints and FROZEN before the
+coal run (section 9). Section 7 fixes the details. One coal run; results are reported as they come.
+**Result (section 10): G1 NOT MET under D4** (code changes were needed on coal; P5 stops at MTPS).
 
 **Claim to prove:** the Part II pipeline (P0 -> P6) is a method, not a cement study: it runs on a different commodity
 and terminal type **with no code change beyond inputs**.
@@ -125,4 +127,131 @@ and terminal type **with no code change beyond inputs**.
   Kendall taus recomputed from 6-decimal CSVs can split near-zero ties (now: agree within 0.02), and two cement
   properties were moved to case facts ("the optimum is unique in practice"; "the class rate depends on distance
   only"). Its results (`results/part2_smoke/`) are not committed and are not results.
-- **Refactor commit:** recorded in section 9 when step B is frozen.
+- **Refactor commit: e6967b5** (branch `feat/part2-p7a-inputs`). D4 is tested against it.
+
+## 9. Step B amendment: input-level constraints (Ayan, 21-Dec-2026 13:59), fixed before the freeze
+No code change: both constraints are written in `inputs/coal_mtps14/firm_map.csv` (built by
+`inputs/coal_mtps14/build_maps.py` from the register). The firm of an RR is (traffic type, consignor, consignee) mapped
+to a firm; P4's within-firm LP (W) then re-assigns only inside a firm.
+- **K1 coal quality.** The register has no coal grade. GC coal may be re-assigned only between origins of the same coal
+  company: `GC|<company>`, company decoded from the consignor (ECF -> ECL, BCCL, CCL, MCFL -> MCL, SECL; Part I
+  decoding, `tools/rr_register.py` TRAFFIC_TYPE, grade B; 94.7 % of GC tonnes come from these five). Grade / GCV
+  compatibility is recorded as a **key limit**. The Ministry of Coal methodology for rationalisation of coal linkages /
+  swapping (OM of 9-Jun-2020; PIB 9-Jun-2020, PRID 1630494; opened copy at fedmin.com) swaps coal only in GCV
+  equivalence, for non-coking coal only, within one sector (power with power, NRS with NRS); captive and e-auction
+  coal are not eligible; CIL is the nodal agency. Company-level re-assignment does not separate coking from non-coking
+  coal (BCCL and CCL supply both) or power from non-power plants: both stay inside the key limit.
+- **K2 captive coal.** PC coal can only go to plants of the same owner: `PC|<company>><owner>`, owner = consignee
+  (PC 47.49 Mt: 31.55 Mt captive with consignor = consignee, 15.94 Mt from other consignors, mostly Coal India
+  subsidiaries to private consignees, which keep both company and owner). GG coal (5.46 Mt, coal moved as general
+  goods) stays with its consignor (`GG|<consignor>`, ASSUMED). 427 keys -> 405 firms (GC 14, PC 372, GG 19).
+- **Reported:** within-owner W (main: same company, captive within its owner) vs system-wide S (benchmark, ignores
+  company, grade and ownership), as for cement. P4b W-group pools the Coal India subsidiaries (`group_map.csv`; MoC
+  Annual Report 2023-24 ch. 8: ECL, BCCL, CCL, SECL, MCL are wholly owned CIL subsidiaries): it goes beyond K1 and is
+  context, between W and S.
+- **Data-fact correction (no decision changes).** D1's "156.0 Mt" is the cluster's coal from MTPS's 94 origins
+  (155.98 Mt). D1's own words, "with all their coal RRs", give 54,564 RRs and **166.34 Mt** (GC 113.40, PC 47.49,
+  GG 5.46), 589 ODs, 190 origins: this is what is run.
+
+### 9.1 Inputs fixed before the run (`inputs/coal_mtps14.json`; every value tagged in the file)
+- P0: group COAL, the 14 destinations; consignor map (8 of 144 codes graded B, the rest C "name not sourced");
+  focus pair KUHM -> MTPS (largest MTPS pair, consignor DVC).
+- P1-P2: rail = W_a (Part I Layer 6 coal hopper BOBRN, RTSIM) + F (REGISTER) + W_b at the plant siding (graded
+  demurrage, E23 detention, free time 7 h: Part I coal free time, RTSIM; the Corrigendum 54 annexure was fetched but
+  its table could not be aligned reliably, so the frozen fallback applies); no transfer, no city leg, no wharfage, first
+  mile left out (ASSUMED). Road = heavy-truck class (E19 NCAER Fig 4.14: 2.32 / 3.78, CITED+ASSUMED) x band rate x road
+  km + road-only end handling 20 Rs/t (ASSUMED; range 0-60 in P3; BCCL SOR 242 of 05.08.2025 lists pay-loader loading
+  but the table could not be read reliably). Road km = rail km x 1.040 (DERIVED, cement P1 pair factor). Market type
+  non-metro (direct) for all 14 (ASSUMED). Groups: lead >= 300 km, lead < 300 km. V2 not tested (no coal evidence
+  opened). Stress: S1-S6, S10 as cement; S9 = coal grade / GCV (limit).
+- P3: as cement, plus road-only end handling 0-60; d_km, truck mix and transfer fixed; k_line 1.19-1.483, k_rail
+  0.721-1.092 (cement OSRM p10-p90, DERIVED); C1/C2 labels for comparison only.
+- P4 / P4b: grid as cement (W/S x R/M-East/M-National x OBS/EST p10/p50/p90 x h 0/10/25 %); class 145A from the
+  register's applied rates (one rate per charged distance, held to the next); C3 thresholds for comparison only.
+- P5: Part I coal hopper profile (58 BOBRN, 61.29 t/wagon), mechanised 900 t/h (Part I, ASSUMED there), free time 7 h,
+  200 rakes x 30 replications, lambda step 0.5 rakes/day (coal plants take several rakes a day), up to 12 lines; no
+  terminal switching (plants are not interchangeable).
+- Not run: P6 (D2). Not located: 12 of 14 plants have no coordinates in the P0 station master, so estimated arcs
+  exist only where both ends are located (a limit, not a code change).
+
+### 9.2 Run and verdict rule (D4, unchanged)
+- One run: `bash run_all.sh part2-case coal_mtps14` from the freeze commit.
+- G1 "one pair -> any pair" is **MET** only if (i) `git diff --stat e6967b5 -- part2/ tools/` is empty at the run,
+  (ii) the run completes and every generic check passes on coal (case facts recorded, not asserted).
+- Any code change found necessary on coal is made on a separate commit, logged with its reason and effect, and G1 is
+  reported **NOT MET**. An error in an input file is fixed in the input file, logged and the run restarted; it is
+  reported but does not by itself fail G1. A machine restart during the run means the run is restarted from the start
+  (logged).
+
+## 10. Step B result and deviations (21-Dec-2026)
+**Verdict: G1 NOT MET under D4.** `git diff --stat e6967b5 -- part2/ tools/` is not empty: the range LPs of P4 and P5
+needed a code change (DV-P7-1). Even with it, P5 stops on coal (G-3), and one P4 check holds a cement constant (G-2).
+
+**Runs** (all from `bash run_all.sh part2-case coal_mtps14`; log in `results/part2_coal_mtps14/p*.log`):
+- Run 1, from the freeze 41beec0: P0-P3 complete; P4 stops in `flow_ranges` (a range LP reported infeasible by HiGHS).
+- Run 2, after DV-P7-1 (fc5323d, tolerance widening): P4 stops at the same place.
+- Run 3, after DV-P7-1 extended (retry without presolve): P0-P4b complete; P5 stops: "no line count up to 12 keeps
+  MTPS stable". These are the outputs on record. Code of P0-P3 is unchanged since the freeze, so their outputs are
+  those of run 1.
+- Cement after each change: P4 and P5 rerun; all 85 files in `results/part2/` byte-identical (md5 differences 0).
+
+**Gaps found on coal** (cement did not show them):
+
+| # | Where | What happened on coal | Why | Status |
+|---|---|---|---|---|
+| DV-P7-1 | `part2/p4_reassignment.py` `range_lp` / `flow_ranges`; `part2/p5_goods_shed.py` `agg_ranges` | HiGHS reports some LPs over the optimal face infeasible (in run 3's terms: S rail only) | coal's optimum is about Rs 1.1e11; at a 1e-9 relative tolerance HiGHS's presolve and feasibility tolerances can reject the face | FIXED (code change; confirmed by Ayan, 21-Dec-2026 18:41): retry without presolve, then widen the tolerance tenfold up to 1e-5. Coal: 8,405 LPs solved at the first try, 74 without presolve, 1 at 1e-7 (`P4_summary.json` -> `post_run_additions.robust_moves.range_lp_retries_DV_P7_1`). Cement takes the first try every time |
+| G-2 | `tools/verify_part2.py`, P4 check "addition 2" (line 1009) | 13/14 P4 checks pass; this one fails | it requires "pushing the widest arc to its maximum costs < Rs 100"; Rs 100 is cement's scale. The LP's own tolerance is 1e-9 x optimum = Rs 110 on coal, and the widest arc at its maximum costs +Rs 110 | NOT FIXED. A scratch copy with the tolerance in place of Rs 100 passed P4 14/14 and every other check (copy deleted; nothing committed) |
+| G-3 | `part2/p5_goods_shed.py` `profile()` | P5 stops: no line count up to 12 keeps MTPS stable at its busiest month | the profile sets lines and crews, but leaves rtsim's default of 1 shunting loco (it places and removes every rake): a goods-shed value that is in neither the code's constants nor the inputs. One loco caps the throughput at about 12 rakes/day; MTPS needs 13.67 rakes/day in its busiest month (9.08 on average) | NOT FIXED. Diagnostic below |
+| G-4 | P2 label vs P3 break-even (no crash, no failed check) | P2 reports "break-even (last crossing) 285 km"; P3's base gives none | on coal the rail and road curves cross more than once: rail is cheaper only from 285 to 721 km (heavy truck, East schedule, non-metro: `P1_breakeven.csv`, crossings 96, 96, 285, 721 km); P2 takes the last crossing to rail, P3 asks for a lead beyond which rail stays cheaper. For cement they agree | NOT FIXED: one break-even lead does not describe coal |
+
+Step A's record (section 8) said every case value is in `inputs/<case>.json`. G-2 and G-3 are two cement values that
+were still in code.
+
+**P5 diagnostic** (`experiments/p7_coal_diagnostics.py`, run after the stop; P5's own functions, rtsim unchanged;
+`results/part2_coal_mtps14/P7_diag_p5_capacity.csv`; 30 replications x 200 rakes per point):
+
+| Lines | Shunting locos | Paperwork | Rakes/day offered | Stable | Throughput | Mean wait (h) |
+|---|---|---|---|---|---|---|
+| 12 | 1 | today | 12.0 | no | 11.23 | 12.58 |
+| 24 | 1 | today | 13.5 | no | 11.92 | 21.35 |
+| 12 | 1 | package A | 11.5 | yes | 11.16 | 8.02 |
+| 12 | 1 | package A | 14.0 | no | 11.96 | 30.52 |
+| 12 | 2 | today | 13.5 | yes | 13.02 | 1.31 |
+| 12 | 2 | today | 14.0 | yes | 13.50 | 1.77 |
+| 6 | 2 | today | 13.5 | no | 9.32 | 82.32 |
+
+So more lines and Part I's package A do not lift the cap; a second loco does. Coal plants receive several rakes a
+day, so the loco count is a terminal-type input, as lines are.
+
+**Checks on run 3:** Part I 70/70 (in the run). Part II on coal: P0 28/28; P1 21/21 + 3 skipped (no OSRM km, no V2
+evidence: input file); P2 6/6; P3 8/8; P4 13/14 (G-2); P4b 7/7; P5 not run (G-3). Case facts recorded, not asserted.
+
+**Coal results, run 3** (directions only: V1 fails, and road-only end handling, truck class and road km are
+ASSUMED or DERIVED; 12 of 14 plants are not located, so no estimated within-owner arc exists):
+- P0: 166.3 Mt, 14 plants, 190 origins, 589 ODs; tonne-weighted median lead 162 km; 70.5 % of tonnes below 300 km.
+- P1, focus KUHM -> MTPS (313 km, 6.76 Mt): rail 906.56 vs road 888.9 Rs/t. V1 0.243 (FAIL; lead >= 300 km 0.687,
+  < 300 km 0.057).
+- P2: the two ends (W_a + W_b at the plant siding) cost 51.74 Rs/t against a tonne-weighted rail freight of
+  621.8 Rs/t, so the ends never reach the line haul (C1-type share 0). Rail is cheaper for 24.3 % of tonnes (68.7 % at
+  >= 300 km, 5.7 % below); rail's window is 285-721 km (G-4).
+- P3: C1-type robust share 0.0; no lead beyond which rail stays cheaper in any of 2,000 draws per seed. Comparison
+  labels only.
+- P4, within-owner (K1 same coal company, K2 captive to its owner; rail only, observed arcs, no spare origin
+  capacity): **Rs 51.94 cr/yr = 2.34 % of today's coal rail bill (Rs 2,216.4 cr/yr), Rs 14.57/t**, 59.46 Mt moved
+  (59.455 Mt in every optimal solution), rail t-km -0.96 %. System-wide benchmark (ignores company, grade and owner):
+  Rs 175.29 cr/yr = 7.91 %; gap Rs 123.35 cr/yr, 70 % of S. Kendall tau 1.0 is trivial (no estimated within-owner
+  arcs). With road allowed: Rs 302.92 (East) to 539.94 (National) cr/yr, moving 123.2 / 156.5 Mt to road (road
+  capacity, rules on coal evacuation and the grade limit are not modelled; direction only).
+- P4b: pooling the Coal India subsidiaries (context, beyond K1): Rs 73.23 cr/yr (3.30 %); of the gap, 17.3 % lies
+  within Coal India, 82.7 % between independent owners. Class 145A from the register: V-T1 0.99945 of tonnes at the
+  slab rate; MAPE 3.6 % (tariff) vs 9.25 % (fit): RELIABLE; the tariff rerun gives the same 2.34 %.
+- Key limit (K1): grade / GCV is not in the register; the MoC rationalisation rules swap coal only in GCV
+  equivalence, non-coking only, within one sector; company-level re-assignment does not separate coking from
+  non-coking coal or power from non-power plants.
+
+**Next (Ayan, 21-Dec-2026 18:41):** this frozen result stays NOT MET on record. A separate, pre-registered "P7
+revised test" (`docs/P7R_PREREGISTRATION.md`) allows only the fixes of G-2, G-3 and G-4.
+
+**Confidence and what would prove it wrong.** G1 NOT MET: certain (the code diff is not empty). The coal directions:
+low to medium. The within-owner saving would shrink if grade / GCV data showed that origins of one company are not
+interchangeable for a plant; the road shift would vanish if road capacity or coal-evacuation rules were modelled.

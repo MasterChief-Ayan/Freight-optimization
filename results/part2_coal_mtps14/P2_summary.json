@@ -1,0 +1,141 @@
+{
+ "layer": "P2",
+ "model": "P1 base of the coal case (inputs/coal_mtps14.json; P7 step B)",
+ "p1_verdict": "FAIL",
+ "v1_v2_finding": {
+  "near_parity_share": {
+   "lead >= 300 km": 0.737,
+   "lead < 300 km": 0.231,
+   "all": 0.38
+  },
+  "parity_band": "|rail - road| <= 15 % of the road cost (cement reading aid E13, kept for comparison)"
+ },
+ "p1_note": "Coal case: groups whose V1 fails are directions only; direct road break-even (last crossing, rail cheaper beyond) 285.0 km",
+ "setting": {
+  "d_km": 0.0,
+  "city_rate": 9.546,
+  "transfer": 0.0,
+  "W_a": 28.535,
+  "W_b": 23.203,
+  "schedule": "East (TERI 2020; NCAER below 200 km)",
+  "truck": "heavy truck",
+  "T1": "0 (ASSUMED: mine-to-siding first mile common to both modes)"
+ },
+ "population": {
+  "ods": 589,
+  "markets": 14,
+  "tonnes_mt": 166.345,
+  "period": "register Jan 2022 - Aug 2026"
+ },
+ "ends_rs_t": 51.74,
+ "c1": {
+  "share_all": 0.0,
+  "by_group": {
+   "lead >= 300 km": 0.0,
+   "lead < 300 km": 0.0,
+   "all": 0.0
+  },
+  "threshold_lead_km": -70.0,
+  "note": "ends are the same for every OD in the base setting, so C1 holds where F <= ends, i.e. below the lead given by the register freight fit"
+ },
+ "c2": {
+  "break_even_lead_km": {
+   "plants (direct road)": 285.0
+  },
+  "rail_cheaper_share": {
+   "lead >= 300 km": 0.687,
+   "lead < 300 km": 0.057,
+   "all": 0.243
+  }
+ },
+ "groups": {
+  "lead >= 300 km": {
+   "status": "direction only",
+   "ods": 240,
+   "markets": 11,
+   "tonnes_mt": 49.13,
+   "rail_minus_road_tw": -104.3,
+   "ends_over_line_haul_tw": 0.05
+  },
+  "lead < 300 km": {
+   "status": "direction only",
+   "ods": 349,
+   "markets": 14,
+   "tonnes_mt": 117.215,
+   "rail_minus_road_tw": 95.7,
+   "ends_over_line_haul_tw": 0.14
+  },
+  "all": {
+   "status": "mixed",
+   "ods": 589,
+   "markets": 14,
+   "tonnes_mt": 166.345,
+   "rail_minus_road_tw": 36.6,
+   "ends_over_line_haul_tw": 0.113
+  }
+ },
+ "freight_outliers": {
+  "rule": "register freight > 3 x the coal freight fit at the OD's lead (kept as charged, D1)",
+  "ods": []
+ },
+ "market_group_rows": {
+  "lead < 300 km": 14,
+  "lead >= 300 km": 11
+ },
+ "top5_rail_advantage_by_group": {
+  "lead >= 300 km": [
+   [
+    "MSSL",
+    -261.51,
+    3.31
+   ],
+   [
+    "DCOP",
+    -209.88,
+    0.41
+   ],
+   [
+    "SSPL",
+    -206.71,
+    4.11
+   ],
+   [
+    "FSTP",
+    -149.46,
+    6.28
+   ],
+   [
+    "DGTP",
+    -116.96,
+    0.73
+   ]
+  ],
+  "lead < 300 km": [
+   [
+    "MMMT",
+    21.49,
+    7.41
+   ],
+   [
+    "NLCP",
+    49.02,
+    0.07
+   ],
+   [
+    "MSSL",
+    73.09,
+    1.17
+   ],
+   [
+    "DGTP",
+    87.18,
+    0.07
+   ],
+   [
+    "FSTP",
+    92.2,
+    27.74
+   ]
+  ]
+ }
+}

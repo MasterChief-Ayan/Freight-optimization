@@ -1,0 +1,23 @@
+chain,item,symbol,rs_per_t,tag,source
+rail,first mile (mine to siding; left out),T1,0.0,ASSUMED,mine-to-siding first mile is common to both modes and left out (P7 section 7; a limit)
+rail,waiting at loading siding,W_a,28.535224,RTSIM,"Part I Layer 6 COAL (hopper BOBRN): demurrage Rs 101,440 per rake / 3,555 t (loading siding; mechanised 900 t/h ASSUMED in Part I)"
+rail,rail freight,F,854.824187,REGISTER,"KUHM->MTPS TOTAL FRGT / tonnes over 1,812 rate-valid RRs (D1), excl. GST"
+rail,transfer (none at a plant siding),H_gs,0.0,ASSUMED,plant siding: wagons are unloaded into the plant; no transfer to trucks; no transfer at a plant siding
+rail,demurrage at the plant siding,W_b,23.203337,RTSIM+CITED+ASSUMED,"graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 7 h (Part I coal hopper, RTSIM), / 64.51 t per wagon (REGISTER)"
+rail,wharfage (none at a plant siding),wharfage,0.0,ASSUMED,plant siding: no wharfage (coal goes into the plant)
+rail,city leg (none: 0 km),C_city,0.0,CITED+ASSUMED,no city leg: the plant is the destination (0 km)
+rail freight detail,basic freight,F.basic,820.253956,REGISTER,BASIC FRGT / tonnes
+rail freight detail,"surcharge: PBA (busy season charge on iron ore (retained for iron ore, RailSAHAY))",F.other,0.066859,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,terminal: OTC (terminal charge at originating goods shed/PFT),F.other,20.606286,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,siding: ENHC (engine haulage charge (railway loco working the siding)),F.other,2.945998,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,siding: BVC (brake-van charge),F.other,0.070998,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"punitive: POL1 (punitive charge, overloading within tolerance band 1)",F.other,2.579703,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"punitive: POL2 (punitive charge, overloading band 2)",F.other,0.159022,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"punitive: POLA (punitive charge, overloading (aggregate/additional))",F.other,2.893401,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,punitive: FAUC (freight on under-utilised carrying capacity (under-loading charge)),F.other,4.063517,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"levy: PCLA (congestion levy, originating (per wagon))",F.other,0.066028,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,"levy: DCLA (congestion levy, destination (per wagon))",F.other,1.11829,REGISTER,OTHER CHARGE head / tonnes (decoder tools/rr_register.py)
+rail freight detail,rebates,F.rebate,-0.0,REGISTER,REBATE TOTAL / tonnes
+road direct (base),"long-haul truck to the customer, 325.5 km",road.direct,868.903739,CITED,"E24 TERI Vol III Table 4: East, 250-750 km (Mar 2020); road km = rail km x 1.040 (DERIVED: the cement P1 pair's road / rail factor, results/part2/P1_summary.json)"
+road direct (base),road-only handling at both ends,road.end,20.0,ASSUMED,"road-only handling at both ends (truck loading at the mine, unloading at the plant): no opened source read reliably (BCCL Schedule of Rates SOR 242 of 05.08.2025 lists pay-loader loading into tippers, but the fetched table was garbled); ASSUMED 20, range 0-60 in P3; results that depend on it are directions"
+information (taxes excluded both sides),GST on rail freight,GST,29.588361,REGISTER,GST DETAILS TOTL GST / tonnes

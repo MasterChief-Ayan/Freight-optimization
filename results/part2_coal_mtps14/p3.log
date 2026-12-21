@@ -1,0 +1,25 @@
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:163: RuntimeWarning: All-NaN slice encountered
+  out["n_draws"], out["median_km"] = n, float(np.nanmedian(be))
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
+/home/claude/Freight-optimization/part2/p3_uncertainty.py:400: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  drivers[f"{g}: {col}"] = {i: round(float(spearmanr(q[i], q[col]).statistic), 3) for i in INPUTS}
+P3: 589 ODs, 2000 draws x 2 ranges; base reproduces P2 (max error 1.17e-03 Rs/t)
+C1: DROPPED; robust-C1 share inner 0.000, full 0.000; inner p5-p95 0.000-0.000
+C2 seed 20261220: 250-700 km 0.0000 (95 % MC 0.0000-0.0000); < 200 km 0.0000; median nan km; corrected rule DROPPED (road wins almost everywhere); point rule DROPPED (road wins almost everywhere)
+C2 seed 20261219: 250-700 km 0.0000 (95 % MC 0.0000-0.0000); < 200 km 0.0000; median nan km; corrected rule DROPPED (road wins almost everywhere); point rule DROPPED (road wins almost everywhere)
+C2: DROPPED (road wins almost everywhere); tonnes below 700 km 0.994
+C1 plain: ends [47.02, 51.74, 56.45] Rs/t (full P5/P50/P95) vs rail freight 621.8 Rs/t (tonne-weighted); MC check {'note': 'robust-C1 share with the 80 % line moved by +/- 1.96 binomial standard errors (+/- 0.0175) for each range', 'inner': [0.0, 0.0], 'full': [0.0, 0.0]}
+range          group         status  c1_share_p50  rail_cheaper_share_p5  rail_cheaper_share_p50  rail_cheaper_share_p95  near_parity_share_p50  rail_minus_road_tw_p50  verdict_robust_share  interval_crosses_zero_share  kendall_tau_p50  ranking  break_even_p5_km  break_even_p50_km  break_even_p95_km
+inner lead >= 300 km direction only           0.0                  0.000                   0.001                   0.257                  0.304                 171.358                 0.304                        0.480            0.491 unstable               NaN                NaN                NaN
+inner  lead < 300 km direction only           0.0                  0.033                   0.052                   0.057                  0.175                 116.533                 0.987                        0.078            0.516 moderate               NaN                NaN                NaN
+inner            all          mixed           0.0                  0.023                   0.037                   0.117                  0.243                 132.549                 0.785                        0.197              NaN      NaN               NaN                NaN                NaN
+ full lead >= 300 km direction only           0.0                  0.000                   0.002                   0.638                  0.279                 181.376                 0.305                        0.992            0.491 unstable               NaN                NaN                NaN
+ full  lead < 300 km direction only           0.0                  0.022                   0.052                   0.139                  0.174                 116.488                 0.970                        0.396            0.538 moderate               NaN                NaN                NaN
+ full            all          mixed           0.0                  0.015                   0.038                   0.250                  0.238                 134.180                 0.774                        0.572              NaN      NaN               NaN                NaN                NaN

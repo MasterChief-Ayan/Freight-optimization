@@ -1,0 +1,264 @@
+{
+ "layer": "P4b",
+ "preregistration": "docs/P7_PREREGISTRATION.md section 8 (P7 step B, coal)",
+ "groups": {
+  "map": "inputs/coal_mtps14/group_map.csv",
+  "merged": {
+   "GC|Coal India": [
+    "GC|BCCL",
+    "GC|CCL",
+    "GC|ECL",
+    "GC|MCL",
+    "GC|SECL"
+   ],
+   "PC|Coal India>ABID": [
+    "PC|CCL>ABID",
+    "PC|ECL>ABID"
+   ],
+   "PC|Coal India>DPLT": [
+    "PC|BCCL>DPLT",
+    "PC|ECL>DPLT",
+    "PC|MCL>DPLT"
+   ],
+   "PC|Coal India>DVC": [
+    "PC|BCCL>DVC",
+    "PC|ECL>DVC",
+    "PC|MCL>DVC"
+   ],
+   "PC|Coal India>GCL": [
+    "PC|BCCL>GCL",
+    "PC|CCL>GCL",
+    "PC|ECL>GCL"
+   ],
+   "PC|Coal India>INNO": [
+    "PC|BCCL>INNO",
+    "PC|ECL>INNO"
+   ],
+   "PC|Coal India>ITCL": [
+    "PC|CCL>ITCL",
+    "PC|ECL>ITCL",
+    "PC|MCL>ITCL"
+   ],
+   "PC|Coal India>JF": [
+    "PC|BCCL>JF",
+    "PC|ECL>JF"
+   ],
+   "PC|Coal India>MBIC": [
+    "PC|BCCL>MBIC",
+    "PC|ECL>MBIC"
+   ],
+   "PC|Coal India>MHP": [
+    "PC|BCCL>MHP",
+    "PC|CCL>MHP",
+    "PC|ECL>MHP"
+   ],
+   "PC|Coal India>NTPC": [
+    "PC|ECL>NTPC",
+    "PC|MCL>NTPC"
+   ],
+   "PC|Coal India>RISH": [
+    "PC|CCL>RISH",
+    "PC|ECL>RISH"
+   ],
+   "PC|Coal India>SAIL": [
+    "PC|BCCL>SAIL",
+    "PC|CCL>SAIL",
+    "PC|ECL>SAIL"
+   ],
+   "PC|Coal India>SBJC": [
+    "PC|BCCL>SBJC",
+    "PC|CCL>SBJC",
+    "PC|ECL>SBJC"
+   ],
+   "PC|Coal India>SGEY": [
+    "PC|BCCL>SGEY",
+    "PC|ECL>SGEY"
+   ],
+   "PC|Coal India>SGLI": [
+    "PC|CCL>SGLI",
+    "PC|ECL>SGLI"
+   ],
+   "PC|Coal India>SGPJ": [
+    "PC|BCCL>SGPJ",
+    "PC|ECL>SGPJ"
+   ],
+   "PC|Coal India>SHYS": [
+    "PC|CCL>SHYS",
+    "PC|ECL>SHYS",
+    "PC|MCL>SHYS"
+   ],
+   "PC|Coal India>SSP": [
+    "PC|BCCL>SSP",
+    "PC|CCL>SSP",
+    "PC|ECL>SSP"
+   ],
+   "PC|Coal India>SUPL": [
+    "PC|BCCL>SUPL",
+    "PC|ECL>SUPL"
+   ],
+   "PC|Coal India>SUPR": [
+    "PC|BCCL>SUPR",
+    "PC|ECL>SUPR",
+    "PC|MCL>SUPR"
+   ],
+   "PC|Coal India>SZIL": [
+    "PC|CCL>SZIL",
+    "PC|ECL>SZIL"
+   ],
+   "PC|Coal India>TTLF": [
+    "PC|ECL>TTLF",
+    "PC|MCL>TTLF"
+   ],
+   "PC|Coal India>UBPL": [
+    "PC|BCCL>UBPL",
+    "PC|ECL>UBPL"
+   ]
+  },
+  "periods": [
+   [
+    "2022-01-01",
+    "2026-08-31"
+   ]
+  ],
+  "synthetic_check_periods": 2,
+  "firms": 405,
+  "groups_in_window": 368,
+  "decomposition": {
+   "M-East": {
+    "W_firm_cr_per_yr": 302.9221,
+    "W_group_cr_per_yr": 310.6861,
+    "S_cr_per_yr": 413.8716,
+    "G_cr_per_yr": 110.9494,
+    "within_group_cr_per_yr": 7.764,
+    "inter_firm_cr_per_yr": 103.1854,
+    "within_group_share_of_G": 0.07,
+    "W_group_rs_per_t": 87.1604,
+    "inter_firm_rs_per_t": 28.9478,
+    "W_group_pct_of_bill": 14.0175,
+    "inter_firm_pct_of_bill": 4.6555
+   },
+   "M-National": {
+    "W_firm_cr_per_yr": 539.9362,
+    "W_group_cr_per_yr": 571.1108,
+    "S_cr_per_yr": 621.8058,
+    "G_cr_per_yr": 81.8696,
+    "within_group_cr_per_yr": 31.1746,
+    "inter_firm_cr_per_yr": 50.695,
+    "within_group_share_of_G": 0.3808,
+    "W_group_rs_per_t": 160.2204,
+    "inter_firm_rs_per_t": 14.2221,
+    "W_group_pct_of_bill": 25.7673,
+    "inter_firm_pct_of_bill": 2.2872
+   },
+   "R": {
+    "W_firm_cr_per_yr": 51.9436,
+    "W_group_cr_per_yr": 73.2343,
+    "S_cr_per_yr": 175.289,
+    "G_cr_per_yr": 123.3454,
+    "within_group_cr_per_yr": 21.2907,
+    "inter_firm_cr_per_yr": 102.0547,
+    "within_group_share_of_G": 0.1726,
+    "W_group_rs_per_t": 20.5453,
+    "inter_firm_rs_per_t": 28.6306,
+    "W_group_pct_of_bill": 3.3042,
+    "inter_firm_pct_of_bill": 4.6045
+   }
+  },
+  "within_group_by_group_cr_per_yr": {
+   "M-East": {
+    "GC|Coal India": 7.5968,
+    "PC|Coal India>DVC": 0.0579,
+    "PC|Coal India>JF": 0.0037,
+    "PC|Coal India>SAIL": 0.0994,
+    "PC|Coal India>SGLI": 0.0059,
+    "PC|Coal India>UBPL": 0.0002
+   },
+   "M-National": {
+    "GC|Coal India": 31.0017,
+    "PC|Coal India>DVC": 0.0541,
+    "PC|Coal India>JF": 0.0037,
+    "PC|Coal India>SAIL": 0.0994,
+    "PC|Coal India>SGLI": 0.0154,
+    "PC|Coal India>UBPL": 0.0002
+   },
+   "R": {
+    "GC|Coal India": 21.1471,
+    "PC|Coal India>DVC": 0.0427,
+    "PC|Coal India>JF": 0.0124,
+    "PC|Coal India>SAIL": 0.0885
+   }
+  },
+  "note_by_group": "post-run descriptive split of the same runs (docs/P4B_PREREGISTRATION.md, post-run additions)"
+ },
+ "tariff": {
+  "class_": "145A (coal, train load; the register's CHBL CLASS on all but one cluster RR)",
+  "table": "register applied RATE /T for class 145A: one rate per charged distance (first RR's rate), held to the next charged distance; no FOIS table opened",
+  "fois_slabs_agree_with_register": null,
+  "V_T1_share_tonnes_charged_at_slab_rate": 0.99945,
+  "m_w": 1.04862,
+  "s_o": 0.02724,
+  "V_T2": {
+   "fit": {
+    "mape": 0.0925,
+    "within_5pct": 0.5421,
+    "median_abs_err_rs_t": 50.0152
+   },
+   "tariff": {
+    "mape": 0.036,
+    "within_5pct": 0.7856,
+    "median_abs_err_rs_t": 25.9605
+   }
+  },
+  "reliable": true,
+  "rule": "RELIABLE if V-T1 >= 0.99 and MAPE(tariff) <= MAPE(fit)"
+ },
+ "rerun": {
+  "runs": [
+   {
+    "arcs": "OBS",
+    "est_arcs": 0,
+    "est_beyond_table": 0,
+    "saving_cr_per_yr": 51.9436,
+    "saving_pct_of_bill": 2.3436,
+    "saving_rs_per_t": 14.5723,
+    "top5_share": 1.2458
+   },
+   {
+    "arcs": "EST-p10",
+    "est_arcs": 38,
+    "est_beyond_table": 0,
+    "saving_cr_per_yr": 51.9436,
+    "saving_pct_of_bill": 2.3436,
+    "saving_rs_per_t": 14.5723,
+    "top5_share": 1.2458
+   },
+   {
+    "arcs": "EST-p50",
+    "est_arcs": 38,
+    "est_beyond_table": 0,
+    "saving_cr_per_yr": 51.9436,
+    "saving_pct_of_bill": 2.3436,
+    "saving_rs_per_t": 14.5723,
+    "top5_share": 1.2458
+   },
+   {
+    "arcs": "EST-p90",
+    "est_arcs": 38,
+    "est_beyond_table": 0,
+    "saving_cr_per_yr": 51.9436,
+    "saving_pct_of_bill": 2.3436,
+    "saving_rs_per_t": 14.5723,
+    "top5_share": 1.2458
+   }
+  ],
+  "kendall_tau_vs_obs": {
+   "EST-p10": 1.0,
+   "EST-p50": 1.0,
+   "EST-p90": 1.0
+  },
+  "min_tau": 1.0,
+  "c3_decision": "SUPPORTED",
+  "c3_decision_p4_fit": "SUPPORTED",
+  "note": "declared before the run (P7): the tariff-based label is reported beside the fit-based P4 label, for comparison"
+ }
+}

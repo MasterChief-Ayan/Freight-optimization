@@ -1,0 +1,4 @@
+group,ods,markets,tonnes_mt,tonnes_share,status,v1_in_sample,v1_out_of_sample,lead_km_tw,F_tw,ends,ends_over_line_haul_tw,c1_share_ends_ge_line_haul,rail_cheaper_share,near_parity_share,rail_minus_road_tw,rail_minus_road_p25,rail_minus_road_p75,break_even_lead_km
+lead >= 300 km,240,11,49.130272,0.295352,direction only,0.687,0.687,447.358325,1083.565088,51.738,0.049986,0.0,0.68749,0.736639,-104.263389,-225.188754,8.568925,285.0
+lead < 300 km,349,14,117.214586,0.704648,direction only,0.057,0.057,118.912101,428.249984,51.738,0.139969,0.0,0.057034,0.230987,95.653401,66.783685,160.054738,285.0
+all,589,14,166.344859,1.0,mixed,0.243,0.243,215.919321,621.798553,51.738,0.113393,0.0,0.24324,0.380333,36.607595,-100.60025,154.342338,

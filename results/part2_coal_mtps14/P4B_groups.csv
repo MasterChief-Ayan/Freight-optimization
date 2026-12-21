@@ -1,0 +1,406 @@
+group,firm,x0,period,grade,basis
+GC|ADEL,GC|ADEL,1412537.8,1,B,own group (no common ownership sourced)
+GC|ATKN,GC|ATKN,220476.7,1,B,own group (no common ownership sourced)
+GC|Coal India,GC|BCCL,39490047.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+GC|Coal India,GC|CCL,5710281.3,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+GC|Coal India,GC|ECL,50308721.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+GC|Coal India,GC|MCL,11921006.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+GC|Coal India,GC|SECL,12190.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+GC|DVC,GC|DVC,3948976.3000000003,1,B,own group (no common ownership sourced)
+GC|IOC,GC|IOC,6929.4,1,B,own group (no common ownership sourced)
+GC|MMLP,GC|MMLP,51197.8,1,B,own group (no common ownership sourced)
+GC|MWF,GC|MWF,6314.5,1,B,own group (no common ownership sourced)
+GC|NTPC,GC|NTPC,85216.40000000001,1,B,own group (no common ownership sourced)
+GC|SAIL,GC|SAIL,184027.0,1,B,own group (no common ownership sourced)
+GC|TJRP,GC|TJRP,39949.5,1,B,own group (no common ownership sourced)
+GG|BELL,GG|BELL,21683.0,1,B,own group (no common ownership sourced)
+GG|GMPY,GG|GMPY,176445.8,1,B,own group (no common ownership sourced)
+GG|IOC,GG|IOC,55508.3,1,B,own group (no common ownership sourced)
+GG|JSPK,GG|JSPK,3363.8,1,B,own group (no common ownership sourced)
+GG|MHDS,GG|MHDS,65013.9,1,B,own group (no common ownership sourced)
+GG|NCLY,GG|NCLY,2470.0,1,B,own group (no common ownership sourced)
+GG|NERL,GG|NERL,4063.0,1,B,own group (no common ownership sourced)
+GG|OFBT,GG|OFBT,7694.799999999999,1,B,own group (no common ownership sourced)
+GG|RCSH,GG|RCSH,15130.8,1,B,own group (no common ownership sourced)
+GG|RRPL,GG|RRPL,42163.5,1,B,own group (no common ownership sourced)
+GG|SAIL,GG|SAIL,3440638.8,1,B,own group (no common ownership sourced)
+GG|SCCL,GG|SCCL,73230.6,1,B,own group (no common ownership sourced)
+GG|SFA,GG|SFA,2885.4,1,B,own group (no common ownership sourced)
+GG|SMEL,GG|SMEL,191505.5,1,B,own group (no common ownership sourced)
+GG|SSP,GG|SSP,794964.1000000001,1,B,own group (no common ownership sourced)
+GG|SUPR,GG|SUPR,326833.0,1,B,own group (no common ownership sourced)
+GG|SWNG,GG|SWNG,199525.8,1,B,own group (no common ownership sourced)
+GG|VFAM,GG|VFAM,11803.5,1,B,own group (no common ownership sourced)
+GG|VSMM,GG|VSMM,25351.6,1,B,own group (no common ownership sourced)
+PC|ABCC>VYSS,PC|ABCC>VYSS,4022.5,1,B,own group (no common ownership sourced)
+PC|ABCT>DVC,PC|ABCT>DVC,22312.1,1,B,own group (no common ownership sourced)
+PC|ABCT>GCL,PC|ABCT>GCL,4013.8,1,B,own group (no common ownership sourced)
+PC|ACB>DVC,PC|ACB>DVC,30025.1,1,B,own group (no common ownership sourced)
+PC|ACBT>SUPR,PC|ACBT>SUPR,64482.4,1,B,own group (no common ownership sourced)
+PC|ACCP>GMPY,PC|ACCP>GMPY,8023.4,1,B,own group (no common ownership sourced)
+PC|ACCP>LAIL,PC|ACCP>LAIL,3938.3,1,B,own group (no common ownership sourced)
+PC|ACCP>SPRM,PC|ACCP>SPRM,3826.5,1,B,own group (no common ownership sourced)
+PC|ACCP>SSP,PC|ACCP>SSP,23250.4,1,B,own group (no common ownership sourced)
+PC|ACCP>SUPR,PC|ACCP>SUPR,103102.70000000001,1,B,own group (no common ownership sourced)
+PC|ADEL>DVC,PC|ADEL>DVC,697381.6000000001,1,B,own group (no common ownership sourced)
+PC|ADEL>GMPY,PC|ADEL>GMPY,3974.7,1,B,own group (no common ownership sourced)
+PC|ADEL>NTPC,PC|ADEL>NTPC,620727.5,1,B,own group (no common ownership sourced)
+PC|ADEL>RISH,PC|ADEL>RISH,3900.4,1,B,own group (no common ownership sourced)
+PC|ADEL>SHYS,PC|ADEL>SHYS,3858.9,1,B,own group (no common ownership sourced)
+PC|ADEL>SPRM,PC|ADEL>SPRM,7660.4,1,B,own group (no common ownership sourced)
+PC|ADEL>SSP,PC|ADEL>SSP,118764.70000000001,1,B,own group (no common ownership sourced)
+PC|ADEL>SUPR,PC|ADEL>SUPR,78875.3,1,B,own group (no common ownership sourced)
+PC|AFCP>SUPR,PC|AFCP>SUPR,23785.6,1,B,own group (no common ownership sourced)
+PC|AGRM>AGRM,PC|AGRM>AGRM,4007.7,1,B,own group (no common ownership sourced)
+PC|AGRM>RCMN,PC|AGRM>RCMN,3997.2,1,B,own group (no common ownership sourced)
+PC|AGRM>SIAD,PC|AGRM>SIAD,7825.4,1,B,own group (no common ownership sourced)
+PC|AIAY>ACL,PC|AIAY>ACL,4153.5,1,B,own group (no common ownership sourced)
+PC|AIAY>YSTD,PC|AIAY>YSTD,3838.0,1,B,own group (no common ownership sourced)
+PC|ALPS>SSP,PC|ALPS>SSP,47704.8,1,B,own group (no common ownership sourced)
+PC|ALPS>SUPR,PC|ALPS>SUPR,11541.3,1,B,own group (no common ownership sourced)
+PC|AMBT>SSP,PC|AMBT>SSP,7919.9,1,B,own group (no common ownership sourced)
+PC|AMIP>ANCP,PC|AMIP>ANCP,3940.9,1,B,own group (no common ownership sourced)
+PC|AMIP>SPRM,PC|AMIP>SPRM,7591.3,1,B,own group (no common ownership sourced)
+PC|AMTD>SSP,PC|AMTD>SSP,7981.2,1,B,own group (no common ownership sourced)
+PC|ANCP>ANCP,PC|ANCP>ANCP,7707.700000000001,1,B,own group (no common ownership sourced)
+PC|ANCP>GMPY,PC|ANCP>GMPY,11700.2,1,B,own group (no common ownership sourced)
+PC|ANLK>SARO,PC|ANLK>SARO,11575.4,1,B,own group (no common ownership sourced)
+PC|APBM>GMPY,PC|APBM>GMPY,4085.7,1,B,own group (no common ownership sourced)
+PC|ARYN>SSP,PC|ARYN>SSP,33253.4,1,B,own group (no common ownership sourced)
+PC|ATKN>DVC,PC|ATKN>DVC,17796.7,1,B,own group (no common ownership sourced)
+PC|ATKN>NTPC,PC|ATKN>NTPC,33414.5,1,B,own group (no common ownership sourced)
+PC|BCEL>ISP,PC|BCEL>ISP,13796.6,1,B,own group (no common ownership sourced)
+PC|BCLP>NHSL,PC|BCLP>NHSL,3767.0,1,B,own group (no common ownership sourced)
+PC|BCSP>GMPY,PC|BCSP>GMPY,3908.2,1,B,own group (no common ownership sourced)
+PC|BCSP>SSP,PC|BCSP>SSP,4069.4,1,B,own group (no common ownership sourced)
+PC|BCSP>SUPR,PC|BCSP>SUPR,19067.899999999998,1,B,own group (no common ownership sourced)
+PC|BELL>SAIL,PC|BELL>SAIL,12385.5,1,B,own group (no common ownership sourced)
+PC|BELL>SSP,PC|BELL>SSP,7940.2,1,B,own group (no common ownership sourced)
+PC|BEMS>SSP,PC|BEMS>SSP,3968.6,1,B,own group (no common ownership sourced)
+PC|BHBE>SSP,PC|BHBE>SSP,4065.5,1,B,own group (no common ownership sourced)
+PC|BJMP>SSP,PC|BJMP>SSP,11674.0,1,B,own group (no common ownership sourced)
+PC|BMAY>DPLT,PC|BMAY>DPLT,24000.5,1,B,own group (no common ownership sourced)
+PC|BMAY>DVC,PC|BMAY>DVC,47653.99999999999,1,B,own group (no common ownership sourced)
+PC|BPRO>DVC,PC|BPRO>DVC,21896.8,1,B,own group (no common ownership sourced)
+PC|BWEP>SHAM,PC|BWEP>SHAM,4060.0,1,B,own group (no common ownership sourced)
+PC|CCEP>SSP,PC|CCEP>SSP,3954.3,1,B,own group (no common ownership sourced)
+PC|CCSP>NYRL,PC|CCSP>NYRL,7428.0,1,B,own group (no common ownership sourced)
+PC|CCSP>SSP,PC|CCSP>SSP,3360.0,1,B,own group (no common ownership sourced)
+PC|CHBM>DVC,PC|CHBM>DVC,7029.0,1,B,own group (no common ownership sourced)
+PC|CHBM>SSP,PC|CHBM>SSP,15870.6,1,B,own group (no common ownership sourced)
+PC|CWPE>CWPE,PC|CWPE>CWPE,19423.1,1,B,own group (no common ownership sourced)
+PC|CWPE>HNWS,PC|CWPE>HNWS,3772.3,1,B,own group (no common ownership sourced)
+PC|CWPE>MRAJ,PC|CWPE>MRAJ,4075.3,1,B,own group (no common ownership sourced)
+PC|CWPE>SUPR,PC|CWPE>SUPR,15699.9,1,B,own group (no common ownership sourced)
+PC|CWPE>YSTD,PC|CWPE>YSTD,7781.299999999999,1,B,own group (no common ownership sourced)
+PC|Coal India>ABID,PC|CCL>ABID,16045.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ABID,PC|ECL>ABID,56299.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ACCP,PC|ECL>ACCP,3988.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>AGRM,PC|ECL>AGRM,4051.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>AJTC,PC|ECL>AJTC,11593.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>AMAS,PC|ECL>AMAS,3620.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ANCP,PC|ECL>ANCP,15607.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ASIB,PC|ECL>ASIB,4075.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>BDPL,PC|ECL>BDPL,4111.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>BOCD,PC|BCCL>BOCD,3931.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>BRVO,PC|ECL>BRVO,7335.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>BWCT,PC|ECL>BWCT,4127.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>BWEP,PC|ECL>BWEP,3263.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>CICS,PC|ECL>CICS,8172.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>CLSL,PC|ECL>CLSL,7461.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>CMMD,PC|ECL>CMMD,19928.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>CWPE,PC|ECL>CWPE,7592.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DEVM,PC|BCCL>DEVM,12038.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DMAA,PC|BCCL>DMAA,8221.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DMSS,PC|ECL>DMSS,30949.199999999997,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DPLT,PC|BCCL>DPLT,276831.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DPLT,PC|ECL>DPLT,11229.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DPLT,PC|MCL>DPLT,11187.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DVC,PC|BCCL>DVC,69296.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DVC,PC|ECL>DVC,176957.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>DVC,PC|MCL>DVC,70309.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>EDPL,PC|CCL>EDPL,3891.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>GCL,PC|BCCL>GCL,34065.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>GCL,PC|CCL>GCL,14905.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>GCL,PC|ECL>GCL,34478.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>GMPY,PC|ECL>GMPY,227171.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>GSLI,PC|ECL>GSLI,43096.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>HIAQ,PC|ECL>HIAQ,4022.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>INNO,PC|BCCL>INNO,7462.200000000001,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>INNO,PC|ECL>INNO,15169.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ITCL,PC|CCL>ITCL,3914.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ITCL,PC|ECL>ITCL,169696.90000000002,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>ITCL,PC|MCL>ITCL,139704.90000000002,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>JBIL,PC|MCL>JBIL,4712.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>JF,PC|BCCL>JF,11935.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>JF,PC|ECL>JF,92367.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>JTCO,PC|ECL>JTCO,149931.40000000002,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>KI,PC|CCL>KI,11831.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>KIRK,PC|ECL>KIRK,11515.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>KREP,PC|CCL>KREP,3695.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>LNER,PC|ECL>LNER,7606.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MAHC,PC|ECL>MAHC,3988.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MBCT,PC|ECL>MBCT,3664.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MBIC,PC|BCCL>MBIC,11498.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MBIC,PC|ECL>MBIC,31151.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MEDC,PC|ECL>MEDC,11599.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MHP,PC|BCCL>MHP,3448.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MHP,PC|CCL>MHP,92148.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MHP,PC|ECL>MHP,90443.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MKCI,PC|ECL>MKCI,4046.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MLUM,PC|ECL>MLUM,22815.699999999997,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MNPL,PC|ECL>MNPL,4064.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MPFP,PC|ECL>MPFP,3612.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MRAJ,PC|BCCL>MRAJ,40891.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MSAY,PC|ECL>MSAY,11976.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MSPL,PC|ECL>MSPL,3878.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>MUYL,PC|BCCL>MUYL,8206.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>NBKT,PC|ECL>NBKT,92091.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>NTPC,PC|ECL>NTPC,165853.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>NTPC,PC|MCL>NTPC,11362.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>NVNM,PC|ECL>NVNM,3791.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>OMFU,PC|ECL>OMFU,4034.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RART,PC|ECL>RART,3873.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RCMN,PC|ECL>RCMN,15350.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RFIL,PC|ECL>RFIL,4055.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RISH,PC|CCL>RISH,8092.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RISH,PC|ECL>RISH,4054.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RNSC,PC|ECL>RNSC,3653.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RPLP,PC|ECL>RPLP,4038.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>RSFL,PC|ECL>RSFL,11974.199999999999,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SAIL,PC|BCCL>SAIL,1505906.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SAIL,PC|CCL>SAIL,639653.2999999999,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SAIL,PC|ECL>SAIL,288496.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SAKM,PC|ECL>SAKM,56225.700000000004,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SARO,PC|CCL>SARO,11072.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SATI,PC|ECL>SATI,11923.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBC,PC|ECL>SBC,11679.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBCT,PC|ECL>SBCT,4036.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBJC,PC|BCCL>SBJC,3896.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBJC,PC|CCL>SBJC,3973.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBJC,PC|ECL>SBJC,95797.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SBLP,PC|ECL>SBLP,7259.200000000001,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SECS,PC|ECL>SECS,69710.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SENL,PC|ECL>SENL,20191.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SEPS,PC|ECL>SEPS,7346.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGEY,PC|BCCL>SGEY,31911.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGEY,PC|ECL>SGEY,16239.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGLI,PC|CCL>SGLI,7865.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGLI,PC|ECL>SGLI,143989.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGPJ,PC|BCCL>SGPJ,31587.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SGPJ,PC|ECL>SGPJ,8075.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SHYS,PC|CCL>SHYS,23144.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SHYS,PC|ECL>SHYS,184791.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SHYS,PC|MCL>SHYS,11826.099999999999,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SIAD,PC|ECL>SIAD,7766.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SMPI,PC|BCCL>SMPI,4096.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SNDO,PC|ECL>SNDO,58570.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SPNL,PC|ECL>SPNL,23461.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SPRM,PC|ECL>SPRM,8101.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SPRS,PC|ECL>SPRS,3874.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SSLR,PC|ECL>SSLR,4009.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SSP,PC|BCCL>SSP,31627.0,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SSP,PC|CCL>SSP,128027.1,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SSP,PC|ECL>SSP,2003558.2999999998,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>STCL,PC|ECL>STCL,3769.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>STEV,PC|ECL>STEV,4005.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>STMC,PC|ECL>STMC,3849.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>STUL,PC|ECL>STUL,3957.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUKD,PC|MCL>SUKD,16172.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUPL,PC|BCCL>SUPL,8082.700000000001,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUPL,PC|ECL>SUPL,34224.2,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUPR,PC|BCCL>SUPR,19220.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUPR,PC|ECL>SUPR,813148.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SUPR,PC|MCL>SUPR,59726.4,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SVKE,PC|ECL>SVKE,11732.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SYCE,PC|ECL>SYCE,3884.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SZIL,PC|CCL>SZIL,3798.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>SZIL,PC|ECL>SZIL,11559.3,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>TSEP,PC|ECL>TSEP,3938.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>TTLF,PC|ECL>TTLF,26686.6,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>TTLF,PC|MCL>TTLF,24260.9,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>UBPL,PC|BCCL>UBPL,8032.8,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>UBPL,PC|ECL>UBPL,69949.3,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>VSNU,PC|ECL>VSNU,4003.5,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>VVEP,PC|ECL>VVEP,116272.20000000001,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>VYSM,PC|ECL>VYSM,11596.3,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|Coal India>VYSS,PC|BCCL>VYSS,3943.7,1,A,"CITED: MoC Annual Report 2023-24 ch. 8 (coal.gov.in): ECL, BCCL, CCL, SECL and MCL are wholly owned subsidiaries of Coal India Ltd; pooled for W-group only, which goes beyond the same-company constraint"
+PC|DCCP>MHP,PC|DCCP>MHP,3352.8,1,B,own group (no common ownership sourced)
+PC|DCCP>SSP,PC|DCCP>SSP,35679.9,1,B,own group (no common ownership sourced)
+PC|DPLT>DPLT,PC|DPLT>DPLT,2458054.0,1,B,own group (no common ownership sourced)
+PC|DRKM>GCL,PC|DRKM>GCL,11896.7,1,B,own group (no common ownership sourced)
+PC|DRKM>SUPR,PC|DRKM>SUPR,4008.0,1,B,own group (no common ownership sourced)
+PC|DRLG>SSP,PC|DRLG>SSP,3134.7,1,B,own group (no common ownership sourced)
+PC|DRVM>ABID,PC|DRVM>ABID,7884.4,1,B,own group (no common ownership sourced)
+PC|DRVM>GMPY,PC|DRVM>GMPY,4061.1,1,B,own group (no common ownership sourced)
+PC|DRVM>SUPR,PC|DRVM>SUPR,15537.2,1,B,own group (no common ownership sourced)
+PC|DRVM>YSTD,PC|DRVM>YSTD,3919.2,1,B,own group (no common ownership sourced)
+PC|DVC>DSTD,PC|DVC>DSTD,7413.3,1,B,own group (no common ownership sourced)
+PC|DVC>DVC,PC|DVC>DVC,10263445.0,1,B,own group (no common ownership sourced)
+PC|EBML>SUPR,PC|EBML>SUPR,3936.6,1,B,own group (no common ownership sourced)
+PC|EDPL>DPLT,PC|EDPL>DPLT,4102.5,1,B,own group (no common ownership sourced)
+PC|EDPL>DVC,PC|EDPL>DVC,29352.1,1,B,own group (no common ownership sourced)
+PC|EMNC>SUPR,PC|EMNC>SUPR,3874.0,1,B,own group (no common ownership sourced)
+PC|EMVI>DVC,PC|EMVI>DVC,170253.19999999998,1,B,own group (no common ownership sourced)
+PC|FMCB>NHSL,PC|FMCB>NHSL,7905.9,1,B,own group (no common ownership sourced)
+PC|FMCB>SPNL,PC|FMCB>SPNL,3984.5,1,B,own group (no common ownership sourced)
+PC|FMCB>SUPR,PC|FMCB>SUPR,8025.700000000001,1,B,own group (no common ownership sourced)
+PC|GCAB>GMPY,PC|GCAB>GMPY,3946.4,1,B,own group (no common ownership sourced)
+PC|GCL>ANCP,PC|GCL>ANCP,3590.4,1,B,own group (no common ownership sourced)
+PC|GCL>DPLT,PC|GCL>DPLT,36086.5,1,B,own group (no common ownership sourced)
+PC|GCL>DVC,PC|GCL>DVC,433047.4,1,B,own group (no common ownership sourced)
+PC|GCL>GCL,PC|GCL>GCL,23345.1,1,B,own group (no common ownership sourced)
+PC|GCL>GMPY,PC|GCL>GMPY,7803.0,1,B,own group (no common ownership sourced)
+PC|GCL>SARO,PC|GCL>SARO,73297.5,1,B,own group (no common ownership sourced)
+PC|GCL>SUPR,PC|GCL>SUPR,31567.7,1,B,own group (no common ownership sourced)
+PC|GCL>VYSS,PC|GCL>VYSS,11956.3,1,B,own group (no common ownership sourced)
+PC|GMPY>GMPY,PC|GMPY>GMPY,391920.1,1,B,own group (no common ownership sourced)
+PC|GTVB>SAIL,PC|GTVB>SAIL,15585.0,1,B,own group (no common ownership sourced)
+PC|HECB>SSP,PC|HECB>SSP,15986.9,1,B,own group (no common ownership sourced)
+PC|HRJK>SSP,PC|HRJK>SSP,3601.9,1,B,own group (no common ownership sourced)
+PC|HUPL>GMPY,PC|HUPL>GMPY,11837.6,1,B,own group (no common ownership sourced)
+PC|HUPL>SSP,PC|HUPL>SSP,3947.7,1,B,own group (no common ownership sourced)
+PC|HUPL>SUPR,PC|HUPL>SUPR,7803.6,1,B,own group (no common ownership sourced)
+PC|ICPP>SSP,PC|ICPP>SSP,2847.2,1,B,own group (no common ownership sourced)
+PC|ITEX>SUPR,PC|ITEX>SUPR,72818.6,1,B,own group (no common ownership sourced)
+PC|JF>GMPY,PC|JF>GMPY,4039.3,1,B,own group (no common ownership sourced)
+PC|JF>JF,PC|JF>JF,4032.1,1,B,own group (no common ownership sourced)
+PC|JNCL>SSP,PC|JNCL>SSP,9300.8,1,B,own group (no common ownership sourced)
+PC|JNCP>GMPY,PC|JNCP>GMPY,8015.799999999999,1,B,own group (no common ownership sourced)
+PC|JNCP>SUPR,PC|JNCP>SUPR,36058.9,1,B,own group (no common ownership sourced)
+PC|JSPK>SSP,PC|JSPK>SSP,5168.2,1,B,own group (no common ownership sourced)
+PC|JSWM>SSP,PC|JSWM>SSP,26425.4,1,B,own group (no common ownership sourced)
+PC|JSWM>YSTD,PC|JSWM>YSTD,19119.3,1,B,own group (no common ownership sourced)
+PC|KSCO>GMPY,PC|KSCO>GMPY,3782.0,1,B,own group (no common ownership sourced)
+PC|LAIL>GMPY,PC|LAIL>GMPY,7923.7,1,B,own group (no common ownership sourced)
+PC|LAIL>SUPR,PC|LAIL>SUPR,7710.7,1,B,own group (no common ownership sourced)
+PC|LAIL>YSTD,PC|LAIL>YSTD,4088.4,1,B,own group (no common ownership sourced)
+PC|LVPL>DVC,PC|LVPL>DVC,14781.3,1,B,own group (no common ownership sourced)
+PC|MAMY>ABID,PC|MAMY>ABID,12001.0,1,B,own group (no common ownership sourced)
+PC|MAMY>SUPR,PC|MAMY>SUPR,3836.9,1,B,own group (no common ownership sourced)
+PC|MAPL>SSP,PC|MAPL>SSP,6945.5,1,B,own group (no common ownership sourced)
+PC|MASM>SSP,PC|MASM>SSP,7969.8,1,B,own group (no common ownership sourced)
+PC|MBIP>DVC,PC|MBIP>DVC,3490.4,1,B,own group (no common ownership sourced)
+PC|MBIP>SNDO,PC|MBIP>SNDO,3972.0,1,B,own group (no common ownership sourced)
+PC|MCR>SCS,PC|MCR>SCS,4112.9,1,B,own group (no common ownership sourced)
+PC|MCR>SSP,PC|MCR>SSP,42971.9,1,B,own group (no common ownership sourced)
+PC|MCWP>SHAM,PC|MCWP>SHAM,3901.2,1,B,own group (no common ownership sourced)
+PC|MCWP>SSP,PC|MCWP>SSP,55901.1,1,B,own group (no common ownership sourced)
+PC|MCWP>SUPR,PC|MCWP>SUPR,8129.6,1,B,own group (no common ownership sourced)
+PC|MHDS>SUPR,PC|MHDS>SUPR,35252.0,1,B,own group (no common ownership sourced)
+PC|MHP>MHP,PC|MHP>MHP,2628392.7,1,B,own group (no common ownership sourced)
+PC|MMLP>DVC,PC|MMLP>DVC,11900.2,1,B,own group (no common ownership sourced)
+PC|MNDC>SUPR,PC|MNDC>SUPR,61730.4,1,B,own group (no common ownership sourced)
+PC|MTSR>SUPR,PC|MTSR>SUPR,3824.5,1,B,own group (no common ownership sourced)
+PC|MTSR>YSTD,PC|MTSR>YSTD,3837.6,1,B,own group (no common ownership sourced)
+PC|MWF>SAIL,PC|MWF>SAIL,183071.9,1,B,own group (no common ownership sourced)
+PC|NBKT>DVC,PC|NBKT>DVC,11005.6,1,B,own group (no common ownership sourced)
+PC|NHMR>SUPR,PC|NHMR>SUPR,7833.1,1,B,own group (no common ownership sourced)
+PC|NMDS>SAIL,PC|NMDS>SAIL,96054.3,1,B,own group (no common ownership sourced)
+PC|NMDS>SALD,PC|NMDS>SALD,3119.0,1,B,own group (no common ownership sourced)
+PC|NMDS>SSP,PC|NMDS>SSP,6857.1,1,B,own group (no common ownership sourced)
+PC|NPCM>NTPC,PC|NPCM>NTPC,27013.5,1,B,own group (no common ownership sourced)
+PC|NTPC>NTPC,PC|NTPC>NTPC,3258418.3,1,B,own group (no common ownership sourced)
+PC|NYRL>NYRL,PC|NYRL>NYRL,3286.8,1,B,own group (no common ownership sourced)
+PC|NYRL>SHYS,PC|NYRL>SHYS,9847.7,1,B,own group (no common ownership sourced)
+PC|NYRL>YSTD,PC|NYRL>YSTD,3833.4,1,B,own group (no common ownership sourced)
+PC|OMRP>SSP,PC|OMRP>SSP,7895.099999999999,1,B,own group (no common ownership sourced)
+PC|OTPS>SUPR,PC|OTPS>SUPR,3808.0,1,B,own group (no common ownership sourced)
+PC|PCCP>SSP,PC|PCCP>SSP,4078.6,1,B,own group (no common ownership sourced)
+PC|PCPB>SSP,PC|PCPB>SSP,7990.299999999999,1,B,own group (no common ownership sourced)
+PC|PCPB>SUPR,PC|PCPB>SUPR,3956.1,1,B,own group (no common ownership sourced)
+PC|PPCL>SSP,PC|PPCL>SSP,4125.8,1,B,own group (no common ownership sourced)
+PC|PTCU>ABID,PC|PTCU>ABID,3610.8,1,B,own group (no common ownership sourced)
+PC|PTCU>LAIL,PC|PTCU>LAIL,4019.0,1,B,own group (no common ownership sourced)
+PC|PTCU>SUPR,PC|PTCU>SUPR,7818.2,1,B,own group (no common ownership sourced)
+PC|RCBP>SSP,PC|RCBP>SSP,7959.200000000001,1,B,own group (no common ownership sourced)
+PC|RINL>SAIL,PC|RINL>SAIL,22193.9,1,B,own group (no common ownership sourced)
+PC|RKPG>AGRM,PC|RKPG>AGRM,3996.9,1,B,own group (no common ownership sourced)
+PC|RML>SUPR,PC|RML>SUPR,7772.0,1,B,own group (no common ownership sourced)
+PC|RRPL>GMPY,PC|RRPL>GMPY,27456.4,1,B,own group (no common ownership sourced)
+PC|RRPL>MBIC,PC|RRPL>MBIC,3977.6,1,B,own group (no common ownership sourced)
+PC|RRPL>SPRM,PC|RRPL>SPRM,3942.4,1,B,own group (no common ownership sourced)
+PC|RRPL>SSP,PC|RRPL>SSP,7356.5,1,B,own group (no common ownership sourced)
+PC|RSFL>DPLT,PC|RSFL>DPLT,26980.9,1,B,own group (no common ownership sourced)
+PC|RSFL>DVC,PC|RSFL>DVC,53472.200000000004,1,B,own group (no common ownership sourced)
+PC|RSFL>SPRM,PC|RSFL>SPRM,4159.3,1,B,own group (no common ownership sourced)
+PC|SAIL>SAIL,PC|SAIL>SAIL,9677947.299999999,1,B,own group (no common ownership sourced)
+PC|SAIL>SSP,PC|SAIL>SSP,14611.8,1,B,own group (no common ownership sourced)
+PC|SANJ>DVC,PC|SANJ>DVC,14857.5,1,B,own group (no common ownership sourced)
+PC|SARO>DPLT,PC|SARO>DPLT,8201.0,1,B,own group (no common ownership sourced)
+PC|SARO>DVC,PC|SARO>DVC,25005.1,1,B,own group (no common ownership sourced)
+PC|SARO>GMPY,PC|SARO>GMPY,12175.7,1,B,own group (no common ownership sourced)
+PC|SARO>SARO,PC|SARO>SARO,26993.1,1,B,own group (no common ownership sourced)
+PC|SARO>SUPR,PC|SARO>SUPR,35932.0,1,B,own group (no common ownership sourced)
+PC|SARO>VYSS,PC|SARO>VYSS,3935.9,1,B,own group (no common ownership sourced)
+PC|SBJC>DPLT,PC|SBJC>DPLT,12179.6,1,B,own group (no common ownership sourced)
+PC|SBJC>DVC,PC|SBJC>DVC,51108.1,1,B,own group (no common ownership sourced)
+PC|SCCL>DVC,PC|SCCL>DVC,81389.0,1,B,own group (no common ownership sourced)
+PC|SCCL>NTPC,PC|SCCL>NTPC,44866.5,1,B,own group (no common ownership sourced)
+PC|SECS>DVC,PC|SECS>DVC,3350.9,1,B,own group (no common ownership sourced)
+PC|SFA>SFA,PC|SFA>SFA,104973.9,1,B,own group (no common ownership sourced)
+PC|SGBP>SSP,PC|SGBP>SSP,3892.9,1,B,own group (no common ownership sourced)
+PC|SGEY>DVC,PC|SGEY>DVC,41699.5,1,B,own group (no common ownership sourced)
+PC|SGLI>DVC,PC|SGLI>DVC,52055.9,1,B,own group (no common ownership sourced)
+PC|SGPJ>DPLT,PC|SGPJ>DPLT,28462.8,1,B,own group (no common ownership sourced)
+PC|SGPJ>DVC,PC|SGPJ>DVC,94850.7,1,B,own group (no common ownership sourced)
+PC|SGPJ>GMPY,PC|SGPJ>GMPY,7990.0,1,B,own group (no common ownership sourced)
+PC|SGPJ>VYSS,PC|SGPJ>VYSS,7840.0,1,B,own group (no common ownership sourced)
+PC|SIDU>SAIL,PC|SIDU>SAIL,6716.0,1,B,own group (no common ownership sourced)
+PC|SKFL>GMPY,PC|SKFL>GMPY,4000.2,1,B,own group (no common ownership sourced)
+PC|SMEL>SSP,PC|SMEL>SSP,785126.6,1,B,own group (no common ownership sourced)
+PC|SMEL>SUPR,PC|SMEL>SUPR,4108.3,1,B,own group (no common ownership sourced)
+PC|SMNL>SPRM,PC|SMNL>SPRM,4083.4,1,B,own group (no common ownership sourced)
+PC|SMNL>SSP,PC|SMNL>SSP,46251.5,1,B,own group (no common ownership sourced)
+PC|SMNL>SUPR,PC|SMNL>SUPR,27613.6,1,B,own group (no common ownership sourced)
+PC|SMNM>SSP,PC|SMNM>SSP,11486.0,1,B,own group (no common ownership sourced)
+PC|SMPI>DVC,PC|SMPI>DVC,14091.0,1,B,own group (no common ownership sourced)
+PC|SMPI>SMPI,PC|SMPI>SMPI,7089.299999999999,1,B,own group (no common ownership sourced)
+PC|SNDO>DPLT,PC|SNDO>DPLT,16155.5,1,B,own group (no common ownership sourced)
+PC|SNDO>DVC,PC|SNDO>DVC,315165.1,1,B,own group (no common ownership sourced)
+PC|SNDO>ITCL,PC|SNDO>ITCL,4081.9,1,B,own group (no common ownership sourced)
+PC|SNDO>SNDO,PC|SNDO>SNDO,12044.8,1,B,own group (no common ownership sourced)
+PC|SNGT>GMPY,PC|SNGT>GMPY,4032.9,1,B,own group (no common ownership sourced)
+PC|SNGT>HART,PC|SNGT>HART,4000.0,1,B,own group (no common ownership sourced)
+PC|SNGT>SSP,PC|SNGT>SSP,3999.9,1,B,own group (no common ownership sourced)
+PC|SNGT>SUPR,PC|SNGT>SUPR,3893.5,1,B,own group (no common ownership sourced)
+PC|SPRN>SSP,PC|SPRN>SSP,3902.7,1,B,own group (no common ownership sourced)
+PC|SRTW>SUPR,PC|SRTW>SUPR,4027.9,1,B,own group (no common ownership sourced)
+PC|SSES>DPLT,PC|SSES>DPLT,8018.8,1,B,own group (no common ownership sourced)
+PC|SSES>GCL,PC|SSES>GCL,4002.4,1,B,own group (no common ownership sourced)
+PC|SSES>SUPR,PC|SSES>SUPR,4112.9,1,B,own group (no common ownership sourced)
+PC|SSP>SSP,PC|SSP>SSP,1354260.0,1,B,own group (no common ownership sourced)
+PC|SSYM>SUPR,PC|SSYM>SUPR,16135.8,1,B,own group (no common ownership sourced)
+PC|SUPL>ABID,PC|SUPL>ABID,7614.0,1,B,own group (no common ownership sourced)
+PC|SUPL>DVC,PC|SUPL>DVC,57617.0,1,B,own group (no common ownership sourced)
+PC|SUPL>SSP,PC|SUPL>SSP,39928.4,1,B,own group (no common ownership sourced)
+PC|SUPR>SUPR,PC|SUPR>SUPR,1273791.3,1,B,own group (no common ownership sourced)
+PC|SWNG>SPRM,PC|SWNG>SPRM,7969.2,1,B,own group (no common ownership sourced)
+PC|SWNG>SSP,PC|SWNG>SSP,30998.6,1,B,own group (no common ownership sourced)
+PC|SZIL>DPLT,PC|SZIL>DPLT,14913.0,1,B,own group (no common ownership sourced)
+PC|SZIL>DVC,PC|SZIL>DVC,53266.2,1,B,own group (no common ownership sourced)
+PC|SZIL>SUPR,PC|SZIL>SUPR,4056.4,1,B,own group (no common ownership sourced)
+PC|SZIL>SZIL,PC|SZIL>SZIL,31716.8,1,B,own group (no common ownership sourced)
+PC|TGIP>SSP,PC|TGIP>SSP,3296.0,1,B,own group (no common ownership sourced)
+PC|TISC>MHP,PC|TISC>MHP,75216.7,1,B,own group (no common ownership sourced)
+PC|TISC>NKFL,PC|TISC>NKFL,4035.6,1,B,own group (no common ownership sourced)
+PC|TISC>SSP,PC|TISC>SSP,27054.3,1,B,own group (no common ownership sourced)
+PC|TISC>SUPR,PC|TISC>SUPR,11866.7,1,B,own group (no common ownership sourced)
+PC|TPMP>SUPR,PC|TPMP>SUPR,4099.6,1,B,own group (no common ownership sourced)
+PC|TYA>SSP,PC|TYA>SSP,3565.2,1,B,own group (no common ownership sourced)
+PC|UBPL>DPLT,PC|UBPL>DPLT,7619.1,1,B,own group (no common ownership sourced)
+PC|UBPL>DVC,PC|UBPL>DVC,32574.5,1,B,own group (no common ownership sourced)
+PC|UGML>SFA,PC|UGML>SFA,2462.3,1,B,own group (no common ownership sourced)
+PC|VANA>MRAJ,PC|VANA>MRAJ,7647.799999999999,1,B,own group (no common ownership sourced)
+PC|VDHS>GCL,PC|VDHS>GCL,4006.9,1,B,own group (no common ownership sourced)
+PC|VDHS>MIPJ,PC|VDHS>MIPJ,3871.8,1,B,own group (no common ownership sourced)
+PC|VELI>SSP,PC|VELI>SSP,4060.0,1,B,own group (no common ownership sourced)
+PC|VFAM>SAIL,PC|VFAM>SAIL,2240.0,1,B,own group (no common ownership sourced)
+PC|VKEP>SUPR,PC|VKEP>SUPR,3986.2,1,B,own group (no common ownership sourced)
+PC|VSMM>SSP,PC|VSMM>SSP,39501.6,1,B,own group (no common ownership sourced)
+PC|VULC>SSP,PC|VULC>SSP,7921.7,1,B,own group (no common ownership sourced)
+PC|VYSS>MRAJ,PC|VYSS>MRAJ,15660.5,1,B,own group (no common ownership sourced)
+PC|VYSS>MUYL,PC|VYSS>MUYL,7753.9,1,B,own group (no common ownership sourced)
+PC|VYSS>SARO,PC|VYSS>SARO,3972.2,1,B,own group (no common ownership sourced)
+PC|VYSS>SUPR,PC|VYSS>SUPR,8143.2,1,B,own group (no common ownership sourced)
+PC|YSTD>SUPR,PC|YSTD>SUPR,4046.5,1,B,own group (no common ownership sourced)
