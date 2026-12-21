@@ -1,0 +1,26 @@
+P5 calibration: rate 350 t/h -> detention 17.06 h (E23 14.57-18.67); in band True
+  sweep L=1 today: last stable 0.85
+  sweep L=2 today: last stable 2.1
+  sweep L=1 package A: last stable 1.4
+  sweep L=2 package A: last stable 3.15
+                                         run  saving_cr_per_yr  saving_pct_of_bill  switched_share    hhi over_capacity
+               1 no switching, no congestion           12.4894              2.8934          0.0000 0.0973              
+                  2 switching, no congestion           14.9523              3.4639          0.0396 0.0920              
+                  3 congestion, no switching           12.4894              2.8934          0.0000 0.0973              
+               4 MAIN switching + congestion           15.0013              3.4753          0.0395 0.0920              
+                       5 main with package A           14.9655              3.4670          0.0394 0.0920              
+                              R radius 50 km           15.0013              3.4753          0.0395 0.0920              
+                        R busiest-month rate           14.6971              3.4048          0.0284 0.0945              
+                  R idle cost 0 (payer view)           14.9535              3.4642          0.0396 0.0920              
+                        R idle cost Rs 6,000           15.0461              3.4857          0.0396 0.0920              
+                        R observed arcs only           12.7059              2.9435          0.0086 0.0985              
+                       C system-wide S, main           40.8519              9.4640          0.0009 0.0973              
+C system-wide S, no switching, no congestion           37.9424              8.7900          0.0000 0.0973              
+C4: moved 0.0001 (forced 0.0001); gap Rs 0.000 cr/yr = 0.000 % of bill (run-2 sheds over capacity: []); HHI run2 0.0920 main 0.0920 -> DROPPED
+ lines package             lam_W_reaches_10h  ceiling_per_day  last_stable  detention_low  dwell_low
+     1   today none (W > 10 h at every rate)            1.269         0.85         16.920     19.362
+     2   today none (W > 10 h at every rate)            2.539         2.10         16.903     18.910
+     1       A none (W > 10 h at every rate)            1.750         1.40         11.716     13.934
+     2       A none (W > 10 h at every rate)            3.501         3.15         11.714     13.715
+validation: 26/27 sheds within the 95 % interval
+P5 done

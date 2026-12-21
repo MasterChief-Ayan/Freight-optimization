@@ -1021,6 +1021,133 @@ def p4b(c):
     c.assert_("committed P4b outputs carry no coordinates", not with_xy, f"{len(files)} files")
 
 
+def p5(c):
+    """P5: goods-shed congestion and shed switching (part2/p5_goods_shed.py; docs/P5_PREREGISTRATION.md)."""
+    import subprocess
+    import part2.p5_goods_shed as P5
+    from part2.cost import CITY_TRUCK_RATE
+    from tools.od_table import haversine_km
+    S = json.load(open(os.path.join(OUT, "P5_summary.json")))
+    R = pd.read_csv(os.path.join(OUT, "P5_runs.csv")).set_index("run")
+    diff = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "rtsim/"], cwd=ROOT, capture_output=True,
+                          text=True).stdout.strip()
+    c.assert_("rtsim/ unchanged against main (P5 uses its public API only)", diff == "", diff or "no changes")
+
+    cal = pd.read_csv(os.path.join(OUT, "P5_calibration.csv"))
+    best = int(cal.assign(d=(cal.detention_h - P5.E23_MID).abs()).sort_values(["d", "rate"]).rate.iloc[0])
+    det = float(cal[cal.rate == best].detention_h.iloc[0])
+    c.assert_("calibration: the unloading rate in 300-350 t/h closest to E23's 16:37 h midpoint is the one used; its "
+              "detention lies in E23's 14:34-18:40 h band (calibration, not validation)",
+              best == S["calibration"]["rate_t_per_h"] and P5.E23_LO <= det <= P5.E23_HI
+              and set(cal.rate) == set(P5.RATE_GRID), f"{best} t/h -> {det:.2f} h")
+
+    sw = pd.read_csv(os.path.join(OUT, "P5_sweep.csv"))
+    cu = pd.read_csv(os.path.join(OUT, "P5_curves.csv"))
+    ok, n_in, n_all = True, 0, 0
+    for (L, pkg), t in sw.groupby(["lines", "package"]):
+        xs, ys = P5.envelope(t)
+        sl = np.diff(ys) / np.diff(xs)
+        ok &= bool(np.all(np.diff(ys) > 0) and np.all(np.diff(sl) > -1e-9) and np.all(np.diff(ys[1:] / xs[1:]) > -1e-9))
+        st = t[t.stable]
+        fit = np.interp(st.lam, xs, ys) / st.lam
+        n_in += int(((fit - st.cost_per_rake).abs() <= st.cost_ci95).sum())
+        n_all += len(st)
+        for s in [k for k, v in S["lines_per_shed"].items() if v == L]:
+            g = cu[(cu.shed == s) & (cu.package == pkg)].sort_values("k")
+            ok &= np.allclose(g.lam.values, xs, atol=1e-6) and np.allclose(g.F_rs_per_day.values, ys, rtol=1e-6)
+    c.assert_("W(lambda): every fitted curve (lower convex envelope recomputed from the sweep) is increasing and "
+              "convex, cost per rake non-decreasing; curves file matches; >= 95 % of stable sweep points within their "
+              "replications' 95 % interval (with 95 % intervals about 5 % fall outside by chance)",
+              ok and n_in / n_all >= 0.95, f"{n_in}/{n_all} sweep points within")
+
+    peak = pd.read_csv(os.path.join(OUT, "P5_sheds.csv")).set_index("shed")
+    ok = True
+    for s, L in S["lines_per_shed"].items():
+        for LL in range(1, L + 1):
+            t = sw[(sw.lines == LL) & (sw.package == "today")].sort_values("lam")
+            nxt = t[t.lam >= peak.lam_peak[s] - 1e-12]
+            st = len(nxt) > 0 and bool(nxt.stable.iloc[0])
+            ok &= st if LL == L else not st
+    c.assert_("lines per shed = the fewest whose sweep is stable at the shed's busiest-month rate (D3)", ok,
+              f"{sum(v == 2 for v in S['lines_per_shed'].values())} sheds need 2 lines, the rest 1")
+
+    p4r = pd.read_csv(os.path.join(OUT, "P4_runs.csv"))
+    p4m = float(p4r[(p4r.scope == "W") & (p4r.cost == "R") & (p4r.arcs == "OBS") & (p4r.headroom == 0)].saving_cr.iloc[0])
+    r1, r2, r3, r4 = (R.loc[k] for k in ("1 no switching, no congestion", "2 switching, no congestion",
+                                          "3 congestion, no switching", "4 MAIN switching + congestion"))
+    ok = (near(r1.saving_cr, p4m, 1e-3) and near(r3.saving_cr, p4m, 1e-3) and r2.optimum_cr <= r1.optimum_cr + 1e-6
+          and r4.optimum_cr <= r3.optimum_cr + 1e-6 and (R.saving_cr >= -1e-6).all()
+          and R.loc["R radius 50 km"].optimum_cr <= r4.optimum_cr + 1e-6)
+    c.assert_("run 1 (no switching, no congestion) = P4 main; run 3 (congestion, no switching) saves the same; "
+              "switching and a wider radius never raise the optimum; every saving >= 0", ok,
+              f"run 1 Rs {r1.saving_cr:.3f} cr vs P4 {p4m:.3f} cr")
+
+    # hand-solved two-shed case: TPR = 1 / DAYS makes lambda = tonnes
+    old = P5.TPR
+    P5.TPR = 1.0 / P5.DAYS
+    x0 = pd.DataFrame(dict(firm=["F"], o=["O"], m=["A"], x0=[2.0]))
+    arcs = pd.DataFrame(dict(o=["O", "O"], m=["A", "B"], c_R=[10.0, 8.0]))
+    nb = {"A": ["A", "B"], "B": ["B"]}
+    swc = {("A", "A"): 0.0, ("B", "A"): 1.0, ("B", "B"): 0.0, ("A", "B"): 1.0}
+    cv = {"A": (np.array([0.0, 10.0]), np.array([0.0, 0.0])),
+          "B": (np.array([0.0, 1.0, 10.0]), np.array([0.0, 0.0, 9 * 2.0 / P5.DAYS]))}
+    z_off = P5.solve(P5.build_lp(x0, arcs, nb, swc, cv, congestion=False)).fun
+    z_on = P5.solve(P5.build_lp(x0, arcs, nb, swc, cv, congestion=True)).fun
+    P5.TPR = old
+    c.assert_("hand-solved two-shed case: no congestion -> both tonnes switch to shed B (2 x 9 = 18); with congestion "
+              "beyond 1 t at B (+2 per t) -> 1 t to B, 1 t to A (9 + 10 = 19)", near(z_off, 18, 1e-6) and near(z_on, 19, 1e-6),
+              f"{z_off:.3f}, {z_on:.3f}")
+
+    # main plan rebuilt: feasibility, switching cost and objective from the flows and curves
+    fl = pd.read_csv(os.path.join(OUT, "P5_flows.csv"))
+    X = fl[fl.run == "4 MAIN switching + congestion"]
+    sm = pd.read_csv(os.path.join(ROOT, "data", "processed", "part2_station_master.csv")).drop_duplicates("code") \
+        .set_index("code")
+    gc = haversine_km(sm.lat.reindex(X.s).values, sm.lon.reindex(X.s).values, sm.lat.reindex(X.m).values,
+                      sm.lon.reindex(X.m).values)
+    swk = np.where(X.s.values == X.m.values, 0.0, CITY_TRUCK_RATE.value * gc * S["road_factor"])
+    TPR = S["t_per_rake_equivalent"]
+    cong = 0.0
+    for s, g in X.groupby("s"):
+        cc = cu[(cu.shed == s) & (cu.package == "today")].sort_values("k")
+        cong += P5.DAYS * float(np.interp(g.x.sum() / TPR / P5.DAYS, cc.lam, cc.F_rs_per_day))
+    obj = float((X.x * X.c).sum()) + cong
+    dem = X.groupby(["firm", "m"]).x.sum()
+    dem1 = fl[fl.run == "1 no switching, no congestion"].groupby(["firm", "m"]).x.sum()
+    lam = X.groupby("s").x.sum() / TPR / P5.DAYS
+    lmax = cu[cu.package == "today"].groupby("shed").lam.max().reindex(lam.index)
+    ok = (near(obj / 1e7, r4.optimum_cr, 1e-3) and bool((lam <= lmax + 1e-9).all())
+          and np.allclose(dem.reindex(dem1.index).values, dem1.values, rtol=1e-6)
+          and np.all(gc[X.s.values != X.m.values] <= P5.RADIUS + 1e-9)
+          and near(float((X.x * swk).sum()) / 1e7, r4.switch_cost_cr, 1e-3)
+          and near(dem.sum(), float(fl[fl.run == "1 no switching, no congestion"].x.sum()), 1e-3))
+    c.assert_("main plan rebuilt from the flows: objective = rail + switching + congestion recomputed; every switch "
+              "within 30 km; switching cost recomputed from the station master; every shed within its stable range; "
+              "all demand delivered", ok, f"Rs {obj / 1e7:.3f} cr vs {r4.optimum_cr:.3f} cr")
+
+    # C4 measures and label
+    f2 = fl[fl.run == "2 switching, no congestion"].groupby(["firm", "m", "s"]).x.sum()
+    f4 = X.groupby(["firm", "m", "s"]).x.sum()
+    j = pd.concat([f2.rename("x2"), f4.rename("x4")], axis=1).fillna(0.0)
+    T = float(fl[fl.run == "1 no switching, no congestion"].x.sum())
+    moved = float(np.clip(j.x4 - j.x2, 0, None).sum() / T)
+    C4 = S["c4"]
+    lab = ("SUPPORTED" if moved >= 0.05 and C4["gap_pct_of_bill"] >= 1.0 else
+           "DROPPED" if moved < 0.01 and C4["gap_pct_of_bill"] < 0.25 else "WEAKENED")
+    c.assert_("C4: tonnes whose shed changes with congestion recomputed; label follows the frozen rule",
+              near(moved, C4["moved_share"], 1e-5) and lab == C4["decision"],
+              f"moved {moved:.4%}, gap {C4['gap_pct_of_bill']:.3f} % of bill -> {lab}")
+
+    v = pd.read_csv(os.path.join(OUT, "P5_validation.csv"))
+    w = (v.fitted_cost_per_rake - v.sim_cost_per_rake).abs() <= v.ci95
+    c.assert_("validation at the main optimum recomputed and reported shed by shed (a failure is reported, not tuned)",
+              (w == v.within).all() and int(w.sum()) == S["validation"]["within"] and len(v) == S["validation"]["sheds"],
+              f"{int(w.sum())}/{len(v)} sheds within; outside: {', '.join(v.shed[~w]) or 'none'}")
+    files = [f for f in os.listdir(OUT) if f.startswith("P5_") and f.endswith(".csv")]
+    with_xy = [f for f in files if {"lat", "lon"} & set(pd.read_csv(os.path.join(OUT, f), nrows=1).columns)]
+    c.assert_("committed P5 outputs carry no coordinates", not with_xy, f"{len(files)} files")
+
+
 def figures(c):
     """Every committed Part II figure is byte-reproducible: no timestamp, no software version."""
     import re
@@ -1077,6 +1204,10 @@ def main():
     if os.path.exists(os.path.join(OUT, "P4B_summary.json")):
         c = Check("Part II - P4b corporate groups and the class 140A tariff (part2/p4b_groups_tariff.py)")
         p4b(c)
+        ok &= c.report()
+    if os.path.exists(os.path.join(OUT, "P5_summary.json")):
+        c = Check("Part II - P5 goods-shed congestion and shed switching, claim C4 (part2/p5_goods_shed.py)")
+        p5(c)
         ok &= c.report()
     c = Check("Part II - figure files (part2/figures/)")
     figures(c)

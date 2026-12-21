@@ -156,3 +156,44 @@ this happens.
 - Part I link: besides the frozen measure (the rate at which mean hours from arrival to removal reach free time
   + 1 h = 10 h; "none" if they exceed 10 h at every rate), the Layer 9 measures are reported for the record: the
   ceiling L x 24 / mean line hold at the lowest swept rate, and the last stable swept rate, today vs package A.
+
+## 10. Results of the single run (21-Dec-2026)
+Numbers from `results/part2/P5_summary.json` and `P5_runs.csv`. Results resting on the ASSUMED idle cost are directions.
+
+**Profile.**
+- Calibration: 350 t/h (the top of the range) gives 17.06 h mean detention at 0.5 rakes/day, inside E23's band.
+- Lines per shed (D3): 2 at CED, DKAE, MLDT, NACC, TKLE; 1 at the other 22.
+- Last stable rate (rakes/day): 1 line 0.85 today, 1.40 with package A; 2 lines 2.10 today, 3.15 with A.
+- Detention at the lowest rate: 16.9 h today, 11.7 h with package A.
+- Frozen Part I measure: hours from arrival to removal exceed 10 h at every rate, so "none".
+- Layer 9 ceiling: 1.27 rakes/day per line today, 1.75 with A.
+
+**LP runs (within-firm, rail only, h = 0; Rs cr/yr):**
+
+| Run | Saving | % of bill | Tonnes at another shed |
+|---|---|---|---|
+| 1 no switching, no congestion (= P4 main) | 12.49 | 2.89 | 0 |
+| 2 switching, no congestion | 14.95 | 3.46 | 3.96 % |
+| 3 congestion, no switching | 12.49 | 2.89 | 0 |
+| 4 MAIN switching + congestion | 15.00 | 3.48 | 3.95 % |
+| 5 main with package A | 14.97 | 3.47 | 3.94 % |
+
+- Today's waiting cost at the 27 sheds: Rs 24.9 cr/yr (system view); Rs 11.8 cr/yr demurrage only (payer view);
+  Rs 13.4 cr/yr with package A.
+- Switching moves 1.06 Mt in the main run, mostly DKAE <-> SPGJ (1.1 km apart). With observed routes only, it adds
+  Rs 0.22 cr/yr instead of Rs 2.5 cr/yr, so most of the switching gain rests on tariff-priced estimated routes.
+- Ranges: a 50 km radius changes nothing; busiest-month rates 14.70; idle cost 0 / Rs 6,000: 14.95 / 15.05;
+  system-wide with switching and congestion 40.85 (37.94 without).
+
+**C4: DROPPED.** Congestion moves 0.011 % of tonnes (0.008 % forced over all optima); the run-2 plan costs nothing
+measurable more once waiting is counted (gap rounds to Rs 0.0000 cr/yr); Herfindahl 0.0920 with and without
+congestion. Reading: with the lines that today's busiest months need, the marginal waiting cost at the sheds is far
+below the extra truck cost of moving to another shed, so shed choice is decided by freight and distance, not waiting.
+
+**Validation:** 26 of 27 sheds within the 95 % interval at the main optimum (BT, at 0.002 rakes/day, is outside).
+
+## 11. Post-run note on the checks (no rule changed)
+- Section 6 says "the fitted curve within each sweep point's 95 % interval". With 95 % intervals, about 5 % of points
+  fall outside by chance even for the true curve, so the check counts the share: 148 of 150 stable sweep points are
+  within (98.7 %), and the check requires >= 95 %. The strict count is reported here.
+- "Validation runs within their intervals" is reported shed by shed (26 of 27), as section 8 states.

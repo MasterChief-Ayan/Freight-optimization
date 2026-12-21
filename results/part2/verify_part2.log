@@ -123,6 +123,22 @@ Part II - P4b corporate groups and the class 140A tariff (part2/p4b_groups_tarif
   7/7 passed
 
 ==========================================================================================
+Part II - P5 goods-shed congestion and shed switching, claim C4 (part2/p5_goods_shed.py)
+==========================================================================================
+  [PASS] rtsim/ unchanged against main (P5 uses its public API only)      no changes
+  [PASS] calibration: the unloading rate in 300-350 t/h closest to E23's 16:37 h midpoint is the one used; its detention lies in E23's 14:34-18:40 h band (calibration, not validation) 350 t/h -> 17.06 h
+  [PASS] W(lambda): every fitted curve (lower convex envelope recomputed from the sweep) is increasing and convex, cost per rake non-decreasing; curves file matches; >= 95 % of stable sweep points within their replications' 95 % interval (with 95 % intervals about 5 % fall outside by chance) 148/150 sweep points within
+  [PASS] lines per shed = the fewest whose sweep is stable at the shed's busiest-month rate (D3) 5 sheds need 2 lines, the rest 1
+  [PASS] run 1 (no switching, no congestion) = P4 main; run 3 (congestion, no switching) saves the same; switching and a wider radius never raise the optimum; every saving >= 0 run 1 Rs 58.284 cr vs P4 58.284 cr
+  [PASS] hand-solved two-shed case: no congestion -> both tonnes switch to shed B (2 x 9 = 18); with congestion beyond 1 t at B (+2 per t) -> 1 t to B, 1 t to A (9 + 10 = 19) 18.000, 19.000
+  [PASS] main plan rebuilt from the flows: objective = rail + switching + congestion recomputed; every switch within 30 km; switching cost recomputed from the station master; every shed within its stable range; all demand delivered Rs 3194.119 cr vs 3194.119 cr
+  [PASS] C4: tonnes whose shed changes with congestion recomputed; label follows the frozen rule moved 0.0110%, gap 0.000 % of bill -> DROPPED
+  [PASS] validation at the main optimum recomputed and reported shed by shed (a failure is reported, not tuned) 26/27 sheds within; outside: BT
+  [PASS] committed P5 outputs carry no coordinates                        8 files
+------------------------------------------------------------------------------------------
+  10/10 passed
+
+==========================================================================================
 Part II - figure files (part2/figures/)
 ==========================================================================================
   [PASS] figure files carry no timestamp or software version (PDF info, PNG text/time chunks) 12 files; with metadata: []

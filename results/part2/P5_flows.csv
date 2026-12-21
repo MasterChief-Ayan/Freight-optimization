@@ -1,0 +1,2656 @@
+firm,o,s,m,c,x,run
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,"1 no switching, no congestion"
+ACC,CFDS,CED,CED,1438.6121,63400.0,"1 no switching, no congestion"
+ACC,JCWS,CED,CED,1822.5921,647243.8,"1 no switching, no congestion"
+ACC,KMK,CED,CED,1603.4267,6107.1,"1 no switching, no congestion"
+ACC,NACC,CED,CED,558.0222,4060.0,"1 no switching, no congestion"
+ACC,ACCJ,CSZ,CSZ,1240.9632,35299.0,"1 no switching, no congestion"
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,"1 no switching, no congestion"
+ACC,JCWS,DKAE,DKAE,1832.281,475979.8,"1 no switching, no congestion"
+ACC,JCWS,DMSJ,DMSJ,2005.6799,168685.5,"1 no switching, no congestion"
+ACC,SNFC,DMSJ,DMSJ,988.8017,143395.8,"1 no switching, no congestion"
+ACC,SNFC,JSME,JSME,773.3877,43972.4,"1 no switching, no congestion"
+ACC,ACCJ,KNJ,KNJ,1185.3754,134483.6,"1 no switching, no congestion"
+ACC,ACCJ,MLDT,MLDT,1247.577,62916.9,"1 no switching, no congestion"
+ACC,ACCJ,MUG,MUG,1154.8609,16206.1,"1 no switching, no congestion"
+ACC,ACCJ,NACC,NACC,1065.4409,12985.7,"1 no switching, no congestion"
+ACC,CFDS,NACC,NACC,1442.3919,164153.2,"1 no switching, no congestion"
+ACC,SNFC,SBGG,SBGG,1057.6414,4191.0,"1 no switching, no congestion"
+ACC,ACCJ,SGV,SGV,1326.8607,39736.0,"1 no switching, no congestion"
+ACC,JCWS,SPGJ,SPGJ,1880.8959,8301.4,"1 no switching, no congestion"
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,"1 no switching, no congestion"
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,"1 no switching, no congestion"
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,"1 no switching, no congestion"
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,"1 no switching, no congestion"
+AMBC,ACSY,BWN,BWN,658.682,37354.4,"1 no switching, no congestion"
+AMBC,ACSY,CED,CED,539.2771,241979.7,"1 no switching, no congestion"
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,"1 no switching, no congestion"
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,"1 no switching, no congestion"
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,"1 no switching, no congestion"
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,"1 no switching, no congestion"
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,"1 no switching, no congestion"
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,"1 no switching, no congestion"
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,"1 no switching, no congestion"
+AMBC,ACSY,MUG,MUG,1297.1084,1383.9,"1 no switching, no congestion"
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,"1 no switching, no congestion"
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,"1 no switching, no congestion"
+AMBC,ACSY,SGV,SGV,838.584,452373.9,"1 no switching, no congestion"
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,"1 no switching, no congestion"
+AMBC,PACT,SGV,SGV,678.3148,130494.3,"1 no switching, no congestion"
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,"1 no switching, no congestion"
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,"1 no switching, no congestion"
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,"1 no switching, no congestion"
+BRLC,DGCW,CED,CED,806.4191,261490.0,"1 no switching, no congestion"
+BRLC,DKAE,CED,CED,608.7734,1371.9,"1 no switching, no congestion"
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,"1 no switching, no congestion"
+BRLC,BCSW,DGCW,DGCW,1617.8924,3979.9,"1 no switching, no congestion"
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,"1 no switching, no congestion"
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,"1 no switching, no congestion"
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,"1 no switching, no congestion"
+BRLC,BCSW,MLDT,MLDT,1958.0641,1260.9,"1 no switching, no congestion"
+BRLC,DGCW,MLDT,MLDT,882.1831,381119.7,"1 no switching, no congestion"
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,"1 no switching, no congestion"
+BRLC,DGCW,SGV,SGV,874.45,107978.7,"1 no switching, no congestion"
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,"1 no switching, no congestion"
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,"1 no switching, no congestion"
+CCC,CCTC,BWN,BWN,2868.329,1054.4,"1 no switching, no congestion"
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,"1 no switching, no congestion"
+DALM,OCIG,BWN,BWN,1108.9148,23772.4,"1 no switching, no congestion"
+DALM,PBJT,BWN,BWN,816.1125,8659.0,"1 no switching, no congestion"
+DALM,OCIG,CED,CED,1214.2241,45335.4,"1 no switching, no congestion"
+DALM,PKU,CED,CED,628.3008,19176.0,"1 no switching, no congestion"
+DALM,PBJT,CSZ,CSZ,1010.0298,15132.8,"1 no switching, no congestion"
+DALM,OCIG,DGLE,DGLE,1354.1576,771.0,"1 no switching, no congestion"
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,"1 no switching, no congestion"
+DALM,MOCL,DKAE,DKAE,762.3294,9544.2,"1 no switching, no congestion"
+DALM,OCIG,DKAE,DKAE,1175.9733,11443.5,"1 no switching, no congestion"
+DALM,PBJT,JSME,JSME,760.3395,2743.8,"1 no switching, no congestion"
+DALM,CDGR,KNJ,KNJ,1011.092,1962.0,"1 no switching, no congestion"
+DALM,MOCL,KNJ,KNJ,904.5024,103578.2,"1 no switching, no congestion"
+DALM,PBJT,MHUR,MHUR,861.6398,1381.3,"1 no switching, no congestion"
+DALM,OCIG,MLDT,MLDT,1406.0034,417526.6,"1 no switching, no congestion"
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,"1 no switching, no congestion"
+DALM,MOCL,NACC,NACC,806.8629,58028.9,"1 no switching, no congestion"
+DALM,OCIG,RNG,RNG,965.6769,6668.5,"1 no switching, no congestion"
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,"1 no switching, no congestion"
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,"1 no switching, no congestion"
+DALM,MOCL,SNT,SNT,943.8262,8226.3,"1 no switching, no congestion"
+DALM,PBJT,TAK,TAK,1056.4985,9831.1,"1 no switching, no congestion"
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,"1 no switching, no congestion"
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,"1 no switching, no congestion"
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,"1 no switching, no congestion"
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,"1 no switching, no congestion"
+DCMT,DCSM,SGV,SGV,984.011,8187.0,"1 no switching, no congestion"
+DCNL,LKA,DKAE,DKAE,1978.5211,10677.6,"1 no switching, no congestion"
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,"1 no switching, no congestion"
+DCNL,LKA,RNG,RNG,1906.4962,5376.0,"1 no switching, no congestion"
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,"1 no switching, no congestion"
+EMAC,NVGJ,BT,BT,1137.3562,790.8,"1 no switching, no congestion"
+EMAC,PMLR,BWN,BWN,648.5429,2740.0,"1 no switching, no congestion"
+EMAC,NVGJ,CED,CED,1087.225,114036.2,"1 no switching, no congestion"
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,"1 no switching, no congestion"
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,"1 no switching, no congestion"
+EMAC,NVGJ,DKAE,DKAE,1041.5838,34737.2,"1 no switching, no congestion"
+EMAC,PECP,DKAE,DKAE,647.3865,146526.1,"1 no switching, no congestion"
+EMAC,PECP,DMSJ,DMSJ,995.6269,61358.3,"1 no switching, no congestion"
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,"1 no switching, no congestion"
+EMAC,PMLR,JSME,JSME,715.6819,7800.2,"1 no switching, no congestion"
+EMAC,JJKR,KNJ,KNJ,1256.2123,13230.5,"1 no switching, no congestion"
+EMAC,PECP,KNJ,KNJ,802.7837,95170.6,"1 no switching, no congestion"
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,"1 no switching, no congestion"
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,"1 no switching, no congestion"
+EMAC,NVGJ,NACC,NACC,1080.4877,48651.8,"1 no switching, no congestion"
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,"1 no switching, no congestion"
+EMAC,BYT,RNG,RNG,1528.9143,21199.7,"1 no switching, no congestion"
+EMAC,PECP,RNG,RNG,546.2523,92713.6,"1 no switching, no congestion"
+EMAC,PMLR,RNG,RNG,541.6136,9899.9,"1 no switching, no congestion"
+EMAC,PECP,SGV,SGV,864.2942,437630.8,"1 no switching, no congestion"
+EMAC,PECP,SNT,SNT,638.5047,167971.6,"1 no switching, no congestion"
+EMAC,BYT,TKLE,TKLE,1897.4741,88781.0,"1 no switching, no congestion"
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,"1 no switching, no congestion"
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,"1 no switching, no congestion"
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,"1 no switching, no congestion"
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,"1 no switching, no congestion"
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,"1 no switching, no congestion"
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,"1 no switching, no congestion"
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,"1 no switching, no congestion"
+JSCL,JSJB,CED,CED,805.6333,259064.8,"1 no switching, no congestion"
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,"1 no switching, no congestion"
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,"1 no switching, no congestion"
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,"1 no switching, no congestion"
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,"1 no switching, no congestion"
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,"1 no switching, no congestion"
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,"1 no switching, no congestion"
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,"1 no switching, no congestion"
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,"1 no switching, no congestion"
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,"1 no switching, no congestion"
+JSPK,JSPK,CED,CED,1337.3413,2761.6,"1 no switching, no congestion"
+JSPL,JSLK,CED,CED,1456.0443,11064.0,"1 no switching, no congestion"
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,"1 no switching, no congestion"
+NVCL,PECP,BDC,BDC,610.4433,72314.5,"1 no switching, no congestion"
+NVCL,JBCT,BT,BT,973.4249,6318.6,"1 no switching, no congestion"
+NVCL,JBCT,BWN,BWN,927.6506,197824.0,"1 no switching, no congestion"
+NVCL,PMLR,BWN,BWN,648.5429,428580.1,"1 no switching, no congestion"
+NVCL,JBCT,CED,CED,919.9023,2062676.0,"1 no switching, no congestion"
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,"1 no switching, no congestion"
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,"1 no switching, no congestion"
+NVCL,CED,DKAE,DKAE,580.8501,1898.1,"1 no switching, no congestion"
+NVCL,JBCT,DKAE,DKAE,960.0799,165587.0,"1 no switching, no congestion"
+NVCL,PECP,DKAE,DKAE,647.3865,312655.6,"1 no switching, no congestion"
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,"1 no switching, no congestion"
+NVCL,PMLR,GZM,GZM,825.118,2746.8,"1 no switching, no congestion"
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,"1 no switching, no congestion"
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,"1 no switching, no congestion"
+NVCL,JBCT,KNJ,KNJ,1061.6381,312770.2,"1 no switching, no congestion"
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,"1 no switching, no congestion"
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,"1 no switching, no congestion"
+NVCL,JBCT,MLDT,MLDT,1137.1583,272144.2,"1 no switching, no congestion"
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,"1 no switching, no congestion"
+NVCL,SBGG,MLDT,MLDT,685.5124,1374.9,"1 no switching, no congestion"
+NVCL,JBCT,MUG,MUG,1007.2417,18390.8,"1 no switching, no congestion"
+NVCL,JBCT,NACC,NACC,961.243,921090.0,"1 no switching, no congestion"
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,"1 no switching, no congestion"
+NVCL,JBCT,RNG,RNG,818.3703,313669.5,"1 no switching, no congestion"
+NVCL,JBCT,SBGG,SBGG,1087.9237,8156.5,"1 no switching, no congestion"
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,"1 no switching, no congestion"
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,"1 no switching, no congestion"
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,"1 no switching, no congestion"
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,"1 no switching, no congestion"
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,"1 no switching, no congestion"
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,"1 no switching, no congestion"
+RAMC,RCLM,BWN,BWN,740.1641,21540.0,"1 no switching, no congestion"
+RAMC,RCLM,CED,CED,616.5976,179527.2,"1 no switching, no congestion"
+RAMC,RCLM,CSZ,CSZ,931.334,126210.9,"1 no switching, no congestion"
+RAMC,MRCJ,DKAE,DKAE,2564.466,350237.1,"1 no switching, no congestion"
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,"1 no switching, no congestion"
+RAMC,RCLM,DKAE,DKAE,585.9618,305608.8,"1 no switching, no congestion"
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,"1 no switching, no congestion"
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,"1 no switching, no congestion"
+RAMC,RCLH,MLDT,MLDT,1502.9822,226193.9,"1 no switching, no congestion"
+RAMC,RCLH,NACC,NACC,1106.0681,38994.4,"1 no switching, no congestion"
+RAMC,RCLM,NACC,NACC,639.3161,54028.6,"1 no switching, no congestion"
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,"1 no switching, no congestion"
+RAMC,RCLM,SGV,SGV,916.7846,25217.7,"1 no switching, no congestion"
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,"1 no switching, no congestion"
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,"1 no switching, no congestion"
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,"1 no switching, no congestion"
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,"1 no switching, no congestion"
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,"1 no switching, no congestion"
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,"1 no switching, no congestion"
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,"1 no switching, no congestion"
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,"1 no switching, no congestion"
+SPCV,SCGR,CED,CED,960.0646,28514.3,"1 no switching, no congestion"
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,"1 no switching, no congestion"
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,"1 no switching, no congestion"
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,"1 no switching, no congestion"
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,"1 no switching, no congestion"
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,"1 no switching, no congestion"
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,"1 no switching, no congestion"
+SPCV,SCGR,NACC,NACC,3389.4955,2571.4,"1 no switching, no congestion"
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,"1 no switching, no congestion"
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,"1 no switching, no congestion"
+SREE,PSMM,BWN,BWN,911.9618,61202.5,"1 no switching, no congestion"
+SREE,PSMM,CED,CED,1003.997,181334.7,"1 no switching, no congestion"
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,"1 no switching, no congestion"
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,"1 no switching, no congestion"
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,"1 no switching, no congestion"
+SREE,PSMM,JSME,JSME,984.8541,15177.9,"1 no switching, no congestion"
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,"1 no switching, no congestion"
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,"1 no switching, no congestion"
+SREE,PSMM,MUG,MUG,1038.5097,69895.7,"1 no switching, no congestion"
+SREE,PSMM,NACC,NACC,998.6024,37646.9,"1 no switching, no congestion"
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,"1 no switching, no congestion"
+SREE,BYT,RNG,RNG,1528.9143,12042.8,"1 no switching, no congestion"
+SREE,PSMM,RNG,RNG,806.8329,39200.2,"1 no switching, no congestion"
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,"1 no switching, no congestion"
+SREE,SCGR,SGV,SGV,961.1627,1339.3,"1 no switching, no congestion"
+SREE,PSMM,SNT,SNT,908.3295,33924.8,"1 no switching, no congestion"
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,"1 no switching, no congestion"
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,"1 no switching, no congestion"
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,"1 no switching, no congestion"
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,"1 no switching, no congestion"
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,"1 no switching, no congestion"
+UTCL,MGCH,CED,CED,1759.0417,339892.5,"1 no switching, no congestion"
+UTCL,PKU,CED,CED,628.3008,2961.0,"1 no switching, no congestion"
+UTCL,UCLH,CED,CED,1765.5084,57458.7,"1 no switching, no congestion"
+UTCL,UCSD,CED,CED,1337.1232,239295.0,"1 no switching, no congestion"
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,"1 no switching, no congestion"
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,"1 no switching, no congestion"
+UTCL,MLTC,DHAE,DHAE,702.7315,2724.8,"1 no switching, no congestion"
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,"1 no switching, no congestion"
+UTCL,MLTC,DKAE,DKAE,674.5438,531377.9,"1 no switching, no congestion"
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,"1 no switching, no congestion"
+UTCL,UCSD,DKAE,DKAE,1308.5861,10486.3,"1 no switching, no congestion"
+UTCL,UTCG,DKAE,DKAE,2365.6326,325631.9,"1 no switching, no congestion"
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,"1 no switching, no congestion"
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,"1 no switching, no congestion"
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,"1 no switching, no congestion"
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,"1 no switching, no congestion"
+UTCL,MCCS,KNJ,KNJ,808.8121,278960.4,"1 no switching, no congestion"
+UTCL,UCSD,KNJ,KNJ,1464.206,76903.9,"1 no switching, no congestion"
+UTCL,MGCH,MDP,MDP,1699.8397,7382.1,"1 no switching, no congestion"
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,"1 no switching, no congestion"
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,"1 no switching, no congestion"
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,"1 no switching, no congestion"
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,"1 no switching, no congestion"
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,"1 no switching, no congestion"
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,"1 no switching, no congestion"
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,"1 no switching, no congestion"
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,"1 no switching, no congestion"
+UTCL,UCLH,SGV,SGV,1811.387,84026.3,"1 no switching, no congestion"
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,"1 no switching, no congestion"
+UTCL,MLTC,SPGJ,SPGJ,698.6262,135206.5,"1 no switching, no congestion"
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,"1 no switching, no congestion"
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,"1 no switching, no congestion"
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,"1 no switching, no congestion"
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,"1 no switching, no congestion"
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,"1 no switching, no congestion"
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,"1 no switching, no congestion"
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,"2 switching, no congestion"
+ACC,CFDS,CED,CED,1438.6121,50414.3,"2 switching, no congestion"
+ACC,JCWS,CED,CED,1822.5921,670396.6,"2 switching, no congestion"
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,"2 switching, no congestion"
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,"2 switching, no congestion"
+ACC,JCWS,DKAE,DKAE,1832.281,226626.3,"2 switching, no congestion"
+ACC,ACCJ,SPGJ,DKAE,1031.313692,249353.5,"2 switching, no congestion"
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,"2 switching, no congestion"
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,"2 switching, no congestion"
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,"2 switching, no congestion"
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,"2 switching, no congestion"
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,"2 switching, no congestion"
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,"2 switching, no congestion"
+ACC,NACC,MUG,MUG,614.580718,4060.0,"2 switching, no congestion"
+ACC,SNFC,MUG,MUG,904.453551,12146.1,"2 switching, no congestion"
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,"2 switching, no congestion"
+ACC,JCWS,SBGG,SBGG,2007.57734,4191.0,"2 switching, no congestion"
+ACC,SNFC,SGV,SGV,865.617166,39736.0,"2 switching, no congestion"
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,"2 switching, no congestion"
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,"2 switching, no congestion"
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,"2 switching, no congestion"
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,"2 switching, no congestion"
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,"2 switching, no congestion"
+AMBC,ACSY,BWN,BWN,658.682,37354.4,"2 switching, no congestion"
+AMBC,ACSY,CED,CED,539.2771,241979.7,"2 switching, no congestion"
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,"2 switching, no congestion"
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,"2 switching, no congestion"
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,"2 switching, no congestion"
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,"2 switching, no congestion"
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,"2 switching, no congestion"
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,"2 switching, no congestion"
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,"2 switching, no congestion"
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,"2 switching, no congestion"
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,"2 switching, no congestion"
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,"2 switching, no congestion"
+AMBC,ACSY,SGV,SGV,838.584,452373.9,"2 switching, no congestion"
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,"2 switching, no congestion"
+AMBC,PACT,SGV,SGV,678.3148,130494.3,"2 switching, no congestion"
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,"2 switching, no congestion"
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,"2 switching, no congestion"
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,"2 switching, no congestion"
+BRLC,DGCW,CED,CED,806.4191,261490.0,"2 switching, no congestion"
+BRLC,DKAE,CED,CED,608.7734,1371.9,"2 switching, no congestion"
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,"2 switching, no congestion"
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,"2 switching, no congestion"
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,"2 switching, no congestion"
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,"2 switching, no congestion"
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,"2 switching, no congestion"
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,"2 switching, no congestion"
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,"2 switching, no congestion"
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,"2 switching, no congestion"
+BRLC,DGCW,SGV,SGV,874.45,107978.7,"2 switching, no congestion"
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,"2 switching, no congestion"
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,"2 switching, no congestion"
+CCC,CCTC,BWN,BWN,2868.329,1054.4,"2 switching, no congestion"
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,"2 switching, no congestion"
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,"2 switching, no congestion"
+DALM,OCIG,CED,CED,1214.2241,53204.5,"2 switching, no congestion"
+DALM,PKU,CED,CED,628.3008,11306.9,"2 switching, no congestion"
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,"2 switching, no congestion"
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,"2 switching, no congestion"
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,"2 switching, no congestion"
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,"2 switching, no congestion"
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,"2 switching, no congestion"
+DALM,PBJT,JSME,JSME,760.3395,2743.8,"2 switching, no congestion"
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,"2 switching, no congestion"
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,"2 switching, no congestion"
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,"2 switching, no congestion"
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,"2 switching, no congestion"
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,"2 switching, no congestion"
+DALM,MOCL,NACC,NACC,806.8629,58028.9,"2 switching, no congestion"
+DALM,OCIG,RNG,RNG,965.6769,6668.5,"2 switching, no congestion"
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,"2 switching, no congestion"
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,"2 switching, no congestion"
+DALM,PBJT,SNT,SNT,826.78078,8226.3,"2 switching, no congestion"
+DALM,CDGR,TAK,TAK,614.580718,1962.0,"2 switching, no congestion"
+DALM,PKU,TAK,TAK,614.580718,7869.1,"2 switching, no congestion"
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,"2 switching, no congestion"
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,"2 switching, no congestion"
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,"2 switching, no congestion"
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,"2 switching, no congestion"
+DCMT,DCSM,SGV,SGV,984.011,8187.0,"2 switching, no congestion"
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,"2 switching, no congestion"
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,"2 switching, no congestion"
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,"2 switching, no congestion"
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,"2 switching, no congestion"
+EMAC,NVGJ,BT,BT,1137.3562,790.8,"2 switching, no congestion"
+EMAC,PECP,BWN,BWN,614.580718,2740.0,"2 switching, no congestion"
+EMAC,NVGJ,CED,CED,1087.225,114036.2,"2 switching, no congestion"
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,"2 switching, no congestion"
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,"2 switching, no congestion"
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,"2 switching, no congestion"
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,"2 switching, no congestion"
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,"2 switching, no congestion"
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,"2 switching, no congestion"
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,"2 switching, no congestion"
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,"2 switching, no congestion"
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,"2 switching, no congestion"
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,"2 switching, no congestion"
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,"2 switching, no congestion"
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,"2 switching, no congestion"
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,"2 switching, no congestion"
+EMAC,PECP,RNG,RNG,546.2523,123813.2,"2 switching, no congestion"
+EMAC,PECP,SGV,SGV,864.2942,437630.8,"2 switching, no congestion"
+EMAC,PECP,SNT,SNT,638.5047,167971.6,"2 switching, no congestion"
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,"2 switching, no congestion"
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,"2 switching, no congestion"
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,"2 switching, no congestion"
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,"2 switching, no congestion"
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,"2 switching, no congestion"
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,"2 switching, no congestion"
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,"2 switching, no congestion"
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,"2 switching, no congestion"
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,"2 switching, no congestion"
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,"2 switching, no congestion"
+JSCL,JSJB,CED,CED,805.6333,259064.8,"2 switching, no congestion"
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,"2 switching, no congestion"
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,"2 switching, no congestion"
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,"2 switching, no congestion"
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,"2 switching, no congestion"
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,"2 switching, no congestion"
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,"2 switching, no congestion"
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,"2 switching, no congestion"
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,"2 switching, no congestion"
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,"2 switching, no congestion"
+JSPK,JSPK,CED,CED,1337.3413,2761.6,"2 switching, no congestion"
+JSPL,JSLK,CED,CED,1456.0443,11064.0,"2 switching, no congestion"
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,"2 switching, no congestion"
+NVCL,PECP,BDC,BDC,610.4433,72314.5,"2 switching, no congestion"
+NVCL,JBCT,BT,BT,973.4249,6318.6,"2 switching, no congestion"
+NVCL,PECP,BWN,BWN,614.580718,312655.6,"2 switching, no congestion"
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,"2 switching, no congestion"
+NVCL,JBCT,CED,CED,919.9023,2062676.0,"2 switching, no congestion"
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,"2 switching, no congestion"
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,"2 switching, no congestion"
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,"2 switching, no congestion"
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,"2 switching, no congestion"
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,"2 switching, no congestion"
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,"2 switching, no congestion"
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,"2 switching, no congestion"
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,"2 switching, no congestion"
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,"2 switching, no congestion"
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,"2 switching, no congestion"
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,"2 switching, no congestion"
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,"2 switching, no congestion"
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,"2 switching, no congestion"
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,"2 switching, no congestion"
+NVCL,JBCT,NACC,NACC,961.243,921090.0,"2 switching, no congestion"
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,"2 switching, no congestion"
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,"2 switching, no congestion"
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,"2 switching, no congestion"
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,"2 switching, no congestion"
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,"2 switching, no congestion"
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,"2 switching, no congestion"
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,"2 switching, no congestion"
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,"2 switching, no congestion"
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,"2 switching, no congestion"
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,"2 switching, no congestion"
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,"2 switching, no congestion"
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,"2 switching, no congestion"
+RAMC,RCLH,CED,CED,1087.6324,179527.2,"2 switching, no congestion"
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,"2 switching, no congestion"
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,"2 switching, no congestion"
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,"2 switching, no congestion"
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,"2 switching, no congestion"
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,"2 switching, no congestion"
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,"2 switching, no congestion"
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,"2 switching, no congestion"
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,"2 switching, no congestion"
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,"2 switching, no congestion"
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,"2 switching, no congestion"
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,"2 switching, no congestion"
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,"2 switching, no congestion"
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,"2 switching, no congestion"
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,"2 switching, no congestion"
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,"2 switching, no congestion"
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,"2 switching, no congestion"
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,"2 switching, no congestion"
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,"2 switching, no congestion"
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,"2 switching, no congestion"
+SPCV,SCGR,CED,CED,960.0646,28514.3,"2 switching, no congestion"
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,"2 switching, no congestion"
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,"2 switching, no congestion"
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,"2 switching, no congestion"
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,"2 switching, no congestion"
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,"2 switching, no congestion"
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,"2 switching, no congestion"
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,"2 switching, no congestion"
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,"2 switching, no congestion"
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,"2 switching, no congestion"
+SREE,PSMM,BWN,BWN,911.9618,61202.5,"2 switching, no congestion"
+SREE,PSMM,CED,CED,1003.997,181334.7,"2 switching, no congestion"
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,"2 switching, no congestion"
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,"2 switching, no congestion"
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,"2 switching, no congestion"
+SREE,BYT,JSME,JSME,1631.509645,12042.8,"2 switching, no congestion"
+SREE,PSMM,JSME,JSME,984.8541,3135.1,"2 switching, no congestion"
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,"2 switching, no congestion"
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,"2 switching, no congestion"
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,"2 switching, no congestion"
+SREE,PSMM,NACC,NACC,998.6024,37646.9,"2 switching, no congestion"
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,"2 switching, no congestion"
+SREE,PSMM,RNG,RNG,806.8329,51243.0,"2 switching, no congestion"
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,"2 switching, no congestion"
+SREE,SCGR,SGV,SGV,961.1627,1339.3,"2 switching, no congestion"
+SREE,PSMM,SNT,SNT,908.3295,33924.8,"2 switching, no congestion"
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,"2 switching, no congestion"
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,"2 switching, no congestion"
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,"2 switching, no congestion"
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,"2 switching, no congestion"
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,"2 switching, no congestion"
+UTCL,MGCH,CED,CED,1759.0417,347274.6,"2 switching, no congestion"
+UTCL,PKU,CED,CED,628.3008,2961.0,"2 switching, no congestion"
+UTCL,UCLH,CED,CED,1765.5084,141485.0,"2 switching, no congestion"
+UTCL,UCSD,CED,CED,1337.1232,147886.6,"2 switching, no congestion"
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,"2 switching, no congestion"
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,"2 switching, no congestion"
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,"2 switching, no congestion"
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,"2 switching, no congestion"
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,"2 switching, no congestion"
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,"2 switching, no congestion"
+UTCL,UTCG,DKAE,DKAE,2365.6326,293513.3,"2 switching, no congestion"
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,"2 switching, no congestion"
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,"2 switching, no congestion"
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,"2 switching, no congestion"
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,"2 switching, no congestion"
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,"2 switching, no congestion"
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,"2 switching, no congestion"
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,"2 switching, no congestion"
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,"2 switching, no congestion"
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,"2 switching, no congestion"
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,"2 switching, no congestion"
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,"2 switching, no congestion"
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,"2 switching, no congestion"
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,"2 switching, no congestion"
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,"2 switching, no congestion"
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,"2 switching, no congestion"
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,"2 switching, no congestion"
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,"2 switching, no congestion"
+UTCL,UCSD,DKAE,SPGJ,1323.076385,7761.5,"2 switching, no congestion"
+UTCL,UTCG,DKAE,SPGJ,2380.122885,32118.6,"2 switching, no congestion"
+UTCL,UTCR,DKAE,SPGJ,2580.427585,95326.4,"2 switching, no congestion"
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,"2 switching, no congestion"
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,"2 switching, no congestion"
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,"2 switching, no congestion"
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,"2 switching, no congestion"
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,"2 switching, no congestion"
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,"3 congestion, no switching"
+ACC,CFDS,CED,CED,1438.6121,63400.0,"3 congestion, no switching"
+ACC,JCWS,CED,CED,1822.5921,647243.8,"3 congestion, no switching"
+ACC,KMK,CED,CED,1603.4267,6107.1,"3 congestion, no switching"
+ACC,NACC,CED,CED,558.0222,4060.0,"3 congestion, no switching"
+ACC,ACCJ,CSZ,CSZ,1240.9632,35299.0,"3 congestion, no switching"
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,"3 congestion, no switching"
+ACC,JCWS,DKAE,DKAE,1832.281,475979.8,"3 congestion, no switching"
+ACC,JCWS,DMSJ,DMSJ,2005.6799,168685.5,"3 congestion, no switching"
+ACC,SNFC,DMSJ,DMSJ,988.8017,143395.8,"3 congestion, no switching"
+ACC,SNFC,JSME,JSME,773.3877,43972.4,"3 congestion, no switching"
+ACC,ACCJ,KNJ,KNJ,1185.3754,134483.6,"3 congestion, no switching"
+ACC,ACCJ,MLDT,MLDT,1247.577,62916.9,"3 congestion, no switching"
+ACC,ACCJ,MUG,MUG,1154.8609,16206.1,"3 congestion, no switching"
+ACC,ACCJ,NACC,NACC,1065.4409,12985.7,"3 congestion, no switching"
+ACC,CFDS,NACC,NACC,1442.3919,164153.2,"3 congestion, no switching"
+ACC,SNFC,SBGG,SBGG,1057.6414,4191.0,"3 congestion, no switching"
+ACC,ACCJ,SGV,SGV,1326.8607,39736.0,"3 congestion, no switching"
+ACC,JCWS,SPGJ,SPGJ,1880.8959,8301.4,"3 congestion, no switching"
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,"3 congestion, no switching"
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,"3 congestion, no switching"
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,"3 congestion, no switching"
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,"3 congestion, no switching"
+AMBC,ACSY,BWN,BWN,658.682,37354.4,"3 congestion, no switching"
+AMBC,ACSY,CED,CED,539.2771,241979.7,"3 congestion, no switching"
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,"3 congestion, no switching"
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,"3 congestion, no switching"
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,"3 congestion, no switching"
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,"3 congestion, no switching"
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,"3 congestion, no switching"
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,"3 congestion, no switching"
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,"3 congestion, no switching"
+AMBC,ACSY,MUG,MUG,1297.1084,1383.9,"3 congestion, no switching"
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,"3 congestion, no switching"
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,"3 congestion, no switching"
+AMBC,ACSY,SGV,SGV,838.584,452373.9,"3 congestion, no switching"
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,"3 congestion, no switching"
+AMBC,PACT,SGV,SGV,678.3148,130494.3,"3 congestion, no switching"
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,"3 congestion, no switching"
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,"3 congestion, no switching"
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,"3 congestion, no switching"
+BRLC,DGCW,CED,CED,806.4191,261490.0,"3 congestion, no switching"
+BRLC,DKAE,CED,CED,608.7734,1371.9,"3 congestion, no switching"
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,"3 congestion, no switching"
+BRLC,BCSW,DGCW,DGCW,1617.8924,3979.9,"3 congestion, no switching"
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,"3 congestion, no switching"
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,"3 congestion, no switching"
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,"3 congestion, no switching"
+BRLC,BCSW,MLDT,MLDT,1958.0641,1260.9,"3 congestion, no switching"
+BRLC,DGCW,MLDT,MLDT,882.1831,381119.7,"3 congestion, no switching"
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,"3 congestion, no switching"
+BRLC,DGCW,SGV,SGV,874.45,107978.7,"3 congestion, no switching"
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,"3 congestion, no switching"
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,"3 congestion, no switching"
+CCC,CCTC,BWN,BWN,2868.329,1054.4,"3 congestion, no switching"
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,"3 congestion, no switching"
+DALM,OCIG,BWN,BWN,1108.9148,23772.4,"3 congestion, no switching"
+DALM,PBJT,BWN,BWN,816.1125,8659.0,"3 congestion, no switching"
+DALM,OCIG,CED,CED,1214.2241,45335.4,"3 congestion, no switching"
+DALM,PKU,CED,CED,628.3008,19176.0,"3 congestion, no switching"
+DALM,PBJT,CSZ,CSZ,1010.0298,15132.8,"3 congestion, no switching"
+DALM,OCIG,DGLE,DGLE,1354.1576,771.0,"3 congestion, no switching"
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,"3 congestion, no switching"
+DALM,MOCL,DKAE,DKAE,762.3294,9544.2,"3 congestion, no switching"
+DALM,OCIG,DKAE,DKAE,1175.9733,11443.5,"3 congestion, no switching"
+DALM,PBJT,JSME,JSME,760.3395,2743.8,"3 congestion, no switching"
+DALM,CDGR,KNJ,KNJ,1011.092,1962.0,"3 congestion, no switching"
+DALM,MOCL,KNJ,KNJ,904.5024,103578.2,"3 congestion, no switching"
+DALM,PBJT,MHUR,MHUR,861.6398,1381.3,"3 congestion, no switching"
+DALM,OCIG,MLDT,MLDT,1406.0034,417526.6,"3 congestion, no switching"
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,"3 congestion, no switching"
+DALM,MOCL,NACC,NACC,806.8629,58028.9,"3 congestion, no switching"
+DALM,OCIG,RNG,RNG,965.6769,6668.5,"3 congestion, no switching"
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,"3 congestion, no switching"
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,"3 congestion, no switching"
+DALM,MOCL,SNT,SNT,943.8262,8226.3,"3 congestion, no switching"
+DALM,PBJT,TAK,TAK,1056.4985,9831.1,"3 congestion, no switching"
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,"3 congestion, no switching"
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,"3 congestion, no switching"
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,"3 congestion, no switching"
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,"3 congestion, no switching"
+DCMT,DCSM,SGV,SGV,984.011,8187.0,"3 congestion, no switching"
+DCNL,LKA,DKAE,DKAE,1978.5211,10677.6,"3 congestion, no switching"
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,"3 congestion, no switching"
+DCNL,LKA,RNG,RNG,1906.4962,5376.0,"3 congestion, no switching"
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,"3 congestion, no switching"
+EMAC,NVGJ,BT,BT,1137.3562,790.8,"3 congestion, no switching"
+EMAC,PMLR,BWN,BWN,648.5429,2740.0,"3 congestion, no switching"
+EMAC,NVGJ,CED,CED,1087.225,114036.2,"3 congestion, no switching"
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,"3 congestion, no switching"
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,"3 congestion, no switching"
+EMAC,NVGJ,DKAE,DKAE,1041.5838,34737.2,"3 congestion, no switching"
+EMAC,PECP,DKAE,DKAE,647.3865,146526.1,"3 congestion, no switching"
+EMAC,PECP,DMSJ,DMSJ,995.6269,61358.3,"3 congestion, no switching"
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,"3 congestion, no switching"
+EMAC,PMLR,JSME,JSME,715.6819,7800.2,"3 congestion, no switching"
+EMAC,JJKR,KNJ,KNJ,1256.2123,13230.5,"3 congestion, no switching"
+EMAC,PECP,KNJ,KNJ,802.7837,95170.6,"3 congestion, no switching"
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,"3 congestion, no switching"
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,"3 congestion, no switching"
+EMAC,NVGJ,NACC,NACC,1080.4877,48651.8,"3 congestion, no switching"
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,"3 congestion, no switching"
+EMAC,BYT,RNG,RNG,1528.9143,21199.7,"3 congestion, no switching"
+EMAC,PECP,RNG,RNG,546.2523,92713.6,"3 congestion, no switching"
+EMAC,PMLR,RNG,RNG,541.6136,9899.9,"3 congestion, no switching"
+EMAC,PECP,SGV,SGV,864.2942,437630.8,"3 congestion, no switching"
+EMAC,PECP,SNT,SNT,638.5047,167971.6,"3 congestion, no switching"
+EMAC,BYT,TKLE,TKLE,1897.4741,88781.0,"3 congestion, no switching"
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,"3 congestion, no switching"
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,"3 congestion, no switching"
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,"3 congestion, no switching"
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,"3 congestion, no switching"
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,"3 congestion, no switching"
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,"3 congestion, no switching"
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,"3 congestion, no switching"
+JSCL,JSJB,CED,CED,805.6333,259064.8,"3 congestion, no switching"
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,"3 congestion, no switching"
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,"3 congestion, no switching"
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,"3 congestion, no switching"
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,"3 congestion, no switching"
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,"3 congestion, no switching"
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,"3 congestion, no switching"
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,"3 congestion, no switching"
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,"3 congestion, no switching"
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,"3 congestion, no switching"
+JSPK,JSPK,CED,CED,1337.3413,2761.6,"3 congestion, no switching"
+JSPL,JSLK,CED,CED,1456.0443,11064.0,"3 congestion, no switching"
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,"3 congestion, no switching"
+NVCL,PECP,BDC,BDC,610.4433,72314.5,"3 congestion, no switching"
+NVCL,JBCT,BT,BT,973.4249,6318.6,"3 congestion, no switching"
+NVCL,JBCT,BWN,BWN,927.6506,197824.0,"3 congestion, no switching"
+NVCL,PMLR,BWN,BWN,648.5429,428580.1,"3 congestion, no switching"
+NVCL,JBCT,CED,CED,919.9023,2062676.0,"3 congestion, no switching"
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,"3 congestion, no switching"
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,"3 congestion, no switching"
+NVCL,CED,DKAE,DKAE,580.8501,1898.1,"3 congestion, no switching"
+NVCL,JBCT,DKAE,DKAE,960.0799,165587.0,"3 congestion, no switching"
+NVCL,PECP,DKAE,DKAE,647.3865,312655.6,"3 congestion, no switching"
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,"3 congestion, no switching"
+NVCL,PMLR,GZM,GZM,825.118,2746.8,"3 congestion, no switching"
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,"3 congestion, no switching"
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,"3 congestion, no switching"
+NVCL,JBCT,KNJ,KNJ,1061.6381,312770.2,"3 congestion, no switching"
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,"3 congestion, no switching"
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,"3 congestion, no switching"
+NVCL,JBCT,MLDT,MLDT,1137.1583,272144.2,"3 congestion, no switching"
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,"3 congestion, no switching"
+NVCL,SBGG,MLDT,MLDT,685.5124,1374.9,"3 congestion, no switching"
+NVCL,JBCT,MUG,MUG,1007.2417,18390.8,"3 congestion, no switching"
+NVCL,JBCT,NACC,NACC,961.243,921090.0,"3 congestion, no switching"
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,"3 congestion, no switching"
+NVCL,JBCT,RNG,RNG,818.3703,313669.5,"3 congestion, no switching"
+NVCL,JBCT,SBGG,SBGG,1087.9237,8156.5,"3 congestion, no switching"
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,"3 congestion, no switching"
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,"3 congestion, no switching"
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,"3 congestion, no switching"
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,"3 congestion, no switching"
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,"3 congestion, no switching"
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,"3 congestion, no switching"
+RAMC,RCLM,BWN,BWN,740.1641,21540.0,"3 congestion, no switching"
+RAMC,RCLM,CED,CED,616.5976,179527.2,"3 congestion, no switching"
+RAMC,RCLM,CSZ,CSZ,931.334,126210.9,"3 congestion, no switching"
+RAMC,MRCJ,DKAE,DKAE,2564.466,350237.1,"3 congestion, no switching"
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,"3 congestion, no switching"
+RAMC,RCLM,DKAE,DKAE,585.9618,305608.8,"3 congestion, no switching"
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,"3 congestion, no switching"
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,"3 congestion, no switching"
+RAMC,RCLH,MLDT,MLDT,1502.9822,226193.9,"3 congestion, no switching"
+RAMC,RCLH,NACC,NACC,1106.0681,38994.4,"3 congestion, no switching"
+RAMC,RCLM,NACC,NACC,639.3161,54028.6,"3 congestion, no switching"
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,"3 congestion, no switching"
+RAMC,RCLM,SGV,SGV,916.7846,25217.7,"3 congestion, no switching"
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,"3 congestion, no switching"
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,"3 congestion, no switching"
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,"3 congestion, no switching"
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,"3 congestion, no switching"
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,"3 congestion, no switching"
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,"3 congestion, no switching"
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,"3 congestion, no switching"
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,"3 congestion, no switching"
+SPCV,SCGR,CED,CED,960.0646,28514.3,"3 congestion, no switching"
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,"3 congestion, no switching"
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,"3 congestion, no switching"
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,"3 congestion, no switching"
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,"3 congestion, no switching"
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,"3 congestion, no switching"
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,"3 congestion, no switching"
+SPCV,SCGR,NACC,NACC,3389.4955,2571.4,"3 congestion, no switching"
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,"3 congestion, no switching"
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,"3 congestion, no switching"
+SREE,PSMM,BWN,BWN,911.9618,61202.5,"3 congestion, no switching"
+SREE,PSMM,CED,CED,1003.997,181334.7,"3 congestion, no switching"
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,"3 congestion, no switching"
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,"3 congestion, no switching"
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,"3 congestion, no switching"
+SREE,PSMM,JSME,JSME,984.8541,15177.9,"3 congestion, no switching"
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,"3 congestion, no switching"
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,"3 congestion, no switching"
+SREE,PSMM,MUG,MUG,1038.5097,69895.7,"3 congestion, no switching"
+SREE,PSMM,NACC,NACC,998.6024,37646.9,"3 congestion, no switching"
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,"3 congestion, no switching"
+SREE,BYT,RNG,RNG,1528.9143,12042.8,"3 congestion, no switching"
+SREE,PSMM,RNG,RNG,806.8329,39200.2,"3 congestion, no switching"
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,"3 congestion, no switching"
+SREE,SCGR,SGV,SGV,961.1627,1339.3,"3 congestion, no switching"
+SREE,PSMM,SNT,SNT,908.3295,33924.8,"3 congestion, no switching"
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,"3 congestion, no switching"
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,"3 congestion, no switching"
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,"3 congestion, no switching"
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,"3 congestion, no switching"
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,"3 congestion, no switching"
+UTCL,MGCH,CED,CED,1759.0417,339892.5,"3 congestion, no switching"
+UTCL,PKU,CED,CED,628.3008,2961.0,"3 congestion, no switching"
+UTCL,UCLH,CED,CED,1765.5084,57458.7,"3 congestion, no switching"
+UTCL,UCSD,CED,CED,1337.1232,239295.0,"3 congestion, no switching"
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,"3 congestion, no switching"
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,"3 congestion, no switching"
+UTCL,MLTC,DHAE,DHAE,702.7315,2724.8,"3 congestion, no switching"
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,"3 congestion, no switching"
+UTCL,MLTC,DKAE,DKAE,674.5438,531377.9,"3 congestion, no switching"
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,"3 congestion, no switching"
+UTCL,UCSD,DKAE,DKAE,1308.5861,10486.3,"3 congestion, no switching"
+UTCL,UTCG,DKAE,DKAE,2365.6326,325631.9,"3 congestion, no switching"
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,"3 congestion, no switching"
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,"3 congestion, no switching"
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,"3 congestion, no switching"
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,"3 congestion, no switching"
+UTCL,MCCS,KNJ,KNJ,808.8121,278960.4,"3 congestion, no switching"
+UTCL,UCSD,KNJ,KNJ,1464.206,76903.9,"3 congestion, no switching"
+UTCL,MGCH,MDP,MDP,1699.8397,7382.1,"3 congestion, no switching"
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,"3 congestion, no switching"
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,"3 congestion, no switching"
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,"3 congestion, no switching"
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,"3 congestion, no switching"
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,"3 congestion, no switching"
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,"3 congestion, no switching"
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,"3 congestion, no switching"
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,"3 congestion, no switching"
+UTCL,UCLH,SGV,SGV,1811.387,84026.3,"3 congestion, no switching"
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,"3 congestion, no switching"
+UTCL,MLTC,SPGJ,SPGJ,698.6262,135206.5,"3 congestion, no switching"
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,"3 congestion, no switching"
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,"3 congestion, no switching"
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,"3 congestion, no switching"
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,"3 congestion, no switching"
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,"3 congestion, no switching"
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,"3 congestion, no switching"
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,4 MAIN switching + congestion
+ACC,CFDS,CED,CED,1438.6121,50414.3,4 MAIN switching + congestion
+ACC,JCWS,CED,CED,1822.5921,670396.6,4 MAIN switching + congestion
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,4 MAIN switching + congestion
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,4 MAIN switching + congestion
+ACC,JCWS,DKAE,DKAE,1832.281,226626.3,4 MAIN switching + congestion
+ACC,ACCJ,SPGJ,DKAE,1031.313692,249353.5,4 MAIN switching + congestion
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,4 MAIN switching + congestion
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,4 MAIN switching + congestion
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,4 MAIN switching + congestion
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,4 MAIN switching + congestion
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,4 MAIN switching + congestion
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,4 MAIN switching + congestion
+ACC,NACC,MUG,MUG,614.580718,4060.0,4 MAIN switching + congestion
+ACC,SNFC,MUG,MUG,904.453551,12146.1,4 MAIN switching + congestion
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,4 MAIN switching + congestion
+ACC,JCWS,SBGG,SBGG,2007.57734,4191.0,4 MAIN switching + congestion
+ACC,SNFC,SGV,SGV,865.617166,39736.0,4 MAIN switching + congestion
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,4 MAIN switching + congestion
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,4 MAIN switching + congestion
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,4 MAIN switching + congestion
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,4 MAIN switching + congestion
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,4 MAIN switching + congestion
+AMBC,ACSY,BWN,BWN,658.682,37354.4,4 MAIN switching + congestion
+AMBC,ACSY,CED,CED,539.2771,241979.7,4 MAIN switching + congestion
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,4 MAIN switching + congestion
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,4 MAIN switching + congestion
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,4 MAIN switching + congestion
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,4 MAIN switching + congestion
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,4 MAIN switching + congestion
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,4 MAIN switching + congestion
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,4 MAIN switching + congestion
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,4 MAIN switching + congestion
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,4 MAIN switching + congestion
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,4 MAIN switching + congestion
+AMBC,ACSY,SGV,SGV,838.584,452373.9,4 MAIN switching + congestion
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,4 MAIN switching + congestion
+AMBC,PACT,SGV,SGV,678.3148,130494.3,4 MAIN switching + congestion
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,4 MAIN switching + congestion
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,4 MAIN switching + congestion
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,4 MAIN switching + congestion
+BRLC,DGCW,CED,CED,806.4191,261490.0,4 MAIN switching + congestion
+BRLC,DKAE,CED,CED,608.7734,1371.9,4 MAIN switching + congestion
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,4 MAIN switching + congestion
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,4 MAIN switching + congestion
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,4 MAIN switching + congestion
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,4 MAIN switching + congestion
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,4 MAIN switching + congestion
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,4 MAIN switching + congestion
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,4 MAIN switching + congestion
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,4 MAIN switching + congestion
+BRLC,DGCW,SGV,SGV,874.45,107978.7,4 MAIN switching + congestion
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,4 MAIN switching + congestion
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,4 MAIN switching + congestion
+CCC,CCTC,BWN,BWN,2868.329,1054.4,4 MAIN switching + congestion
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,4 MAIN switching + congestion
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,4 MAIN switching + congestion
+DALM,OCIG,CED,CED,1214.2241,53204.5,4 MAIN switching + congestion
+DALM,PKU,CED,CED,628.3008,11306.9,4 MAIN switching + congestion
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,4 MAIN switching + congestion
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,4 MAIN switching + congestion
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,4 MAIN switching + congestion
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,4 MAIN switching + congestion
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,4 MAIN switching + congestion
+DALM,PBJT,JSME,JSME,760.3395,2743.8,4 MAIN switching + congestion
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,4 MAIN switching + congestion
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,4 MAIN switching + congestion
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,4 MAIN switching + congestion
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,4 MAIN switching + congestion
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,4 MAIN switching + congestion
+DALM,MOCL,NACC,NACC,806.8629,58028.9,4 MAIN switching + congestion
+DALM,OCIG,RNG,RNG,965.6769,6668.5,4 MAIN switching + congestion
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,4 MAIN switching + congestion
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,4 MAIN switching + congestion
+DALM,PBJT,SNT,SNT,826.78078,8226.3,4 MAIN switching + congestion
+DALM,CDGR,TAK,TAK,614.580718,1962.0,4 MAIN switching + congestion
+DALM,PKU,TAK,TAK,614.580718,7869.1,4 MAIN switching + congestion
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,4 MAIN switching + congestion
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,4 MAIN switching + congestion
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,4 MAIN switching + congestion
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,4 MAIN switching + congestion
+DCMT,DCSM,SGV,SGV,984.011,8187.0,4 MAIN switching + congestion
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,4 MAIN switching + congestion
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,4 MAIN switching + congestion
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,4 MAIN switching + congestion
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,4 MAIN switching + congestion
+EMAC,NVGJ,BT,BT,1137.3562,790.8,4 MAIN switching + congestion
+EMAC,PECP,BWN,BWN,614.580718,2740.0,4 MAIN switching + congestion
+EMAC,NVGJ,CED,CED,1087.225,114036.2,4 MAIN switching + congestion
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,4 MAIN switching + congestion
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,4 MAIN switching + congestion
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,4 MAIN switching + congestion
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,4 MAIN switching + congestion
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,4 MAIN switching + congestion
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,4 MAIN switching + congestion
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,4 MAIN switching + congestion
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,4 MAIN switching + congestion
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,4 MAIN switching + congestion
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,4 MAIN switching + congestion
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,4 MAIN switching + congestion
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,4 MAIN switching + congestion
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,4 MAIN switching + congestion
+EMAC,PECP,RNG,RNG,546.2523,123813.2,4 MAIN switching + congestion
+EMAC,PECP,SGV,SGV,864.2942,437630.8,4 MAIN switching + congestion
+EMAC,PECP,SNT,SNT,638.5047,167971.6,4 MAIN switching + congestion
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,4 MAIN switching + congestion
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,4 MAIN switching + congestion
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,4 MAIN switching + congestion
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,4 MAIN switching + congestion
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,4 MAIN switching + congestion
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,4 MAIN switching + congestion
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,4 MAIN switching + congestion
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,4 MAIN switching + congestion
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,4 MAIN switching + congestion
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,4 MAIN switching + congestion
+JSCL,JSJB,CED,CED,805.6333,259064.8,4 MAIN switching + congestion
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,4 MAIN switching + congestion
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,4 MAIN switching + congestion
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,4 MAIN switching + congestion
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,4 MAIN switching + congestion
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,4 MAIN switching + congestion
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,4 MAIN switching + congestion
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,4 MAIN switching + congestion
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,4 MAIN switching + congestion
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,4 MAIN switching + congestion
+JSPK,JSPK,CED,CED,1337.3413,2761.6,4 MAIN switching + congestion
+JSPL,JSLK,CED,CED,1456.0443,11064.0,4 MAIN switching + congestion
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,4 MAIN switching + congestion
+NVCL,PECP,BDC,BDC,610.4433,72314.5,4 MAIN switching + congestion
+NVCL,JBCT,BT,BT,973.4249,6318.6,4 MAIN switching + congestion
+NVCL,PECP,BWN,BWN,614.580718,312655.6,4 MAIN switching + congestion
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,4 MAIN switching + congestion
+NVCL,JBCT,CED,CED,919.9023,2062676.0,4 MAIN switching + congestion
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,4 MAIN switching + congestion
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,4 MAIN switching + congestion
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,4 MAIN switching + congestion
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,4 MAIN switching + congestion
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,4 MAIN switching + congestion
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,4 MAIN switching + congestion
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,4 MAIN switching + congestion
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,4 MAIN switching + congestion
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,4 MAIN switching + congestion
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,4 MAIN switching + congestion
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,4 MAIN switching + congestion
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,4 MAIN switching + congestion
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,4 MAIN switching + congestion
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,4 MAIN switching + congestion
+NVCL,JBCT,NACC,NACC,961.243,921090.0,4 MAIN switching + congestion
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,4 MAIN switching + congestion
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,4 MAIN switching + congestion
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,4 MAIN switching + congestion
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,4 MAIN switching + congestion
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,4 MAIN switching + congestion
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,4 MAIN switching + congestion
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,4 MAIN switching + congestion
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,4 MAIN switching + congestion
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,4 MAIN switching + congestion
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,4 MAIN switching + congestion
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,4 MAIN switching + congestion
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,4 MAIN switching + congestion
+RAMC,RCLH,CED,CED,1087.6324,179527.2,4 MAIN switching + congestion
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,4 MAIN switching + congestion
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,4 MAIN switching + congestion
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,4 MAIN switching + congestion
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,4 MAIN switching + congestion
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,4 MAIN switching + congestion
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,4 MAIN switching + congestion
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,4 MAIN switching + congestion
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,4 MAIN switching + congestion
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,4 MAIN switching + congestion
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,4 MAIN switching + congestion
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,4 MAIN switching + congestion
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,4 MAIN switching + congestion
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,4 MAIN switching + congestion
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,4 MAIN switching + congestion
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,4 MAIN switching + congestion
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,4 MAIN switching + congestion
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,4 MAIN switching + congestion
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,4 MAIN switching + congestion
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,4 MAIN switching + congestion
+SPCV,SCGR,CED,CED,960.0646,28514.3,4 MAIN switching + congestion
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,4 MAIN switching + congestion
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,4 MAIN switching + congestion
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,4 MAIN switching + congestion
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,4 MAIN switching + congestion
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,4 MAIN switching + congestion
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,4 MAIN switching + congestion
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,4 MAIN switching + congestion
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,4 MAIN switching + congestion
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,4 MAIN switching + congestion
+SREE,PSMM,BWN,BWN,911.9618,61202.5,4 MAIN switching + congestion
+SREE,PSMM,CED,CED,1003.997,181334.7,4 MAIN switching + congestion
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,4 MAIN switching + congestion
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,4 MAIN switching + congestion
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,4 MAIN switching + congestion
+SREE,BYT,JSME,JSME,1631.509645,12042.8,4 MAIN switching + congestion
+SREE,PSMM,JSME,JSME,984.8541,3135.1,4 MAIN switching + congestion
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,4 MAIN switching + congestion
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,4 MAIN switching + congestion
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,4 MAIN switching + congestion
+SREE,PSMM,NACC,NACC,998.6024,37646.9,4 MAIN switching + congestion
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,4 MAIN switching + congestion
+SREE,PSMM,RNG,RNG,806.8329,51243.0,4 MAIN switching + congestion
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,4 MAIN switching + congestion
+SREE,SCGR,SGV,SGV,961.1627,1339.3,4 MAIN switching + congestion
+SREE,PSMM,SNT,SNT,908.3295,33924.8,4 MAIN switching + congestion
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,4 MAIN switching + congestion
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,4 MAIN switching + congestion
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,4 MAIN switching + congestion
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,4 MAIN switching + congestion
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,4 MAIN switching + congestion
+UTCL,MGCH,CED,CED,1759.0417,347274.6,4 MAIN switching + congestion
+UTCL,UCLH,CED,CED,1765.5084,141485.0,4 MAIN switching + congestion
+UTCL,UCSD,CED,CED,1337.1232,150847.6,4 MAIN switching + congestion
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,4 MAIN switching + congestion
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,4 MAIN switching + congestion
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,4 MAIN switching + congestion
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,4 MAIN switching + congestion
+UTCL,UCSD,DKAE,DKAE,1308.5861,4800.5,4 MAIN switching + congestion
+UTCL,UTCG,DKAE,DKAE,2365.6326,212725.0,4 MAIN switching + congestion
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,4 MAIN switching + congestion
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,4 MAIN switching + congestion
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,4 MAIN switching + congestion
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,4 MAIN switching + congestion
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,4 MAIN switching + congestion
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,4 MAIN switching + congestion
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,4 MAIN switching + congestion
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,4 MAIN switching + congestion
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,4 MAIN switching + congestion
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,4 MAIN switching + congestion
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,4 MAIN switching + congestion
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,4 MAIN switching + congestion
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,4 MAIN switching + congestion
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,4 MAIN switching + congestion
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,4 MAIN switching + congestion
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,4 MAIN switching + congestion
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,4 MAIN switching + congestion
+UTCL,PKU,SPGJ,SPGJ,614.580718,2961.0,4 MAIN switching + congestion
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,4 MAIN switching + congestion
+UTCL,ICLV,DKAE,SPGJ,2364.578785,16608.6,4 MAIN switching + congestion
+UTCL,UCLG,DKAE,SPGJ,2345.531385,2730.0,4 MAIN switching + congestion
+UTCL,UTCG,DKAE,SPGJ,2380.122885,112906.9,4 MAIN switching + congestion
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,4 MAIN switching + congestion
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,4 MAIN switching + congestion
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,4 MAIN switching + congestion
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,4 MAIN switching + congestion
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,4 MAIN switching + congestion
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,5 main with package A
+ACC,CFDS,CED,CED,1438.6121,50414.3,5 main with package A
+ACC,JCWS,CED,CED,1822.5921,670396.6,5 main with package A
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,5 main with package A
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,5 main with package A
+ACC,JCWS,DKAE,DKAE,1832.281,230817.3,5 main with package A
+ACC,ACCJ,SPGJ,DKAE,1031.313692,245162.5,5 main with package A
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,5 main with package A
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,5 main with package A
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,5 main with package A
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,5 main with package A
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,5 main with package A
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,5 main with package A
+ACC,NACC,MUG,MUG,614.580718,4060.0,5 main with package A
+ACC,SNFC,MUG,MUG,904.453551,12146.1,5 main with package A
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,5 main with package A
+ACC,ACCJ,SBGG,SBGG,1207.474753,4191.0,5 main with package A
+ACC,SNFC,SGV,SGV,865.617166,39736.0,5 main with package A
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,5 main with package A
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,5 main with package A
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,5 main with package A
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,5 main with package A
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,5 main with package A
+AMBC,ACSY,BWN,BWN,658.682,37354.4,5 main with package A
+AMBC,ACSY,CED,CED,539.2771,241979.7,5 main with package A
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,5 main with package A
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,5 main with package A
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,5 main with package A
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,5 main with package A
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,5 main with package A
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,5 main with package A
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,5 main with package A
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,5 main with package A
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,5 main with package A
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,5 main with package A
+AMBC,ACSY,SGV,SGV,838.584,452373.9,5 main with package A
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,5 main with package A
+AMBC,PACT,SGV,SGV,678.3148,130494.3,5 main with package A
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,5 main with package A
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,5 main with package A
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,5 main with package A
+BRLC,DGCW,CED,CED,806.4191,261490.0,5 main with package A
+BRLC,DKAE,CED,CED,608.7734,1371.9,5 main with package A
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,5 main with package A
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,5 main with package A
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,5 main with package A
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,5 main with package A
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,5 main with package A
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,5 main with package A
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,5 main with package A
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,5 main with package A
+BRLC,DGCW,SGV,SGV,874.45,107978.7,5 main with package A
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,5 main with package A
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,5 main with package A
+CCC,CCTC,BWN,BWN,2868.329,1054.4,5 main with package A
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,5 main with package A
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,5 main with package A
+DALM,OCIG,CED,CED,1214.2241,53204.5,5 main with package A
+DALM,PKU,CED,CED,628.3008,11306.9,5 main with package A
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,5 main with package A
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,5 main with package A
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,5 main with package A
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,5 main with package A
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,5 main with package A
+DALM,PBJT,JSME,JSME,760.3395,2743.8,5 main with package A
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,5 main with package A
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,5 main with package A
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,5 main with package A
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,5 main with package A
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,5 main with package A
+DALM,MOCL,NACC,NACC,806.8629,58028.9,5 main with package A
+DALM,OCIG,RNG,RNG,965.6769,6668.5,5 main with package A
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,5 main with package A
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,5 main with package A
+DALM,PBJT,SNT,SNT,826.78078,8226.3,5 main with package A
+DALM,CDGR,TAK,TAK,614.580718,1962.0,5 main with package A
+DALM,PKU,TAK,TAK,614.580718,7869.1,5 main with package A
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,5 main with package A
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,5 main with package A
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,5 main with package A
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,5 main with package A
+DCMT,DCSM,SGV,SGV,984.011,8187.0,5 main with package A
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,5 main with package A
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,5 main with package A
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,5 main with package A
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,5 main with package A
+EMAC,NVGJ,BT,BT,1137.3562,790.8,5 main with package A
+EMAC,PECP,BWN,BWN,614.580718,2740.0,5 main with package A
+EMAC,NVGJ,CED,CED,1087.225,114036.2,5 main with package A
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,5 main with package A
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,5 main with package A
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,5 main with package A
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,5 main with package A
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,5 main with package A
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,5 main with package A
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,5 main with package A
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,5 main with package A
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,5 main with package A
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,5 main with package A
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,5 main with package A
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,5 main with package A
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,5 main with package A
+EMAC,PECP,RNG,RNG,546.2523,123813.2,5 main with package A
+EMAC,PECP,SGV,SGV,864.2942,437630.8,5 main with package A
+EMAC,PECP,SNT,SNT,638.5047,167971.6,5 main with package A
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,5 main with package A
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,5 main with package A
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,5 main with package A
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,5 main with package A
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,5 main with package A
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,5 main with package A
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,5 main with package A
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,5 main with package A
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,5 main with package A
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,5 main with package A
+JSCL,JSJB,CED,CED,805.6333,259064.8,5 main with package A
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,5 main with package A
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,5 main with package A
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,5 main with package A
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,5 main with package A
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,5 main with package A
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,5 main with package A
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,5 main with package A
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,5 main with package A
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,5 main with package A
+JSPK,JSPK,CED,CED,1337.3413,2761.6,5 main with package A
+JSPL,JSLK,CED,CED,1456.0443,11064.0,5 main with package A
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,5 main with package A
+NVCL,PECP,BDC,BDC,610.4433,72314.5,5 main with package A
+NVCL,JBCT,BT,BT,973.4249,6318.6,5 main with package A
+NVCL,PECP,BWN,BWN,614.580718,312655.6,5 main with package A
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,5 main with package A
+NVCL,JBCT,CED,CED,919.9023,2062676.0,5 main with package A
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,5 main with package A
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,5 main with package A
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,5 main with package A
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,5 main with package A
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,5 main with package A
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,5 main with package A
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,5 main with package A
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,5 main with package A
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,5 main with package A
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,5 main with package A
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,5 main with package A
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,5 main with package A
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,5 main with package A
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,5 main with package A
+NVCL,JBCT,NACC,NACC,961.243,921090.0,5 main with package A
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,5 main with package A
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,5 main with package A
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,5 main with package A
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,5 main with package A
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,5 main with package A
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,5 main with package A
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,5 main with package A
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,5 main with package A
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,5 main with package A
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,5 main with package A
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,5 main with package A
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,5 main with package A
+RAMC,RCLH,CED,CED,1087.6324,179527.2,5 main with package A
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,5 main with package A
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,5 main with package A
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,5 main with package A
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,5 main with package A
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,5 main with package A
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,5 main with package A
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,5 main with package A
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,5 main with package A
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,5 main with package A
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,5 main with package A
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,5 main with package A
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,5 main with package A
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,5 main with package A
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,5 main with package A
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,5 main with package A
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,5 main with package A
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,5 main with package A
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,5 main with package A
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,5 main with package A
+SPCV,SCGR,CED,CED,960.0646,28514.3,5 main with package A
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,5 main with package A
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,5 main with package A
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,5 main with package A
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,5 main with package A
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,5 main with package A
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,5 main with package A
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,5 main with package A
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,5 main with package A
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,5 main with package A
+SREE,PSMM,BWN,BWN,911.9618,61202.5,5 main with package A
+SREE,PSMM,CED,CED,1003.997,181334.7,5 main with package A
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,5 main with package A
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,5 main with package A
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,5 main with package A
+SREE,BYT,JSME,JSME,1631.509645,12042.8,5 main with package A
+SREE,PSMM,JSME,JSME,984.8541,3135.1,5 main with package A
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,5 main with package A
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,5 main with package A
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,5 main with package A
+SREE,PSMM,NACC,NACC,998.6024,37646.9,5 main with package A
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,5 main with package A
+SREE,PSMM,RNG,RNG,806.8329,51243.0,5 main with package A
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,5 main with package A
+SREE,SCGR,SGV,SGV,961.1627,1339.3,5 main with package A
+SREE,PSMM,SNT,SNT,908.3295,33924.8,5 main with package A
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,5 main with package A
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,5 main with package A
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,5 main with package A
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,5 main with package A
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,5 main with package A
+UTCL,MGCH,CED,CED,1759.0417,347274.6,5 main with package A
+UTCL,PKU,CED,CED,628.3008,2961.0,5 main with package A
+UTCL,UCLH,CED,CED,1765.5084,141485.0,5 main with package A
+UTCL,UCSD,CED,CED,1337.1232,147886.6,5 main with package A
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,5 main with package A
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,5 main with package A
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,5 main with package A
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,5 main with package A
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,5 main with package A
+UTCL,UCSD,DKAE,DKAE,1308.5861,7761.5,5 main with package A
+UTCL,UTCG,DKAE,DKAE,2365.6326,193155.4,5 main with package A
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,5 main with package A
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,5 main with package A
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,5 main with package A
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,5 main with package A
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,5 main with package A
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,5 main with package A
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,5 main with package A
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,5 main with package A
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,5 main with package A
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,5 main with package A
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,5 main with package A
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,5 main with package A
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,5 main with package A
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,5 main with package A
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,5 main with package A
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,5 main with package A
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,5 main with package A
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,5 main with package A
+UTCL,UCLG,DKAE,SPGJ,2345.531385,2730.0,5 main with package A
+UTCL,UTCG,DKAE,SPGJ,2380.122885,132476.5,5 main with package A
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,5 main with package A
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,5 main with package A
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,5 main with package A
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,5 main with package A
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,5 main with package A
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,R radius 50 km
+ACC,CFDS,CED,CED,1438.6121,50414.3,R radius 50 km
+ACC,JCWS,CED,CED,1822.5921,670396.6,R radius 50 km
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,R radius 50 km
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,R radius 50 km
+ACC,JCWS,DKAE,DKAE,1832.281,226626.3,R radius 50 km
+ACC,ACCJ,SPGJ,DKAE,1031.313692,249353.5,R radius 50 km
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,R radius 50 km
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,R radius 50 km
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,R radius 50 km
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,R radius 50 km
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,R radius 50 km
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,R radius 50 km
+ACC,NACC,MUG,MUG,614.580718,4060.0,R radius 50 km
+ACC,SNFC,MUG,MUG,904.453551,12146.1,R radius 50 km
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,R radius 50 km
+ACC,JCWS,SBGG,SBGG,2007.57734,4191.0,R radius 50 km
+ACC,SNFC,SGV,SGV,865.617166,39736.0,R radius 50 km
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,R radius 50 km
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,R radius 50 km
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,R radius 50 km
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,R radius 50 km
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,R radius 50 km
+AMBC,ACSY,BWN,BWN,658.682,37354.4,R radius 50 km
+AMBC,ACSY,CED,CED,539.2771,241979.7,R radius 50 km
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,R radius 50 km
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,R radius 50 km
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,R radius 50 km
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,R radius 50 km
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,R radius 50 km
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,R radius 50 km
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,R radius 50 km
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,R radius 50 km
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,R radius 50 km
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,R radius 50 km
+AMBC,ACSY,SGV,SGV,838.584,452373.9,R radius 50 km
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,R radius 50 km
+AMBC,PACT,SGV,SGV,678.3148,130494.3,R radius 50 km
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,R radius 50 km
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,R radius 50 km
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,R radius 50 km
+BRLC,DGCW,CED,CED,806.4191,261490.0,R radius 50 km
+BRLC,DKAE,CED,CED,608.7734,1371.9,R radius 50 km
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,R radius 50 km
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,R radius 50 km
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,R radius 50 km
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,R radius 50 km
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,R radius 50 km
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,R radius 50 km
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,R radius 50 km
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,R radius 50 km
+BRLC,DGCW,SGV,SGV,874.45,107978.7,R radius 50 km
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,R radius 50 km
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,R radius 50 km
+CCC,CCTC,BWN,BWN,2868.329,1054.4,R radius 50 km
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,R radius 50 km
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,R radius 50 km
+DALM,OCIG,CED,CED,1214.2241,53204.5,R radius 50 km
+DALM,PKU,CED,CED,628.3008,11306.9,R radius 50 km
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,R radius 50 km
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,R radius 50 km
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,R radius 50 km
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,R radius 50 km
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,R radius 50 km
+DALM,PBJT,JSME,JSME,760.3395,2743.8,R radius 50 km
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,R radius 50 km
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,R radius 50 km
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,R radius 50 km
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,R radius 50 km
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,R radius 50 km
+DALM,MOCL,NACC,NACC,806.8629,58028.9,R radius 50 km
+DALM,OCIG,RNG,RNG,965.6769,6668.5,R radius 50 km
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,R radius 50 km
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,R radius 50 km
+DALM,PBJT,SNT,SNT,826.78078,8226.3,R radius 50 km
+DALM,CDGR,TAK,TAK,614.580718,1962.0,R radius 50 km
+DALM,PKU,TAK,TAK,614.580718,7869.1,R radius 50 km
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,R radius 50 km
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,R radius 50 km
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,R radius 50 km
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,R radius 50 km
+DCMT,DCSM,SGV,SGV,984.011,8187.0,R radius 50 km
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,R radius 50 km
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,R radius 50 km
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,R radius 50 km
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,R radius 50 km
+EMAC,NVGJ,BT,BT,1137.3562,790.8,R radius 50 km
+EMAC,PECP,BWN,BWN,614.580718,2740.0,R radius 50 km
+EMAC,NVGJ,CED,CED,1087.225,114036.2,R radius 50 km
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,R radius 50 km
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,R radius 50 km
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,R radius 50 km
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,R radius 50 km
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,R radius 50 km
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,R radius 50 km
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,R radius 50 km
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,R radius 50 km
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,R radius 50 km
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,R radius 50 km
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,R radius 50 km
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,R radius 50 km
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,R radius 50 km
+EMAC,PECP,RNG,RNG,546.2523,123813.2,R radius 50 km
+EMAC,PECP,SGV,SGV,864.2942,437630.8,R radius 50 km
+EMAC,PECP,SNT,SNT,638.5047,167971.6,R radius 50 km
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,R radius 50 km
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,R radius 50 km
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,R radius 50 km
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,R radius 50 km
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,R radius 50 km
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,R radius 50 km
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,R radius 50 km
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,R radius 50 km
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,R radius 50 km
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,R radius 50 km
+JSCL,JSJB,CED,CED,805.6333,259064.8,R radius 50 km
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,R radius 50 km
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,R radius 50 km
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,R radius 50 km
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,R radius 50 km
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,R radius 50 km
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,R radius 50 km
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,R radius 50 km
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,R radius 50 km
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,R radius 50 km
+JSPK,JSPK,CED,CED,1337.3413,2761.6,R radius 50 km
+JSPL,JSLK,CED,CED,1456.0443,11064.0,R radius 50 km
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,R radius 50 km
+NVCL,PECP,BDC,BDC,610.4433,72314.5,R radius 50 km
+NVCL,JBCT,BT,BT,973.4249,6318.6,R radius 50 km
+NVCL,PECP,BWN,BWN,614.580718,312655.6,R radius 50 km
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,R radius 50 km
+NVCL,JBCT,CED,CED,919.9023,2062676.0,R radius 50 km
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,R radius 50 km
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,R radius 50 km
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,R radius 50 km
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,R radius 50 km
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,R radius 50 km
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,R radius 50 km
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,R radius 50 km
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,R radius 50 km
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,R radius 50 km
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,R radius 50 km
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,R radius 50 km
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,R radius 50 km
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,R radius 50 km
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,R radius 50 km
+NVCL,JBCT,NACC,NACC,961.243,921090.0,R radius 50 km
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,R radius 50 km
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,R radius 50 km
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,R radius 50 km
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,R radius 50 km
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,R radius 50 km
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,R radius 50 km
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,R radius 50 km
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,R radius 50 km
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,R radius 50 km
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,R radius 50 km
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,R radius 50 km
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,R radius 50 km
+RAMC,RCLH,CED,CED,1087.6324,179527.2,R radius 50 km
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,R radius 50 km
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,R radius 50 km
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,R radius 50 km
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,R radius 50 km
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,R radius 50 km
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,R radius 50 km
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,R radius 50 km
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,R radius 50 km
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,R radius 50 km
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,R radius 50 km
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,R radius 50 km
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,R radius 50 km
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,R radius 50 km
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,R radius 50 km
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,R radius 50 km
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,R radius 50 km
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,R radius 50 km
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,R radius 50 km
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,R radius 50 km
+SPCV,SCGR,CED,CED,960.0646,28514.3,R radius 50 km
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,R radius 50 km
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,R radius 50 km
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,R radius 50 km
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,R radius 50 km
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,R radius 50 km
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,R radius 50 km
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,R radius 50 km
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,R radius 50 km
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,R radius 50 km
+SREE,PSMM,BWN,BWN,911.9618,61202.5,R radius 50 km
+SREE,PSMM,CED,CED,1003.997,181334.7,R radius 50 km
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,R radius 50 km
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,R radius 50 km
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,R radius 50 km
+SREE,BYT,JSME,JSME,1631.509645,12042.8,R radius 50 km
+SREE,PSMM,JSME,JSME,984.8541,3135.1,R radius 50 km
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,R radius 50 km
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,R radius 50 km
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,R radius 50 km
+SREE,PSMM,NACC,NACC,998.6024,37646.9,R radius 50 km
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,R radius 50 km
+SREE,PSMM,RNG,RNG,806.8329,51243.0,R radius 50 km
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,R radius 50 km
+SREE,SCGR,SGV,SGV,961.1627,1339.3,R radius 50 km
+SREE,PSMM,SNT,SNT,908.3295,33924.8,R radius 50 km
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,R radius 50 km
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,R radius 50 km
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,R radius 50 km
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,R radius 50 km
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,R radius 50 km
+UTCL,MGCH,CED,CED,1759.0417,347274.6,R radius 50 km
+UTCL,UCLH,CED,CED,1765.5084,141485.0,R radius 50 km
+UTCL,UCSD,CED,CED,1337.1232,150847.6,R radius 50 km
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,R radius 50 km
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,R radius 50 km
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,R radius 50 km
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,R radius 50 km
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,R radius 50 km
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,R radius 50 km
+UTCL,UTCG,DKAE,DKAE,2365.6326,198186.9,R radius 50 km
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,R radius 50 km
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,R radius 50 km
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,R radius 50 km
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,R radius 50 km
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,R radius 50 km
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,R radius 50 km
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,R radius 50 km
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,R radius 50 km
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,R radius 50 km
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,R radius 50 km
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,R radius 50 km
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,R radius 50 km
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,R radius 50 km
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,R radius 50 km
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,R radius 50 km
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,R radius 50 km
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,R radius 50 km
+UTCL,PKU,SPGJ,SPGJ,614.580718,2961.0,R radius 50 km
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,R radius 50 km
+UTCL,UCSD,DKAE,SPGJ,1323.076385,4800.5,R radius 50 km
+UTCL,UTCG,DKAE,SPGJ,2380.122885,127445.0,R radius 50 km
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,R radius 50 km
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,R radius 50 km
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,R radius 50 km
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,R radius 50 km
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,R radius 50 km
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,R busiest-month rate
+ACC,CFDS,CED,CED,1438.6121,178383.901519,R busiest-month rate
+ACC,JCWS,CED,CED,1822.5921,542426.998481,R busiest-month rate
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,R busiest-month rate
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,R busiest-month rate
+ACC,JCWS,DKAE,DKAE,1832.281,451809.301519,R busiest-month rate
+ACC,ACCJ,SPGJ,DKAE,1031.313692,24170.498481,R busiest-month rate
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,R busiest-month rate
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,R busiest-month rate
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,R busiest-month rate
+ACC,ACCJ,KNJ,KNJ,1185.3754,80876.3,R busiest-month rate
+ACC,SNFC,KNJ,KNJ,904.453551,53607.3,R busiest-month rate
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,R busiest-month rate
+ACC,ACCJ,MUG,MUG,1154.8609,12146.1,R busiest-month rate
+ACC,NACC,MUG,MUG,614.580718,4060.0,R busiest-month rate
+ACC,ACCJ,NACC,NACC,1065.4409,127969.601519,R busiest-month rate
+ACC,CFDS,NACC,NACC,1442.3919,49169.298481,R busiest-month rate
+ACC,ACCJ,SBGG,SBGG,1207.474753,4191.0,R busiest-month rate
+ACC,SNFC,SGV,SGV,865.617166,39736.0,R busiest-month rate
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,R busiest-month rate
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,R busiest-month rate
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,R busiest-month rate
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,R busiest-month rate
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,R busiest-month rate
+AMBC,ACSY,BWN,BWN,658.682,37354.4,R busiest-month rate
+AMBC,ACSY,CED,CED,539.2771,241979.7,R busiest-month rate
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,R busiest-month rate
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,R busiest-month rate
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,R busiest-month rate
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,R busiest-month rate
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,R busiest-month rate
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,R busiest-month rate
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,R busiest-month rate
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,R busiest-month rate
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,R busiest-month rate
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,R busiest-month rate
+AMBC,ACSY,SGV,SGV,838.584,452373.9,R busiest-month rate
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,R busiest-month rate
+AMBC,PACT,SGV,SGV,678.3148,130494.3,R busiest-month rate
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,R busiest-month rate
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,R busiest-month rate
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,R busiest-month rate
+BRLC,DGCW,CED,CED,806.4191,261490.0,R busiest-month rate
+BRLC,DKAE,CED,CED,608.7734,1371.9,R busiest-month rate
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,R busiest-month rate
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,R busiest-month rate
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,R busiest-month rate
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,R busiest-month rate
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,R busiest-month rate
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,R busiest-month rate
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,R busiest-month rate
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,R busiest-month rate
+BRLC,DGCW,SGV,SGV,874.45,107978.7,R busiest-month rate
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,R busiest-month rate
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,R busiest-month rate
+CCC,CCTC,BWN,BWN,2868.329,1054.4,R busiest-month rate
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,R busiest-month rate
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,R busiest-month rate
+DALM,OCIG,CED,CED,1214.2241,53204.5,R busiest-month rate
+DALM,PKU,CED,CED,628.3008,11306.9,R busiest-month rate
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,R busiest-month rate
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,R busiest-month rate
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,R busiest-month rate
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,R busiest-month rate
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,R busiest-month rate
+DALM,PBJT,JSME,JSME,760.3395,2743.8,R busiest-month rate
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,R busiest-month rate
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,R busiest-month rate
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,R busiest-month rate
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,R busiest-month rate
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,R busiest-month rate
+DALM,MOCL,NACC,NACC,806.8629,58028.9,R busiest-month rate
+DALM,OCIG,RNG,RNG,965.6769,6668.5,R busiest-month rate
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,R busiest-month rate
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,R busiest-month rate
+DALM,PBJT,SNT,SNT,826.78078,8226.3,R busiest-month rate
+DALM,CDGR,TAK,TAK,614.580718,1962.0,R busiest-month rate
+DALM,PKU,TAK,TAK,614.580718,7869.1,R busiest-month rate
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,R busiest-month rate
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,R busiest-month rate
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,R busiest-month rate
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,R busiest-month rate
+DCMT,DCSM,SGV,SGV,984.011,8187.0,R busiest-month rate
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,R busiest-month rate
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,R busiest-month rate
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,R busiest-month rate
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,R busiest-month rate
+EMAC,NVGJ,BT,BT,1137.3562,790.8,R busiest-month rate
+EMAC,PECP,BWN,BWN,614.580718,2740.0,R busiest-month rate
+EMAC,NVGJ,CED,CED,1087.225,114036.2,R busiest-month rate
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,R busiest-month rate
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,R busiest-month rate
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,R busiest-month rate
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,R busiest-month rate
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,R busiest-month rate
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,R busiest-month rate
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,R busiest-month rate
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,R busiest-month rate
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,R busiest-month rate
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,R busiest-month rate
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,R busiest-month rate
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,R busiest-month rate
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,R busiest-month rate
+EMAC,PECP,RNG,RNG,546.2523,123813.2,R busiest-month rate
+EMAC,PECP,SGV,SGV,864.2942,437630.8,R busiest-month rate
+EMAC,PECP,SNT,SNT,638.5047,167971.6,R busiest-month rate
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,R busiest-month rate
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,R busiest-month rate
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,R busiest-month rate
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,R busiest-month rate
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,R busiest-month rate
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,R busiest-month rate
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,R busiest-month rate
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,R busiest-month rate
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,R busiest-month rate
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,R busiest-month rate
+JSCL,JSJB,CED,CED,805.6333,259064.8,R busiest-month rate
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,R busiest-month rate
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,R busiest-month rate
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,R busiest-month rate
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,R busiest-month rate
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,R busiest-month rate
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,R busiest-month rate
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,R busiest-month rate
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,R busiest-month rate
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,R busiest-month rate
+JSPK,JSPK,CED,CED,1337.3413,2761.6,R busiest-month rate
+JSPL,JSLK,CED,CED,1456.0443,11064.0,R busiest-month rate
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,R busiest-month rate
+NVCL,PECP,BDC,BDC,610.4433,72314.5,R busiest-month rate
+NVCL,JBCT,BT,BT,973.4249,6318.6,R busiest-month rate
+NVCL,PECP,BWN,BWN,614.580718,213468.0,R busiest-month rate
+NVCL,PMLR,BWN,BWN,648.5429,412936.1,R busiest-month rate
+NVCL,JBCT,CED,CED,919.9023,2062676.0,R busiest-month rate
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,R busiest-month rate
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,R busiest-month rate
+NVCL,PECP,DKAE,DKAE,647.3865,99187.6,R busiest-month rate
+NVCL,JBCT,SPGJ,DKAE,918.943836,380953.1,R busiest-month rate
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,R busiest-month rate
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,R busiest-month rate
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,R busiest-month rate
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,R busiest-month rate
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,R busiest-month rate
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,R busiest-month rate
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,R busiest-month rate
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,R busiest-month rate
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,R busiest-month rate
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,R busiest-month rate
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,R busiest-month rate
+NVCL,JBCT,NACC,NACC,961.243,921090.0,R busiest-month rate
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,R busiest-month rate
+NVCL,JBCT,RNG,RNG,818.3703,313669.5,R busiest-month rate
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,R busiest-month rate
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,R busiest-month rate
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,R busiest-month rate
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,R busiest-month rate
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,R busiest-month rate
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,R busiest-month rate
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,R busiest-month rate
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,R busiest-month rate
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,R busiest-month rate
+RAMC,RCLH,CED,CED,1087.6324,179527.2,R busiest-month rate
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,R busiest-month rate
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,R busiest-month rate
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,R busiest-month rate
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,R busiest-month rate
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,R busiest-month rate
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,R busiest-month rate
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,R busiest-month rate
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,R busiest-month rate
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,R busiest-month rate
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,R busiest-month rate
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,R busiest-month rate
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,R busiest-month rate
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,R busiest-month rate
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,R busiest-month rate
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,R busiest-month rate
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,R busiest-month rate
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,R busiest-month rate
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,R busiest-month rate
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,R busiest-month rate
+SPCV,SCGR,CED,CED,960.0646,28514.3,R busiest-month rate
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,R busiest-month rate
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,R busiest-month rate
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,R busiest-month rate
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,R busiest-month rate
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,R busiest-month rate
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,R busiest-month rate
+SPCV,SCGR,DKAE,NACC,1160.38398,2571.4,R busiest-month rate
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,R busiest-month rate
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,R busiest-month rate
+SREE,PSMM,BWN,BWN,911.9618,61202.5,R busiest-month rate
+SREE,PSMM,CED,CED,1003.997,181334.7,R busiest-month rate
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,R busiest-month rate
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,R busiest-month rate
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,R busiest-month rate
+SREE,BYT,JSME,JSME,1631.509645,12042.8,R busiest-month rate
+SREE,PSMM,JSME,JSME,984.8541,3135.1,R busiest-month rate
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,R busiest-month rate
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,R busiest-month rate
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,R busiest-month rate
+SREE,PSMM,NACC,NACC,998.6024,37646.9,R busiest-month rate
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,R busiest-month rate
+SREE,PSMM,RNG,RNG,806.8329,51243.0,R busiest-month rate
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,R busiest-month rate
+SREE,SCGR,SGV,SGV,961.1627,1339.3,R busiest-month rate
+SREE,PSMM,SNT,SNT,908.3295,33924.8,R busiest-month rate
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,R busiest-month rate
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,R busiest-month rate
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,R busiest-month rate
+UTCL,MGCH,BNJ,BNJ,1854.0423,19571.6,R busiest-month rate
+UTCL,UTCB,BNJ,BNJ,1927.8019,23433.4,R busiest-month rate
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,R busiest-month rate
+UTCL,MGCH,CED,CED,1759.0417,370708.0,R busiest-month rate
+UTCL,PKU,CED,CED,628.3008,2961.0,R busiest-month rate
+UTCL,UCLH,CED,CED,1765.5084,141485.0,R busiest-month rate
+UTCL,UCSD,CED,CED,1337.1232,124453.2,R busiest-month rate
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,R busiest-month rate
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,R busiest-month rate
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,R busiest-month rate
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,R busiest-month rate
+UTCL,UCSD,DKAE,DKAE,1308.5861,31194.9,R busiest-month rate
+UTCL,UTCG,DKAE,DKAE,2365.6326,186330.6,R busiest-month rate
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,R busiest-month rate
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,R busiest-month rate
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,R busiest-month rate
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,R busiest-month rate
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,R busiest-month rate
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,R busiest-month rate
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,R busiest-month rate
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,R busiest-month rate
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,R busiest-month rate
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,R busiest-month rate
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,R busiest-month rate
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,R busiest-month rate
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,R busiest-month rate
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,R busiest-month rate
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,R busiest-month rate
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,R busiest-month rate
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,R busiest-month rate
+UTCL,ICLV,DKAE,SPGJ,2364.578785,16608.6,R busiest-month rate
+UTCL,UCLG,DKAE,SPGJ,2345.531385,2730.0,R busiest-month rate
+UTCL,UTCG,DKAE,SPGJ,2380.122885,139301.3,R busiest-month rate
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,R busiest-month rate
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,R busiest-month rate
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,R busiest-month rate
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,R busiest-month rate
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,R busiest-month rate
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,R idle cost 0 (payer view)
+ACC,CFDS,CED,CED,1438.6121,50414.3,R idle cost 0 (payer view)
+ACC,JCWS,CED,CED,1822.5921,670396.6,R idle cost 0 (payer view)
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,R idle cost 0 (payer view)
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,R idle cost 0 (payer view)
+ACC,JCWS,DKAE,DKAE,1832.281,226626.3,R idle cost 0 (payer view)
+ACC,ACCJ,SPGJ,DKAE,1031.313692,249353.5,R idle cost 0 (payer view)
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,R idle cost 0 (payer view)
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,R idle cost 0 (payer view)
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,R idle cost 0 (payer view)
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,R idle cost 0 (payer view)
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,R idle cost 0 (payer view)
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,R idle cost 0 (payer view)
+ACC,NACC,MUG,MUG,614.580718,4060.0,R idle cost 0 (payer view)
+ACC,SNFC,MUG,MUG,904.453551,12146.1,R idle cost 0 (payer view)
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,R idle cost 0 (payer view)
+ACC,JCWS,SBGG,SBGG,2007.57734,4191.0,R idle cost 0 (payer view)
+ACC,SNFC,SGV,SGV,865.617166,39736.0,R idle cost 0 (payer view)
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,R idle cost 0 (payer view)
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,R idle cost 0 (payer view)
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,R idle cost 0 (payer view)
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,R idle cost 0 (payer view)
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,R idle cost 0 (payer view)
+AMBC,ACSY,BWN,BWN,658.682,37354.4,R idle cost 0 (payer view)
+AMBC,ACSY,CED,CED,539.2771,241979.7,R idle cost 0 (payer view)
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,R idle cost 0 (payer view)
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,R idle cost 0 (payer view)
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,R idle cost 0 (payer view)
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,R idle cost 0 (payer view)
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,R idle cost 0 (payer view)
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,R idle cost 0 (payer view)
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,R idle cost 0 (payer view)
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,R idle cost 0 (payer view)
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,R idle cost 0 (payer view)
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,R idle cost 0 (payer view)
+AMBC,ACSY,SGV,SGV,838.584,452373.9,R idle cost 0 (payer view)
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,R idle cost 0 (payer view)
+AMBC,PACT,SGV,SGV,678.3148,130494.3,R idle cost 0 (payer view)
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,R idle cost 0 (payer view)
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,R idle cost 0 (payer view)
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,R idle cost 0 (payer view)
+BRLC,DGCW,CED,CED,806.4191,261490.0,R idle cost 0 (payer view)
+BRLC,DKAE,CED,CED,608.7734,1371.9,R idle cost 0 (payer view)
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,R idle cost 0 (payer view)
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,R idle cost 0 (payer view)
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,R idle cost 0 (payer view)
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,R idle cost 0 (payer view)
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,R idle cost 0 (payer view)
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,R idle cost 0 (payer view)
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,R idle cost 0 (payer view)
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,R idle cost 0 (payer view)
+BRLC,DGCW,SGV,SGV,874.45,107978.7,R idle cost 0 (payer view)
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,R idle cost 0 (payer view)
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,R idle cost 0 (payer view)
+CCC,CCTC,BWN,BWN,2868.329,1054.4,R idle cost 0 (payer view)
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,R idle cost 0 (payer view)
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,R idle cost 0 (payer view)
+DALM,OCIG,CED,CED,1214.2241,53204.5,R idle cost 0 (payer view)
+DALM,PKU,CED,CED,628.3008,11306.9,R idle cost 0 (payer view)
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,R idle cost 0 (payer view)
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,R idle cost 0 (payer view)
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,R idle cost 0 (payer view)
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,R idle cost 0 (payer view)
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,R idle cost 0 (payer view)
+DALM,PBJT,JSME,JSME,760.3395,2743.8,R idle cost 0 (payer view)
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,R idle cost 0 (payer view)
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,R idle cost 0 (payer view)
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,R idle cost 0 (payer view)
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,R idle cost 0 (payer view)
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,R idle cost 0 (payer view)
+DALM,MOCL,NACC,NACC,806.8629,58028.9,R idle cost 0 (payer view)
+DALM,OCIG,RNG,RNG,965.6769,6668.5,R idle cost 0 (payer view)
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,R idle cost 0 (payer view)
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,R idle cost 0 (payer view)
+DALM,PBJT,SNT,SNT,826.78078,8226.3,R idle cost 0 (payer view)
+DALM,CDGR,TAK,TAK,614.580718,1962.0,R idle cost 0 (payer view)
+DALM,PKU,TAK,TAK,614.580718,7869.1,R idle cost 0 (payer view)
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,R idle cost 0 (payer view)
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,R idle cost 0 (payer view)
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,R idle cost 0 (payer view)
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,R idle cost 0 (payer view)
+DCMT,DCSM,SGV,SGV,984.011,8187.0,R idle cost 0 (payer view)
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,R idle cost 0 (payer view)
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,R idle cost 0 (payer view)
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,R idle cost 0 (payer view)
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,R idle cost 0 (payer view)
+EMAC,NVGJ,BT,BT,1137.3562,790.8,R idle cost 0 (payer view)
+EMAC,PECP,BWN,BWN,614.580718,2740.0,R idle cost 0 (payer view)
+EMAC,NVGJ,CED,CED,1087.225,114036.2,R idle cost 0 (payer view)
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,R idle cost 0 (payer view)
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,R idle cost 0 (payer view)
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,R idle cost 0 (payer view)
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,R idle cost 0 (payer view)
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,R idle cost 0 (payer view)
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,R idle cost 0 (payer view)
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,R idle cost 0 (payer view)
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,R idle cost 0 (payer view)
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,R idle cost 0 (payer view)
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,R idle cost 0 (payer view)
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,R idle cost 0 (payer view)
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,R idle cost 0 (payer view)
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,R idle cost 0 (payer view)
+EMAC,PECP,RNG,RNG,546.2523,123813.2,R idle cost 0 (payer view)
+EMAC,PECP,SGV,SGV,864.2942,437630.8,R idle cost 0 (payer view)
+EMAC,PECP,SNT,SNT,638.5047,167971.6,R idle cost 0 (payer view)
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,R idle cost 0 (payer view)
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,R idle cost 0 (payer view)
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,R idle cost 0 (payer view)
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,R idle cost 0 (payer view)
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,R idle cost 0 (payer view)
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,R idle cost 0 (payer view)
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,R idle cost 0 (payer view)
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,R idle cost 0 (payer view)
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,R idle cost 0 (payer view)
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,R idle cost 0 (payer view)
+JSCL,JSJB,CED,CED,805.6333,259064.8,R idle cost 0 (payer view)
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,R idle cost 0 (payer view)
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,R idle cost 0 (payer view)
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,R idle cost 0 (payer view)
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,R idle cost 0 (payer view)
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,R idle cost 0 (payer view)
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,R idle cost 0 (payer view)
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,R idle cost 0 (payer view)
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,R idle cost 0 (payer view)
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,R idle cost 0 (payer view)
+JSPK,JSPK,CED,CED,1337.3413,2761.6,R idle cost 0 (payer view)
+JSPL,JSLK,CED,CED,1456.0443,11064.0,R idle cost 0 (payer view)
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,R idle cost 0 (payer view)
+NVCL,PECP,BDC,BDC,610.4433,72314.5,R idle cost 0 (payer view)
+NVCL,JBCT,BT,BT,973.4249,6318.6,R idle cost 0 (payer view)
+NVCL,PECP,BWN,BWN,614.580718,312655.6,R idle cost 0 (payer view)
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,R idle cost 0 (payer view)
+NVCL,JBCT,CED,CED,919.9023,2062676.0,R idle cost 0 (payer view)
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,R idle cost 0 (payer view)
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,R idle cost 0 (payer view)
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,R idle cost 0 (payer view)
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,R idle cost 0 (payer view)
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,R idle cost 0 (payer view)
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,R idle cost 0 (payer view)
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,R idle cost 0 (payer view)
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,R idle cost 0 (payer view)
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,R idle cost 0 (payer view)
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,R idle cost 0 (payer view)
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,R idle cost 0 (payer view)
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,R idle cost 0 (payer view)
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,R idle cost 0 (payer view)
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,R idle cost 0 (payer view)
+NVCL,JBCT,NACC,NACC,961.243,921090.0,R idle cost 0 (payer view)
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,R idle cost 0 (payer view)
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,R idle cost 0 (payer view)
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,R idle cost 0 (payer view)
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,R idle cost 0 (payer view)
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,R idle cost 0 (payer view)
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,R idle cost 0 (payer view)
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,R idle cost 0 (payer view)
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,R idle cost 0 (payer view)
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,R idle cost 0 (payer view)
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,R idle cost 0 (payer view)
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,R idle cost 0 (payer view)
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,R idle cost 0 (payer view)
+RAMC,RCLH,CED,CED,1087.6324,179527.2,R idle cost 0 (payer view)
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,R idle cost 0 (payer view)
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,R idle cost 0 (payer view)
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,R idle cost 0 (payer view)
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,R idle cost 0 (payer view)
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,R idle cost 0 (payer view)
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,R idle cost 0 (payer view)
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,R idle cost 0 (payer view)
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,R idle cost 0 (payer view)
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,R idle cost 0 (payer view)
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,R idle cost 0 (payer view)
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,R idle cost 0 (payer view)
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,R idle cost 0 (payer view)
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,R idle cost 0 (payer view)
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,R idle cost 0 (payer view)
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,R idle cost 0 (payer view)
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,R idle cost 0 (payer view)
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,R idle cost 0 (payer view)
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,R idle cost 0 (payer view)
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,R idle cost 0 (payer view)
+SPCV,SCGR,CED,CED,960.0646,28514.3,R idle cost 0 (payer view)
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,R idle cost 0 (payer view)
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,R idle cost 0 (payer view)
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,R idle cost 0 (payer view)
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,R idle cost 0 (payer view)
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,R idle cost 0 (payer view)
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,R idle cost 0 (payer view)
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,R idle cost 0 (payer view)
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,R idle cost 0 (payer view)
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,R idle cost 0 (payer view)
+SREE,PSMM,BWN,BWN,911.9618,61202.5,R idle cost 0 (payer view)
+SREE,PSMM,CED,CED,1003.997,181334.7,R idle cost 0 (payer view)
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,R idle cost 0 (payer view)
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,R idle cost 0 (payer view)
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,R idle cost 0 (payer view)
+SREE,BYT,JSME,JSME,1631.509645,12042.8,R idle cost 0 (payer view)
+SREE,PSMM,JSME,JSME,984.8541,3135.1,R idle cost 0 (payer view)
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,R idle cost 0 (payer view)
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,R idle cost 0 (payer view)
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,R idle cost 0 (payer view)
+SREE,PSMM,NACC,NACC,998.6024,37646.9,R idle cost 0 (payer view)
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,R idle cost 0 (payer view)
+SREE,PSMM,RNG,RNG,806.8329,51243.0,R idle cost 0 (payer view)
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,R idle cost 0 (payer view)
+SREE,SCGR,SGV,SGV,961.1627,1339.3,R idle cost 0 (payer view)
+SREE,PSMM,SNT,SNT,908.3295,33924.8,R idle cost 0 (payer view)
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,R idle cost 0 (payer view)
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,R idle cost 0 (payer view)
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,R idle cost 0 (payer view)
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,R idle cost 0 (payer view)
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,R idle cost 0 (payer view)
+UTCL,MGCH,CED,CED,1759.0417,347274.6,R idle cost 0 (payer view)
+UTCL,PKU,CED,CED,628.3008,2961.0,R idle cost 0 (payer view)
+UTCL,UCLH,CED,CED,1765.5084,141485.0,R idle cost 0 (payer view)
+UTCL,UCSD,CED,CED,1337.1232,147886.6,R idle cost 0 (payer view)
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,R idle cost 0 (payer view)
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,R idle cost 0 (payer view)
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,R idle cost 0 (payer view)
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,R idle cost 0 (payer view)
+UTCL,MLTC,DKAE,DKAE,674.5438,629429.1,R idle cost 0 (payer view)
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,R idle cost 0 (payer view)
+UTCL,UCSD,DKAE,DKAE,1308.5861,7761.5,R idle cost 0 (payer view)
+UTCL,UTCG,DKAE,DKAE,2365.6326,325631.9,R idle cost 0 (payer view)
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,R idle cost 0 (payer view)
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,R idle cost 0 (payer view)
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,R idle cost 0 (payer view)
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,R idle cost 0 (payer view)
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,R idle cost 0 (payer view)
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,R idle cost 0 (payer view)
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,R idle cost 0 (payer view)
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,R idle cost 0 (payer view)
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,R idle cost 0 (payer view)
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,R idle cost 0 (payer view)
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,R idle cost 0 (payer view)
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,R idle cost 0 (payer view)
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,R idle cost 0 (payer view)
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,R idle cost 0 (payer view)
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,R idle cost 0 (payer view)
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,R idle cost 0 (payer view)
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,R idle cost 0 (payer view)
+UTCL,MLTC,DKAE,SPGJ,689.034085,39880.1,R idle cost 0 (payer view)
+UTCL,UTCR,DKAE,SPGJ,2580.427585,95326.4,R idle cost 0 (payer view)
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,R idle cost 0 (payer view)
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,R idle cost 0 (payer view)
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,R idle cost 0 (payer view)
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,R idle cost 0 (payer view)
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,R idle cost 0 (payer view)
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,"R idle cost Rs 6,000"
+ACC,CFDS,CED,CED,1438.6121,50414.3,"R idle cost Rs 6,000"
+ACC,JCWS,CED,CED,1822.5921,670396.6,"R idle cost Rs 6,000"
+ACC,SNFC,CSZ,CSZ,865.617166,35299.0,"R idle cost Rs 6,000"
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,"R idle cost Rs 6,000"
+ACC,JCWS,DKAE,DKAE,1832.281,226626.3,"R idle cost Rs 6,000"
+ACC,ACCJ,SPGJ,DKAE,1031.313692,249353.5,"R idle cost Rs 6,000"
+ACC,JCWS,DMSJ,DMSJ,2005.6799,305974.2,"R idle cost Rs 6,000"
+ACC,KMK,DMSJ,DMSJ,1782.350653,6107.1,"R idle cost Rs 6,000"
+ACC,ACCJ,JSME,JSME,979.082718,43972.4,"R idle cost Rs 6,000"
+ACC,JCWS,KNJ,KNJ,1946.4698,93022.4,"R idle cost Rs 6,000"
+ACC,SNFC,KNJ,KNJ,904.453551,41461.2,"R idle cost Rs 6,000"
+ACC,SNFC,MLDT,MLDT,942.80296,62916.9,"R idle cost Rs 6,000"
+ACC,NACC,MUG,MUG,614.580718,4060.0,"R idle cost Rs 6,000"
+ACC,SNFC,MUG,MUG,904.453551,12146.1,"R idle cost Rs 6,000"
+ACC,CFDS,NACC,NACC,1442.3919,177138.9,"R idle cost Rs 6,000"
+ACC,JCWS,SBGG,SBGG,2007.57734,4191.0,"R idle cost Rs 6,000"
+ACC,SNFC,SGV,SGV,865.617166,39736.0,"R idle cost Rs 6,000"
+ACC,ACCJ,SPGJ,SPGJ,1016.823406,8301.4,"R idle cost Rs 6,000"
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,"R idle cost Rs 6,000"
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,"R idle cost Rs 6,000"
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,"R idle cost Rs 6,000"
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,"R idle cost Rs 6,000"
+AMBC,ACSY,BWN,BWN,658.682,37354.4,"R idle cost Rs 6,000"
+AMBC,ACSY,CED,CED,539.2771,241979.7,"R idle cost Rs 6,000"
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,"R idle cost Rs 6,000"
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,"R idle cost Rs 6,000"
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,"R idle cost Rs 6,000"
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,"R idle cost Rs 6,000"
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,"R idle cost Rs 6,000"
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,"R idle cost Rs 6,000"
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,"R idle cost Rs 6,000"
+AMBC,ACSY,BDC,MUG,700.305101,1383.9,"R idle cost Rs 6,000"
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,"R idle cost Rs 6,000"
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,"R idle cost Rs 6,000"
+AMBC,ACSY,SGV,SGV,838.584,452373.9,"R idle cost Rs 6,000"
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,"R idle cost Rs 6,000"
+AMBC,PACT,SGV,SGV,678.3148,130494.3,"R idle cost Rs 6,000"
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,"R idle cost Rs 6,000"
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,"R idle cost Rs 6,000"
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,"R idle cost Rs 6,000"
+BRLC,DGCW,CED,CED,806.4191,261490.0,"R idle cost Rs 6,000"
+BRLC,DKAE,CED,CED,608.7734,1371.9,"R idle cost Rs 6,000"
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,"R idle cost Rs 6,000"
+BRLC,DGCW,DGCW,DGCW,531.097418,3979.9,"R idle cost Rs 6,000"
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,"R idle cost Rs 6,000"
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,"R idle cost Rs 6,000"
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,"R idle cost Rs 6,000"
+BRLC,BCSW,MLDT,MLDT,1958.0641,5240.8,"R idle cost Rs 6,000"
+BRLC,DGCW,MLDT,MLDT,882.1831,377139.8,"R idle cost Rs 6,000"
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,"R idle cost Rs 6,000"
+BRLC,DGCW,SGV,SGV,874.45,107978.7,"R idle cost Rs 6,000"
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,"R idle cost Rs 6,000"
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,"R idle cost Rs 6,000"
+CCC,CCTC,BWN,BWN,2868.329,1054.4,"R idle cost Rs 6,000"
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,"R idle cost Rs 6,000"
+DALM,OCIG,BWN,BWN,1108.9148,32431.4,"R idle cost Rs 6,000"
+DALM,OCIG,CED,CED,1214.2241,53204.5,"R idle cost Rs 6,000"
+DALM,PKU,CED,CED,628.3008,11306.9,"R idle cost Rs 6,000"
+DALM,OCIG,CSZ,CSZ,1331.482,15132.8,"R idle cost Rs 6,000"
+DALM,PBJT,DGLE,DGLE,942.80296,771.0,"R idle cost Rs 6,000"
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,"R idle cost Rs 6,000"
+DALM,MOCL,DKAE,DKAE,762.3294,15808.5,"R idle cost Rs 6,000"
+DALM,OCIG,DKAE,DKAE,1175.9733,5179.2,"R idle cost Rs 6,000"
+DALM,PBJT,JSME,JSME,760.3395,2743.8,"R idle cost Rs 6,000"
+DALM,MOCL,KNJ,KNJ,904.5024,105540.2,"R idle cost Rs 6,000"
+DALM,OCIG,MHUR,MHUR,1169.855809,1381.3,"R idle cost Rs 6,000"
+DALM,OCIG,MLDT,MLDT,1406.0034,391519.7,"R idle cost Rs 6,000"
+DALM,PBJT,GZM,MLDT,1078.532069,26006.9,"R idle cost Rs 6,000"
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,"R idle cost Rs 6,000"
+DALM,MOCL,NACC,NACC,806.8629,58028.9,"R idle cost Rs 6,000"
+DALM,OCIG,RNG,RNG,965.6769,6668.5,"R idle cost Rs 6,000"
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,"R idle cost Rs 6,000"
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,"R idle cost Rs 6,000"
+DALM,PBJT,SNT,SNT,826.78078,8226.3,"R idle cost Rs 6,000"
+DALM,CDGR,TAK,TAK,614.580718,1962.0,"R idle cost Rs 6,000"
+DALM,PKU,TAK,TAK,614.580718,7869.1,"R idle cost Rs 6,000"
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,"R idle cost Rs 6,000"
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,"R idle cost Rs 6,000"
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,"R idle cost Rs 6,000"
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,"R idle cost Rs 6,000"
+DCMT,DCSM,SGV,SGV,984.011,8187.0,"R idle cost Rs 6,000"
+DCNL,LKA,SPGJ,DKAE,1721.359562,10677.6,"R idle cost Rs 6,000"
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,"R idle cost Rs 6,000"
+DCNL,LKA,DGCW,RNG,1872.559654,5376.0,"R idle cost Rs 6,000"
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,"R idle cost Rs 6,000"
+EMAC,NVGJ,BT,BT,1137.3562,790.8,"R idle cost Rs 6,000"
+EMAC,PECP,BWN,BWN,614.580718,2740.0,"R idle cost Rs 6,000"
+EMAC,NVGJ,CED,CED,1087.225,114036.2,"R idle cost Rs 6,000"
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,"R idle cost Rs 6,000"
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,"R idle cost Rs 6,000"
+EMAC,NVGJ,DKAE,DKAE,1041.5838,47967.7,"R idle cost Rs 6,000"
+EMAC,PECP,DKAE,DKAE,647.3865,133295.6,"R idle cost Rs 6,000"
+EMAC,BYT,DMSJ,DMSJ,1706.869277,61358.3,"R idle cost Rs 6,000"
+EMAC,BYT,JSME,JSME,1631.509645,7800.2,"R idle cost Rs 6,000"
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,"R idle cost Rs 6,000"
+EMAC,PECP,KNJ,KNJ,802.7837,108401.1,"R idle cost Rs 6,000"
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,"R idle cost Rs 6,000"
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,"R idle cost Rs 6,000"
+EMAC,JJKR,NACC,NACC,1054.44235,13230.5,"R idle cost Rs 6,000"
+EMAC,NVGJ,NACC,NACC,1080.4877,35421.3,"R idle cost Rs 6,000"
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,"R idle cost Rs 6,000"
+EMAC,PECP,RNG,RNG,546.2523,123813.2,"R idle cost Rs 6,000"
+EMAC,PECP,SGV,SGV,864.2942,437630.8,"R idle cost Rs 6,000"
+EMAC,PECP,SNT,SNT,638.5047,167971.6,"R idle cost Rs 6,000"
+EMAC,BYT,TKLE,TKLE,1897.4741,40822.2,"R idle cost Rs 6,000"
+EMAC,PECP,TKLE,TKLE,972.8854,27518.7,"R idle cost Rs 6,000"
+EMAC,PMLR,TKLE,TKLE,954.1199,20440.1,"R idle cost Rs 6,000"
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,"R idle cost Rs 6,000"
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,"R idle cost Rs 6,000"
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,"R idle cost Rs 6,000"
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,"R idle cost Rs 6,000"
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,"R idle cost Rs 6,000"
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,"R idle cost Rs 6,000"
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,"R idle cost Rs 6,000"
+JSCL,JSJB,CED,CED,805.6333,259064.8,"R idle cost Rs 6,000"
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,"R idle cost Rs 6,000"
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,"R idle cost Rs 6,000"
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,"R idle cost Rs 6,000"
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,"R idle cost Rs 6,000"
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,"R idle cost Rs 6,000"
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,"R idle cost Rs 6,000"
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,"R idle cost Rs 6,000"
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,"R idle cost Rs 6,000"
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,"R idle cost Rs 6,000"
+JSPK,JSPK,CED,CED,1337.3413,2761.6,"R idle cost Rs 6,000"
+JSPL,JSLK,CED,CED,1456.0443,11064.0,"R idle cost Rs 6,000"
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,"R idle cost Rs 6,000"
+NVCL,PECP,BDC,BDC,610.4433,72314.5,"R idle cost Rs 6,000"
+NVCL,JBCT,BT,BT,973.4249,6318.6,"R idle cost Rs 6,000"
+NVCL,PECP,BWN,BWN,614.580718,312655.6,"R idle cost Rs 6,000"
+NVCL,PMLR,BWN,BWN,648.5429,313748.5,"R idle cost Rs 6,000"
+NVCL,JBCT,CED,CED,919.9023,2062676.0,"R idle cost Rs 6,000"
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,"R idle cost Rs 6,000"
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,"R idle cost Rs 6,000"
+NVCL,JBCT,SPGJ,DKAE,918.943836,480140.7,"R idle cost Rs 6,000"
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,"R idle cost Rs 6,000"
+NVCL,JBCT,GZM,GZM,1092.791759,2746.8,"R idle cost Rs 6,000"
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,"R idle cost Rs 6,000"
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,"R idle cost Rs 6,000"
+NVCL,CED,KNJ,KNJ,662.913148,1898.1,"R idle cost Rs 6,000"
+NVCL,JBCT,KNJ,KNJ,1061.6381,310872.1,"R idle cost Rs 6,000"
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,"R idle cost Rs 6,000"
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,"R idle cost Rs 6,000"
+NVCL,JBCT,MLDT,MLDT,1137.1583,273519.1,"R idle cost Rs 6,000"
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,"R idle cost Rs 6,000"
+NVCL,PMLR,MUG,MUG,715.993599,18390.8,"R idle cost Rs 6,000"
+NVCL,JBCT,NACC,NACC,961.243,921090.0,"R idle cost Rs 6,000"
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,"R idle cost Rs 6,000"
+NVCL,JBCT,RNG,RNG,818.3703,214481.9,"R idle cost Rs 6,000"
+NVCL,PMLR,RNG,RNG,541.6136,99187.6,"R idle cost Rs 6,000"
+NVCL,JBCT,SBGG,SBGG,1087.9237,6781.6,"R idle cost Rs 6,000"
+NVCL,SBGG,SBGG,SBGG,531.097418,1374.9,"R idle cost Rs 6,000"
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,"R idle cost Rs 6,000"
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,"R idle cost Rs 6,000"
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,"R idle cost Rs 6,000"
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,"R idle cost Rs 6,000"
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,"R idle cost Rs 6,000"
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,"R idle cost Rs 6,000"
+RAMC,MRCJ,BWN,BWN,2612.402302,21540.0,"R idle cost Rs 6,000"
+RAMC,RCLH,CED,CED,1087.6324,179527.2,"R idle cost Rs 6,000"
+RAMC,MRCJ,CSZ,CSZ,2908.727576,69923.6,"R idle cost Rs 6,000"
+RAMC,RCLM,CSZ,CSZ,931.334,56287.3,"R idle cost Rs 6,000"
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,"R idle cost Rs 6,000"
+RAMC,RCLM,DKAE,DKAE,585.9618,655845.9,"R idle cost Rs 6,000"
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,"R idle cost Rs 6,000"
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,"R idle cost Rs 6,000"
+RAMC,MRCJ,MLDT,MLDT,2908.727576,226193.9,"R idle cost Rs 6,000"
+RAMC,MRCJ,NACC,NACC,2612.402302,7361.9,"R idle cost Rs 6,000"
+RAMC,RCLH,NACC,NACC,1106.0681,85661.1,"R idle cost Rs 6,000"
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,"R idle cost Rs 6,000"
+RAMC,MRCJ,SGV,SGV,2762.756334,25217.7,"R idle cost Rs 6,000"
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,"R idle cost Rs 6,000"
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,"R idle cost Rs 6,000"
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,"R idle cost Rs 6,000"
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,"R idle cost Rs 6,000"
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,"R idle cost Rs 6,000"
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,"R idle cost Rs 6,000"
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,"R idle cost Rs 6,000"
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,"R idle cost Rs 6,000"
+SPCV,SCGR,CED,CED,960.0646,28514.3,"R idle cost Rs 6,000"
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,"R idle cost Rs 6,000"
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,"R idle cost Rs 6,000"
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,"R idle cost Rs 6,000"
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,"R idle cost Rs 6,000"
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,"R idle cost Rs 6,000"
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,"R idle cost Rs 6,000"
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,"R idle cost Rs 6,000"
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,"R idle cost Rs 6,000"
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,"R idle cost Rs 6,000"
+SREE,PSMM,BWN,BWN,911.9618,61202.5,"R idle cost Rs 6,000"
+SREE,PSMM,CED,CED,1003.997,181334.7,"R idle cost Rs 6,000"
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,"R idle cost Rs 6,000"
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,"R idle cost Rs 6,000"
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,"R idle cost Rs 6,000"
+SREE,BYT,JSME,JSME,1631.509645,12042.8,"R idle cost Rs 6,000"
+SREE,PSMM,JSME,JSME,984.8541,3135.1,"R idle cost Rs 6,000"
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,"R idle cost Rs 6,000"
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,"R idle cost Rs 6,000"
+SREE,PSMM,BDC,MUG,1028.527343,69895.7,"R idle cost Rs 6,000"
+SREE,PSMM,NACC,NACC,998.6024,37646.9,"R idle cost Rs 6,000"
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,"R idle cost Rs 6,000"
+SREE,PSMM,RNG,RNG,806.8329,51243.0,"R idle cost Rs 6,000"
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,"R idle cost Rs 6,000"
+SREE,SCGR,SGV,SGV,961.1627,1339.3,"R idle cost Rs 6,000"
+SREE,PSMM,SNT,SNT,908.3295,33924.8,"R idle cost Rs 6,000"
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,"R idle cost Rs 6,000"
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,"R idle cost Rs 6,000"
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,"R idle cost Rs 6,000"
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,"R idle cost Rs 6,000"
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,"R idle cost Rs 6,000"
+UTCL,MGCH,CED,CED,1759.0417,347274.6,"R idle cost Rs 6,000"
+UTCL,PKU,CED,CED,628.3008,2961.0,"R idle cost Rs 6,000"
+UTCL,UCLH,CED,CED,1765.5084,141485.0,"R idle cost Rs 6,000"
+UTCL,UCSD,CED,CED,1337.1232,147886.6,"R idle cost Rs 6,000"
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,"R idle cost Rs 6,000"
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,"R idle cost Rs 6,000"
+UTCL,MCCS,DHAE,DHAE,662.913148,2724.8,"R idle cost Rs 6,000"
+UTCL,ICLV,DKAE,DKAE,2350.0885,16608.6,"R idle cost Rs 6,000"
+UTCL,MLTC,DKAE,DKAE,674.5438,669309.2,"R idle cost Rs 6,000"
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,"R idle cost Rs 6,000"
+UTCL,UCSD,DKAE,DKAE,1308.5861,7761.5,"R idle cost Rs 6,000"
+UTCL,UTCG,DKAE,DKAE,2365.6326,190425.4,"R idle cost Rs 6,000"
+UTCL,UTCR,DKAE,DKAE,2565.9373,95326.4,"R idle cost Rs 6,000"
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,"R idle cost Rs 6,000"
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,"R idle cost Rs 6,000"
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,"R idle cost Rs 6,000"
+UTCL,MCCS,KNJ,KNJ,808.8121,192209.3,"R idle cost Rs 6,000"
+UTCL,UCSD,KNJ,KNJ,1464.206,163655.0,"R idle cost Rs 6,000"
+UTCL,UCSD,MDP,MDP,1246.919859,7382.1,"R idle cost Rs 6,000"
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,"R idle cost Rs 6,000"
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,"R idle cost Rs 6,000"
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,"R idle cost Rs 6,000"
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,"R idle cost Rs 6,000"
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,"R idle cost Rs 6,000"
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,"R idle cost Rs 6,000"
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,"R idle cost Rs 6,000"
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,"R idle cost Rs 6,000"
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,"R idle cost Rs 6,000"
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,"R idle cost Rs 6,000"
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,"R idle cost Rs 6,000"
+UTCL,UTCG,DKAE,SPGJ,2380.122885,135206.5,"R idle cost Rs 6,000"
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,"R idle cost Rs 6,000"
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,"R idle cost Rs 6,000"
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,"R idle cost Rs 6,000"
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,"R idle cost Rs 6,000"
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,"R idle cost Rs 6,000"
+ACC,ACCJ,BDC,BDC,1082.5007,198025.7,R observed arcs only
+ACC,CFDS,CED,CED,1438.6121,63400.0,R observed arcs only
+ACC,JCWS,CED,CED,1822.5921,647243.8,R observed arcs only
+ACC,KMK,CED,CED,1603.4267,6107.1,R observed arcs only
+ACC,NACC,CED,CED,558.0222,4060.0,R observed arcs only
+ACC,ACCJ,CSZ,CSZ,1240.9632,35299.0,R observed arcs only
+ACC,ACSY,DKAE,DKAE,544.3324,1368.9,R observed arcs only
+ACC,JCWS,DKAE,DKAE,1832.281,475979.8,R observed arcs only
+ACC,JCWS,DMSJ,DMSJ,2005.6799,168685.5,R observed arcs only
+ACC,SNFC,DMSJ,DMSJ,988.8017,143395.8,R observed arcs only
+ACC,SNFC,JSME,JSME,773.3877,43972.4,R observed arcs only
+ACC,ACCJ,KNJ,KNJ,1185.3754,134483.6,R observed arcs only
+ACC,ACCJ,MLDT,MLDT,1247.577,62916.9,R observed arcs only
+ACC,ACCJ,MUG,MUG,1154.8609,16206.1,R observed arcs only
+ACC,ACCJ,NACC,NACC,1065.4409,12985.7,R observed arcs only
+ACC,CFDS,NACC,NACC,1442.3919,164153.2,R observed arcs only
+ACC,SNFC,SBGG,SBGG,1057.6414,4191.0,R observed arcs only
+ACC,ACCJ,SGV,SGV,1326.8607,39736.0,R observed arcs only
+ACC,JCWS,DKAE,SPGJ,1846.771285,8301.4,R observed arcs only
+ACC,JQSG,TKLE,TKLE,1851.3898,12673.3,R observed arcs only
+ACC,SNFC,TKLE,TKLE,947.5486,418008.0,R observed arcs only
+ACCS,SNFC,DMSJ,DMSJ,988.8017,390.8,R observed arcs only
+ACCS,SNFC,TKLE,TKLE,947.5486,195.4,R observed arcs only
+AMBC,ACSY,BWN,BWN,658.682,37354.4,R observed arcs only
+AMBC,ACSY,CED,CED,539.2771,241979.7,R observed arcs only
+AMBC,PACT,CSZ,CSZ,632.7113,234645.9,R observed arcs only
+AMBC,ACSY,DKAE,DKAE,544.3324,31643.3,R observed arcs only
+AMBC,MRLB,DMSJ,DMSJ,1917.8451,69276.9,R observed arcs only
+AMBC,MRLB,JSME,JSME,1700.4322,35577.2,R observed arcs only
+AMBC,ACSY,KNJ,KNJ,746.173,234422.2,R observed arcs only
+AMBC,MRLB,MDP,MDP,1507.1153,11934.0,R observed arcs only
+AMBC,PACT,MLDT,MLDT,536.4472,87343.2,R observed arcs only
+AMBC,ACSY,MUG,MUG,1297.1084,1383.9,R observed arcs only
+AMBC,ACSY,NACC,NACC,585.5978,147373.2,R observed arcs only
+AMBC,MRLB,RNG,RNG,1526.4282,137441.8,R observed arcs only
+AMBC,ACSY,SGV,SGV,838.584,452373.9,R observed arcs only
+AMBC,MRLB,SGV,SGV,1905.9939,10197.6,R observed arcs only
+AMBC,PACT,SGV,SGV,678.3148,130494.3,R observed arcs only
+AMBC,MRLB,SNT,SNT,1771.8114,81664.7,R observed arcs only
+AMBC,MRLB,TKLE,TKLE,1869.2386,219550.5,R observed arcs only
+BRLC,DGCW,BWN,BWN,615.1075,5388.8,R observed arcs only
+BRLC,DGCW,CED,CED,806.4191,261490.0,R observed arcs only
+BRLC,DKAE,CED,CED,608.7734,1371.9,R observed arcs only
+BRLC,DGCW,CSZ,CSZ,884.2651,85032.1,R observed arcs only
+BRLC,BCSW,DGCW,DGCW,1617.8924,3979.9,R observed arcs only
+BRLC,DGCW,DGLE,DGLE,855.6261,40558.3,R observed arcs only
+BRLC,DGCW,DKAE,DKAE,707.6987,258067.8,R observed arcs only
+BRLC,DGCW,KNJ,KNJ,842.5851,294517.1,R observed arcs only
+BRLC,BCSW,MLDT,MLDT,1958.0641,1260.9,R observed arcs only
+BRLC,DGCW,MLDT,MLDT,882.1831,381119.7,R observed arcs only
+BRLC,DGCW,MUG,MUG,701.9823,20135.4,R observed arcs only
+BRLC,DGCW,SGV,SGV,874.45,107978.7,R observed arcs only
+BRLC,DGCW,SNT,SNT,613.8673,80425.6,R observed arcs only
+BRLC,BCSW,TKLE,TKLE,1721.3367,22934.7,R observed arcs only
+CCC,CCTC,BWN,BWN,2868.329,1054.4,R observed arcs only
+CCC,CCTC,DKAE,DKAE,2561.0903,108227.8,R observed arcs only
+DALM,OCIG,BWN,BWN,1108.9148,23772.4,R observed arcs only
+DALM,PBJT,BWN,BWN,816.1125,8659.0,R observed arcs only
+DALM,OCIG,CED,CED,1214.2241,45335.4,R observed arcs only
+DALM,PKU,CED,CED,628.3008,19176.0,R observed arcs only
+DALM,PBJT,CSZ,CSZ,1010.0298,15132.8,R observed arcs only
+DALM,OCIG,DGLE,DGLE,1354.1576,771.0,R observed arcs only
+DALM,JRCT,DKAE,DKAE,2017.0628,2740.8,R observed arcs only
+DALM,MOCL,DKAE,DKAE,762.3294,9544.2,R observed arcs only
+DALM,OCIG,DKAE,DKAE,1175.9733,11443.5,R observed arcs only
+DALM,PBJT,JSME,JSME,760.3395,2743.8,R observed arcs only
+DALM,CDGR,KNJ,KNJ,1011.092,1962.0,R observed arcs only
+DALM,MOCL,KNJ,KNJ,904.5024,103578.2,R observed arcs only
+DALM,PBJT,MHUR,MHUR,861.6398,1381.3,R observed arcs only
+DALM,OCIG,MLDT,MLDT,1406.0034,417526.6,R observed arcs only
+DALM,OCIG,MUG,MUG,1153.3884,28165.2,R observed arcs only
+DALM,MOCL,NACC,NACC,806.8629,58028.9,R observed arcs only
+DALM,OCIG,RNG,RNG,965.6769,6668.5,R observed arcs only
+DALM,PBJT,SBGG,SBGG,1097.6179,10314.3,R observed arcs only
+DALM,PBJT,SGV,SGV,1035.7478,170601.5,R observed arcs only
+DALM,MOCL,SNT,SNT,943.8262,8226.3,R observed arcs only
+DALM,PBJT,TAK,TAK,1056.4985,9831.1,R observed arcs only
+DALM,PBJT,TKLE,TKLE,1022.1816,132900.0,R observed arcs only
+DCMT,DCSM,CSZ,CSZ,960.228,5487.6,R observed arcs only
+DCMT,DCSM,KNJ,KNJ,858.0011,3990.0,R observed arcs only
+DCMT,DCSM,MLDT,MLDT,895.673,23892.6,R observed arcs only
+DCMT,DCSM,SGV,SGV,984.011,8187.0,R observed arcs only
+DCNL,LKA,DKAE,DKAE,1978.5211,10677.6,R observed arcs only
+DCNL,LKA,MLDT,MLDT,1403.7313,1984.0,R observed arcs only
+DCNL,LKA,RNG,RNG,1906.4962,5376.0,R observed arcs only
+DCNL,LKA,TKLE,TKLE,1729.9511,2688.0,R observed arcs only
+EMAC,NVGJ,BT,BT,1137.3562,790.8,R observed arcs only
+EMAC,PMLR,BWN,BWN,648.5429,2740.0,R observed arcs only
+EMAC,NVGJ,CED,CED,1087.225,114036.2,R observed arcs only
+EMAC,PECP,CSZ,CSZ,882.8135,54461.4,R observed arcs only
+EMAC,PECP,DGLE,DGLE,896.1475,43266.5,R observed arcs only
+EMAC,NVGJ,DKAE,DKAE,1041.5838,34737.2,R observed arcs only
+EMAC,PECP,DKAE,DKAE,647.3865,146526.1,R observed arcs only
+EMAC,PECP,DMSJ,DMSJ,995.6269,61358.3,R observed arcs only
+EMAC,LIPL,JSME,JSME,1442.8551,13757.5,R observed arcs only
+EMAC,PMLR,JSME,JSME,715.6819,7800.2,R observed arcs only
+EMAC,JJKR,KNJ,KNJ,1256.2123,13230.5,R observed arcs only
+EMAC,PECP,KNJ,KNJ,802.7837,95170.6,R observed arcs only
+EMAC,PCPN,MLDT,MLDT,1746.7021,192123.9,R observed arcs only
+EMAC,PMLR,MLDT,MLDT,878.9687,96129.4,R observed arcs only
+EMAC,NVGJ,NACC,NACC,1080.4877,48651.8,R observed arcs only
+EMAC,PECP,PCLS,PCLS,914.3121,722.3,R observed arcs only
+EMAC,BYT,RNG,RNG,1528.9143,21199.7,R observed arcs only
+EMAC,PECP,RNG,RNG,546.2523,92713.6,R observed arcs only
+EMAC,PMLR,RNG,RNG,541.6136,9899.9,R observed arcs only
+EMAC,PECP,SGV,SGV,864.2942,437630.8,R observed arcs only
+EMAC,PECP,SNT,SNT,638.5047,167971.6,R observed arcs only
+EMAC,BYT,TKLE,TKLE,1897.4741,88781.0,R observed arcs only
+ICML,ICLV,BWN,BWN,2536.1593,34879.3,R observed arcs only
+ICML,ICLV,DKAE,DKAE,2350.0885,261901.7,R observed arcs only
+ICML,ICLV,JSME,JSME,2586.6113,4458.0,R observed arcs only
+ICML,ICLV,RNG,RNG,2612.3234,2764.2,R observed arcs only
+ICML,ICLV,TKLE,TKLE,3235.8927,5515.0,R observed arcs only
+JKC,JKCG,TKLE,TKLE,2440.6764,7866.4,R observed arcs only
+JSCL,JSJB,BDC,BDC,791.5946,7985.4,R observed arcs only
+JSCL,JSJB,CED,CED,805.6333,259064.8,R observed arcs only
+JSCL,JSJB,CSZ,CSZ,1059.8131,44755.4,R observed arcs only
+JSCL,JSJB,DKAE,DKAE,727.7637,22794.7,R observed arcs only
+JSCL,JSJB,DMSJ,DMSJ,1201.6979,5330.1,R observed arcs only
+JSCL,JSJB,KNJ,KNJ,917.8641,87057.4,R observed arcs only
+JSCL,JSJB,MLDT,MLDT,1171.69,78994.9,R observed arcs only
+JSCL,JSJB,MUG,MUG,875.0268,142382.9,R observed arcs only
+JSCL,JSJB,NACC,NACC,800.7827,115639.8,R observed arcs only
+JSCL,JSJB,SGV,SGV,968.5753,8084.6,R observed arcs only
+JSCL,JSJB,TKLE,TKLE,1177.4769,1383.9,R observed arcs only
+JSPK,JSPK,CED,CED,1337.3413,2761.6,R observed arcs only
+JSPL,JSLK,CED,CED,1456.0443,11064.0,R observed arcs only
+MHIL,MMHM,DKAE,DKAE,2521.8923,8189.6,R observed arcs only
+NVCL,PECP,BDC,BDC,610.4433,72314.5,R observed arcs only
+NVCL,JBCT,BT,BT,973.4249,6318.6,R observed arcs only
+NVCL,JBCT,BWN,BWN,927.6506,197824.0,R observed arcs only
+NVCL,PMLR,BWN,BWN,648.5429,428580.1,R observed arcs only
+NVCL,JBCT,CED,CED,919.9023,2062676.0,R observed arcs only
+NVCL,JBCT,CSZ,CSZ,1114.7794,51671.9,R observed arcs only
+NVCL,JBCT,DGLE,DGLE,1123.645,16369.4,R observed arcs only
+NVCL,CED,DKAE,DKAE,580.8501,1898.1,R observed arcs only
+NVCL,JBCT,DKAE,DKAE,960.0799,165587.0,R observed arcs only
+NVCL,PECP,DKAE,DKAE,647.3865,312655.6,R observed arcs only
+NVCL,JBCT,DMSJ,DMSJ,1177.9193,107062.8,R observed arcs only
+NVCL,PMLR,GZM,GZM,825.118,2746.8,R observed arcs only
+NVCL,JBCT,JSME,JSME,941.9139,125027.4,R observed arcs only
+NVCL,LIPL,JSME,JSME,1442.8551,57356.9,R observed arcs only
+NVCL,JBCT,KNJ,KNJ,1061.6381,312770.2,R observed arcs only
+NVCL,JBCT,MDP,MDP,945.3907,2549.2,R observed arcs only
+NVCL,DGLE,MLDT,MLDT,531.9187,659.0,R observed arcs only
+NVCL,JBCT,MLDT,MLDT,1137.1583,272144.2,R observed arcs only
+NVCL,PCPN,MLDT,MLDT,1746.7021,38988.5,R observed arcs only
+NVCL,SBGG,MLDT,MLDT,685.5124,1374.9,R observed arcs only
+NVCL,JBCT,MUG,MUG,1007.2417,18390.8,R observed arcs only
+NVCL,JBCT,NACC,NACC,961.243,921090.0,R observed arcs only
+NVCL,JBCT,PCLS,PCLS,1154.3523,1054.4,R observed arcs only
+NVCL,JBCT,RNG,RNG,818.3703,313669.5,R observed arcs only
+NVCL,JBCT,SBGG,SBGG,1087.9237,8156.5,R observed arcs only
+NVCL,JBCT,SGV,SGV,1140.2117,488862.5,R observed arcs only
+NVCL,JBCT,SNT,SNT,903.2072,137471.9,R observed arcs only
+NVCL,JBCT,TKLE,TKLE,1146.4391,176792.3,R observed arcs only
+PNCL,MPJP,DKAE,DKAE,2185.211,19136.0,R observed arcs only
+PRC,PCIH,JSME,JSME,1551.8348,5316.6,R observed arcs only
+PRC,PCIH,TKLE,TKLE,1699.9537,40453.6,R observed arcs only
+RAMC,RCLM,BWN,BWN,740.1641,21540.0,R observed arcs only
+RAMC,RCLM,CED,CED,616.5976,179527.2,R observed arcs only
+RAMC,RCLM,CSZ,CSZ,931.334,126210.9,R observed arcs only
+RAMC,MRCJ,DKAE,DKAE,2564.466,350237.1,R observed arcs only
+RAMC,MRCN,DKAE,DKAE,1745.042,35632.3,R observed arcs only
+RAMC,RCLM,DKAE,DKAE,585.9618,305608.8,R observed arcs only
+RAMC,MRCJ,JSME,JSME,2763.641,49065.7,R observed arcs only
+RAMC,RCLM,KNJ,KNJ,774.2439,87303.5,R observed arcs only
+RAMC,RCLH,MLDT,MLDT,1502.9822,226193.9,R observed arcs only
+RAMC,RCLH,NACC,NACC,1106.0681,38994.4,R observed arcs only
+RAMC,RCLM,NACC,NACC,639.3161,54028.6,R observed arcs only
+RAMC,MRCJ,RNG,RNG,2567.7654,131458.6,R observed arcs only
+RAMC,RCLM,SGV,SGV,916.7846,25217.7,R observed arcs only
+RAMC,MRCJ,SNT,SNT,2777.9149,39435.9,R observed arcs only
+RAMC,MRCJ,TKLE,TKLE,2751.6716,5187.0,R observed arcs only
+RECC,RCPB,DKAE,DKAE,2197.1153,17264.0,R observed arcs only
+RECC,RCPB,MDP,MDP,1717.0114,4338.1,R observed arcs only
+RECC,RCPB,MLDT,MLDT,2036.3629,10052.3,R observed arcs only
+RECC,RCPB,RNG,RNG,1852.0993,1383.9,R observed arcs only
+RECC,RCPB,TKLE,TKLE,1759.4407,24250.5,R observed arcs only
+SCG,STAR,MLDT,MLDT,1254.6928,636.0,R observed arcs only
+SPCV,SCGR,CED,CED,960.0646,28514.3,R observed arcs only
+SPCV,SCGR,CSZ,CSZ,952.6568,20184.8,R observed arcs only
+SPCV,SCGR,DGLE,DGLE,973.1943,15022.6,R observed arcs only
+SPCV,SCGR,DKAE,DKAE,916.9787,9366.8,R observed arcs only
+SPCV,SCGR,KNJ,KNJ,956.012,7516.2,R observed arcs only
+SPCV,SCGR,MLDT,MLDT,998.9257,45691.2,R observed arcs only
+SPCV,SCGR,MUG,MUG,942.1988,7917.4,R observed arcs only
+SPCV,SCGR,CED,NACC,1135.312982,2571.4,R observed arcs only
+SPCV,SCGR,SGV,SGV,961.1627,31007.1,R observed arcs only
+SPCV,SCGR,TKLE,TKLE,953.3323,9619.6,R observed arcs only
+SREE,PSMM,BWN,BWN,911.9618,61202.5,R observed arcs only
+SREE,PSMM,CED,CED,1003.997,181334.7,R observed arcs only
+SREE,PSMM,CSZ,CSZ,1154.5099,186685.4,R observed arcs only
+SREE,PSMM,DGLE,DGLE,1125.7415,17511.8,R observed arcs only
+SREE,PSMM,DKAE,DKAE,956.0891,94294.0,R observed arcs only
+SREE,PSMM,JSME,JSME,984.8541,15177.9,R observed arcs only
+SREE,PSMM,KNJ,KNJ,1118.392,34452.0,R observed arcs only
+SREE,PSMM,MLDT,MLDT,1145.4151,219150.3,R observed arcs only
+SREE,PSMM,MUG,MUG,1038.5097,69895.7,R observed arcs only
+SREE,PSMM,NACC,NACC,998.6024,37646.9,R observed arcs only
+SREE,PSMM,PCLS,PCLS,1153.2413,1650.0,R observed arcs only
+SREE,BYT,RNG,RNG,1528.9143,12042.8,R observed arcs only
+SREE,PSMM,RNG,RNG,806.8329,39200.2,R observed arcs only
+SREE,PSMM,SGV,SGV,1195.6949,61229.3,R observed arcs only
+SREE,SCGR,SGV,SGV,961.1627,1339.3,R observed arcs only
+SREE,PSMM,SNT,SNT,908.3295,33924.8,R observed arcs only
+SREE,AUBR,TKLE,TKLE,1025.4008,9023.8,R observed arcs only
+SREE,PSMM,TKLE,TKLE,1146.7506,267748.7,R observed arcs only
+SREE,RHIH,TKLE,TKLE,1888.0877,24673.5,R observed arcs only
+UTCL,MGCH,BNJ,BNJ,1854.0423,43005.0,R observed arcs only
+UTCL,UCLH,BWN,BWN,1623.8641,146674.8,R observed arcs only
+UTCL,MGCH,CED,CED,1759.0417,339892.5,R observed arcs only
+UTCL,PKU,CED,CED,628.3008,2961.0,R observed arcs only
+UTCL,UCLH,CED,CED,1765.5084,141485.0,R observed arcs only
+UTCL,UCSD,CED,CED,1337.1232,155268.7,R observed arcs only
+UTCL,MCCS,CSZ,CSZ,543.1448,95056.7,R observed arcs only
+UTCL,MCCS,DGLE,DGLE,546.4403,13034.0,R observed arcs only
+UTCL,MLTC,DHAE,DHAE,702.7315,2724.8,R observed arcs only
+UTCL,MLTC,DKAE,DKAE,674.5438,643312.9,R observed arcs only
+UTCL,UCLG,DKAE,DKAE,2331.0411,2730.0,R observed arcs only
+UTCL,UCSD,DKAE,DKAE,1308.5861,10486.3,R observed arcs only
+UTCL,UTCG,DKAE,DKAE,2365.6326,325631.9,R observed arcs only
+UTCL,UCLM,DMSJ,DMSJ,1656.4932,99722.0,R observed arcs only
+UTCL,MCCS,GZM,GZM,618.2333,4789.7,R observed arcs only
+UTCL,MGCH,JSME,JSME,1637.9407,274576.1,R observed arcs only
+UTCL,MCCS,KNJ,KNJ,808.8121,194934.1,R observed arcs only
+UTCL,UCSD,KNJ,KNJ,1464.206,160930.2,R observed arcs only
+UTCL,MGCH,MDP,MDP,1699.8397,7382.1,R observed arcs only
+UTCL,UCSD,MHUR,MHUR,1344.7007,104516.0,R observed arcs only
+UTCL,MCCS,MLDT,MLDT,611.0081,615445.0,R observed arcs only
+UTCL,MUCL,NACC,NACC,543.2824,171159.7,R observed arcs only
+UTCL,UCSD,NACC,NACC,1342.2495,523300.1,R observed arcs only
+UTCL,MCCS,PCLS,PCLS,738.0197,61251.0,R observed arcs only
+UTCL,UCLH,RNG,RNG,1467.6813,51323.1,R observed arcs only
+UTCL,MCCS,SBGG,SBGG,682.3926,275411.0,R observed arcs only
+UTCL,PVIT,SBGG,SBGG,2580.1825,2746.8,R observed arcs only
+UTCL,MCCS,CSZ,SGV,694.611665,84026.3,R observed arcs only
+UTCL,UCLH,SNT,SNT,1684.8991,506506.3,R observed arcs only
+UTCL,UTCB,SPGJ,SPGJ,1791.2413,23433.4,R observed arcs only
+UTCL,ICLV,DKAE,SPGJ,2364.578785,16608.6,R observed arcs only
+UTCL,MLTC,DKAE,SPGJ,689.034085,23271.5,R observed arcs only
+UTCL,UTCR,DKAE,SPGJ,2580.427585,95326.4,R observed arcs only
+UTCL,UCLB,TKLE,TKLE,1450.6404,29527.7,R observed arcs only
+UTCL,UCLM,TKLE,TKLE,1772.3473,228556.2,R observed arcs only
+UTCL,UCLT,TKLE,TKLE,1696.3423,13845.4,R observed arcs only
+UTCL,UCPD,TKLE,TKLE,878.5529,845019.0,R observed arcs only
+UTCL,UCSD,TKLE,TKLE,1469.7735,415649.6,R observed arcs only
+ALL,PECP,BDC,BDC,610.4433,278325.6,"C system-wide S, main"
+ALL,PSMM,BNJ,BNJ,1016.823406,43005.0,"C system-wide S, main"
+ALL,PSMM,BT,BT,979.082718,7109.4,"C system-wide S, main"
+ALL,DGCW,BWN,BWN,615.1075,399887.3,"C system-wide S, main"
+ALL,MLTC,BWN,BWN,614.580718,569782.4,"C system-wide S, main"
+ALL,ACSY,CED,CED,539.2771,1147899.5,"C system-wide S, main"
+ALL,JSPK,CED,CED,1337.3413,2761.6,"C system-wide S, main"
+ALL,JSLK,CED,CED,1456.0443,11064.0,"C system-wide S, main"
+ALL,JBCT,CED,CED,919.9023,3607024.8,"C system-wide S, main"
+ALL,MCCS,CSZ,CSZ,543.1448,954623.9,"C system-wide S, main"
+ALL,PSMM,DGCW,DGCW,751.542893,3979.9,"C system-wide S, main"
+ALL,MCCS,DGLE,DGLE,546.4403,146533.6,"C system-wide S, main"
+ALL,PECP,DHAE,DHAE,614.580718,2724.8,"C system-wide S, main"
+ALL,CCTC,DKAE,DKAE,2561.0903,109282.2,"C system-wide S, main"
+ALL,JRCT,DKAE,DKAE,2017.0628,2740.8,"C system-wide S, main"
+ALL,PECP,DKAE,DKAE,647.3865,1179977.2,"C system-wide S, main"
+ALL,ICLV,DKAE,DKAE,2350.0885,326126.8,"C system-wide S, main"
+ALL,JSJB,DKAE,DKAE,727.7637,773473.9,"C system-wide S, main"
+ALL,MMHM,DKAE,DKAE,2521.8923,8189.6,"C system-wide S, main"
+ALL,MPJP,DKAE,DKAE,2185.211,19136.0,"C system-wide S, main"
+ALL,MRCN,DKAE,DKAE,1745.042,35632.3,"C system-wide S, main"
+ALL,RCLM,DKAE,DKAE,585.9618,799436.7,"C system-wide S, main"
+ALL,UCLG,DKAE,DKAE,2331.0411,2730.0,"C system-wide S, main"
+ALL,UTCG,DKAE,DKAE,2365.6326,325631.9,"C system-wide S, main"
+ALL,UTCR,DKAE,DKAE,2565.9373,95326.4,"C system-wide S, main"
+ALL,PBJT,DMSJ,DMSJ,865.617166,286886.1,"C system-wide S, main"
+ALL,BYT,DMSJ,DMSJ,1706.869277,122023.5,"C system-wide S, main"
+ALL,UCLM,DMSJ,DMSJ,1656.4932,246312.6,"C system-wide S, main"
+ALL,PMLR,GZM,GZM,825.118,7536.5,"C system-wide S, main"
+ALL,ACCJ,JSME,JSME,979.082718,268373.4,"C system-wide S, main"
+ALL,JCWS,JSME,JSME,1782.350653,271908.5,"C system-wide S, main"
+ALL,LIPL,JSME,JSME,1442.8551,71114.4,"C system-wide S, main"
+ALL,UTCB,JSME,JSME,1716.3712,23433.4,"C system-wide S, main"
+ALL,JCWS,KNJ,KNJ,1946.4698,1028302.0,"C system-wide S, main"
+ALL,DKAE,KNJ,KNJ,662.913148,1371.9,"C system-wide S, main"
+ALL,CED,KNJ,KNJ,662.913148,1898.1,"C system-wide S, main"
+ALL,JBCT,KNJ,KNJ,1061.6381,734745.8,"C system-wide S, main"
+ALL,MRLB,MDP,MDP,1507.1153,26203.4,"C system-wide S, main"
+ALL,PSMM,MHUR,MHUR,904.453551,105897.3,"C system-wide S, main"
+ALL,PACT,MLDT,MLDT,536.4472,452483.4,"C system-wide S, main"
+ALL,DCSM,MLDT,MLDT,895.673,41557.2,"C system-wide S, main"
+ALL,LKA,MLDT,MLDT,1403.7313,20725.6,"C system-wide S, main"
+ALL,PCPN,MLDT,MLDT,1746.7021,231112.4,"C system-wide S, main"
+ALL,PMLR,MLDT,MLDT,878.9687,540359.9,"C system-wide S, main"
+ALL,DGLE,MLDT,MLDT,531.9187,659.0,"C system-wide S, main"
+ALL,STAR,MLDT,MLDT,1254.6928,636.0,"C system-wide S, main"
+ALL,PSMM,MLDT,MLDT,1145.4151,297787.6,"C system-wide S, main"
+ALL,MCCS,MLDT,MLDT,611.0081,242790.3,"C system-wide S, main"
+ALL,MLTC,MLDT,MLDT,867.2365,99526.8,"C system-wide S, main"
+ALL,UCLH,MLDT,MLDT,1792.4196,845989.2,"C system-wide S, main"
+ALL,DGCW,MUG,MUG,701.9823,79199.1,"C system-wide S, main"
+ALL,MOCL,MUG,MUG,798.9245,179377.6,"C system-wide S, main"
+ALL,PKU,MUG,MUG,662.913148,22137.0,"C system-wide S, main"
+ALL,PECP,BDC,MUG,696.167683,23763.7,"C system-wide S, main"
+ALL,CFDS,NACC,NACC,1442.3919,227553.2,"C system-wide S, main"
+ALL,NACC,NACC,NACC,531.097418,4060.0,"C system-wide S, main"
+ALL,MRLB,NACC,NACC,1665.4101,539439.3,"C system-wide S, main"
+ALL,JJKR,NACC,NACC,1054.44235,13230.5,"C system-wide S, main"
+ALL,NVGJ,NACC,NACC,1080.4877,198216.0,"C system-wide S, main"
+ALL,JBCT,NACC,NACC,961.243,876776.7,"C system-wide S, main"
+ALL,RCLH,NACC,NACC,1106.0681,265188.3,"C system-wide S, main"
+ALL,MUCL,NACC,NACC,543.2824,171159.7,"C system-wide S, main"
+ALL,PBJT,PCLS,PCLS,942.80296,64677.7,"C system-wide S, main"
+ALL,ACCJ,RNG,RNG,865.617166,231279.6,"C system-wide S, main"
+ALL,OCIG,RNG,RNG,965.6769,533682.6,"C system-wide S, main"
+ALL,PSMM,RNG,RNG,806.8329,60179.6,"C system-wide S, main"
+ALL,SBGG,SBGG,SBGG,531.097418,1374.9,"C system-wide S, main"
+ALL,PSMM,SBGG,SBGG,1092.791759,296697.9,"C system-wide S, main"
+ALL,PVIT,SBGG,SBGG,2580.1825,2746.8,"C system-wide S, main"
+ALL,SNFC,SGV,SGV,865.617166,610153.4,"C system-wide S, main"
+ALL,CDGR,SGV,SGV,826.78078,1962.0,"C system-wide S, main"
+ALL,MGCH,SGV,SGV,1811.3871,664855.7,"C system-wide S, main"
+ALL,UCSD,SGV,SGV,1467.082,779995.5,"C system-wide S, main"
+ALL,DGCW,SNT,SNT,613.8673,1055627.1,"C system-wide S, main"
+ALL,JBCT,SPGJ,SPGJ,904.453551,166941.3,"C system-wide S, main"
+ALL,PSMM,TAK,TAK,865.617166,9831.1,"C system-wide S, main"
+ALL,JQSG,TKLE,TKLE,1851.3898,12673.3,"C system-wide S, main"
+ALL,KMK,TKLE,TKLE,1782.350653,6107.1,"C system-wide S, main"
+ALL,BCSW,TKLE,TKLE,1721.3367,28175.5,"C system-wide S, main"
+ALL,JKCG,TKLE,TKLE,2440.6764,7866.4,"C system-wide S, main"
+ALL,PCIH,TKLE,TKLE,1699.9537,45770.2,"C system-wide S, main"
+ALL,MRCJ,TKLE,TKLE,2751.6716,575384.3,"C system-wide S, main"
+ALL,RCPB,TKLE,TKLE,1759.4407,57288.8,"C system-wide S, main"
+ALL,SCGR,TKLE,TKLE,953.3323,178750.7,"C system-wide S, main"
+ALL,AUBR,TKLE,TKLE,1025.4008,9023.8,"C system-wide S, main"
+ALL,PSMM,TKLE,TKLE,1146.7506,496616.4,"C system-wide S, main"
+ALL,RHIH,TKLE,TKLE,1888.0877,24673.5,"C system-wide S, main"
+ALL,UCLB,TKLE,TKLE,1450.6404,29527.7,"C system-wide S, main"
+ALL,UCLM,TKLE,TKLE,1772.3473,81965.6,"C system-wide S, main"
+ALL,UCLT,TKLE,TKLE,1696.3423,13845.4,"C system-wide S, main"
+ALL,UCPD,TKLE,TKLE,878.5529,845019.0,"C system-wide S, main"
+ALL,UCSD,TKLE,TKLE,1469.7735,590155.4,"C system-wide S, main"
+ALL,PECP,BDC,BDC,610.4433,278325.6,"C system-wide S, no switching, no congestion"
+ALL,MUCL,BNJ,BNJ,642.0387,43005.0,"C system-wide S, no switching, no congestion"
+ALL,JBCT,BT,BT,973.4249,7109.4,"C system-wide S, no switching, no congestion"
+ALL,DGCW,BWN,BWN,615.1075,969669.7,"C system-wide S, no switching, no congestion"
+ALL,ACSY,CED,CED,539.2771,1147899.5,"C system-wide S, no switching, no congestion"
+ALL,KMK,CED,CED,1603.4267,6107.1,"C system-wide S, no switching, no congestion"
+ALL,NACC,CED,CED,558.0222,4060.0,"C system-wide S, no switching, no congestion"
+ALL,DKAE,CED,CED,608.7734,1371.9,"C system-wide S, no switching, no congestion"
+ALL,PKU,CED,CED,628.3008,22137.0,"C system-wide S, no switching, no congestion"
+ALL,JSPK,CED,CED,1337.3413,2761.6,"C system-wide S, no switching, no congestion"
+ALL,JSLK,CED,CED,1456.0443,11064.0,"C system-wide S, no switching, no congestion"
+ALL,JBCT,CED,CED,919.9023,3573348.8,"C system-wide S, no switching, no congestion"
+ALL,MCCS,CSZ,CSZ,543.1448,954623.9,"C system-wide S, no switching, no congestion"
+ALL,BCSW,DGCW,DGCW,1617.8924,3979.9,"C system-wide S, no switching, no congestion"
+ALL,MCCS,DGLE,DGLE,546.4403,146533.6,"C system-wide S, no switching, no congestion"
+ALL,MLTC,DHAE,DHAE,702.7315,2724.8,"C system-wide S, no switching, no congestion"
+ALL,CCTC,DKAE,DKAE,2561.0903,109282.2,"C system-wide S, no switching, no congestion"
+ALL,JRCT,DKAE,DKAE,2017.0628,2740.8,"C system-wide S, no switching, no congestion"
+ALL,NVGJ,DKAE,DKAE,1041.5838,99470.7,"C system-wide S, no switching, no congestion"
+ALL,PECP,DKAE,DKAE,647.3865,1078608.4,"C system-wide S, no switching, no congestion"
+ALL,ICLV,DKAE,DKAE,2350.0885,326126.8,"C system-wide S, no switching, no congestion"
+ALL,JSJB,DKAE,DKAE,727.7637,773473.9,"C system-wide S, no switching, no congestion"
+ALL,MMHM,DKAE,DKAE,2521.8923,8189.6,"C system-wide S, no switching, no congestion"
+ALL,CED,DKAE,DKAE,580.8501,1898.1,"C system-wide S, no switching, no congestion"
+ALL,MPJP,DKAE,DKAE,2185.211,19136.0,"C system-wide S, no switching, no congestion"
+ALL,MRCN,DKAE,DKAE,1745.042,35632.3,"C system-wide S, no switching, no congestion"
+ALL,RCLM,DKAE,DKAE,585.9618,799436.7,"C system-wide S, no switching, no congestion"
+ALL,UCLG,DKAE,DKAE,2331.0411,2730.0,"C system-wide S, no switching, no congestion"
+ALL,UTCG,DKAE,DKAE,2365.6326,325631.9,"C system-wide S, no switching, no congestion"
+ALL,UTCR,DKAE,DKAE,2565.9373,95326.4,"C system-wide S, no switching, no congestion"
+ALL,UCLM,DMSJ,DMSJ,1656.4932,328278.2,"C system-wide S, no switching, no congestion"
+ALL,UCPD,DMSJ,DMSJ,772.8657,326944.0,"C system-wide S, no switching, no congestion"
+ALL,PMLR,GZM,GZM,825.118,7536.5,"C system-wide S, no switching, no congestion"
+ALL,PBJT,JSME,JSME,760.3395,341732.7,"C system-wide S, no switching, no congestion"
+ALL,LIPL,JSME,JSME,1442.8551,71114.4,"C system-wide S, no switching, no congestion"
+ALL,JBCT,JSME,JSME,941.9139,198549.2,"C system-wide S, no switching, no congestion"
+ALL,UTCB,JSME,JSME,1716.3712,23433.4,"C system-wide S, no switching, no congestion"
+ALL,JCWS,KNJ,KNJ,1946.4698,979606.8,"C system-wide S, no switching, no congestion"
+ALL,CDGR,KNJ,KNJ,1011.092,1962.0,"C system-wide S, no switching, no congestion"
+ALL,JJKR,KNJ,KNJ,1256.2123,13230.5,"C system-wide S, no switching, no congestion"
+ALL,JBCT,KNJ,KNJ,1061.6381,771518.5,"C system-wide S, no switching, no congestion"
+ALL,MRLB,MDP,MDP,1507.1153,26203.4,"C system-wide S, no switching, no congestion"
+ALL,UCSD,MHUR,MHUR,1344.7007,105897.3,"C system-wide S, no switching, no congestion"
+ALL,PACT,MLDT,MLDT,536.4472,452483.4,"C system-wide S, no switching, no congestion"
+ALL,DCSM,MLDT,MLDT,895.673,41557.2,"C system-wide S, no switching, no congestion"
+ALL,LKA,MLDT,MLDT,1403.7313,20725.6,"C system-wide S, no switching, no congestion"
+ALL,PCPN,MLDT,MLDT,1746.7021,231112.4,"C system-wide S, no switching, no congestion"
+ALL,PMLR,MLDT,MLDT,878.9687,436656.3,"C system-wide S, no switching, no congestion"
+ALL,DGLE,MLDT,MLDT,531.9187,659.0,"C system-wide S, no switching, no congestion"
+ALL,SBGG,MLDT,MLDT,685.5124,1374.9,"C system-wide S, no switching, no congestion"
+ALL,STAR,MLDT,MLDT,1254.6928,636.0,"C system-wide S, no switching, no congestion"
+ALL,MCCS,MLDT,MLDT,611.0081,242790.3,"C system-wide S, no switching, no congestion"
+ALL,MLTC,MLDT,MLDT,867.2365,499643.1,"C system-wide S, no switching, no congestion"
+ALL,UCLH,MLDT,MLDT,1792.4196,845989.2,"C system-wide S, no switching, no congestion"
+ALL,MOCL,MUG,MUG,798.9245,179377.6,"C system-wide S, no switching, no congestion"
+ALL,OCIG,MUG,MUG,1153.3884,125099.8,"C system-wide S, no switching, no congestion"
+ALL,ACCJ,NACC,NACC,1065.4409,499653.0,"C system-wide S, no switching, no congestion"
+ALL,CFDS,NACC,NACC,1442.3919,227553.2,"C system-wide S, no switching, no congestion"
+ALL,MRLB,NACC,NACC,1665.4101,539439.3,"C system-wide S, no switching, no congestion"
+ALL,NVGJ,NACC,NACC,1080.4877,98745.3,"C system-wide S, no switching, no congestion"
+ALL,JBCT,NACC,NACC,961.243,536889.9,"C system-wide S, no switching, no congestion"
+ALL,RCLH,NACC,NACC,1106.0681,265188.3,"C system-wide S, no switching, no congestion"
+ALL,MUCL,NACC,NACC,543.2824,128154.7,"C system-wide S, no switching, no congestion"
+ALL,PSMM,PCLS,PCLS,1153.2413,64677.7,"C system-wide S, no switching, no congestion"
+ALL,OCIG,RNG,RNG,965.6769,408582.8,"C system-wide S, no switching, no congestion"
+ALL,BYT,RNG,RNG,1528.9143,122023.5,"C system-wide S, no switching, no congestion"
+ALL,PMLR,RNG,RNG,541.6136,103703.6,"C system-wide S, no switching, no congestion"
+ALL,PSMM,RNG,RNG,806.8329,190831.9,"C system-wide S, no switching, no congestion"
+ALL,JBCT,SBGG,SBGG,1087.9237,298072.8,"C system-wide S, no switching, no congestion"
+ALL,PVIT,SBGG,SBGG,2580.1825,2746.8,"C system-wide S, no switching, no congestion"
+ALL,PECP,SGV,SGV,864.2942,127857.3,"C system-wide S, no switching, no congestion"
+ALL,MGCH,SGV,SGV,1811.3871,664855.7,"C system-wide S, no switching, no congestion"
+ALL,UCSD,SGV,SGV,1467.082,1264253.6,"C system-wide S, no switching, no congestion"
+ALL,DGCW,SNT,SNT,613.8673,565043.8,"C system-wide S, no switching, no congestion"
+ALL,PSMM,SNT,SNT,908.3295,490583.3,"C system-wide S, no switching, no congestion"
+ALL,MLTC,SPGJ,SPGJ,698.6262,166941.3,"C system-wide S, no switching, no congestion"
+ALL,PBJT,TAK,TAK,1056.4985,9831.1,"C system-wide S, no switching, no congestion"
+ALL,JCWS,TKLE,TKLE,2024.1248,320603.7,"C system-wide S, no switching, no congestion"
+ALL,JQSG,TKLE,TKLE,1851.3898,12673.3,"C system-wide S, no switching, no congestion"
+ALL,SNFC,TKLE,TKLE,947.5486,610153.4,"C system-wide S, no switching, no congestion"
+ALL,BCSW,TKLE,TKLE,1721.3367,24195.6,"C system-wide S, no switching, no congestion"
+ALL,JKCG,TKLE,TKLE,2440.6764,7866.4,"C system-wide S, no switching, no congestion"
+ALL,PCIH,TKLE,TKLE,1699.9537,45770.2,"C system-wide S, no switching, no congestion"
+ALL,MRCJ,TKLE,TKLE,2751.6716,575384.3,"C system-wide S, no switching, no congestion"
+ALL,RCPB,TKLE,TKLE,1759.4407,57288.8,"C system-wide S, no switching, no congestion"
+ALL,SCGR,TKLE,TKLE,953.3323,178750.7,"C system-wide S, no switching, no congestion"
+ALL,AUBR,TKLE,TKLE,1025.4008,9023.8,"C system-wide S, no switching, no congestion"
+ALL,PSMM,TKLE,TKLE,1146.7506,575011.3,"C system-wide S, no switching, no congestion"
+ALL,RHIH,TKLE,TKLE,1888.0877,24673.5,"C system-wide S, no switching, no congestion"
+ALL,UCLB,TKLE,TKLE,1450.6404,29527.7,"C system-wide S, no switching, no congestion"
+ALL,UCLT,TKLE,TKLE,1696.3423,13845.4,"C system-wide S, no switching, no congestion"
+ALL,UCPD,TKLE,TKLE,878.5529,518075.0,"C system-wide S, no switching, no congestion"
