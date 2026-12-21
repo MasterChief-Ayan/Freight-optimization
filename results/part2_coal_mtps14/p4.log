@@ -1,0 +1,83 @@
+P4: 405 firms, 190 origins, 14 markets, 476 cells; bill Rs 2216.4 cr/yr; k_r {'p10': 1.1532, 'p50': 1.2089, 'p90': 1.2832}; P2 reproduction 4.99e-07 Rs/t
+main {'run': 'W, R, OBS, h = 0', 'saving_cr': np.float64(242.4), 'saving_cr_per_yr': np.float64(51.94), 'saving_pct_of_bill': np.float64(2.344), 'saving_rs_per_t': np.float64(14.57), 'saving_pct_of_door_to_door': np.float64(2.164), 'tonnes_moved_mt': np.float64(59.462), 'road_mt': np.float64(0.0), 'rail_tkm_change_pct': np.float64(-0.96), 'top5_share': np.float64(1.246)}
+benchmark {'run': 'S, R, OBS, h = 0', 'saving_cr': np.float64(818.02), 'saving_cr_per_yr': np.float64(175.29), 'saving_pct_of_bill': np.float64(7.909), 'saving_rs_per_t': np.float64(49.18), 'saving_pct_of_door_to_door': np.float64(7.301), 'tonnes_moved_mt': np.float64(112.411), 'road_mt': np.float64(0.0), 'rail_tkm_change_pct': np.float64(-1.28), 'top5_share': np.float64(1.927)}
+gap {'G_cr_per_yr': np.float64(123.35), 'G_pct_of_bill': np.float64(5.565), 'G_over_S': 0.704}
+C3: SUPPORTED; taus {'EST-p10': 1.0, 'EST-p50': 1.0, 'EST-p90': 1.0}
+M: {'East': {'saving_cr': np.float64(1413.64), 'saving_cr_per_yr': np.float64(302.92), 'saving_pct_of_bill': np.float64(13.667), 'saving_rs_per_t': np.float64(84.98), 'saving_pct_of_door_to_door': np.float64(12.617), 'tonnes_moved_mt': np.float64(140.941), 'road_mt': np.float64(123.158), 'rail_tkm_change_pct': np.float64(-54.74), 'top5_share': np.float64(0.923)}, 'National': {'saving_cr': np.float64(2519.7), 'saving_cr_per_yr': np.float64(539.94), 'saving_pct_of_bill': np.float64(24.361), 'saving_rs_per_t': np.float64(151.47), 'saving_pct_of_door_to_door': np.float64(22.489), 'tonnes_moved_mt': np.float64(163.64), 'road_mt': np.float64(156.477), 'rail_tkm_change_pct': np.float64(-96.47), 'top5_share': np.float64(0.867)}}
+M robust (one solution) 90.398 Mt; all optima 67.171 Mt {'rail': 7.143, 'road': 60.028} {'lead < 300 km': 50.573, 'lead >= 300 km': 16.598}
+robust moves by run {'definition': "a move counts only if the arc's flow differs from today's by >= 1 t in EVERY optimal solution (min and max of the flow over the optimal face, c x <= z (1 + 1e-9))", 'by_run': {'W R OBS h=0': {'robust_increase_mt': 59.455, 'robust_decrease_mt': 59.455, 'arcs_robust_increase': 144, 'arcs_robust_decrease': 259, 'arcs_free_over_1kt': 0, 'max_range_width_t': 729.4}, 'S R OBS h=0': {'robust_increase_mt': 112.409, 'robust_decrease_mt': 112.407, 'arcs_robust_increase': 136, 'arcs_robust_decrease': 391, 'arcs_free_over_1kt': 1, 'max_range_width_t': 1179.5}, 'W M-East OBS h=0': {'robust_increase_mt': 111.255, 'robust_decrease_mt': 140.94, 'arcs_robust_increase': 609, 'arcs_robust_decrease': 806, 'arcs_free_over_1kt': 87, 'max_range_width_t': 4046458.0}, 'W M-National OBS h=0': {'robust_increase_mt': 127.32, 'robust_decrease_mt': 163.64, 'arcs_robust_increase': 853, 'arcs_robust_decrease': 1085, 'arcs_free_over_1kt': 127, 'max_range_width_t': 4046454.9}}, 'reading': 'flow ranges over all optimal solutions as reported (max_range_width_t per run); a wide range means the optimum is not unique', 'one_solution_moved_mt': {'W R OBS h=0': 59.462, 'S R OBS h=0': 112.411, 'W M-East OBS h=0': 140.941, 'W M-National OBS h=0': 163.64}, 'range_lp_retries_DV_P7_1': {'tol 1e-09, presolve off': 74, 'tol 1e-09, presolve on': 8405, 'tol 1e-07, presolve on': 1}}
+destination caps {'definition': 'rail inflow to each market <= peak observed monthly tonnes x 56 months (REGISTER)', 'min_cap_over_demand': 1.187, 'runs': 18, 'max_abs_saving_change_cr': 2.9558577807620168e-12, 'max_cap_use': 0.8423, 'markets_binding': 0, 'reading': "non-binding by construction: each plant's demand is fixed at today's tonnes, which never exceed peak monthly tonnes x months"}
+framing: Within-firm (same coal company; captive coal within its owner) saving: Rs 14.6/t, 2.3 % of the rail freight bill and 2.2 % of door-to-door cost; G/S 0.70.
+scope       cost    arcs  headroom  n_vars  saving_cr_per_yr  saving_pct_of_bill  tonnes_moved_mt  road_mt  top5_share  dual_gap_rs
+    W          R     OBS      0.00    1217            51.944               2.344           59.462    0.000       1.246          0.0
+    W          R     OBS      0.10    1217            91.412               4.124           64.838    0.000       1.009          0.0
+    W          R     OBS      0.25    1217           124.711               5.627           76.334    0.000       0.916          0.0
+    W          R EST-p10      0.00    1217            51.944               2.344           59.462    0.000       1.246          0.0
+    W          R EST-p10      0.10    1217            91.412               4.124           64.838    0.000       1.009          0.0
+    W          R EST-p10      0.25    1217           124.711               5.627           76.334    0.000       0.916          0.0
+    W          R EST-p50      0.00    1217            51.944               2.344           59.462    0.000       1.246          0.0
+    W          R EST-p50      0.10    1217            91.412               4.124           64.838    0.000       1.009          0.0
+    W          R EST-p50      0.25    1217           124.711               5.627           76.334    0.000       0.916          0.0
+    W          R EST-p90      0.00    1217            51.944               2.344           59.462    0.000       1.246          0.0
+    W          R EST-p90      0.10    1217            91.412               4.124           64.838    0.000       1.009          0.0
+    W          R EST-p90      0.25    1217           124.711               5.627           76.334    0.000       0.916          0.0
+    W     M-East     OBS      0.00    1217           302.922              13.667          140.941  123.158       0.923          0.0
+    W     M-East     OBS      0.10    1217           342.249              15.442          143.846  127.776       0.898          0.0
+    W     M-East     OBS      0.25    1217           381.574              17.216          145.663  130.327       0.867          0.0
+    W     M-East EST-p10      0.00    1217           302.922              13.667          140.941  123.158       0.923          0.0
+    W     M-East EST-p10      0.10    1217           342.249              15.442          143.846  127.776       0.898          0.0
+    W     M-East EST-p10      0.25    1217           381.574              17.216          145.663  130.327       0.867          0.0
+    W     M-East EST-p50      0.00    1217           302.922              13.667          140.941  123.158       0.923          0.0
+    W     M-East EST-p50      0.10    1217           342.249              15.442          143.846  127.776       0.898          0.0
+    W     M-East EST-p50      0.25    1217           381.574              17.216          145.663  130.327       0.867          0.0
+    W     M-East EST-p90      0.00    1217           302.922              13.667          140.941  123.158       0.923          0.0
+    W     M-East EST-p90      0.10    1217           342.249              15.442          143.846  127.776       0.898          0.0
+    W     M-East EST-p90      0.25    1217           381.574              17.216          145.663  130.327       0.867          0.0
+    W M-National     OBS      0.00    1217           539.936              24.361          163.640  156.477       0.867          0.0
+    W M-National     OBS      0.10    1217           575.591              25.969          163.483  157.665       0.851          0.0
+    W M-National     OBS      0.25    1217           611.593              27.594          164.015  158.135       0.839          0.0
+    W M-National EST-p10      0.00    1217           539.936              24.361          163.640  156.477       0.867          0.0
+    W M-National EST-p10      0.10    1217           575.591              25.969          163.483  157.665       0.851          0.0
+    W M-National EST-p10      0.25    1217           611.593              27.594          164.015  158.135       0.839          0.0
+    W M-National EST-p50      0.00    1217           539.936              24.361          163.640  156.477       0.867          0.0
+    W M-National EST-p50      0.10    1217           575.591              25.969          163.483  157.665       0.851          0.0
+    W M-National EST-p50      0.25    1217           611.593              27.594          164.015  158.135       0.839          0.0
+    W M-National EST-p90      0.00    1217           539.936              24.361          163.640  156.477       0.867          0.0
+    W M-National EST-p90      0.10    1217           575.591              25.969          163.483  157.665       0.851          0.0
+    W M-National EST-p90      0.25    1217           611.593              27.594          164.015  158.135       0.839          0.0
+    S          R     OBS      0.00     589           175.289               7.909          112.411    0.000       1.927          0.0
+    S          R     OBS      0.10     589           437.681              19.747          116.013    0.000       0.982          0.0
+    S          R     OBS      0.25     589           709.569              32.014          117.806    0.000       0.902          0.0
+    S          R EST-p10      0.00     627           191.333               8.633          114.302    0.000       1.907          0.0
+    S          R EST-p10      0.10     627           444.746              20.066          116.461    0.000       0.989          0.0
+    S          R EST-p10      0.25     627           711.991              32.123          117.819    0.000       0.927          0.0
+    S          R EST-p50      0.00     627           188.693               8.513          114.290    0.000       1.931          0.0
+    S          R EST-p50      0.10     627           442.229              19.952          116.461    0.000       0.995          0.0
+    S          R EST-p50      0.25     627           711.141              32.085          117.819    0.000       0.927          0.0
+    S          R EST-p90      0.00     627           185.205               8.356          114.214    0.000       1.966          0.0
+    S          R EST-p90      0.10     627           439.206              19.816          116.327    0.000       0.977          0.0
+    S          R EST-p90      0.25     627           710.010              32.034          117.819    0.000       0.928          0.0
+    S     M-East     OBS      0.00     589           413.872              18.673          157.567  114.701       1.418          0.0
+    S     M-East     OBS      0.10     589           683.000              30.815          160.337  125.057       0.987          0.0
+    S     M-East     OBS      0.25     589           965.296              43.552          160.489  129.809       0.892          0.0
+    S     M-East EST-p10      0.00     627           428.621              19.338          158.220  114.337       1.386          0.0
+    S     M-East EST-p10      0.10     627           686.640              30.980          160.864  125.007       1.033          0.0
+    S     M-East EST-p10      0.25     627           965.325              43.553          160.489  129.809       0.892          0.0
+    S     M-East EST-p50      0.00     627           426.647              19.249          158.183  114.337       1.393          0.0
+    S     M-East EST-p50      0.10     627           684.876              30.900          160.864  125.007       1.035          0.0
+    S     M-East EST-p50      0.25     627           965.325              43.553          160.489  129.809       0.892          0.0
+    S     M-East EST-p90      0.00     627           424.046              19.132          158.141  114.337       1.400          0.0
+    S     M-East EST-p90      0.10     627           683.757              30.850          160.451  125.007       0.993          0.0
+    S     M-East EST-p90      0.25     627           965.325              43.553          160.489  129.809       0.892          0.0
+    S M-National     OBS      0.00     589           621.806              28.054          162.866  149.933       1.029          0.0
+    S M-National     OBS      0.10     589           841.071              37.947          163.408  151.561       0.854          0.0
+    S M-National     OBS      0.25     589          1065.263              48.062          163.731  155.357       0.788          0.0
+    S M-National EST-p10      0.00     627           627.991              28.334          163.220  151.569       1.005          0.0
+    S M-National EST-p10      0.10     627           841.935              37.986          163.412  152.179       0.862          0.0
+    S M-National EST-p10      0.25     627          1065.268              48.063          163.735  155.517       0.789          0.0
+    S M-National EST-p50      0.00     627           627.991              28.334          163.220  151.569       1.005          0.0
+    S M-National EST-p50      0.10     627           841.935              37.986          163.412  152.179       0.862          0.0
+    S M-National EST-p50      0.25     627          1065.268              48.063          163.735  155.517       0.789          0.0
+    S M-National EST-p90      0.00     627           627.991              28.334          163.220  151.569       1.005          0.0
+    S M-National EST-p90      0.10     627           841.935              37.986          163.412  152.179       0.862          0.0
+    S M-National EST-p90      0.25     627          1065.268              48.063          163.735  155.517       0.789          0.0

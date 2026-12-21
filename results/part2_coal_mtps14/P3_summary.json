@@ -1,0 +1,369 @@
+{
+ "layer": "P3",
+ "design": "docs/P7_PREREGISTRATION.md section 8 (the docs/P3_DESIGN.md design on the coal case; C1/C2 labels for comparison with cement only)",
+ "model": "P2 base of the coal case; inputs moved over declared ranges (k_line, k_rail: the cement OSRM p10-p90, DERIVED; road-only end handling 0-60 Rs/t, ASSUMED)",
+ "sampling": {
+  "method": "Latin hypercube (scipy.stats.qmc)",
+  "draws_per_range": 2000,
+  "seeds": {
+   "inner": 20261219,
+   "full": 20261220
+  }
+ },
+ "ranges": {
+  "full": {
+   "d_km": [
+    0.0,
+    0.0
+   ],
+   "small_share": [
+    0.8,
+    0.8
+   ],
+   "H": [
+    0.0,
+    0.0
+   ],
+   "detention_h": [
+    14.5667,
+    18.6667
+   ],
+   "lam": [
+    0.0,
+    1.0
+   ],
+   "k_line": [
+    1.19,
+    1.483
+   ],
+   "k_rail": [
+    0.721,
+    1.092
+   ],
+   "road_end": [
+    0.0,
+    60.0
+   ]
+  },
+  "inner": {
+   "d_km": [
+    0.0,
+    0.0
+   ],
+   "small_share": [
+    0.8,
+    0.8
+   ],
+   "H": [
+    0.0,
+    0.0
+   ],
+   "detention_h": [
+    15.5917,
+    17.6417
+   ],
+   "lam": [
+    0.25,
+    0.75
+   ],
+   "k_line": [
+    1.2632,
+    1.4098
+   ],
+   "k_rail": [
+    0.8137,
+    0.9993
+   ],
+   "road_end": [
+    15.0,
+    45.0
+   ]
+  },
+  "base": {
+   "d_km": 0.0,
+   "small_share": 0.8,
+   "H": 0.0,
+   "detention_h": 16.6167,
+   "lam": 1.0,
+   "k_line": 1.2799,
+   "k_rail": 1.0398,
+   "road_end": 20.0
+  }
+ },
+ "base_reproduces_p2": {
+  "max_abs_error_rs_t": 0.0011708262290994753,
+  "break_even_base": {
+   "be_nonmetro_km": NaN
+  }
+ },
+ "c1": {
+  "decision": "DROPPED",
+  "plain": {
+   "statement": "C1 (comparison with cement): share of tonnes whose ends (W_a + W_b at the plant siding) are >= the rail freight",
+   "ends_rs_t_base": 51.74,
+   "ends_rs_t_full_p5_p50_p95": [
+    47.02,
+    51.74,
+    56.45
+   ],
+   "rail_freight_rs_t_tonne_weighted": 621.8,
+   "rail_freight_rs_t_tonne_weighted_p25_p50_p75": [
+    412.28,
+    559.38,
+    835.6
+   ],
+   "tonnes_freight_above_ends_full_p5_p50_p95": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mc_check": {
+    "note": "robust-C1 share with the 80 % line moved by +/- 1.96 binomial standard errors (+/- 0.0175) for each range",
+    "inner": [
+     0.0,
+     0.0
+    ],
+    "full": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "robust_c1_share": {
+   "inner": 0.0,
+   "full": 0.0
+  },
+  "flips_inner": false,
+  "inner_c1_share_p5_p95": [
+   0.0,
+   0.0
+  ],
+  "rule": "SUPPORTED if robust-C1 share >= 0.50 in both ranges and no flip; DROPPED if < 0.40 in the inner range; else WEAKENED (robust: ends >= F in >= 80 % of draws)",
+  "by_group": {
+   "lead >= 300 km": {
+    "inner": 0.0,
+    "full": 0.0
+   },
+   "lead < 300 km": {
+    "inner": 0.0,
+    "full": 0.0
+   }
+  }
+ },
+ "c2": {
+  "decision": "DROPPED (road wins almost everywhere)",
+  "nonmetro_break_even_full": {
+   "below_200": 0.0,
+   "in_250_700": 0.0,
+   "above_1000_or_none": 1.0
+  },
+  "by_seed": {
+   "20261220": {
+    "below_200": {
+     "share": 0.0,
+     "se": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "in_250_700": {
+     "share": 0.0,
+     "se": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "above_1000_or_none": {
+     "share": 1.0,
+     "se": 0.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "n_draws": 2000,
+    "median_km": NaN,
+    "decision": "DROPPED (road wins almost everywhere)",
+    "decision_point_rule": "DROPPED (road wins almost everywhere)"
+   },
+   "20261219": {
+    "below_200": {
+     "share": 0.0,
+     "se": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "in_250_700": {
+     "share": 0.0,
+     "se": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "above_1000_or_none": {
+     "share": 1.0,
+     "se": 0.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "n_draws": 2000,
+    "median_km": NaN,
+    "decision": "DROPPED (road wins almost everywhere)",
+    "decision_point_rule": "DROPPED (road wins almost everywhere)"
+   }
+  },
+  "tonnes_below_700_km": 0.9938,
+  "rule_declared": "DROPPED if break-even < 200 km (or > 1,000 km / none) in > 50 % of full-range draws; SUPPORTED if 250-700 km in > 50 % and most tonnes below 700 km; else WEAKENED (cement rule, applied to coal for comparison only)",
+  "correction_21_dec_2026": "Ayan: a 50 % line is crossed only if the whole Monte Carlo 95 % interval (binomial, p +/- 1.96 sqrt(p(1-p)/n), n = 2,000) lies beyond it; an interval containing 50 % gives BORDERLINE/UNDECIDED; reported under both seeds (declared 20261219 and the post-run 20261220); if the seeds disagree the decision is BORDERLINE/UNDECIDED; no draws are added",
+  "reading": "comparison with cement only; no coal claim is decided by the C1/C2 rules"
+ },
+ "groups": {
+  "lead >= 300 km": {
+   "inner": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.0,
+     0.001,
+     0.257
+    ],
+    "near_parity_share_p50": 0.304,
+    "verdict_robust_share": 0.304,
+    "interval_crosses_zero_share": 0.48,
+    "ranking": "unstable"
+   },
+   "full": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.0,
+     0.002,
+     0.638
+    ],
+    "near_parity_share_p50": 0.279,
+    "verdict_robust_share": 0.305,
+    "interval_crosses_zero_share": 0.992,
+    "ranking": "unstable"
+   }
+  },
+  "lead < 300 km": {
+   "inner": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.033,
+     0.052,
+     0.057
+    ],
+    "near_parity_share_p50": 0.175,
+    "verdict_robust_share": 0.987,
+    "interval_crosses_zero_share": 0.078,
+    "ranking": "moderate"
+   },
+   "full": {
+    "status": "direction only",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.022,
+     0.052,
+     0.139
+    ],
+    "near_parity_share_p50": 0.174,
+    "verdict_robust_share": 0.97,
+    "interval_crosses_zero_share": 0.396,
+    "ranking": "moderate"
+   }
+  },
+  "all": {
+   "inner": {
+    "status": "mixed",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.023,
+     0.037,
+     0.117
+    ],
+    "near_parity_share_p50": 0.243,
+    "verdict_robust_share": 0.785,
+    "interval_crosses_zero_share": 0.197,
+    "ranking": null
+   },
+   "full": {
+    "status": "mixed",
+    "rail_cheaper_share_p5_p50_p95": [
+     0.015,
+     0.038,
+     0.25
+    ],
+    "near_parity_share_p50": 0.238,
+    "verdict_robust_share": 0.774,
+    "interval_crosses_zero_share": 0.572,
+    "ranking": null
+   }
+  }
+ },
+ "drivers_spearman_full": {
+  "note": "Spearman rank correlation of each input with a measure over the full-range draws; descriptive only",
+  "rho": {
+   "all: c1_share": {
+    "d_km": NaN,
+    "small_share": NaN,
+    "H": NaN,
+    "detention_h": NaN,
+    "lam": NaN,
+    "k_line": NaN,
+    "k_rail": NaN,
+    "road_end": NaN
+   },
+   "lead >= 300 km: rail_cheaper_share": {
+    "d_km": NaN,
+    "small_share": NaN,
+    "H": NaN,
+    "detention_h": 0.002,
+    "lam": 0.366,
+    "k_line": 0.014,
+    "k_rail": 0.836,
+    "road_end": 0.053
+   },
+   "lead < 300 km: rail_cheaper_share": {
+    "d_km": NaN,
+    "small_share": NaN,
+    "H": NaN,
+    "detention_h": -0.092,
+    "lam": -0.055,
+    "k_line": 0.011,
+    "k_rail": 0.789,
+    "road_end": 0.533
+   },
+   "lead >= 300 km: kendall_tau": {
+    "d_km": NaN,
+    "small_share": NaN,
+    "H": NaN,
+    "detention_h": 0.02,
+    "lam": 0.843,
+    "k_line": 0.01,
+    "k_rail": 0.424,
+    "road_end": -0.022
+   },
+   "lead < 300 km: kendall_tau": {
+    "d_km": NaN,
+    "small_share": NaN,
+    "H": NaN,
+    "detention_h": -0.007,
+    "lam": 0.09,
+    "k_line": 0.011,
+    "k_rail": 0.916,
+    "road_end": -0.012
+   }
+  }
+ },
+ "p2_status": {
+  "rule": "status per group is P2's: groups whose P1 v9 V1 fails stay 'direction only'",
+  "statuses": {
+   "lead >= 300 km": "direction only",
+   "lead < 300 km": "direction only"
+  }
+ }
+}

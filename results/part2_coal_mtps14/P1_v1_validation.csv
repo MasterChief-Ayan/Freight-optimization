@@ -1,0 +1,181 @@
+schedule,truck,handling,d_km,rule,road_km_basis,ods,tonnes_mt,rail_cheaper_share,base
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),fleet average,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),fleet average,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.919108,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),fleet average,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.906316,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),55-t trailer,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),6-t light truck,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),heavy truck,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.24324,True
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),heavy truck,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.24324,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),heavy truck,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.237644,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.136979,False
+East (TERI 2020; NCAER below 200 km),multi-axle,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.136979,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.136979,False
+East (TERI 2020; NCAER below 200 km),multi-axle,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.136979,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.184661,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.136979,False
+East (TERI 2020; NCAER below 200 km),multi-axle,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.136979,False
+National (NCAER 2025),fleet average,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.889144,False
+National (NCAER 2025),fleet average,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.889144,False
+National (NCAER 2025),fleet average,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.889144,False
+National (NCAER 2025),fleet average,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.889144,False
+National (NCAER 2025),fleet average,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.908542,False
+National (NCAER 2025),fleet average,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.889144,False
+National (NCAER 2025),fleet average,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.889144,False
+National (NCAER 2025),55-t trailer,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+National (NCAER 2025),55-t trailer,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+National (NCAER 2025),55-t trailer,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+National (NCAER 2025),55-t trailer,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+National (NCAER 2025),55-t trailer,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.000643,False
+National (NCAER 2025),55-t trailer,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.0,False
+National (NCAER 2025),55-t trailer,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.0,False
+National (NCAER 2025),6-t light truck,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+National (NCAER 2025),6-t light truck,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+National (NCAER 2025),6-t light truck,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+National (NCAER 2025),6-t light truck,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+National (NCAER 2025),6-t light truck,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.998162,False
+National (NCAER 2025),6-t light truck,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.997586,False
+National (NCAER 2025),6-t light truck,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.997586,False
+National (NCAER 2025),heavy truck,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.037545,False
+National (NCAER 2025),heavy truck,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.037545,False
+National (NCAER 2025),heavy truck,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.037545,False
+National (NCAER 2025),heavy truck,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.037545,False
+National (NCAER 2025),heavy truck,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.041164,False
+National (NCAER 2025),heavy truck,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.037545,False
+National (NCAER 2025),heavy truck,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.037545,False
+National (NCAER 2025),multi-axle,low,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,low,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,low,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,low,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,low,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.029024,False
+National (NCAER 2025),multi-axle,low,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.029024,False
+National (NCAER 2025),multi-axle,base,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,base,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,base,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,base,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,base,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.029024,False
+National (NCAER 2025),multi-axle,base,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.029024,False
+National (NCAER 2025),multi-axle,high,0.0,by market type (base),"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,high,0.0,by market type (base),rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,high,0.0,all direct,"OSRM where measured, else straight line (base)",589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,high,0.0,all direct,rail km x road/rail (pair),589,166.344859,0.036517,False
+National (NCAER 2025),multi-axle,high,0.0,all via depot,"OSRM where measured, else straight line (base)",589,166.344859,0.029024,False
+National (NCAER 2025),multi-axle,high,0.0,all via depot,rail km x road/rail (pair),589,166.344859,0.029024,False

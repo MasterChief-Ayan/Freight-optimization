@@ -1,0 +1,13 @@
+setting,group,ods,tonnes_mt,tonnes_share,v1_in_sample,v1_out_of_sample,passes_v1
+base (pass rule),lead >= 300 km,240,49.130272,0.295352,0.68749,0.68749,False
+base (pass rule),lead < 300 km,349,117.214586,0.704648,0.057034,0.057034,False
+base (pass rule),all,589,166.344859,1.0,0.24324,0.24324,False
+payer view: dealer pays the last mile,lead >= 300 km,240,49.130272,0.295352,0.68749,0.68749,False
+payer view: dealer pays the last mile,lead < 300 km,349,117.214586,0.704648,0.057034,0.057034,False
+payer view: dealer pays the last mile,all,589,166.344859,1.0,0.24324,0.24324,False
+truck mix: small share 1.0,lead >= 300 km,240,49.130272,0.295352,0.68749,0.68749,False
+truck mix: small share 1.0,lead < 300 km,349,117.214586,0.704648,0.057034,0.057034,False
+truck mix: small share 1.0,all,589,166.344859,1.0,0.24324,0.24324,False
+truck mix: small share 0.6,lead >= 300 km,240,49.130272,0.295352,0.68749,0.68749,False
+truck mix: small share 0.6,lead < 300 km,349,117.214586,0.704648,0.057034,0.057034,False
+truck mix: small share 0.6,all,589,166.344859,1.0,0.24324,0.24324,False

@@ -1,0 +1,283 @@
+{
+ "pair": "KUHM->MTPS",
+ "pair_market_type": "non-metro",
+ "firm": "Damodar Valley Corporation (DVC), consignor of the largest MTPS pair",
+ "register": {
+  "rrs": 1812,
+  "rrs_rate_valid": 1812,
+  "tonnes_mt": 6.761,
+  "rail_km": 313.0,
+  "F": 854.82,
+  "basic": 820.25,
+  "other": 34.57,
+  "rebate": 0.0,
+  "gst": 29.59,
+  "t_per_wagon": 64.51,
+  "identity_max_err_rs": 0.9600000004284084
+ },
+ "road_km": 325.45145985401456,
+ "road_over_rail": 1.03978102189781,
+ "road_over_straight": 1.2798742138364778,
+ "straight_line_km": 254.28394160583943,
+ "fit": {
+  "a": 191.8466256651774,
+  "b": 1.9912619461298091,
+  "r2": 0.9676,
+  "n_ods": 589,
+  "max_km": 2257.0,
+  "pred_at_pair": 815.1
+ },
+ "gst_basis": {
+  "rail": "TOTAL FRGT, ex-GST (REGISTER)",
+  "road": "NCAER 3.78: GST not stated; its cost breakdown (fuel 42.1 %, annual costs 40.5 %, tolls 6.9 %, driver 4.7 %, misc. 4.6 %, informal 2.4 %) has no GST line, so ex-GST; TERI Table 4 does not say, so treated as ex-GST",
+  "handling": "road-only end handling ASSUMED, ex-GST",
+  "note": "NCAER's own rail 1.96 lists GST (4.8 %) as a component, so it is not used here"
+ },
+ "inputs": {
+  "T1": {
+   "value": 0.0,
+   "tag": "ASSUMED",
+   "source": "mine-to-siding first mile is common to both modes and left out (P7 section 7; a limit)"
+  },
+  "W_a": {
+   "value": 28.535,
+   "tag": "RTSIM",
+   "source": "Part I Layer 6 COAL (hopper BOBRN): demurrage Rs 101,440 per rake / 3,555 t (loading siding; mechanised 900 t/h ASSUMED in Part I)"
+  },
+  "F": {
+   "value": 854.824,
+   "tag": "REGISTER",
+   "source": "KUHM->MTPS TOTAL FRGT / tonnes over 1,812 rate-valid RRs (D1), excl. GST"
+  },
+  "H_gs": {
+   "value": 0.0,
+   "tag": "ASSUMED",
+   "source": "plant siding: wagons are unloaded into the plant; no transfer to trucks; no transfer at a plant siding"
+  },
+  "W_b": {
+   "value": 23.203,
+   "tag": "RTSIM+CITED+ASSUMED",
+   "source": "graded demurrage (rtsim.accounting, Rs 150/wagon/h base) for detention 16.62 h (E23 midpoint) - free time 7 h (Part I coal hopper, RTSIM), / 64.51 t per wagon (REGISTER)"
+  },
+  "wharfage": {
+   "value": 0.0,
+   "tag": "ASSUMED",
+   "source": "plant siding: no wharfage (coal goes into the plant)"
+  },
+  "C_city": {
+   "value": 0.0,
+   "tag": "CITED+ASSUMED",
+   "source": "no city leg: the plant is the destination (0 km)"
+  }
+ },
+ "handling_levels": {
+  "low": 0.0,
+  "base": 0.0,
+  "high": 0.0
+ },
+ "W_b_levels": {
+  "low": 17.96,
+  "mid": 23.203,
+  "high": 28.447
+ },
+ "W_a": 28.535,
+ "base": {
+  "d_km": 0.0,
+  "city_rate": 9.546,
+  "small_share": 0.8,
+  "schedule": "East (TERI 2020; NCAER below 200 km)",
+  "truck": "heavy truck",
+  "road_alternative": "direct",
+  "C_rail": 906.56,
+  "C_road": 888.9,
+  "rail_minus_road": 17.66,
+  "C_road_direct": 888.9,
+  "rail_minus_road_direct": 17.66,
+  "road_factor_star_via_depot": 1.043,
+  "road_factor_star_direct": 1.02,
+  "last_mile_star_direct_km": -1.8
+ },
+ "previous_version": null,
+ "v1": {
+  "base": 0.243,
+  "passes": false,
+  "threshold": 0.8,
+  "ods": 589,
+  "tonnes_mt": 166.345,
+  "metro_tonnes_share": 0.0,
+  "all_direct": 0.243,
+  "all_via_depot": 0.238,
+  "range_all_specs": [
+   0.001,
+   0.998
+  ],
+  "alt_road_km": 0.243,
+  "metro": NaN,
+  "non_metro": 0.243,
+  "non_metro_100_500km_tonnes_share": 0.717,
+  "best_v2_passing_spec": {
+   "OSRM where measured, else straight line (base)": 0.998,
+   "rail km x road/rail (pair)": 0.998
+  },
+  "lomo_out_of_sample": {
+   "OSRM where measured, else straight line (base)": 0.243,
+   "rail km x road/rail (pair)": 0.243
+  }
+ },
+ "v2": {
+  "base_bands": {
+   "50-100": 0.16,
+   "100-300": 0.21,
+   "300-700": 0.925,
+   "700-1500": 0.044
+  },
+  "base_l50_km": 310.0,
+  "passes": true,
+  "metro_bands": {
+   "50-100": 0.08,
+   "100-300": 0.17,
+   "300-700": 0.88,
+   "700-1500": 0.037
+  },
+  "thresholds": {
+   "road_dominant_below_km": null,
+   "rail_dominant_above_km": null
+  },
+  "specs_passing": 30,
+  "specs_total": 30,
+  "freight_ratio_quantiles": {
+   "0.1": 0.778,
+   "0.25": 0.951,
+   "0.5": 1.02,
+   "0.75": 1.049,
+   "0.9": 1.086
+  },
+  "tested": false,
+  "note": "no published modal evidence in the input file: bands reported, every specification counts as passing"
+ },
+ "lomo": {
+  "folds_per_basis": 14,
+  "out_of_sample_v1": {
+   "OSRM where measured, else straight line (base)": 0.243,
+   "rail km x road/rail (pair)": 0.243
+  },
+  "folds_with_no_v2_spec": 0,
+  "chosen_specs": [
+   [
+    "OSRM where measured, else straight line (base)",
+    "East (TERI 2020; NCAER below 200 km)",
+    "low",
+    "0.0",
+    "14"
+   ],
+   [
+    "rail km x road/rail (pair)",
+    "East (TERI 2020; NCAER below 200 km)",
+    "low",
+    "0.0",
+    "14"
+   ]
+  ]
+ },
+ "stress": {
+  "factors_quantified": 6,
+  "limits": 2,
+  "change_a_conclusion": [
+   "S1",
+   "S2",
+   "S3",
+   "S5",
+   "S6"
+  ]
+ },
+ "removal_free_time_h": 12.0,
+ "osrm": {
+  "scope": {
+   "rule": "non-metro market, 0 <= rail km < 0",
+   "ods": 0,
+   "tonnes_mt": 0.0
+  },
+  "measured": {
+   "ods": 0,
+   "tonnes_mt": 0.0,
+   "tonnes_share_of_scope": null
+  },
+  "fallback": {
+   "unlocated_or_grade_x": 0,
+   "p0_location_flag": 0,
+   "no_route": 0
+  },
+  "circuity": null,
+  "road_km_change_vs_v6": null,
+  "source": "none (no OSRM road km for coal ODs)"
+ },
+ "frozen_rule_v9": {
+  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8)",
+  "lomo_out_of_sample_v1": 0.243,
+  "v1_in_sample": 0.243,
+  "v2_base_passes": true,
+  "v2_l50_km": 310.0,
+  "verdict": "FAIL",
+  "groups": {
+   "lead >= 300 km": {
+    "tonnes_mt": 49.13,
+    "v1_in_sample": 0.687,
+    "v1_out_of_sample": 0.687,
+    "passes_v1": false
+   },
+   "lead < 300 km": {
+    "tonnes_mt": 117.215,
+    "v1_in_sample": 0.057,
+    "v1_out_of_sample": 0.057,
+    "passes_v1": false
+   },
+   "all": {
+    "tonnes_mt": 166.345,
+    "v1_in_sample": 0.243,
+    "v1_out_of_sample": 0.243,
+    "passes_v1": false
+   }
+  },
+  "pair": {
+   "rail_minus_road_via_depot": 17.66,
+   "rail_minus_road_direct": 17.66,
+   "verdict": "road cheaper"
+  },
+  "market_types": {
+   "metro": [],
+   "basis": "14 plants: a road delivery goes direct to the plant (inputs/coal_mtps14/market_type.csv, ASSUMED)"
+  }
+ },
+ "reported_apart": {
+  "payer view: dealer pays the last mile": {
+   "v1_in_sample": 0.243,
+   "v1_out_of_sample": 0.243,
+   "v2_l50_km": 310.0,
+   "v2_passes": true,
+   "pair_rail_minus_road": 17.66,
+   "would_pass_rule": false
+  },
+  "truck mix: small share 1.0": {
+   "v1_in_sample": 0.243,
+   "v1_out_of_sample": 0.243,
+   "v2_l50_km": 310.0,
+   "v2_passes": true,
+   "pair_rail_minus_road": 17.66,
+   "would_pass_rule": false
+  },
+  "truck mix: small share 0.6": {
+   "v1_in_sample": 0.243,
+   "v1_out_of_sample": 0.243,
+   "v2_l50_km": 310.0,
+   "v2_passes": true,
+   "pair_rail_minus_road": 17.66,
+   "would_pass_rule": false
+  }
+ },
+ "city_trucks": {
+  "small": 11.03,
+  "medium": 3.61,
+  "small_share": 0.8,
+  "effective": 9.546
+ }
+}

@@ -1,0 +1,21 @@
+P5 calibration: rate 900 t/h -> detention 12.59 h (E23 14.57-18.67); in band False
+  sweep L=1 today: last stable 1.0
+  sweep L=2 today: last stable 2.5
+  sweep L=3 today: last stable 4.0
+  sweep L=4 today: last stable 5.5
+  sweep L=5 today: last stable 7.0
+  sweep L=6 today: last stable 7.5
+  sweep L=7 today: last stable 8.5
+  sweep L=8 today: last stable 9.5
+  sweep L=9 today: last stable 10.0
+  sweep L=10 today: last stable 11.0
+  sweep L=11 today: last stable 11.5
+  sweep L=12 today: last stable 11.5
+Traceback (most recent call last):
+  File "/home/claude/Freight-optimization/part2/p5_goods_shed.py", line 601, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/Freight-optimization/part2/p5_goods_shed.py", line 385, in main
+    assert s in lines, f"no line count up to {L_MAX} keeps {s} stable"
+           ^^^^^^^^^^
+AssertionError: no line count up to 12 keeps MTPS stable
