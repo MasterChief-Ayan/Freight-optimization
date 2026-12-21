@@ -1,0 +1,758 @@
+{
+ "meta": {
+  "snapshot": "/tmp/p8_review/repo (commit 31a2b38)",
+  "phase": "1 (blind: README.md and docs/ not opened)",
+  "script": "/tmp/p8_review/out/derive.py (plus p5_wait.py, be_base.py, iv_draws.py in the same folder)",
+  "conventions": "Rs cr/yr = Rs / 1e7 / (56/12); bill = sum(tonnes x rs_per_t) over the case ODs in P1_v1_road_km.csv; today cost and savings at the P2 base rail cost c_R (P4_arcs.csv); all from per-OD / per-flow / per-draw / per-sweep CSVs unless a note says otherwise"
+ },
+ "quantities": {
+  "Q1": {
+   "cement_bill": {
+    "value": 431.66,
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2/P1_v1_road_km.csv"
+    ],
+    "method": "sum(tonnes x rs_per_t) over the 427 case ODs / 1e7 / (56/12) (= P4 bill definition)"
+   },
+   "cement_tonnes": {
+    "value": 26.905,
+    "unit": "Mt (56 months)",
+    "files": [
+     "results/part2/P1_v1_road_km.csv"
+    ],
+    "method": "sum(tonnes)"
+   },
+   "cement_W_saving": {
+    "value": 12.49,
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2/P4_flows.csv",
+     "results/part2/P4_arcs.csv"
+    ],
+    "method": "today = sum(tonnes_today x c_R[o,m]); optimum = sum(tonnes_opt x cost_rs_t) for run \"W R OBS h=0\"; saving = today - optimum"
+   },
+   "cement_W_pct_bill": {
+    "value": 2.893,
+    "unit": "% of bill",
+    "files": [
+     "P4_flows.csv",
+     "P1_v1_road_km.csv"
+    ],
+    "method": "W saving / bill"
+   },
+   "cement_W_rs_per_t": {
+    "value": 21.66,
+    "unit": "Rs/t",
+    "files": [
+     "P4_flows.csv"
+    ],
+    "method": "W saving (56 months) / total tonnes"
+   },
+   "cement_W_pct_door_to_door": {
+    "value": 1.852,
+    "unit": "% of door-to-door rail cost",
+    "files": [
+     "P4_flows.csv",
+     "P4_arcs.csv"
+    ],
+    "method": "W saving / today cost at c_R"
+   },
+   "cement_S_saving": {
+    "value": 37.94,
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2/P4_flow_ranges.csv",
+     "P4_arcs.csv"
+    ],
+    "method": "run \"S R OBS h=0\": sum(x0 x c_R) - sum(x_opt x c_R)"
+   },
+   "cement_S_pct_bill": {
+    "value": 8.79,
+    "unit": "% of bill",
+    "files": [
+     "P4_flow_ranges.csv"
+    ],
+    "method": "S saving / bill"
+   },
+   "cement_S_rs_per_t": {
+    "value": 65.81,
+    "unit": "Rs/t",
+    "files": [
+     "P4_flow_ranges.csv"
+    ],
+    "method": "S saving / tonnes"
+   }
+  },
+  "Q2": {
+   "cement_Wgroup_saving": {
+    "value": 15.128,
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2/P4B_group_runs.csv"
+    ],
+    "method": "cost R row: W_group_cr / (56/12)"
+   },
+   "cement_Wgroup_pct_bill": {
+    "value": 3.505,
+    "unit": "% of bill",
+    "files": [
+     "P4B_group_runs.csv",
+     "P1_v1_road_km.csv"
+    ],
+    "method": "W_group_cr x 1e7 / bill"
+   },
+   "cement_Wgroup_rs_per_t": {
+    "value": 26.24,
+    "unit": "Rs/t",
+    "files": [
+     "P4B_group_runs.csv"
+    ],
+    "method": "W_group / tonnes"
+   },
+   "cement_gap_S_minus_W": {
+    "value": 25.453,
+    "unit": "Rs cr/yr",
+    "files": [
+     "P4_flows.csv",
+     "P4_flow_ranges.csv"
+    ],
+    "method": "S - W"
+   },
+   "cement_gap_pct_bill": {
+    "value": 5.897,
+    "unit": "% of bill",
+    "files": [],
+    "method": "S% - W%"
+   },
+   "cement_inter_firm": {
+    "value": 22.814,
+    "unit": "Rs cr/yr",
+    "files": [
+     "P4B_group_runs.csv"
+    ],
+    "method": "S - W-group"
+   },
+   "cement_inter_firm_share_of_gap": {
+    "value": 0.8963,
+    "unit": "share",
+    "files": [
+     "P4B_group_runs.csv"
+    ],
+    "method": "(S - Wgroup) / (S - W)"
+   },
+   "cement_within_group_share_of_gap": {
+    "value": 0.1037,
+    "unit": "share",
+    "files": [
+     "P4B_group_runs.csv"
+    ],
+    "method": "(Wgroup - W) / (S - W)"
+   },
+   "cement_W_share_of_S": {
+    "value": 0.3292,
+    "unit": "share",
+    "files": [],
+    "method": "W / S; 1 - W/S = G/S = 0.6708"
+   },
+   "check_P4B_group_runs_vs_P4": {
+    "value": {
+     "W_firm_diff_rs": 0.807,
+     "S_diff_rs": 3.365
+    },
+    "unit": "Rs",
+    "files": [],
+    "method": "P4B_group_runs W_firm_cr / S_cr vs P4 flows"
+   }
+  },
+  "Q4": {
+   "cement_M_East": {
+    "value": 28.13,
+    "unit": "Rs cr/yr",
+    "files": [
+     "P4_flows.csv"
+    ],
+    "method": "run \"W M-East OBS h=0\", same method as W"
+   },
+   "cement_M_National": {
+    "value": 38.44,
+    "unit": "Rs cr/yr",
+    "files": [
+     "P4_flows.csv"
+    ],
+    "method": "run \"W M-National OBS h=0\""
+   },
+   "cement_M_pct_bill": {
+    "value": [
+     6.52,
+     8.9
+    ],
+    "unit": "% of bill (East, National)",
+    "files": [],
+    "method": ""
+   },
+   "cement_M_road_Mt": {
+    "value": [
+     5.629,
+     10.116
+    ],
+    "unit": "Mt (East, National)",
+    "files": [
+     "P4_flows.csv"
+    ],
+    "method": "tonnes_opt on road arcs"
+   }
+  },
+  "Q3": {
+   "cement_tau_fit": {
+    "value": {
+     "min": 0.6348,
+     "by_arcset": {
+      "EST-p10": 0.6348,
+      "EST-p50": 0.6999,
+      "EST-p90": 0.9592
+     }
+    },
+    "unit": "Kendall tau-b",
+    "files": [
+     "results/part2/P4_markets.csv"
+    ],
+    "method": "W R h=0 market saving_cr, OBS vs each EST arc set over the 27 markets (missing = 0), scipy kendalltau"
+   },
+   "cement_tau_tariff": {
+    "value": {
+     "min": 0.6697,
+     "by_arcset": {
+      "EST-p10": 0.6697,
+      "EST-p50": 0.7979,
+      "EST-p90": 0.9692
+     }
+    },
+    "unit": "Kendall tau-b",
+    "files": [
+     "results/part2/P4B_tariff_markets.csv"
+    ],
+    "method": "same, tariff-based arc sets"
+   }
+  },
+  "Q5": {
+   "cement_ends_full_p5_p50_p95": {
+    "value": [
+     325.69,
+     412.04,
+     509.35
+    ],
+    "unit": "Rs/t",
+    "files": [
+     "results/part2/P3_draws.csv"
+    ],
+    "method": "range=full, group=all (2,000 draws, seed 20261220): pandas quantile 0.05/0.5/0.95 of column ends"
+   },
+   "cement_ends_inner_p5_p50_p95": {
+    "value": [
+     367.74,
+     413.64,
+     461.04
+    ],
+    "unit": "Rs/t",
+    "files": [
+     "P3_draws.csv"
+    ],
+    "method": "range=inner (context)"
+   },
+   "cement_rail_freight_tw": {
+    "value": 748.71,
+    "unit": "Rs/t",
+    "files": [
+     "results/part2/P1_v1_road_km.csv"
+    ],
+    "method": "tonne-weighted mean of rs_per_t"
+   },
+   "cement_robust_C1_share": {
+    "value": {
+     "inner": 0.1598,
+     "full": 0.1299
+    },
+    "unit": "share of tonnes",
+    "files": [
+     "P3_draws.csv",
+     "results/part2/P3_od_robustness.csv"
+    ],
+    "method": "per OD: share of draws with ends >= rs_per_t (recomputed from draws; equals c1_share_draws_* exactly); robust if >= 0.80; tonne share"
+   }
+  },
+  "Q6": {
+   "cement_C2_run_seed_20261220": {
+    "value": {
+     "share_250_700": 0.5145,
+     "ci95": [
+      0.4926,
+      0.5364
+     ],
+     "share_below_200": 0.193,
+     "share_above_1000_or_none": 0.035,
+     "median_km": 261.2,
+     "n": 2000
+    },
+    "unit": "share of draws / km",
+    "files": [
+     "P3_draws.csv"
+    ],
+    "method": "range=full, group=all, be_nonmetro_km; 250 <= be <= 700; 95 % MC interval p +/- 1.96 sqrt(p(1-p)/2000)"
+   },
+   "cement_C2_declared_seed_20261219": {
+    "value": {
+     "share_250_700": 0.538,
+     "ci95": [
+      0.5161,
+      0.5599
+     ],
+     "share_below_200": 0.197,
+     "share_above_1000_or_none": 0.028,
+     "median_km": 266.7,
+     "n": 2000
+    },
+    "unit": "share of draws / km",
+    "files": [
+     "results/part2/P3_c2_seed_check.csv"
+    ],
+    "method": "same on the declared-seed full-range break-evens"
+   }
+  },
+  "Q10": {
+   "cement_nonmetro_full_share_more_than_one": {
+    "value": 0.759,
+    "unit": "share of draws",
+    "files": [
+     "results/part2/P3_rail_intervals.csv"
+    ],
+    "method": "range=full, key=be_nonmetro_km: mean(n_intervals > 1)",
+    "note": "independent recomputation of the curve per draw (inputs in P3_draws.csv) reproduces n_intervals in 2000/2000 draws; ignoring intervals narrower than 5 km the share is 0.671; the median minor interval is 19 km wide"
+   },
+   "cement_nonmetro_full_share_with_interval": {
+    "value": 1.0,
+    "unit": "share of draws",
+    "files": [
+     "P3_rail_intervals.csv"
+    ],
+    "method": ""
+   },
+   "cement_nonmetro_full_share_main_closed": {
+    "value": 0.023,
+    "unit": "share of draws",
+    "files": [
+     "P3_rail_intervals.csv"
+    ],
+    "method": "main interval ends before 1,700 km"
+   },
+   "cement_kolkata_full_share_more_than_one": {
+    "value": 0.0,
+    "unit": "share of draws",
+    "files": [
+     "results/part2/P3_rail_intervals.csv"
+    ],
+    "method": "range=full, key=be_kolkata_km: mean(n_intervals > 1)"
+   },
+   "cement_kolkata_full_share_with_interval": {
+    "value": 1.0,
+    "unit": "share of draws",
+    "files": [
+     "P3_rail_intervals.csv"
+    ],
+    "method": ""
+   },
+   "cement_kolkata_full_share_main_closed": {
+    "value": 0.0,
+    "unit": "share of draws",
+    "files": [
+     "P3_rail_intervals.csv"
+    ],
+    "method": "main interval ends before 1,700 km"
+   },
+   "cement_base_intervals": {
+    "value": {
+     "nonmetro": [
+      [
+       95.46,
+       96.01
+      ],
+      [
+       165.25,
+       "open (>1700)"
+      ]
+     ],
+     "kolkata": [
+      [
+       26.59,
+       "open (>1700)"
+      ]
+     ]
+    },
+    "unit": "km of lead",
+    "files": [
+     "results/part2/P1_summary.json (fit a, b; W_a; W_b mid; H base; road_over_rail)",
+     "results/part2/P3_summary.json"
+    ],
+    "method": "base curve rebuilt by hand on the 20-1700 km grid (step 1, linear interpolation): rail = W_a + F(a + b lead) + H + W_b + 9.546 x 20; road non-metro = East band rate(k x lead) x k x lead; Kolkata adds H + city leg; summary JSON gives n=2, main from 165.25 (non-metro) and n=1 from 26.59 (Kolkata): agrees",
+    "note": "the first non-metro interval is a 0.55 km sliver at the 100 km road-band step (6.77 -> 4.51 Rs/t-km)"
+   }
+  },
+  "Q7": {
+   "cement_V1_by_group": {
+    "value": {
+     "Kolkata": 0.9954,
+     "non-metro < 300 km": 0.5856,
+     "non-metro >= 300 km": 1.0,
+     "all": 0.8453
+    },
+    "unit": "tonne share rail cheaper",
+    "files": [
+     "P1_v1_road_km.csv (rail_cheaper)",
+     "P2_od_costs.csv (group)"
+    ],
+    "method": "tonne-weighted share of ODs with rail_cheaper by P2 group"
+   },
+   "cement_V1_LOMO": {
+    "value": {
+     "OSRM where measured, else straight line (base)": 0.8453,
+     "rail km x road/rail (pair)": 0.9301
+    },
+    "unit": "tonne share",
+    "files": [
+     "results/part2/P1_lomo.csv"
+    ],
+    "method": "tonne-weighted v1_left_out over the 27 folds per road-km basis (base = OSRM)"
+   },
+   "cement_V2_50pct_crossing": {
+    "value": 170.0,
+    "unit": "km (10 km grid)",
+    "files": [
+     "results/part2/P1_v2_curve.csv"
+    ],
+    "method": "base setting (East, fleet average, base transfer, non-metro): first lead with model_rail_share >= 0.5"
+   }
+  },
+  "Q8": {
+   "cement_waiting_cost": {
+    "value": {
+     "system_today": 24.9342,
+     "system_A": 13.4373,
+     "payer_today": 11.8214,
+     "payer_A": 4.2041
+    },
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2/P5_sweep.csv",
+     "results/part2/P5_sheds.csv"
+    ],
+    "method": "per shed: lower convex envelope of (lam, lam x (demurrage + idle x dwell_h)) over stable sweep points of its line count and package; cost = 1704 x F(load_today_t / TPR / 1704), TPR = sum load / (sum lam_avg x 1704) = 2769.56 t; idle 3000 (system) or 0 (payer); / 1e7 / (56/12)"
+   },
+   "cement_packageA_cut": {
+    "value": {
+     "system": 11.497,
+     "system_pct": 46.1,
+     "payer": 7.617,
+     "payer_pct": 64.4
+    },
+    "unit": "Rs cr/yr, %",
+    "files": [],
+    "method": "today - A"
+   },
+   "cement_one_line_stable_rate": {
+    "value": {
+     "today": 0.85,
+     "A": 1.4
+    },
+    "unit": "rakes/day",
+    "files": [
+     "P5_sweep.csv"
+    ],
+    "method": "lines = 1: largest lam with stable = True (sweep step 0.05)"
+   },
+   "cement_moved_by_congestion": {
+    "value": {
+     "share": 0.00011,
+     "tonnes": 2961.0
+    },
+    "unit": "share of tonnes",
+    "files": [
+     "results/part2/P5_flows.csv"
+    ],
+    "method": "sum over (firm, market, shed) of max(0, x run 4 - x run 2) / total tonnes"
+   }
+  },
+  "Q9": {
+   "cement_low_volume_cells": {
+    "value": {
+     "n": 145,
+     "of_cells": 195,
+     "tonne_share": 0.2149
+    },
+    "unit": "count, share",
+    "files": [
+     "results/part2/P6_cells.csv"
+    ],
+    "method": "low_volume (D/12 < 2757.72 t; rule checked) and d2d present"
+   },
+   "cement_recovery": {
+    "value": {
+     "with_5pct_supplements": 0.2163,
+     "supplements_off": 0.4932
+    },
+    "unit": "tonne-weighted share of the full-rake inventory term",
+    "files": [
+     "P6_cells.csv"
+    ],
+    "method": "with: column recovery; off: best of I_full, I_mini - 0.05 basic_pt, I_two_point - 0.05 basic_pt, I_shared; (I_full - best)/I_full; tonne-weighted over low cells"
+   },
+   "cement_cooperation_gain": {
+    "value": {
+     "v_N": 37.942,
+     "alone": 18.074,
+     "gain": 19.869,
+     "share_of_inter_firm_bound": 0.8709,
+     "bound": 22.814
+    },
+    "unit": "Rs cr/yr, share",
+    "files": [
+     "results/part2/P6_game.csv",
+     "P4B_group_runs.csv"
+    ],
+    "method": "grand-coalition saving minus sum of singleton savings; / (S - W-group)"
+   }
+  },
+  "Q11": {
+   "coal_bill": {
+    "value": 2216.4,
+    "unit": "Rs cr/yr",
+    "files": [
+     "results/part2_coal_mtps14/P1_v1_road_km.csv"
+    ],
+    "method": "sum(tonnes x rs_per_t), 589 ODs, 166.345 Mt"
+   },
+   "coal_W_saving": {
+    "value": 51.94,
+    "unit": "Rs cr/yr",
+    "files": [
+     "coal P4_flows.csv",
+     "coal P4_arcs.csv"
+    ],
+    "method": "as cement"
+   },
+   "coal_W_pct_bill": {
+    "value": 2.344,
+    "unit": "% of bill",
+    "files": [],
+    "method": ""
+   },
+   "coal_W_rs_per_t": {
+    "value": 14.57,
+    "unit": "Rs/t",
+    "files": [],
+    "method": ""
+   },
+   "coal_S_saving": {
+    "value": 175.29,
+    "unit": "Rs cr/yr",
+    "files": [
+     "coal P4_flow_ranges.csv"
+    ],
+    "method": "as cement"
+   },
+   "coal_S_pct_bill": {
+    "value": 7.909,
+    "unit": "% of bill",
+    "files": [],
+    "method": ""
+   },
+   "coal_Wgroup": {
+    "value": {
+     "cr_per_yr": 73.23,
+     "pct_bill": 3.304
+    },
+    "unit": "Rs cr/yr, %",
+    "files": [
+     "coal P4B_group_runs.csv"
+    ],
+    "method": "Coal India subsidiaries pooled"
+   },
+   "coal_gap_and_inter_owner_share": {
+    "value": {
+     "gap": 123.35,
+     "inter_owner": 102.05,
+     "inter_owner_share": 0.8274,
+     "within_group_share": 0.1726
+    },
+    "unit": "Rs cr/yr, share",
+    "files": [
+     "coal P4B_group_runs.csv",
+     "coal P4_flows.csv",
+     "coal P4_flow_ranges.csv"
+    ],
+    "method": "(S - Wgroup)/(S - W)"
+   },
+   "coal_M_context": {
+    "value": {
+     "East": 302.92,
+     "National": 539.94
+    },
+    "unit": "Rs cr/yr",
+    "files": [
+     "coal P4_flows.csv"
+    ],
+    "method": "context only (road not applicable to power plants)"
+   }
+  },
+  "Q12": {
+   "coal_V1": {
+    "value": {
+     "lead < 300 km": 0.057,
+     "lead >= 300 km": 0.6875,
+     "all": 0.2432
+    },
+    "unit": "tonne share rail cheaper",
+    "files": [
+     "coal P1_v1_road_km.csv",
+     "coal P2_od_costs.csv"
+    ],
+    "method": "as cement"
+   },
+   "coal_full_range_intervals": {
+    "value": {
+     "share_with_interval": 0.378,
+     "share_road_cheaper_again_before_1700": 0.378,
+     "share_more_than_one": 0.1435,
+     "n": 2000
+    },
+    "unit": "share of draws",
+    "files": [
+     "results/part2_coal_mtps14/P3_rail_intervals.csv"
+    ],
+    "method": "range=full: n_intervals > 0; main_to_km not NaN (main interval closes before 1,700 km)"
+   },
+   "coal_base_intervals": {
+    "value": [
+     [
+      95.99,
+      96.0
+     ],
+     [
+      284.9,
+      721.43
+     ]
+    ],
+    "unit": "km of lead",
+    "files": [
+     "coal P1_summary.json",
+     "coal P3_summary.json"
+    ],
+    "method": "hand-rebuilt base curve: rail = W_a + F + W_b; road = 0.6138 (heavy truck) x East rate(1.0398 lead) x 1.0398 lead + 20; summary JSON: n=2, main 284.9-721.4: agrees",
+    "note": "the first interval is a 0.01 km sliver at the 100 km road-band step"
+   }
+  },
+  "Q13": {
+   "coal_waiting_cost": {
+    "value": {
+     "system_today": 99.8832,
+     "system_A": 43.0119,
+     "payer_today": 54.0577,
+     "payer_A": 13.763
+    },
+    "unit": "Rs cr/yr",
+    "files": [
+     "coal P5_sweep.csv",
+     "coal P5_sheds.csv"
+    ],
+    "method": "as cement (TPR derived 3674.73 t)"
+   },
+   "coal_packageA_cut": {
+    "value": {
+     "system": 56.871,
+     "system_pct": 56.9,
+     "payer": 40.295,
+     "payer_pct": 74.5
+    },
+    "unit": "Rs cr/yr, %",
+    "files": [],
+    "method": ""
+   },
+   "coal_MTPS_lines": {
+    "value": {
+     "lines": 11,
+     "busiest_month_rakes_per_day": 13.67
+    },
+    "unit": "lines",
+    "files": [
+     "coal P5_sheds.csv",
+     "coal P5_sweep.csv"
+    ],
+    "method": "lines column; check: L=10 last stable 13.5 < 13.67, L=11 next point 14.0 stable (sweep)"
+   }
+  },
+  "Q14": {
+   "coal_DVC_NTPC": {
+    "value": {
+     "destinations": [
+      "DGTP",
+      "DSTP",
+      "FSTP",
+      "MTPS"
+     ],
+     "ods": 273,
+     "tonnes_mt": 116.321,
+     "share": 0.6993,
+     "csv_tonnes_mt": 116.321,
+     "csv_share": 0.6993
+    },
+    "unit": "Mt, share",
+    "files": [
+     "results/part2_coal_mtps14/P7R_receivers.csv",
+     "coal P1_v1_road_km.csv",
+     "coal P0_od_table.csv (consignee)"
+    ],
+    "method": "CSV row; cross-check: per-OD tonnes of the 4 destinations; OD-level consignee DVC or NTPC in P0_od_table gives the same 116.321 Mt (DVC 82.30, NTPC 34.02)"
+   }
+  },
+  "Q15": {
+   "cross_commodity": {
+    "value": {
+     "cement": {
+      "W_pct": 2.89,
+      "S_pct": 8.79,
+      "inter_share_of_gap": 0.896,
+      "packageA_cut_system": 11.5
+     },
+     "coal": {
+      "W_pct": 2.34,
+      "S_pct": 7.91,
+      "inter_share_of_gap": 0.827,
+      "packageA_cut_system": 56.87
+     }
+    },
+    "unit": "%, share, Rs cr/yr",
+    "files": [],
+    "method": "from Q1, Q2, Q8, Q11, Q13"
+   }
+  }
+ },
+ "only_in_summary_or_rebuilt": [
+  "Q10/Q12 base rail-cheaper intervals: P3_summary.json holds only n_intervals and the main interval; rebuilt by hand from P1_summary.json inputs (fit, W_a, W_b, H, k) and the band rates in inputs/*.json; both agree with the summary",
+  "Q8/Q13 TPR (t per rake-equivalent) is not in a CSV; derived as sum(load_today_t)/(sum(lam_avg) x 1704) from P5_sheds.csv = summary value (2769.56 cement, 3674.73 coal)"
+ ],
+ "internal_consistency": {
+  "summaries_vs_csvs": "every summary JSON / log value checked against the CSV it summarises agrees to its shown digits: P4_summary (main, benchmark, gap, taus), P4B_summary (decomposition R, rerun taus), P3_summary (C1 plain, robust C1, C2 by seed, interval shares), P5_summary (waiting costs, c4 moved share, lines), P6_summary (low cells, recovery, v(N), alone, extra, share), P1_v1_groups.csv vs per-OD rail_cheaper, P7R_receivers.csv vs per-OD tonnes; both cases",
+  "P4B_group_runs_vs_P4": {
+   "W_firm_diff_rs": 0.807,
+   "S_diff_rs": 3.365
+  },
+  "observations": [
+   "coal P4: within-firm EST arc sets add 0 arcs (P4_summary data.arcs.*.within_firm_est = 0), so W runs under EST-p10/p50/p90 equal OBS and the coal min Kendall tau = 1.0 (C3 SUPPORTED) is structural, not a robustness result",
+   "top5_share > 1 in both cases (cement 2.446, coal 1.246): some markets have negative saving, so the \"top-5 markets >= 50 % of the saving\" test is passed trivially",
+   "coal P5 calibration out of band: detention 12.59 h at 900 t/h vs E23 band 14.57-18.67 h (P5_summary calibration.in_band = False); validation 9/14 plants within the 95 % interval (cement 26/27)",
+   "base non-metro (cement) and base coal \"2 intervals\": the extra interval is a sliver at the 100 km road-band step (cement 95.46-96.01 km, coal 95.99-96.00 km); cement full-range share with > 1 interval is 0.759, 0.671 if intervals narrower than 5 km are ignored; coal 0.1435 vs 0.1115",
+   "coal P4 range LPs needed DV-P7-1 retries (P4_summary range_lp_retries: 74 without presolve, 1 at tolerance 1e-7); coal W M-East / M-National optima are not unique (max range width about 4.05 Mt)",
+   "inputs/coal_mtps14.json p5 note says the 2-loco diagnostic kept 12 lines stable at 14.0 rakes/day; the run chose 11 lines for MTPS (L = 11 stable at 14.0 and 15.0 in P5_sweep.csv), consistent with the rule (fewest lines stable at the busiest month 13.67)",
+   "P0_od_table.csv freight_rs over the 427 cement ODs = Rs 461.1 cr/yr on 28.09 Mt (all commodities on those station pairs); the case bill uses cement rows only (431.66 cr/yr, 26.905 Mt): not an inconsistency, but two different \"bills\" exist in the result files"
+  ]
+ }
+}
