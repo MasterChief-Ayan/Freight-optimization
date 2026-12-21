@@ -1,7 +1,7 @@
-# Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026; P6 added)
+# Procedure: cutting the door-to-door cost of rail freight at a terminal (DRAFT, 21-Dec-2026; P6 added; checked on coal, P7)
 
-**Status: DRAFT** (built from Part II layers P0-P6). Asked for by the supervisor as "a procedure
-worth applying". Each step says who does it, what goes in, the tool in this repository, the rule for reading the
+**Status: DRAFT** (built from Part II layers P0-P6 on ER cement and re-run on an ER coal cluster of 14 plants, P7).
+Asked for by the supervisor as "a procedure worth applying". Each step says who does it, what goes in, the tool in this repository, the rule for reading the
 result, and what the step showed for Eastern Railway (ER) cement delivered through 27 goods sheds, 2022-26.
 
 **How to read the numbers.** They come from `results/part2/` (file and field named in each step). Rupee figures that
@@ -9,7 +9,7 @@ rest on an ASSUMED input are directions and rankings, not exact values. Every in
 RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 **Who uses it.**
-- Shipper (logistics manager of a cement firm or group): steps 1-6, 8 and 9.
+- Shipper (logistics manager of a cement firm or group, or of a coal buyer): steps 1-6, 8 and 9.
 - Terminal operator / goods-shed manager and the railway division (commercial): steps 7, 8 and 9.
 - Analyst (thesis, consultant): every step, with the checks in step 10.
 
@@ -27,10 +27,13 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 - **Do:** rail = waiting at loading + rail freight + goods-shed transfer + waiting at unloading + city truck leg;
   road = long-haul truck (+ depot and city leg in a metro). Price each leg from its own source.
 - **Tool:** `part2/cost.py`, `part2/p1_jbct_ced.py`, `part2/p2_cement_markets.py`.
-- **Rule:** compare per tonne; find the break-even lead where rail stops being dearer.
+- **Rule:** compare per tonne and report the leads where rail is cheaper. Where the two curves cross more than once,
+  give the intervals, not one break-even lead.
 - **ER cement:** with a 10-30 km last mile, the two ends cost 326 / 412 / 509 Rs/t (5th / 50th / 95th percentile
   over the input ranges) against a tonne-weighted rail freight of 749 Rs/t: **rail freight, not the ends, dominates**
   (`P3_summary.json` -> `c1.plain`).
+- **ER coal:** rail is cheaper than direct road only from 285 to 721 km; beyond that road is cheaper again, so there
+  is no single break-even (`results/part2_coal_mtps14/P2_summary.json` -> `c2.rail_cheaper_intervals_km`).
 
 ## Step 3. Check the model against what shippers actually do (P1 validation)
 - **Do:** compare the model's cheaper mode with the mode shippers chose (revealed preference) and with published
@@ -38,6 +41,10 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 - **Rule:** trust a verdict only in a group where the check passes; elsewhere report a direction.
 - **ER cement:** below about 300 km in non-metro markets rail and road are near cost parity, and non-cost factors
   (sidings, dealer networks, rake contracts) likely decide the mode (finding F1).
+- **Classify the receivers first.** Where the receiving end takes rakes only, the road comparison and this check do
+  not apply. **ER coal:** the four DVC and NTPC power stations (69.9 % of the cluster's tonnes) receive rakes through
+  track hoppers or wagon tipplers (CEA's design criteria have no provision for road receipt) at several rakes a day
+  (MTPS 9.08 on average); there, compare rail options only (`P7R_receivers.csv`).
 
 ## Step 4. Test the verdicts over the input ranges (P3)
 - **Do:** draw the uncertain inputs over their declared ranges (Latin hypercube); count how often each verdict holds.
@@ -59,6 +66,9 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
   - within each corporate group (Ambuja-ACC, Nuvoco, Dalmia merged): Rs 15.1 cr/yr = 3.5 %;
   - the market ranking is not stable (tau 0.670 with tariff-priced estimated routes): name the total, not the
     markets (`P4_summary.json`, `P4B_summary.json`).
+- **ER coal** (rail only; coal re-assigned only within one coal company, captive coal only to its owner; bill
+  Rs 2,216.4 cr/yr): within each owner Rs 51.94 cr/yr = 2.34 % of the bill; system-wide 7.91 %. Grade / GCV is not
+  in the register: check GCV equivalence before any swap.
 
 ## Step 6. Price routes nobody uses yet with the IR tariff, and treat them as hypotheses (P4b, P5 F2)
 - **Do:** class-140A slab rate x chargeable-weight ratio x (1 + other-charges ratio). The register charges every
@@ -76,6 +86,8 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
   admin steps. Find the fewest lines that keep the busiest month stable. Turn waiting into a cost curve per shed.
 - **Tool:** `part2/p5_goods_shed.py` (rtsim public API).
 - **Rule:** if waiting changes the optimal plan, plan terminal choice with it; if not, attack the waiting itself.
+  Take the terminal's resources (lines, crews, shunting locos) from the terminal: one shunting loco caps a siding at
+  about 12 rakes a day whatever the number of lines (coal, P7).
 - **ER cement:**
   - at today's volumes waiting does not change the plan (0.011 % of tonnes move; C4 dropped);
   - **key finding (direction, ASSUMED rake idle cost Rs 3,000 per rake-hour):** Part I's procedural package A
@@ -83,6 +95,8 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
     cost at the 27 sheds from Rs 24.9 to 13.4 cr/yr, a cut of Rs 11.5 cr/yr, close to what within-firm re-assignment
     saves (Rs 12.5-15 cr/yr). In the payer's view (demurrage only) the cut is from Rs 11.8 to 4.2 cr/yr;
   - package A also raises the rakes per day one unloading line can take steadily from 0.85 to 1.40.
+- **ER coal** (direction; 2 shunting locos ASSUMED): package A cuts the waiting cost at the 14 plants from Rs 99.9 to
+  43.0 cr/yr (payer view Rs 54.1 -> 13.8), about the size of within-owner re-assignment (Rs 51.9 cr/yr).
 
 ## Step 8. Size the lots and price the commercial levers (P6)
 - **Do:** for each firm-market cell, compare the stock that a full-rake lot leaves at the receiving end
@@ -123,7 +137,22 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 5. **Treat tariff concessions as transfers:** lobby for them only where they change behaviour (lot size, mode).
 6. **Do not switch terminals or routes on estimated prices** (step 6); verify the charges first.
 7. **Below about 300 km in non-metro markets**, do not move tonnes between rail and road on cost grounds alone
-   (step 3).
+   (step 3); where the receiver takes rakes only (coal power stations), do not compare with road at all.
+
+## Does it carry to another commodity? (P7, ER coal)
+The same code, with every case value in an input file, ran on 14 coal plants (166.3 Mt) after three declared fixes
+(`docs/P7R_PREREGISTRATION.md`). The pattern repeats:
+
+| | Cement (27 goods sheds) | Coal (14 plants) |
+|---|---|---|
+| Re-assignment within the firm / owner, rail only | 2.9 % of the rail bill | 2.34 % |
+| System-wide benchmark | 8.8 % | 7.91 % |
+| Share of the gap that needs cooperation between independent firms / owners | 89.6 % | 82.7 % |
+| Part I package A, cut in waiting cost (system view, direction) | Rs 11.5 cr/yr | Rs 56.9 cr/yr |
+
+Firms are near-optimal within their own origins; most of what is left needs cooperation, limited by competition law
+(cement) or by GCV and sector rules (coal); the receiving-end paperwork is a lever of the same size as
+re-assignment.
 
 ## Step 10. Checks before anything is reported
 - Every number is regenerated by code; the integrity checks pass (`tools/verify_part2.py`; Part I `run_all.sh`).
@@ -133,4 +162,4 @@ RULE (MoR Compendium, rate circulars), RTSIM, CITED or ASSUMED.
 
 ---
 
-**Open:** P7 (the same procedure on a coal cluster) and P8 (practitioner review, write-up).
+**Open:** P8 (practitioner review, write-up).

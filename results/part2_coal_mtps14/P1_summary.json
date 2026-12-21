@@ -212,7 +212,7 @@
   "source": "none (no OSRM road km for coal ODs)"
  },
  "frozen_rule_v9": {
-  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8)",
+  "rule": "PASS iff leave-one-market-out V1 (base road-km basis) >= 0.80; V2 not tested (no published coal modal evidence opened); one run (P7 step B, docs/P7_PREREGISTRATION.md section 8); V1 is NOT APPLICABLE for the power-station destinations (rail is not chosen against road on cost there: receiving infrastructure and volume, docs/P7R_PREREGISTRATION.md section 3); reported as context",
   "lomo_out_of_sample_v1": 0.243,
   "v1_in_sample": 0.243,
   "v2_base_passes": true,

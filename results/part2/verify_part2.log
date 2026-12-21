@@ -71,9 +71,10 @@ Part II - P2 door-to-door cost over the 27 cement markets, three groups (part2/p
   [PASS] P2 verdicts equal the P1 v9 base per OD (same road km, same rail-cheaper flag); group shares equal the P1 v9 in-sample group V1 362 ODs rail-cheaper
   [PASS] reporting rule: groups as defined in ledger v9; status = finding where the group's P1 V1 passes, 'direction only' where it fails (non-metro < 300 km); market rows carry their group's status {'Kolkata': 'finding', 'non-metro >= 300 km': 'finding', 'non-metro < 300 km': 'direction only'}
   [PASS] C1 share, near-parity share (|rail - road| <= 15 % of road) and market-group aggregates recomputed from the OD table (tonnes, tonne-weighted rail - road) C1 share 0.223; near parity {'Kolkata': 0.028, 'non-metro >= 300 km': 0.067, 'non-metro < 300 km': 0.552, 'all': 0.236}; 48 rows
+  [PASS] rail-cheaper intervals recomputed from P1's base crossings; a single break-even only where the last crossing is to rail (P7R R3) Kolkata (via depot): [[27.0, None]], break-even 27.0; non-metro (direct): [[95.0, 96.0], [165.0, None]], break-even 165.0
   [PASS] committed P2 outputs carry no coordinates                        3 files
 ------------------------------------------------------------------------------------------
-  6/6 passed
+  7/7 passed
 
 ==========================================================================================
 Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.py)
@@ -82,12 +83,13 @@ Part II - P3 uncertainty over input ranges, three groups (part2/p3_uncertainty.p
   [PASS] P3 base point reproduces P2 OD by OD (difference only from W_b rounded to 3 dp in P2, < 0.005 Rs/t) max 0.0012 Rs/t
   [PASS] three draws recomputed OD by OD (inner 17, full 1234, full 2000): C1, rail-cheaper and near-parity shares and tonne-weighted rail - road per group; Kendall tau of each non-metro group's market ranking against P2 recomputed with scipy worst share difference 4.88e-06; tau ok
   [PASS] break-even leads recomputed for four draws with cost.crossings (last crossing beyond which rail stays cheaper; road km = k_rail x lead; F from the register fit) non-metro and Kolkata
+  [PASS] rail-cheaper intervals (P7R R3) recomputed for the same four draws from the same curves; full-range shares recomputed from P3_rail_intervals.csv non-metro: with interval 1.0, more than one 0.759, closed 0.023; Kolkata: with interval 1.0, more than one 0.0, closed 0.0
   [PASS] per-OD share of draws with ends >= F recomputed from the draws' ends; group robust-C1, verdict-robust and interval-crosses-0 shares and draw quantiles recomputed from the OD and draw tables 427 ODs
   [PASS] decision labels follow the rules: C1 from the robust-C1 shares and the inner-range flip test; C2 from the full-range non-metro break-evens under both seeds, with the Monte Carlo 95 % interval rule (Ayan, 21-Dec-2026); ranking labels from the median tau; groups keep P2 status C1 DROPPED; C2 BORDERLINE/UNDECIDED; 250-700 km share by seed {'20261220': '0.5145 (0.4926-0.5364)', '20261219': '0.5380 (0.5161-0.5599)'}; ranking {'non-metro >= 300 km': 'moderate', 'non-metro < 300 km': 'stable'}
   [PASS] C2 seed check: full-range draws regenerated from the declared seed 20261219, and three of their non-metro break-evens recomputed with cost.crossings P3_c2_seed_check.csv
-  [PASS] committed P3 outputs carry no coordinates                        5 files
+  [PASS] committed P3 outputs carry no coordinates                        6 files
 ------------------------------------------------------------------------------------------
-  8/8 passed
+  9/9 passed
 
 ==========================================================================================
 Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)
@@ -101,7 +103,7 @@ Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)
   [PASS] three EST arcs recomputed from the station master: straight-line km, freight from the register fit at k_r p50, road km = straight line x 1.28 EST-p50
   [PASS] C3 decision recomputed with the pre-registered rule (saving % of bill, top-5 share, min Kendall tau over EST p10/p50/p90, gap); robust M re-assignment as declared (one solution per schedule) recomputed from the flows C3 WEAKENED; saving 2.89 %, top-5 2.45, min tau 0.635; G 5.90 %; robust 10.292 Mt
   [PASS] addition 1: every saving also in Rs/t and as % of door-to-door cost (today's tonnes x P2 rail door-to-door cost), recomputed for all 72 runs main Rs 21.66/t = 1.85 % of door-to-door
-  [PASS] addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs < Rs 100 (tolerance): the optimum is unique in practice forced arc ('UTCL', 'UCLH', 'SNT'): +Rs 0.27 cr when blocked; widest range 194 t, at its max +Rs 31
+  [PASS] addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (505 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; the widest range is < 1 kt and pushing that arc to its maximum costs no more than the LP tolerance (1e-9 x optimum, + 0.1 %): the optimum is unique in practice forced arc ('UTCL', 'UCLH', 'SNT'): +Rs 0.27 cr when blocked; widest range 194 t, at its max +Rs 31 (tolerance Rs 31)
   [PASS] addition 3: freight on observed arcs tagged REGISTER and on estimated arcs DERIVED (no RULE tariff used) {'DERIVED': 592, 'REGISTER': 427}
   [PASS] addition 5: destination goods-shed caps (peak monthly tonnes x 56 months, recomputed from the register) leave all 18 OBS runs unchanged and bind nowhere smallest cap / demand 1.51; max use 0.66
   [PASS] addition 2 (M): moves forced in every optimal solution under BOTH schedules recomputed from the ranges 10.291 Mt

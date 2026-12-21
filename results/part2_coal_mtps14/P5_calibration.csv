@@ -1,0 +1,2 @@
+lines,lam,rate,package,dwell_h,wait_h,detention_h,demurrage,hold_h,throughput,cost_per_rake,cost_ci95,stable,dist_to_mid
+1,0.5,900,today,18.341232,3.758974,12.585998,56857.158333,14.582258,0.496885,111880.853816,2525.65948,True,4.030669

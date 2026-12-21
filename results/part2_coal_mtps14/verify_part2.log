@@ -1,0 +1,142 @@
+
+==========================================================================================
+Part II - P0 data foundation (tools/od_table.py)
+==========================================================================================
+  [PASS] register totals [case facts recorded]                            220,395 RRs, 508.55 Mt
+  [PASS] OD pairs, origins and destinations [case facts recorded]         6454 / 1192 / 231
+  [PASS] OD table conserves RRs, tonnes and freight of the register       220,395 RRs, 508.55 Mt, Rs 41,398.4 cr
+  [PASS] concentration: pairs that carry 50 / 80 / 90 % of tonnes [case facts recorded] [67, 420, 971]
+  [PASS] top 10 / 50 / 100 pairs' share of tonnes [case facts recorded]   [22.6, 45.1, 57.0]
+  [PASS] RR-median Rs/t-km by commodity [case facts recorded]             {'COAL': 3.38}
+  [PASS] rates (definition D1) use only rate-valid RRs; nominal-freight RRs stay in volumes 307 RRs out of rates, 15 of them nominal freight
+  [PASS] D1 exact: KUHM -> MTPS Rs/t (rate-valid RRs) = table [case facts recorded] D1 854.8, all-RR 854.8, table 854.8
+  [PASS] D1 exact: coal Rs/t-km in the summary = sum(freight) / sum(tonne-km) 2.8075 vs 2.81
+  [PASS] coal: tonnes, destinations, destinations fed by >=2 origins (>=5 % share) [case facts recorded] 166.3 Mt, 14 dest, 14 multi-origin
+  [PASS] coal: share of tonnes to goods sheds, back-filled and raw siding-type field [case facts recorded] filled 0.056, raw 0.058 (raw field on 96.6% of RRs)
+  [PASS] coal lead: tonne-weighted median km; shares below 300 and 700 km [case facts recorded] 162.0 km, 0.705, 0.994
+  [PASS] focus firm DVC: RRs, tonnes, OD pairs by type [case facts recorded] 3833 RRs, 14.23 Mt, 25 ODs, {'COAL|PRIVATE SIDING': [25, 14.23]}
+  [PASS] P1 pair KUHM -> MTPS: RRs, tonnes, km, Rs/t (D1), siding type [case facts recorded] {'rrs': 1812, 'tonnes_mt': 6.76, 'km': 313.0, 'rs_per_t': 854.8, 'wagons_median': 58.0, 'siding_type_raw': 'PRIVATE SIDING', 'gc_km': None, 'grades': '-/-'}
+  [PASS] top DVC pair by tonnes [case facts recorded]                     KUHM->MTPS
+  [PASS] every located station lies inside India                          {'A': 684, '-': 624, 'B': 13, 'C': 13, 'X': 2}
+  [PASS] coal cluster located: destinations; share of origin tonnes [case facts recorded] 2/14 destinations; origins 2.5% of tonnes
+  [PASS] after grade-X removal, pairs failing the location check carry < 1 % of located tonnes 14 pairs, 0.29% of tonnes (flagged in P0_od_table)
+  [PASS] every grade-X station has independent evidence (PIN district conflicts with erail district) X ['JSJB', 'RCLM'] vs conflicts ['CED', 'JSJB', 'PSMM', 'RCLM']
+  [PASS] PIN-centroid method: median distance to the serving station <= 10 km n 9, median 5.9 km, max 83.5 km
+  [PASS] threshold 3.0 lies above the A-A circuity 99th percentile in every lead band {'0-60': [194, 2.42], '60-100': [73, 2.04], '100-150': [99, 2.32], '150-max': [1755, 2.07]}
+  [PASS] located pairs: median rail/straight-line ratio in a plausible 1.1-1.4 band median 1.21, p05-p95 [1.07, 1.58], 2626 pairs
+  [PASS] haversine: 1 degree of longitude at the equator = 111.19 km      111.19 km
+  [PASS] location check flags a planted 330 km error and nothing else     clean [], planted ['C']
+  [PASS] every coal consignor code is graded; share of coal tonnes graded A/B [case facts recorded] 144/144 codes; A/B 88.7% of tonnes
+  [PASS] every coal OD carries firm grade and both location grades        589 ODs
+  [PASS] committed P0 outputs carry no coordinates (public station file has no stated licence) 5 files; with lat/lon: []
+  [PASS] rtsim/ is byte-identical to main (Part I model untouched)        no changes
+------------------------------------------------------------------------------------------
+  28/28 passed
+
+==========================================================================================
+Part II - P1 door-to-door cost of the focus pair, validation V1/V2, LOMO, stress (part2/p1_jbct_ced.py)
+==========================================================================================
+  [PASS] every cost item carries a source and a tag from REGISTER/COSTDATA/RULE/RTSIM/CITED/ASSUMED; every stress factor has a source 22 items, 9 stress factors, 0 without
+  [PASS] base rail total = sum of the rail-chain items; common items (packing, loading, unloading, insurance, other) are in neither total items 906.56 vs total 906.56
+  [PASS] transfer levels = the input file's fixed levels; the rail chain's transfer item = the base level levels {'low': 0.0, 'base': 0.0, 'high': 0.0}
+  [PASS] long-haul band rates = the input file's cited rates in every schedule, and the bands cover 0 km to infinity without gaps [case facts recorded] 13 bands
+  [PASS] each leg from its own source in every scenario row: city truck = small/medium mix x d, last mile as in the input file, long haul = class factor x band rate x km, road via depot = long haul + transfer + city truck, direct = long haul (+ road-only end handling) [case facts recorded] 120 rows
+  [PASS] market types: every coal destination classified (input file) [case facts recorded] 14 markets, metro []
+  [PASS] rail freight = register (D1, ex-GST) and its charge heads add up to it [case facts recorded] F 854.82, heads 854.82
+  [PASS] rail freight recomputed from the raw register (sum freight / sum tonnes) 854.824 over 1812 RRs
+  [PASS] monotone: rail cost rises with last-mile km; direct road cost rises with road km; demurrage rises with detention 60/60 and 30/30 groups
+  [PASS] W_a = Part I Layer 6 demurrage per tonne of the case's commodity; W_b by hand = rtsim graded demurrage per tonne W_a 28.535, W_b 23.203
+  [PASS] hand check of the base case from the input file: rail = T1 + W_a + F + transfer + W_b + city rate x d; road via depot = class x band rate x road km + transfer + city leg; direct = class x band rate x road km + road-only end handling rail 906.56, via depot 868.90, direct 888.90
+  [PASS] break-even leads: the listed crossings are exactly the sign changes of rail - road, recomputed on the 1 km lead grid (count and position) 16 crossings in 20 rows
+  [PASS] coal freight fit F = a + b x km: R2 and error at the pair [case facts recorded] F = 191.8 + 1.991 x km, R2 0.9676
+  [PASS] road km plausible: road / straight line in 1.1-1.5 and road / rail km in 0.9-1.2 325.45145985401456 km road, ratios 1.28 and 1.04
+  [PASS] V1 scenarios cover all rate-valid coal ODs and tonnes (2 x 5 x 3 x 1 x 3 rules x 2 road-km bases) 180 scenarios x 589 ODs
+  [SKIP] OSRM road km scope                                               no measured road km in this case (input file)
+  [PASS] V1 recomputed OD by OD (base specification of the input file, road km by each OD's basis) 0.243 vs 0.243
+  [PASS] payer view recomputed OD by OD: rail delivered at the goods shed (W + F + transfer) against direct long haul (non-metro) or long haul + depot transfer (metro) 0.243 vs 0.243
+  [PASS] reporting groups of the input file partition the 589 ODs and all tonnes; in-sample group V1 recomputed from the OD file; group out-of-sample V1 adds up to the LOMO value lead >= 300 km 0.687/0.687 ; lead < 300 km 0.057/0.057
+  [SKIP] V2 two-sided unit test                                           no published modal evidence in the input file
+  [SKIP] V2 pass flags                                                    no published modal evidence in the input file
+  [PASS] leave-one-market-out: per road-km basis, each of the 14 markets is left out exactly once and all tonnes are scored; a fold where no specification passes V2 on its training markets uses the documented fallback (base specification) and is counted in the summary 28 folds, 0 with no V2-passing specification; out-of-sample V1 {'OSRM where measured, else straight line (base)': 0.243, 'rail km x road/rail (pair)': 0.243}
+  [PASS] stress test: S0 reproduces the base (pair and V1); limits carry no numbers 8 factors, 2 limits
+  [PASS] committed P1 outputs carry no coordinates                        14 files
+------------------------------------------------------------------------------------------
+  21/21 passed, 3 skipped
+
+==========================================================================================
+Part II - P2 door-to-door cost over the case's destinations, by group (part2/p2_cement_markets.py)
+==========================================================================================
+  [PASS] P2 covers the rate-valid coal ODs, their markets and all their tonnes; market-group rows add up [case facts recorded] 589 ODs, 14 markets, 166.345 Mt, 25 market-group rows
+  [PASS] P2 costs recomputed per OD: rail = W_a + F + transfer + W_b + city leg; road = long haul (direct, + road-only end handling) or long haul + transfer + city leg (via depot); ends = W_a + transfer + W_b + city leg [case facts recorded] ends 51.74 Rs/t; city leg 0.00
+  [PASS] P2 verdicts equal the P1 v9 base per OD (same road km, same rail-cheaper flag); group shares equal the P1 v9 in-sample group V1 214 ODs rail-cheaper
+  [PASS] reporting rule: groups as in the input file; status = finding where the group's P1 V1 passes, 'direction only' where it fails; market rows carry their group's status [case facts recorded] {'lead >= 300 km': 'direction only', 'lead < 300 km': 'direction only'}
+  [PASS] C1 share, near-parity share (|rail - road| <= 15 % of road) and market-group aggregates recomputed from the OD table (tonnes, tonne-weighted rail - road) C1 share 0.000; near parity {'lead >= 300 km': 0.737, 'lead < 300 km': 0.231, 'all': 0.38}; 25 rows
+  [PASS] rail-cheaper intervals recomputed from P1's base crossings; a single break-even only where the last crossing is to rail (P7R R3) plants (direct road): [[96.0, 96.0], [285.0, 721.0]], break-even None
+  [PASS] committed P2 outputs carry no coordinates                        3 files
+------------------------------------------------------------------------------------------
+  7/7 passed
+
+==========================================================================================
+Part II - P3 uncertainty over input ranges, by group (part2/p3_uncertainty.py)
+==========================================================================================
+  [PASS] P3 design as declared: 2 ranges x 2,000 draws; each input inside its range from the input file (inner = middle half); draws regenerated from the declared seeds; Latin hypercube: one draw per 1/2,000 stratum of every input 8 inputs x 2 ranges
+  [PASS] P3 base point reproduces P2 OD by OD (difference only from W_b rounded to 3 dp in P2, < 0.005 Rs/t) max 0.0012 Rs/t
+  [PASS] three draws recomputed OD by OD (inner 17, full 1234, full 2000): C1, rail-cheaper and near-parity shares and tonne-weighted rail - road per group; Kendall tau of each non-metro group's market ranking against P2 recomputed with scipy worst share difference 4.46e-06; tau ok
+  [PASS] break-even leads recomputed for four draws with cost.crossings (last crossing beyond which rail stays cheaper; road km = k_rail x lead; F from the register fit) plants
+  [PASS] rail-cheaper intervals (P7R R3) recomputed for the same four draws from the same curves; full-range shares recomputed from P3_rail_intervals.csv plants: with interval 0.378, more than one 0.1435, closed 0.378
+  [PASS] per-OD share of draws with ends >= F recomputed from the draws' ends; group robust-C1, verdict-robust and interval-crosses-0 shares and draw quantiles recomputed from the OD and draw tables 589 ODs
+  [PASS] decision labels follow the rules: C1 from the robust-C1 shares and the inner-range flip test; C2 from the full-range non-metro break-evens under both seeds, with the Monte Carlo 95 % interval rule (Ayan, 21-Dec-2026); ranking labels from the median tau; groups keep P2 status C1 DROPPED; C2 DROPPED (road wins almost everywhere); 250-700 km share by seed {'20261220': '0.0000 (0.0000-0.0000)', '20261219': '0.0000 (0.0000-0.0000)'}; ranking {'lead >= 300 km': 'unstable', 'lead < 300 km': 'moderate'}
+  [PASS] C2 seed check: full-range draws regenerated from the declared seed 20261219, and three of their non-metro break-evens recomputed with cost.crossings P3_c2_seed_check.csv
+  [PASS] committed P3 outputs carry no coordinates                        6 files
+------------------------------------------------------------------------------------------
+  9/9 passed
+
+==========================================================================================
+Part II - P4 re-assignment LPs, claim C3 (part2/p4_reassignment.py)
+==========================================================================================
+  [PASS] P4 arcs and runs: 72 LPs; system OBS arcs = the P2 ODs; k_r recomputed from the P0 coal ODs; arc, firm, origin and cell counts [case facts recorded] k_r p10 1.153, p50 1.209, p90 1.283; within-firm 1217 OBS + 0 EST, system 589 + 38; 405 firms, 190 origins, 476 cells
+  [PASS] hand-solved 2 x 2 transport case: the LP returns the swap o1->m1, o2->m2 at cost 40 (today 60) optimum 40.0
+  [PASS] baseline = today's tonnes x P2 rail cost per OD, the same in all 72 runs; today's freight bill recomputed baseline Rs 11,203.9 cr; bill Rs 10,343.3 cr (2216.4 cr/yr)
+  [PASS] every LP optimal; saving >= 0; S >= W; M >= R; saving non-decreasing in headroom; strong duality (primal = dual objective) max dual gap Rs 2.44e-04
+  [PASS] main run (W, R, OBS, h = 0): every cell's demand met, every firm-origin cap respected, arc costs = P2 rail cost, objective and saving recomputed from the flows saving Rs 242.40 cr = Rs 51.94 cr/yr = 2.34 % of the bill
+  [PASS] R does not depend on the truck schedule (rail cost identical under East and National on all 627 arcs); M arc cost = min(rail, road) with P2's rail and road costs on observed arcs max rail difference 0.0e+00 Rs/t
+  [PASS] three EST arcs recomputed from the station master: straight-line km, freight from the register fit at k_r p50, road km = straight line x 1.28 EST-p50
+  [PASS] C3 decision recomputed with the pre-registered rule (saving % of bill, top-5 share, min Kendall tau over EST p10/p50/p90, gap); robust M re-assignment as declared (one solution per schedule) recomputed from the flows C3 SUPPORTED; saving 2.34 %, top-5 1.25, min tau 1.000; G 5.57 %; robust 90.398 Mt
+  [PASS] addition 1: every saving also in Rs/t and as % of door-to-door cost (today's tonnes x P2 rail door-to-door cost), recomputed for all 72 runs main Rs 14.57/t = 2.16 % of door-to-door
+  [PASS] addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); robust labels and totals recomputed; LP rebuilt here (1217 within-firm arcs) gives the same optimum; blocking the largest forced increase raises the cost; pushing the widest arc of the main run to its maximum costs no more than the LP tolerance (1e-9 x optimum, + 0.1 %); widest range over all runs [case facts recorded] forced arc ('GC|ECL', 'PSBP', 'FSTP'): +Rs 34.16 cr when blocked; widest range 729 t, at its max +Rs 110 (tolerance Rs 110); widest range over all runs 4,046,458 t
+  [PASS] addition 3: freight on observed arcs tagged REGISTER and on estimated arcs DERIVED (no RULE tariff used) {'REGISTER': 589, 'DERIVED': 38}
+  [PASS] addition 5: destination goods-shed caps (peak monthly tonnes x 56 months, recomputed from the register) leave all 18 OBS runs unchanged and bind nowhere smallest cap / demand 1.19; max use 0.84
+  [PASS] addition 2 (M): moves forced in every optimal solution under BOTH schedules recomputed from the ranges 67.171 Mt
+  [PASS] committed P4 outputs carry no coordinates                        7 files
+------------------------------------------------------------------------------------------
+  14/14 passed
+
+==========================================================================================
+Part II - P4b corporate groups and the class tariff (part2/p4b_groups_tariff.py)
+==========================================================================================
+  [PASS] P4b group map covers every coal firm code; merged codes carry a recorded source [case facts recorded] 405 codes; {'GC|Coal India': 5, 'PC|Coal India>ABID': 2, 'PC|Coal India>DPLT': 3, 'PC|Coal India>DVC': 3, 'PC|Coal India>GCL': 3, 'PC|Coal India>INNO': 2, 'PC|Coal India>ITCL': 3, 'PC|Coal India>JF': 2, 'PC|Coal India>MBIC': 2, 'PC|Coal India>MHP': 3, 'PC|Coal India>NTPC': 2, 'PC|Coal India>RISH': 2, 'PC|Coal India>SAIL': 3, 'PC|Coal India>SBJC': 3, 'PC|Coal India>SGEY': 2, 'PC|Coal India>SGLI': 2, 'PC|Coal India>SGPJ': 2, 'PC|Coal India>SHYS': 3, 'PC|Coal India>SSP': 3, 'PC|Coal India>SUPL': 2, 'PC|Coal India>SUPR': 3, 'PC|Coal India>SZIL': 2, 'PC|Coal India>TTLF': 2, 'PC|Coal India>UBPL': 2}
+  [PASS] date-aware rule: a synthetic code that changes group mid-window gives two periods; in this window one period exactly when no merged code changes group between its first and last RR window 2022-01-01 to 2026-08-31
+  [PASS] W-firm <= W-group <= S for R, M-East and M-National; W-firm and S equal P4; within-group + inter-firm = G R: G 123.35 = 21.29 + 102.05 Rs cr/yr
+  [PASS] W-group (R, observed arcs, no headroom) recomputed with an LP built here from the register and the group map Rs 73.234 cr/yr
+  [PASS] tariff class 145A: the rate table equals the applied rates; V-T1, weight and surcharge ratios and both MAPEs recomputed; reliability label follows the rule [case facts recorded] V-T1 0.9995; MAPE fit 0.0925, tariff 0.0360; distances with more than one applied rate: 1 of 607
+  [PASS] tariff re-run: Kendall taus (OBS vs OBS + tariff-priced EST at k_r p10/p50/p90) and the C3 label recomputed with the frozen P4 thresholds min tau 1.000; C3 SUPPORTED
+  [PASS] committed P4b outputs carry no coordinates                       6 files
+------------------------------------------------------------------------------------------
+  7/7 passed
+
+==========================================================================================
+Part II - P5 terminal congestion and switching, claim C4 (part2/p5_goods_shed.py)
+==========================================================================================
+  [PASS] rtsim/ unchanged against main (P5 uses its public API only)      no changes
+  [PASS] calibration: the unloading rate of the input file's grid closest to the E23 midpoint is the one used; its detention against E23's band [case facts recorded] 900 t/h -> 12.59 h; in band False
+  [PASS] W(lambda): every fitted curve (lower convex envelope recomputed from the sweep) is increasing and convex, cost per rake non-decreasing; curves file matches; >= 95 % of stable sweep points within their replications' 95 % interval (with 95 % intervals about 5 % fall outside by chance) 270/273 sweep points within
+  [PASS] lines per shed = the fewest whose sweep is stable at the shed's busiest-month rate (D3) lines per terminal: 1: 6, 2: 3, 3: 2, 5: 2, 11: 1
+  [PASS] run 1 (no switching, no congestion) = P4 main; run 3 (congestion, no switching) saves the same; switching and a wider radius never raise the optimum; every saving >= 0 run 1 Rs 242.403 cr vs P4 242.403 cr
+  [PASS] hand-solved two-shed case: no congestion -> both tonnes switch to shed B (2 x 9 = 18); with congestion beyond 1 t at B (+2 per t) -> 1 t to B, 1 t to A (9 + 10 = 19) 18.000, 19.000
+  [PASS] main plan rebuilt from the flows: objective = rail + switching + congestion recomputed; no delivery switches terminal (no switching in this case); switching cost zero; every shed within its stable range; all demand delivered Rs 11427.652 cr vs 11427.653 cr
+  [PASS] C4: tonnes whose shed changes with congestion recomputed; label follows the frozen rule moved 0.0000%, gap 0.000 % of bill -> DROPPED
+  [PASS] validation at the main optimum recomputed and reported shed by shed (a failure is reported, not tuned) 9/14 sheds within; outside: BCME, DGTP, DMGS, NLCP, TRTS
+  [SKIP] F2 (post-run) switching-gain split                               no shed pair named in the input file
+  [PASS] committed P5 outputs carry no coordinates                        8 files
+------------------------------------------------------------------------------------------
+  10/10 passed, 1 skipped

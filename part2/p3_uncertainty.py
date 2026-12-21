@@ -27,7 +27,7 @@ Decision rules for C1 and C2: docs/P3_DESIGN.md (applied in decide_c1 / decide_c
     python part2/p3_uncertainty.py        (needs the P1 and P2 outputs; ~10 s)
 
 Outputs (results/part2/): P3_draws.csv, P3_groups.csv, P3_markets.csv, P3_od_robustness.csv, P3_c2_seed_check.csv,
-P3_summary.json. C2 uses the Monte Carlo 95 % interval rule and both seeds (Ayan, 21-Dec-2026; docs/P3_DESIGN.md).
+P3_rail_intervals.csv (P7R R3), P3_summary.json. C2 uses the Monte Carlo 95 % interval rule and both seeds (Ayan, 21-Dec-2026; docs/P3_DESIGN.md).
 """
 import json
 import os
@@ -41,7 +41,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import part2.p1_jbct_ced as P1  # noqa: E402
 from part2.cost import (EAST, NATIONAL, UNLOAD_DETENTION_H, UNLOAD_FREE_H, unload_demurrage_per_t,  # noqa: E402
-                        CITY_SMALL_SHARE, ROAD_END_RS_T)
+                        CITY_SMALL_SHARE, ROAD_END_RS_T, crossings)
+from part2.p2_cement_markets import rail_cheaper_intervals  # noqa: E402  (P7R R3)
 from part2.case import CASE, out  # noqa: E402
 
 P3C = CASE["p3"]
@@ -108,9 +109,9 @@ def evaluate(p, od, W_a, t_per_wagon):
     return rail, road, ends, W_b
 
 
-def break_even(p, fit, W_a, t_per_wagon):
-    """Last crossing beyond which rail stays cheaper (non-metro direct; Kolkata via depot), or NaN if road is
-    cheaper at 1,700 km. Same interpolation as part2.cost.crossings."""
+def be_diffs(p, fit, W_a, t_per_wagon):
+    """rail - road on LEAD_GRID for each break-even key (non-metro direct; Kolkata via depot): the curve behind
+    break_even() and rail_intervals()."""
     W_b = unload_demurrage_per_t(p["detention_h"], UNLOAD_FREE_H.value, t_per_wagon)
     F = fit["a"] + fit["b"] * LEAD_GRID
     out = {}
@@ -120,7 +121,15 @@ def break_even(p, fit, W_a, t_per_wagon):
                       road_end=p.get("road_end", ROAD_END_RS_T))
         rail, re_ = mE.costs(F, LEAD_GRID * p["k_rail"], mt)
         _, rn = mE.with_(schedule=NATIONAL).costs(F, LEAD_GRID * p["k_rail"], mt)
-        diff = rail - (p["lam"] * re_ + (1 - p["lam"]) * rn)
+        out[key] = rail - (p["lam"] * re_ + (1 - p["lam"]) * rn)
+    return out
+
+
+def break_even(p, fit, W_a, t_per_wagon):
+    """Last crossing beyond which rail stays cheaper (non-metro direct; Kolkata via depot), or NaN if road is
+    cheaper at 1,700 km. Same interpolation as part2.cost.crossings."""
+    out = {}
+    for key, diff in be_diffs(p, fit, W_a, t_per_wagon).items():
         pos = diff > 0
         if pos[-1]:
             out[key] = np.nan
@@ -132,6 +141,25 @@ def break_even(p, fit, W_a, t_per_wagon):
         i = ch[-1] + 1
         a, b = diff[i - 1], diff[i]
         out[key] = float(LEAD_GRID[i - 1] + (LEAD_GRID[i] - LEAD_GRID[i - 1]) * a / (a - b))
+    return out
+
+
+def rail_intervals(p, fit, W_a, t_per_wagon):
+    """P7R R3: per break-even key, the lead intervals where rail is cheaper (same curve and interpolation as
+    break_even); reported because the curves can cross more than once (coal: rail cheaper only in a window).
+    Returns {key: (n_intervals, main_from_km, main_to_km)}: main = the longest interval; from = the grid start if
+    rail is cheaper from the shortest lead; to = NaN if rail is still cheaper at the grid end."""
+    out = {}
+    for key, diff in be_diffs(p, fit, W_a, t_per_wagon).items():
+        cx = crossings(LEAD_GRID, diff)
+        iv = rail_cheaper_intervals(cx, not diff[0] > 0)
+        lo, hi = float(LEAD_GRID[0]), float(LEAD_GRID[-1])
+        iv = [(lo if a is None else a, np.nan if b is None else b) for a, b in iv]
+        if not iv:
+            out[key] = (0, np.nan, np.nan)
+            continue
+        main = max(iv, key=lambda ab: (hi if np.isnan(ab[1]) else ab[1]) - ab[0])
+        out[key] = (len(iv), float(main[0]), float(main[1]))
     return out
 
 
@@ -248,7 +276,7 @@ def main():
     assert np.allclose(base_mk, mk2.rail_minus_road_tw.values, atol=0.005), "market base does not match P2"
 
     # ---------------------------------------------------------------- draws
-    rows, per_od = [], {}
+    rows, per_od, ivrows = [], {}, []
     for rng_name, ranges, seed in (("inner", inner_ranges(full), SEED), ("full", full, SEED + 1)):
         X = design(ranges, seed)
         RMR = np.empty((N_DRAWS, len(od)))
@@ -258,6 +286,9 @@ def main():
             rail, road, ends, W_b = evaluate(p, od, W_a, tpw)
             RMR[k], ROAD[k], ENDS[k] = rail - road, road, ends
             be = break_even(p, fit, W_a, tpw)
+            for key, (n_iv, a_km, b_km) in rail_intervals(p, fit, W_a, tpw).items():     # P7R R3
+                ivrows.append(dict(range=rng_name, draw=k + 1, key=key, n_intervals=n_iv, main_from_km=a_km,
+                                   main_to_km=b_km))
             M = Wm @ RMR[k]
             for g, m in gmask.items():
                 ww = w[m]
@@ -276,6 +307,17 @@ def main():
                 rows.append(row)
         per_od[rng_name] = dict(RMR=RMR, ENDS=ENDS, MK=RMR @ Wm.T)
     draws = pd.DataFrame(rows)
+    ivd = pd.DataFrame(ivrows)
+
+    def iv_summary(key):
+        """P7R R3: rail-cheaper intervals over the full-range draws for one break-even key."""
+        q = ivd[(ivd.range == "full") & (ivd.key == key)]
+        has, closed = q[q.n_intervals > 0], q[(q.n_intervals > 0) & q.main_to_km.notna()]
+        pct = lambda x: [round(float(v), 1) for v in np.percentile(x, [5, 50, 95])] if len(x) else None  # noqa: E731
+        return dict(n_draws=len(q), share_with_interval=round(len(has) / len(q), 4),
+                    share_more_than_one=round(float((q.n_intervals > 1).mean()), 4),
+                    share_main_closed=round(len(closed) / len(q), 4),
+                    main_from_km_p5_p50_p95=pct(has.main_from_km), main_to_km_p5_p50_p95=pct(closed.main_to_km))
 
     # ---------------------------------------------------------------- per OD
     odr = od[["frm", "to", "market", "group", "status", "market_type", "km_median", "road_km", "road_basis",
@@ -420,7 +462,15 @@ def main():
                 by_seed=c2_by_seed, tonnes_below_700_km=round(below700, 4),
                 rule_declared=NT["c2_rule_declared"],
                 correction_21_dec_2026=NT["c2_correction"],
-                reading=NT["c2_reading"]),
+                reading=NT["c2_reading"],
+                rail_cheaper_intervals=dict(
+                    grid_km=[float(LEAD_GRID[0]), float(LEAD_GRID[-1])],
+                    base={k: dict(zip(("n_intervals", "main_from_km", "main_to_km"),
+                                      [None if isinstance(v, float) and np.isnan(v) else v for v in t]))
+                          for k, t in rail_intervals(base, fit, W_a, tpw).items()},
+                    full_range={k: iv_summary(k) for k in BE_KEYS.values()},
+                    note="P7R R3: lead intervals where rail is cheaper; main = the longest; closed = road cheaper "
+                         "again before the grid end (docs/P7R_PREREGISTRATION.md)")),
         groups={g: {r: dict(status=x.status,
                             rail_cheaper_share_p5_p50_p95=[round(x.rail_cheaper_share_p5, 3),
                                                            round(x.rail_cheaper_share_p50, 3),
@@ -440,6 +490,7 @@ def main():
     )
     draws.round(6).to_csv(out("P3_draws.csv"), index=False)
     alt.round(6).to_csv(out("P3_c2_seed_check.csv"), index=False)
+    ivd.round(6).to_csv(out("P3_rail_intervals.csv"), index=False)       # P7R R3
     groups.round(6).to_csv(out("P3_groups.csv"), index=False)
     markets.round(6).to_csv(out("P3_markets.csv"), index=False)
     odr.sort_values(["to", "frm"]).round(6).to_csv(out("P3_od_robustness.csv"), index=False)

@@ -114,7 +114,7 @@
   "max_abs_diff_rs_t": 0.0
  },
  "mode_choice": {
-  "note": "M: rail or road on each arc; road shifts are directions only (road-only end handling ASSUMED)",
+  "note": "M: rail or road on each arc: CONTEXT ONLY. Road is NOT APPLICABLE for the power-station destinations (docs/P7R_PREREGISTRATION.md section 3); the main coal result is rail only (R); road-only end handling ASSUMED",
   "W_OBS_h0": {
    "East": {
     "saving_cr": 1413.64,

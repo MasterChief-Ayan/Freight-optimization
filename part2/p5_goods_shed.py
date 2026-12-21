@@ -58,6 +58,7 @@ E23_MID = UNLOAD_DETENTION_H["mid"].value
 E23_LO, E23_HI = UNLOAD_DETENTION_H["low"].value, UNLOAD_DETENTION_H["high"].value
 STEP = P5C["step"]
 L_MAX = P5C["l_max"]
+LOCOS = P5C["shunting_locos"]               # P7R R1: rtsim shunting locos (place + remove rakes); cement 1
 IDLE = default_config().charges.idle_cost_per_hr      # Rs 3,000 per rake-hour, ASSUMED in Part I
 IDLE_RANGE = tuple(P5C["idle_range"])
 RADIUS, RADIUS_RANGE = P5C["radius_km"], P5C["radius_range_km"]   # None = no shed switching (plants)
@@ -71,7 +72,8 @@ def profile(L, lam, rate, pkg):
                 rake=replace(c.rake, wagons=WAGONS, tonnes_per_wagon=TPW, arrival_gap=Dist("exp", mean=24.0 / lam),
                              load_rate_tph=Dist("logn", mean=rate, sd=rate * 250.0 / 900.0),
                              load_rate_floor=0.8 * rate),
-                resources=replace(c.resources, loading_lines=L, crews=L, crew_shifts_enabled=True),
+                resources=replace(c.resources, loading_lines=L, crews=L, crew_shifts_enabled=True,
+                                   shunting_locos=LOCOS),
                 charges=replace(c.charges, base_free_time_hr=FREE_H, siding_additional_free_time_hr=0.0,
                                 tarpaulin_applies=False),
                 run=replace(c.run, n_rakes=N_RAKES, warmup_rakes=WARMUP, n_reps=N_REPS))

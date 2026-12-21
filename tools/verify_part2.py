@@ -576,6 +576,33 @@ def p2(c):
               "from the OD table (tonnes, tonne-weighted rail - road)".replace(f"{pb:.0%}", f"{pb * 100:.0f} %"),
               near(c1, S["c1"]["share_all"], 0.0005) and ok_m and ok_p,
               f"C1 share {c1:.3f}; near parity {S['v1_v2_finding']['near_parity_share']}; {len(mk)} rows")
+    # P7R R3: rail-cheaper intervals and the single break-even, recomputed from P1's base crossings
+    b1 = pd.read_csv(out("P1_breakeven.csv"))
+    sb = json.load(open(out("P1_summary.json")))["base"]
+    b1 = b1[(b1.schedule == sb["schedule"]) & (b1.truck == sb["truck"]) & (b1.d_km == sb["d_km"])]
+    ok, shown = True, []
+    for typ, lab in CASE["p2"]["break_even_labels"].items():
+        if lab not in S["c2"]["rail_cheaper_intervals_km"]:
+            continue
+        r = b1[b1.base & (b1.market_type == typ)].iloc[0]
+        marks = [] if pd.isna(r.crossings_km) else [(float(t.split()[0]), "rail" in t.split("(")[1])
+                                                    for t in r.crossings_km.split(";")]
+        state = (not marks[0][1]) if marks else (r.first_rail_cheaper_km == 0)    # rail cheaper at the grid start
+        iv, lo = [], None
+        for km, to_rail in marks:
+            if to_rail:
+                lo = km
+            else:
+                iv.append([lo, km])
+                lo = None
+            state = to_rail
+        if state:
+            iv.append([lo, None])
+        be_want = marks[-1][0] if marks and marks[-1][1] else None
+        ok &= iv == S["c2"]["rail_cheaper_intervals_km"][lab] and S["c2"]["break_even_lead_km"][lab] == be_want
+        shown.append(f"{lab}: {iv}, break-even {be_want}")
+    c.assert_("rail-cheaper intervals recomputed from P1's base crossings; a single break-even only where the last "
+              "crossing is to rail (P7R R3)", ok, "; ".join(shown))
     files, with_xy = no_xy("P2_")
     c.assert_("committed P2 outputs carry no coordinates", not with_xy, f"{len(files)} files")
 
@@ -687,7 +714,8 @@ def p3(c):
               ok and tau_ok, f"worst share difference {worst:.2e}; tau {'ok' if tau_ok else 'DIFFERS'}")
 
     fit, Lg = S1["fit"], np.arange(*P3C["lead_grid"])
-    ok = True
+    ivr = pd.read_csv(out("P3_rail_intervals.csv"))
+    ok, ok_iv = True, True
     for rng, k in (("inner", 17), ("full", min(1234, N_D)), ("full", N_D), ("full", 7)):
         p = dr[(dr.range == rng) & (dr.draw == k) & (dr.group == "all")].iloc[0]
         W_b = graded_demurrage(max(0.0, p.detention_h - free), Config()) / S1["register"]["t_per_wagon"]
@@ -701,9 +729,30 @@ def p3(c):
             cx = crossings(Lg, diff)
             be = np.nan if diff[-1] > 0 else (cx[-1][0] if cx else Lg[0])
             ok &= (np.isnan(be) and np.isnan(p[col])) or near(be, p[col], 0.01)
+            # P7R R3: rail-cheaper intervals of the same draw (edges from the same crossings)
+            edges = ([float(Lg[0])] if diff[0] <= 0 else []) + [x for x, _ in cx] + ([np.nan] if diff[-1] <= 0 else [])
+            ivs_ = list(zip(edges[0::2], edges[1::2]))
+            q = ivr[(ivr.range == rng) & (ivr.draw == k) & (ivr.key == col)].iloc[0]
+            if ivs_:
+                mn = max(ivs_, key=lambda ab: (Lg[-1] if np.isnan(ab[1]) else ab[1]) - ab[0])
+                ok_iv &= (q.n_intervals == len(ivs_) and near(q.main_from_km, mn[0], 0.01)
+                          and ((np.isnan(mn[1]) and np.isnan(q.main_to_km)) or near(q.main_to_km, mn[1], 0.01)))
+            else:
+                ok_iv &= q.n_intervals == 0
     c.assert_("break-even leads recomputed for four draws with cost.crossings (last crossing beyond which rail stays "
               "cheaper; road km = k_rail x lead; F from the register fit)", ok,
               " and ".join(P3C["be_labels"][t_] for t_ in P3C["be_keys"]))
+    sm = S["c2"]["rail_cheaper_intervals"]["full_range"]
+    for col in P3C["be_keys"].values():
+        q = ivr[(ivr.range == "full") & (ivr.key == col)]
+        ok_iv &= (len(q) == N_D and near(sm[col]["share_with_interval"], (q.n_intervals > 0).mean(), 1e-4)
+                  and near(sm[col]["share_more_than_one"], (q.n_intervals > 1).mean(), 1e-4)
+                  and near(sm[col]["share_main_closed"], ((q.n_intervals > 0) & q.main_to_km.notna()).mean(), 1e-4))
+    c.assert_("rail-cheaper intervals (P7R R3) recomputed for the same four draws from the same curves; full-range "
+              "shares recomputed from P3_rail_intervals.csv", ok_iv,
+              "; ".join(f"{P3C['be_labels'][t_]}: with interval {sm[c_]['share_with_interval']}, more than one "
+                        f"{sm[c_]['share_more_than_one']}, closed {sm[c_]['share_main_closed']}"
+                        for t_, c_ in P3C["be_keys"].items()))
 
     ok = True
     for rng in ("inner", "full"):
@@ -1006,16 +1055,17 @@ def p4(c):
     k = wid.idxmax()
     jj = int(np.nonzero((wa.firm == k[0]).values & (wa.o == k[1]).values & (wa.m == k[2]).values)[0][0])
     free_gap = solve(lb=(jj, float(g.x_max[k]))) - z0
-    ok &= (forced > 1e-6 and 0 <= free_gap * 1e7 < 100
+    tol_rs = 1e-9 * z0 * 1e7                       # P7R R2: the LP's own relative tolerance (flow ranges use
+    ok &= (forced > 1e-6 and 0 <= free_gap * 1e7 <= tol_rs * 1.001   # c x <= z (1 + 1e-9)); 0.1 % slack
            and all(near(pr[r_]["max_range_width_t"], round(float((d.x_max - d.x_min).max()), 1), 0.11)
                    for r_, d in fr.groupby("run"))
            and fx(lambda F: ((fr.x_max - fr.x_min).max() < 1e3) == F["p4"]["unique_optimum"]))
     c.assert_(nm("p4.ranges", "addition 2: flow ranges over all optimal solutions are ordered (min <= reported <= max); "
                  f"robust labels and totals recomputed; LP rebuilt here ({n} within-firm arcs) gives the same optimum; "
                  "blocking the largest forced increase raises the cost; pushing the widest arc of the main run to its "
-                 "maximum costs < Rs 100 (tolerance); widest range over all runs"), ok,
+                 "maximum costs no more than the LP tolerance (1e-9 x optimum, + 0.1 %); widest range over all runs"), ok,
               f"forced arc {top}: +Rs {forced:.2f} cr when blocked; widest range {wid.max():.0f} t, at its max "
-              f"+Rs {free_gap * 1e7:.0f}" + ("" if FACTS else f"; widest range over all runs "
+              f"+Rs {free_gap * 1e7:.0f} (tolerance Rs {tol_rs:.0f})" + ("" if FACTS else f"; widest range over all runs "
                                               f"{float((fr.x_max - fr.x_min).max()):,.0f} t"))
 
     # 12 freight basis tags
